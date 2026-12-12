@@ -1,0 +1,7 @@
+Read the HSTU ml-1m final config for normalized dot products and dropout, ColBERT modeling/colbert.py for token matching, and RecBole sequential_dataset.py for prefix construction. Used normalized neural residuals and a powered sum of title matches. I used train-only item co-occurrence features, with no user lookup. GR predicts a coarse token and a conditional slot. SLM projects frozen titles. DNN transforms pooled collaborative embeddings.
+
+Wave 1 improved all six movie and instrument tasks. Music trials 2–5 exceeded the CPU limit with dense history multiplication. Wave 2 switched to weighted embedding bags. All tasks ran. Directed recent transitions won on movies (0.117–0.120), symmetric links with mild title support won on music (0.070–0.073). Instruments retained an advantage from stronger neural scores in some families.
+
+Wave 3 focuses on directed movie transitions and tests lower popularity weights for Amazon.
+
+Wave 3 raised music to 0.0866–0.0893 with less popularity bias and movie DNN to 0.1251. Wave 4 tested a smoothed incoming/outgoing ratio as a proxy for item recency. Large weights hurt across domains. Trial 19 without this adjustment improved music SLM to 0.1020 and DNN to 0.0990 with moderate title matching and partial reverse links. Music GR exceeded four CPU seconds on trials 18 and 19. These are validation results at one seed. Small differences are inconclusive.

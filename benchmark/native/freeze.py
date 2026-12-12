@@ -27,7 +27,7 @@ def check_program(path):
 
 
 def freeze():
-    rows, choices, hashes, baseline = [], [], {}, {}
+    rows, choices, hashes, baseline = [], {}, {}, {}
     for arm in ARMS:
         for run, seed in enumerate(SEEDS, 1):
             lab = CODES[arm]+str(run)
