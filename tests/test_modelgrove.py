@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from modelgrove.cli import inference
-from modelgrove.graph import EXAMPLES, examples, indexes, load, save, validate, verify
+from modelgrove.graph import ORIGINAL, examples, indexes, load, save, validate, verify
 from modelgrove.grow import assess, check_queries, compare, discover, extend, measure, propose
 from modelgrove.harvest import harvest
 from modelgrove.search import Index, MODES
@@ -14,7 +14,7 @@ from modelgrove.search import Index, MODES
 
 class Retrieval(unittest.TestCase):
     def test_fixture_counts(self):
-        for name, expected in zip(EXAMPLES, ((19, 20, 20), (12, 15, 15), (15, 17, 17))):
+        for name, expected in zip(ORIGINAL, ((19, 20, 20), (12, 15, 15), (15, 17, 17))):
             g = load(name)
             for mode, hits in zip(MODES, expected):
                 with self.subTest(corpus=name, mode=mode):

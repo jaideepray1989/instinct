@@ -1,0 +1,195 @@
+[
+  {
+    "id": "P01",
+    "query": "Does the third codebook see the original encoded item or what the first two failed to explain?",
+    "required": [
+      "residual"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P02",
+    "query": "If just the last digit of a predicted tuple is wrong, do I get partial credit?",
+    "required": [
+      "metrics"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P03",
+    "query": "All my IDs are valid except a minus one in the next-item column. Why does the lookup reject it?",
+    "required": [
+      "cache"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P04",
+    "query": "If the catalog offers only one legal route, can the returned list contain repeats?",
+    "required": [
+      "beam"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P05",
+    "query": "Two codebooks emitted integer seven. How can the embedding table tell their meanings apart?",
+    "required": [
+      "offset"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P06",
+    "query": "What determines whether two users share a prefix embedding?",
+    "required": [
+      "user"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P07",
+    "query": "Can low reconstruction error hide poor code diversity in a minibatch?",
+    "required": [
+      "reconstruction"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P08",
+    "query": "Each watched item becomes several tokens. What expands the attention mask for a short sequence?",
+    "required": [
+      "padding"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P09",
+    "query": "Is the suffix that distinguishes duplicate catalog codes also one of the supervised targets?",
+    "required": [
+      "collision",
+      "loss"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P10",
+    "query": "Which candidates are legal at a decoding step and does pruning impossible choices change the probabilities used for ranking?",
+    "required": [
+      "catalog",
+      "sample"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P11",
+    "query": "Which distance is minimized during assignment, and which approximation lets gradients through the discrete step?",
+    "required": [
+      "distance",
+      "grad"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P12",
+    "query": "After the sampler draws an allowed continuation, how does the surviving beam inherit the correct decoder state?",
+    "required": [
+      "beam",
+      "sample"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "24",
+    "query": "None gradients for codebook embeddings",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/24",
+    "required": [
+      "grad"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "32",
+    "query": "l2norm for decoder output",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/32",
+    "required": [
+      "reconstruction"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "38",
+    "query": "Retrival the item from generated ID",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/38",
+    "required": [
+      "catalog",
+      "sample"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "44",
+    "query": "May I ask which part of code is to compute NDCG and Recall?",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/44",
+    "required": [
+      "metrics"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "48",
+    "query": "mis-matching of training and inference when using the rotation-trick",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/48",
+    "required": [
+      "grad"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "53",
+    "query": "Unexpected for  ste and rotation trick.",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/53",
+    "required": [
+      "grad",
+      "distance"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "54",
+    "query": "Discrepancy in ROTATION_TRICK Output: emb vs emb_out Mismatch",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/54",
+    "required": [
+      "grad"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "62",
+    "query": "Metrics of NDCG",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/62",
+    "required": [
+      "metrics"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "65",
+    "query": "codebook collapse for amazon sports datasets",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/65",
+    "required": [
+      "reconstruction"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "67",
+    "query": "Backpropagation Loss issue?",
+    "url": "https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/67",
+    "required": [
+      "residual",
+      "grad"
+    ],
+    "kind": "issue"
+  }
+]

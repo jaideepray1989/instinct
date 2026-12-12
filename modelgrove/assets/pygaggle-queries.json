@@ -1,0 +1,194 @@
+[
+  {
+    "id": "P01",
+    "query": "My locally fine-tuned T5 directory name is missing from the list of checkpoints. How can I supply my own verbalizers?",
+    "required": [
+      "tokens"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P02",
+    "query": "Two documents share an identifier. Could their pairwise preference totals merge?",
+    "required": [
+      "aggregate"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P03",
+    "query": "A highly relevant passage has a negative MonoT5 number. Is that normal?",
+    "required": [
+      "score"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P04",
+    "query": "A long passage seems to lose the relevance cue. What truncation policy should I inspect?",
+    "required": [
+      "format"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P05",
+    "query": "I have updated scores on each object but the order never changes. Which API returns the sorted list?",
+    "required": [
+      "sort"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P06",
+    "query": "What batch size will the small sentence-transformer cross encoder use by default?",
+    "required": [
+      "minilm"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P07",
+    "query": "With a single output neuron, does MonoBERT still take the log of a class probability?",
+    "required": [
+      "bert"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P08",
+    "query": "Which Lucene field is passed to the ranker, and does the document ID survive?",
+    "required": [
+      "hits"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P09",
+    "query": "How many prompts do I need for ten candidates and do the two passages share a token limit?",
+    "required": [
+      "pairs",
+      "duoformat"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P10",
+    "query": "How many binary examples come from each line of a training file and how many epochs does the trainer request?",
+    "required": [
+      "labels",
+      "schedule"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P11",
+    "query": "Where are the first-step token logits extracted and converted to a single relevance value?",
+    "required": [
+      "decode",
+      "score"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P12",
+    "query": "I am replacing the default checkpoint. Which tokenizer is constructed and how are the label IDs chosen?",
+    "required": [
+      "setup",
+      "tokens"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "67",
+    "query": "seems like no reranking happens",
+    "url": "https://github.com/castorini/pygaggle/issues/67",
+    "required": [
+      "sort"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "94",
+    "query": "Score ranges",
+    "url": "https://github.com/castorini/pygaggle/issues/94",
+    "required": [
+      "score"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "106",
+    "query": "GPU by default?",
+    "url": "https://github.com/castorini/pygaggle/issues/106",
+    "required": [
+      "setup"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "173",
+    "query": "Fix rerank function",
+    "url": "https://github.com/castorini/pygaggle/issues/173",
+    "required": [
+      "sort"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "222",
+    "query": "monoT5 fine-tuning process",
+    "url": "https://github.com/castorini/pygaggle/issues/222",
+    "required": [
+      "labels",
+      "schedule"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "226",
+    "query": "How to use monot5-large-msmarco on huggingface",
+    "url": "https://github.com/castorini/pygaggle/issues/226",
+    "required": [
+      "setup"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "307",
+    "query": "Cannot reproduce \"monot5-base-msmarco-10k\" via pytorch script",
+    "url": "https://github.com/castorini/pygaggle/issues/307",
+    "required": [
+      "schedule"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "314",
+    "query": "Ranking on Query/Documents of custom dataset",
+    "url": "https://github.com/castorini/pygaggle/issues/314",
+    "required": [
+      "score",
+      "tokens"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "325",
+    "query": "MonoT5 Reranker assigning same score to every document",
+    "url": "https://github.com/castorini/pygaggle/issues/325",
+    "required": [
+      "score"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "334",
+    "query": "can you share where is in your code the all-pairs ranking method",
+    "url": "https://github.com/castorini/pygaggle/issues/334",
+    "required": [
+      "pairs"
+    ],
+    "kind": "issue"
+  }
+]

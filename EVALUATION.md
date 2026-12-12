@@ -1,6 +1,8 @@
 # How ModelGrove tests a new decision
 
-## Scope and provenance
+The [eight-repository evaluation](results/README.md) covers 181 questions and compares the new repositories with direct source search. This document describes the original three-corpus baseline and the L1 promotion protocol.
+
+## Original scope and provenance
 
 The examples include 15 repository-specific decisions, 49 playbooks and 70 evidence cards. The same L2 can have multiple parents. Card citations use commit permalinks, file fingerprints and inclusive source ranges.
 

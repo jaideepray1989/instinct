@@ -1,0 +1,712 @@
+{
+  "repo": "castorini/pygaggle",
+  "commit": "08339dd31f58ef40fbaa109726402e164eeba125",
+  "kind": "curated",
+  "l1": {
+    "mono": {
+      "id": "mono",
+      "question": "How should a sequence-to-sequence model rerank a passage?",
+      "branches": [
+        {
+          "condition": "relevance tokens"
+        },
+        {
+          "condition": "checkpoint setup"
+        }
+      ]
+    },
+    "pairwise": {
+      "id": "pairwise",
+      "question": "Should I rerank with document pairs?",
+      "branches": [
+        {
+          "condition": "ordered comparisons"
+        },
+        {
+          "condition": "aggregation"
+        }
+      ]
+    },
+    "input": {
+      "id": "input",
+      "question": "How do I prepare queries and documents for a ranker?",
+      "branches": [
+        {
+          "condition": "token limits"
+        },
+        {
+          "condition": "metadata"
+        }
+      ]
+    },
+    "models": {
+      "id": "models",
+      "question": "Which small reranker fits my inference budget?",
+      "branches": [
+        {
+          "condition": "cross encoder"
+        },
+        {
+          "condition": "single step decoding"
+        }
+      ]
+    },
+    "learn": {
+      "id": "learn",
+      "question": "How does fine-tuning change a MonoT5 checkpoint?",
+      "branches": [
+        {
+          "condition": "labels"
+        },
+        {
+          "condition": "training schedule"
+        }
+      ]
+    }
+  },
+  "l2": {
+    "setup": {
+      "id": "setup",
+      "question": "Which checkpoint and tokenizer does MonoT5 load?",
+      "answer": "The default is the MS MARCO 10k base checkpoint, with an eight-example tokenizer batch. The loader chooses CUDA when available and sets evaluation mode.",
+      "action": "Pass a checkpoint and tokenizer together when changing the backbone.",
+      "check": "Check the model device and tokenizer vocabulary."
+    },
+    "tokens": {
+      "id": "tokens",
+      "question": "Why does a custom MonoT5 checkpoint fail token lookup?",
+      "answer": "The loader resolves both label strings through the tokenizer vocabulary. Without both overrides it uses a checkpoint registry and rejects unknown names.",
+      "action": "Provide both token_false and token_true for an unregistered checkpoint.",
+      "check": "Check exact token spellings including any vocabulary prefix."
+    },
+    "score": {
+      "id": "score",
+      "question": "What does the MonoT5 passage score mean?",
+      "answer": "One decoder step provides the two relevance logits. The scorer applies log softmax over those two and stores the positive log probability on copied texts.",
+      "action": "Exponentiate for a two-label probability.",
+      "check": "Check the order of the false and true IDs."
+    },
+    "decode": {
+      "id": "decode",
+      "question": "What does greedy_decode return to a reranker?",
+      "answer": "It initializes the decoder at the configured start ID, encodes once, appends the best token per step and optionally returns the last logits.",
+      "action": "Request the final logits to inspect a decision.",
+      "check": "Check sequence length includes the initial ID."
+    },
+    "pairs": {
+      "id": "pairs",
+      "question": "Why is DuoT5 expensive for a long candidate list?",
+      "answer": "The scorer materializes ordered permutations of two texts, then batches them for one-step decoding. A list of n texts produces n times n minus one comparisons.",
+      "action": "Shortlist before invoking pairwise scoring.",
+      "check": "Count both directions for two texts."
+    },
+    "aggregate": {
+      "id": "aggregate",
+      "question": "How is a DuoT5 ranking score assembled?",
+      "answer": "The code selects IDs 6136 and 1176, gives the first document its preference probability and gives the second its complement. Votes accumulate by docid.",
+      "action": "Give every candidate a unique docid.",
+      "check": "Each ordered pair contributes one total vote."
+    },
+    "format": {
+      "id": "format",
+      "question": "How is a single passage formatted for T5?",
+      "answer": "The prompt contains Query, Document and a relevance cue. Truncation defaults to 512 tokens and padding follows the longest input.",
+      "action": "Inspect tokenized prompts after truncation.",
+      "check": "Check for a lost cue near the limit."
+    },
+    "duoformat": {
+      "id": "duoformat",
+      "question": "How much input can the pairwise T5 see?",
+      "answer": "Both labeled documents and the query share one prompt with a default maximum of 512 tokens. The tokenizer enables truncation.",
+      "action": "Inspect both orders on a long pair.",
+      "check": "Check how much of the second passage survives."
+    },
+    "sort": {
+      "id": "sort",
+      "question": "Why did scores change without a change in order?",
+      "answer": "The base rerank method calls rescore and then sorts by descending score.",
+      "action": "Use rerank to obtain sorted results.",
+      "check": "Check that successive scores never increase."
+    },
+    "hits": {
+      "id": "hits",
+      "question": "How do first-stage results become reranker inputs?",
+      "answer": "The converter chooses raw text by default or contents for another field. It preserves the raw record and docid as metadata and passes through the hit score.",
+      "action": "Choose the intended text field.",
+      "check": "Check the raw text and ID on one hit."
+    },
+    "bert": {
+      "id": "bert",
+      "question": "Does MonoBERT return a probability for every model?",
+      "answer": "It truncates each query and text pair at 512. Several logits yield the last class log probability. A single output is used directly.",
+      "action": "Inspect classifier output width.",
+      "check": "Avoid treating a scalar regression score as calibrated."
+    },
+    "minilm": {
+      "id": "minilm",
+      "question": "Which compact cross encoder handles a batch of pairs?",
+      "answer": "The sentence transformer reranker defaults to a two-layer MS MARCO MiniLM cross encoder, length 512 and batch size 32. It predicts query-text pairs and copies scores back.",
+      "action": "Tune batch size against memory.",
+      "check": "Compare one pair alone and in a batch."
+    },
+    "labels": {
+      "id": "labels",
+      "question": "What training data does MonoT5 expect?",
+      "answer": "The reader splits tab-separated query, positive and negative triples into a true and a false example. The collator tokenizes text and target strings separately.",
+      "action": "Validate each input row and label tokens.",
+      "check": "Check two examples per retained triple."
+    },
+    "schedule": {
+      "id": "schedule",
+      "question": "Where do training duration and checkpoint cadence come from?",
+      "answer": "The trainer sets one epoch and 1000 warmup steps. A supplied save interval selects step-based saving, otherwise it saves by epoch.",
+      "action": "Inspect the number of loaded examples and gradient accumulation.",
+      "check": "Check actual optimizer steps against warmup."
+    }
+  },
+  "evidence": {
+    "E01": {
+      "id": "E01",
+      "title": "MonoT5 defaults and device",
+      "kind": "source",
+      "claim": "The default is the MS MARCO 10k base checkpoint, with an eight-example tokenizer batch. The loader chooses CUDA when available and sets evaluation mode.",
+      "limit": "Check the model device and tokenizer vocabulary.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 58,
+          "last": 88,
+          "span_sha256": "9bb05aedff02d341f120e96176dbb3bcdfc44994a2e09c48a049fd2219c830a1",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L58-L88"
+        }
+      ]
+    },
+    "E02": {
+      "id": "E02",
+      "title": "Relevance vocabulary lookup",
+      "kind": "source",
+      "claim": "The loader resolves both label strings through the tokenizer vocabulary. Without both overrides it uses a checkpoint registry and rejects unknown names.",
+      "limit": "Check exact token spellings including any vocabulary prefix.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 90,
+          "last": 104,
+          "span_sha256": "ec18d3cc99a667367b9e3216632b7a6f1b9c045e9d9f87377a12b42a7820588f",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L90-L104"
+        }
+      ]
+    },
+    "E03": {
+      "id": "E03",
+      "title": "Binary relevance log probability",
+      "kind": "source",
+      "claim": "One decoder step provides the two relevance logits. The scorer applies log softmax over those two and stores the positive log probability on copied texts.",
+      "limit": "Check the order of the false and true IDs.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 107,
+          "last": 126,
+          "span_sha256": "defea0d1b508f36f517bd7cbb505db6c8ed606b9b2e313fbf38a693d0463ec67",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L107-L126"
+        }
+      ]
+    },
+    "E04": {
+      "id": "E04",
+      "title": "Greedy token generation",
+      "kind": "source",
+      "claim": "It initializes the decoder at the configured start ID, encodes once, appends the best token per step and optionally returns the last logits.",
+      "limit": "Check sequence length includes the initial ID.",
+      "spans": [
+        {
+          "path": "pygaggle/model/decode.py",
+          "first": 12,
+          "last": 36,
+          "span_sha256": "161c520b2268f970a9bbb42bece21fb95f6c9a2132a01567da2523684616e649",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/model/decode.py#L12-L36"
+        }
+      ]
+    },
+    "E05": {
+      "id": "E05",
+      "title": "Ordered passage permutations",
+      "kind": "source",
+      "claim": "The scorer materializes ordered permutations of two texts, then batches them for one-step decoding. A list of n texts produces n times n minus one comparisons.",
+      "limit": "Count both directions for two texts.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 155,
+          "last": 169,
+          "span_sha256": "8aa42a9fb118a10cd822ed8f1d84a7f749c1095dfb56c605d4af0787b0020b20",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L155-L169"
+        }
+      ]
+    },
+    "E06": {
+      "id": "E06",
+      "title": "Pairwise vote accumulation",
+      "kind": "source",
+      "claim": "The code selects IDs 6136 and 1176, gives the first document its preference probability and gives the second its complement. Votes accumulate by docid.",
+      "limit": "Each ordered pair contributes one total vote.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 171,
+          "last": 181,
+          "span_sha256": "914acb4768011fc90a500150099c50d7ff0e6d18cf93293073297cdd362d7638",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L171-L181"
+        }
+      ]
+    },
+    "E07": {
+      "id": "E07",
+      "title": "Mono prompt and sequence cap",
+      "kind": "source",
+      "claim": "The prompt contains Query, Document and a relevance cue. Truncation defaults to 512 tokens and padding follows the longest input.",
+      "limit": "Check for a lost cue near the limit.",
+      "spans": [
+        {
+          "path": "pygaggle/model/tokenize.py",
+          "first": 121,
+          "last": 134,
+          "span_sha256": "b9294d164303a9c74cfad2a7dc61ba8397767074f8197e80196c8d4034a4153b",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/model/tokenize.py#L121-L134"
+        }
+      ]
+    },
+    "E08": {
+      "id": "E08",
+      "title": "Pair prompt and shared input budget",
+      "kind": "source",
+      "claim": "Both labeled documents and the query share one prompt with a default maximum of 512 tokens. The tokenizer enables truncation.",
+      "limit": "Check how much of the second passage survives.",
+      "spans": [
+        {
+          "path": "pygaggle/model/tokenize.py",
+          "first": 137,
+          "last": 150,
+          "span_sha256": "1073cda560cb5fb03f93d28d76c4ae2a9ccf633964b53f0e02a8646b6b53a2aa",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/model/tokenize.py#L137-L150"
+        }
+      ]
+    },
+    "E09": {
+      "id": "E09",
+      "title": "Ranking versus rescoring",
+      "kind": "source",
+      "claim": "The base rerank method calls rescore and then sorts by descending score.",
+      "limit": "Check that successive scores never increase.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/base.py",
+          "first": 69,
+          "last": 72,
+          "span_sha256": "cc477baafcdee88d4e0f20b3abd33b41c609861851020e1c349283106670bbdc",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/base.py#L69-L72"
+        }
+      ]
+    },
+    "E10": {
+      "id": "E10",
+      "title": "Lucene hit conversion",
+      "kind": "source",
+      "claim": "The converter chooses raw text by default or contents for another field. It preserves the raw record and docid as metadata and passes through the hit score.",
+      "limit": "Check the raw text and ID on one hit.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/base.py",
+          "first": 93,
+          "last": 113,
+          "span_sha256": "cac21cfa51320a1a3b6fbd7061d3930aa09ed61353c763da75118f95540920dc",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/base.py#L93-L113"
+        }
+      ]
+    },
+    "E11": {
+      "id": "E11",
+      "title": "MonoBERT output shape",
+      "kind": "source",
+      "claim": "It truncates each query and text pair at 512. Several logits yield the last class log probability. A single output is used directly.",
+      "limit": "Avoid treating a scalar regression score as calibrated.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 254,
+          "last": 274,
+          "span_sha256": "f2c131ceba2af6b77e8d662265b59a38ac9fafa79afc7e04adf810c5a06ab112",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L254-L274"
+        }
+      ]
+    },
+    "E12": {
+      "id": "E12",
+      "title": "Batched MiniLM cross-encoder",
+      "kind": "source",
+      "claim": "The sentence transformer reranker defaults to a two-layer MS MARCO MiniLM cross encoder, length 512 and batch size 32. It predicts query-text pairs and copies scores back.",
+      "limit": "Compare one pair alone and in a batch.",
+      "spans": [
+        {
+          "path": "pygaggle/rerank/transformer.py",
+          "first": 309,
+          "last": 335,
+          "span_sha256": "d087191d2de64877c0304f8978b7773bfdc8950e3567d3a97c366341aa118976",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/rerank/transformer.py#L309-L335"
+        }
+      ]
+    },
+    "E13": {
+      "id": "E13",
+      "title": "Triples to binary targets",
+      "kind": "source",
+      "claim": "The reader splits tab-separated query, positive and negative triples into a true and a false example. The collator tokenizes text and target strings separately.",
+      "limit": "Check two examples per retained triple.",
+      "spans": [
+        {
+          "path": "pygaggle/run/finetune_monot5.py",
+          "first": 66,
+          "last": 83,
+          "span_sha256": "8e4de22e25bdb3373152474f6ba176f0660b63c60e3800d689e21433b510ffd9",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/run/finetune_monot5.py#L66-L83"
+        }
+      ]
+    },
+    "E14": {
+      "id": "E14",
+      "title": "Trainer save and update settings",
+      "kind": "source",
+      "claim": "The trainer sets one epoch and 1000 warmup steps. A supplied save interval selects step-based saving, otherwise it saves by epoch.",
+      "limit": "Check actual optimizer steps against warmup.",
+      "spans": [
+        {
+          "path": "pygaggle/run/finetune_monot5.py",
+          "first": 85,
+          "last": 105,
+          "span_sha256": "3158da707b46ba20e9d9218b34aae40778cee2785f6baf9a5f801587b36012eb",
+          "url": "https://github.com/castorini/pygaggle/blob/08339dd31f58ef40fbaa109726402e164eeba125/pygaggle/run/finetune_monot5.py#L85-L105"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "mono",
+      "target": "setup",
+      "relation": "routes_to",
+      "reason": "How should a sequence-to-sequence model rerank a passage?"
+    },
+    {
+      "source": "models",
+      "target": "setup",
+      "relation": "routes_to",
+      "reason": "Which small reranker fits my inference budget?"
+    },
+    {
+      "source": "setup",
+      "target": "E01",
+      "relation": "supported_by",
+      "reason": "MonoT5 defaults and device"
+    },
+    {
+      "source": "mono",
+      "target": "tokens",
+      "relation": "routes_to",
+      "reason": "How should a sequence-to-sequence model rerank a passage?"
+    },
+    {
+      "source": "input",
+      "target": "tokens",
+      "relation": "routes_to",
+      "reason": "How do I prepare queries and documents for a ranker?"
+    },
+    {
+      "source": "tokens",
+      "target": "E02",
+      "relation": "supported_by",
+      "reason": "Relevance vocabulary lookup"
+    },
+    {
+      "source": "mono",
+      "target": "score",
+      "relation": "routes_to",
+      "reason": "How should a sequence-to-sequence model rerank a passage?"
+    },
+    {
+      "source": "score",
+      "target": "E03",
+      "relation": "supported_by",
+      "reason": "Binary relevance log probability"
+    },
+    {
+      "source": "models",
+      "target": "decode",
+      "relation": "routes_to",
+      "reason": "Which small reranker fits my inference budget?"
+    },
+    {
+      "source": "mono",
+      "target": "decode",
+      "relation": "routes_to",
+      "reason": "How should a sequence-to-sequence model rerank a passage?"
+    },
+    {
+      "source": "decode",
+      "target": "E04",
+      "relation": "supported_by",
+      "reason": "Greedy token generation"
+    },
+    {
+      "source": "pairwise",
+      "target": "pairs",
+      "relation": "routes_to",
+      "reason": "Should I rerank with document pairs?"
+    },
+    {
+      "source": "models",
+      "target": "pairs",
+      "relation": "routes_to",
+      "reason": "Which small reranker fits my inference budget?"
+    },
+    {
+      "source": "pairs",
+      "target": "E05",
+      "relation": "supported_by",
+      "reason": "Ordered passage permutations"
+    },
+    {
+      "source": "pairwise",
+      "target": "aggregate",
+      "relation": "routes_to",
+      "reason": "Should I rerank with document pairs?"
+    },
+    {
+      "source": "aggregate",
+      "target": "E06",
+      "relation": "supported_by",
+      "reason": "Pairwise vote accumulation"
+    },
+    {
+      "source": "mono",
+      "target": "format",
+      "relation": "routes_to",
+      "reason": "How should a sequence-to-sequence model rerank a passage?"
+    },
+    {
+      "source": "input",
+      "target": "format",
+      "relation": "routes_to",
+      "reason": "How do I prepare queries and documents for a ranker?"
+    },
+    {
+      "source": "format",
+      "target": "E07",
+      "relation": "supported_by",
+      "reason": "Mono prompt and sequence cap"
+    },
+    {
+      "source": "pairwise",
+      "target": "duoformat",
+      "relation": "routes_to",
+      "reason": "Should I rerank with document pairs?"
+    },
+    {
+      "source": "input",
+      "target": "duoformat",
+      "relation": "routes_to",
+      "reason": "How do I prepare queries and documents for a ranker?"
+    },
+    {
+      "source": "duoformat",
+      "target": "E08",
+      "relation": "supported_by",
+      "reason": "Pair prompt and shared input budget"
+    },
+    {
+      "source": "mono",
+      "target": "sort",
+      "relation": "routes_to",
+      "reason": "How should a sequence-to-sequence model rerank a passage?"
+    },
+    {
+      "source": "pairwise",
+      "target": "sort",
+      "relation": "routes_to",
+      "reason": "Should I rerank with document pairs?"
+    },
+    {
+      "source": "sort",
+      "target": "E09",
+      "relation": "supported_by",
+      "reason": "Ranking versus rescoring"
+    },
+    {
+      "source": "input",
+      "target": "hits",
+      "relation": "routes_to",
+      "reason": "How do I prepare queries and documents for a ranker?"
+    },
+    {
+      "source": "hits",
+      "target": "E10",
+      "relation": "supported_by",
+      "reason": "Lucene hit conversion"
+    },
+    {
+      "source": "models",
+      "target": "bert",
+      "relation": "routes_to",
+      "reason": "Which small reranker fits my inference budget?"
+    },
+    {
+      "source": "bert",
+      "target": "E11",
+      "relation": "supported_by",
+      "reason": "MonoBERT output shape"
+    },
+    {
+      "source": "models",
+      "target": "minilm",
+      "relation": "routes_to",
+      "reason": "Which small reranker fits my inference budget?"
+    },
+    {
+      "source": "minilm",
+      "target": "E12",
+      "relation": "supported_by",
+      "reason": "Batched MiniLM cross-encoder"
+    },
+    {
+      "source": "learn",
+      "target": "labels",
+      "relation": "routes_to",
+      "reason": "How does fine-tuning change a MonoT5 checkpoint?"
+    },
+    {
+      "source": "input",
+      "target": "labels",
+      "relation": "routes_to",
+      "reason": "How do I prepare queries and documents for a ranker?"
+    },
+    {
+      "source": "labels",
+      "target": "E13",
+      "relation": "supported_by",
+      "reason": "Triples to binary targets"
+    },
+    {
+      "source": "learn",
+      "target": "schedule",
+      "relation": "routes_to",
+      "reason": "How does fine-tuning change a MonoT5 checkpoint?"
+    },
+    {
+      "source": "schedule",
+      "target": "E14",
+      "relation": "supported_by",
+      "reason": "Trainer save and update settings"
+    }
+  ],
+  "reverse_edge_indices": {
+    "setup": [
+      0,
+      1
+    ],
+    "E01": [
+      2
+    ],
+    "tokens": [
+      3,
+      4
+    ],
+    "E02": [
+      5
+    ],
+    "score": [
+      6
+    ],
+    "E03": [
+      7
+    ],
+    "decode": [
+      8,
+      9
+    ],
+    "E04": [
+      10
+    ],
+    "pairs": [
+      11,
+      12
+    ],
+    "E05": [
+      13
+    ],
+    "aggregate": [
+      14
+    ],
+    "E06": [
+      15
+    ],
+    "format": [
+      16,
+      17
+    ],
+    "E07": [
+      18
+    ],
+    "duoformat": [
+      19,
+      20
+    ],
+    "E08": [
+      21
+    ],
+    "sort": [
+      22,
+      23
+    ],
+    "E09": [
+      24
+    ],
+    "hits": [
+      25
+    ],
+    "E10": [
+      26
+    ],
+    "bert": [
+      27
+    ],
+    "E11": [
+      28
+    ],
+    "minilm": [
+      29
+    ],
+    "E12": [
+      30
+    ],
+    "labels": [
+      31,
+      32
+    ],
+    "E13": [
+      33
+    ],
+    "schedule": [
+      34
+    ],
+    "E14": [
+      35
+    ]
+  },
+  "source_sha256": {
+    "pygaggle/rerank/transformer.py": "9d3a70dad3078927d9e1b74b806f4d763bc5f8a147f347fa382c6f9e0d415a11",
+    "pygaggle/model/decode.py": "872d688d069719a15764f644613a1b69e5c982a075a09b2c03176695681de41b",
+    "pygaggle/model/tokenize.py": "4693f2ad7a358ec9189396408aea091207993455731e5fe79e6e78c099b6a8a6",
+    "pygaggle/rerank/base.py": "84affb1660feaa076bba5a51f3a11379bed279ac657e8255d5becb63253eb073",
+    "pygaggle/run/finetune_monot5.py": "f5aeaf397c2f1355244cc0559703bd71218af107da8631e13eab07c88a537827"
+  }
+}

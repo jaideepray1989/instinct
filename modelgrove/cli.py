@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .graph import ASSETS, EXAMPLES, examples, load, read_json, save, verify
+from .graph import ASSETS, EXAMPLES, examples, load, read_json, save, union_graph, verify
 from .grow import assess, check_queries, compare, discover, extend, measure, propose
 from .harvest import harvest
 from .search import Index, MODES, Vectors
@@ -59,7 +59,9 @@ def parser():
     main = argparse.ArgumentParser(prog="modelgrove", description=__doc__)
     commands = main.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="replay the proposed RecBole inference question")
-    commands.add_parser("benchmark", help="compare three rankers on 81 questions")
+    commands.add_parser("benchmark", help="compare three rankers across eight corpora")
+    impact = commands.add_parser("impact", help="compare code, flat playbooks and graph search")
+    impact.add_argument("--json", action="store_true", help="include per-question rankings and changes")
     scan = commands.add_parser("harvest", help="scan a local source tree or Git HEAD")
     scan.add_argument("root", type=Path)
     scan.add_argument("--repo", help="GitHub OWNER/REPOSITORY for commit permalinks")
@@ -72,11 +74,12 @@ def parser():
         ("assess", "compare a candidate against the original graph"),
     ]:
         cmd = commands.add_parser(name, help=help_text)
-        cmd.add_argument("graph", help="hstu, sasrec, recbole or a graph JSON path")
+        cmd.add_argument("graph", help=", ".join(EXAMPLES) + ", a JSON path, or all for ask")
         if name == "verify":
             cmd.add_argument("--source", type=Path)
             continue
-        cmd.add_argument("--mode", choices=MODES, default="lexical",
+        modes = MODES + ("code", "flat", "combined") if name == "ask" else MODES
+        cmd.add_argument("--mode", choices=modes, default="lexical",
                          help="lexical is dependency free for any input")
         cmd.add_argument("--encoder", help="online for pinned MiniLM or path to local MiniLM files")
         if name == "ask":
@@ -99,11 +102,17 @@ def run(args):
         return demo()
     if cmd == "benchmark":
         return benchmark()
+    if cmd == "impact":
+        from .impact import evaluate, render
+        report = evaluate()
+        if args.json:
+            return report
+        return render(report)
     if cmd == "harvest":
         g = harvest(args.root, args.repo)
         save(args.out, g)
         return {k: len(g[k]) for k in ("l1", "l2", "evidence", "skipped")}
-    g = load(args.graph)
+    g = union_graph() if cmd == "ask" and args.graph == "all" else load(args.graph)
     if cmd == "verify":
         result = {k: len(g[k]) for k in ("l1", "l2", "evidence")}
         if args.source:
@@ -113,7 +122,12 @@ def run(args):
     if cmd == "ask":
         if args.k < 1:
             raise ValueError("k must be positive")
-        return Index(g, vectors).ask(args.question, args.mode, args.k)
+        if args.mode in ("code", "flat", "combined"):
+            from .impact import MatchedIndex
+            idx = MatchedIndex(args.graph, vectors)
+        else:
+            idx = Index(g, vectors)
+        return idx.ask(args.question, args.mode, args.k)
     if args.queries:
         rows = json.loads(read_json(args.queries))
     elif args.graph in EXAMPLES:

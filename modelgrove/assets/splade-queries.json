@@ -1,0 +1,186 @@
+[
+  {
+    "id": "P01",
+    "query": "Our compliance test forbids inventing new terms on the document side only. Is that supported?",
+    "required": [
+      "lexical"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P02",
+    "query": "I need the indexed corpus to stay unchanged while fine-tuning the query tower. How can I do this?",
+    "required": [
+      "sharing"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P03",
+    "query": "Which knobs give the two towers different nonzero coordinate budgets?",
+    "required": [
+      "prune"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P04",
+    "query": "After 50 of 100 updates, should the regularizer already be at half strength?",
+    "required": [
+      "ramp"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P05",
+    "query": "An empty article still gets one integer posting in the exported vocabulary. What explains it?",
+    "required": [
+      "quantize"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P06",
+    "query": "Why did a batch of pairs produce N by N scores instead of one scalar per pair?",
+    "required": [
+      "match"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P07",
+    "query": "Is a candidate exactly on the cutoff returned, and can I assume the result list is already sorted?",
+    "required": [
+      "retrieve"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P08",
+    "query": "Where do hard negatives sit relative to the batch positives before log-softmax?",
+    "required": [
+      "inbatch"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P09",
+    "query": "I have paired scores from a teacher. Which objective fits score gaps and which one fits probabilities?",
+    "required": [
+      "margin",
+      "kl"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P10",
+    "query": "Can I leave a query unexpanded while learning passage weights from masked language model outputs?",
+    "required": [
+      "doconly",
+      "pool"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P11",
+    "query": "What does it cost if the same coordinate lights up across every example, and when does the full penalty apply?",
+    "required": [
+      "flops",
+      "ramp"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "P12",
+    "query": "Trace one term from its list of matching documents to the accumulated relevance score.",
+    "required": [
+      "postings",
+      "retrieve"
+    ],
+    "kind": "probe"
+  },
+  {
+    "id": "1",
+    "query": "When do you drop a term?",
+    "url": "https://github.com/naver/splade/issues/1",
+    "required": [
+      "pool",
+      "flops"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "11",
+    "query": "Training by dot product and evaluation via inverted index?",
+    "url": "https://github.com/naver/splade/issues/11",
+    "required": [
+      "match",
+      "retrieve"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "12",
+    "query": "FLOPs calculation",
+    "url": "https://github.com/naver/splade/issues/12",
+    "required": [
+      "flops"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "31",
+    "query": "Zero-dimension query embedding",
+    "url": "https://github.com/naver/splade/issues/31",
+    "required": [
+      "doconly"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "33",
+    "query": "Use interactively without indexing?",
+    "url": "https://github.com/naver/splade/issues/33",
+    "required": [
+      "match"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "34",
+    "query": "Normalizing SPLADE embeddings - a bad idea?",
+    "url": "https://github.com/naver/splade/issues/34",
+    "required": [
+      "match"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "41",
+    "query": "Indexing a document corpus with Efficient SPLADE",
+    "url": "https://github.com/naver/splade/issues/41",
+    "required": [
+      "postings"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "48",
+    "query": "Whether the SPLADE model supports the distinction of 'is_q'?",
+    "url": "https://github.com/naver/splade/issues/48",
+    "required": [
+      "sharing"
+    ],
+    "kind": "issue"
+  },
+  {
+    "id": "70",
+    "query": "Support for Explicit Term Selection and Expansion in SPLADE",
+    "url": "https://github.com/naver/splade/issues/70",
+    "required": [
+      "pool",
+      "lexical"
+    ],
+    "kind": "issue"
+  }
+]

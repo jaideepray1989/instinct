@@ -1,0 +1,714 @@
+{
+  "repo": "Kuaishou-OneRec/OpenOneRec",
+  "commit": "a969edcadd579a06c1966ae1db5984e02f48beff",
+  "kind": "curated",
+  "l1": {
+    "ads": {
+      "id": "ads",
+      "question": "How do I create ad recommendation training examples?",
+      "branches": [
+        {
+          "condition": "historical clicks"
+        },
+        {
+          "condition": "target ads"
+        }
+      ]
+    },
+    "tokens": {
+      "id": "tokens",
+      "question": "How are item IDs represented in a generative prompt?",
+      "branches": [
+        {
+          "condition": "mapping coverage"
+        },
+        {
+          "condition": "prompt layout"
+        }
+      ]
+    },
+    "decode": {
+      "id": "decode",
+      "question": "How are recommendation candidates generated and selected?",
+      "branches": [
+        {
+          "condition": "beam settings"
+        },
+        {
+          "condition": "duplicates"
+        }
+      ]
+    },
+    "eval": {
+      "id": "eval",
+      "question": "How should I compare semantic and item-level ranking metrics?",
+      "branches": [
+        {
+          "condition": "pass and recall"
+        },
+        {
+          "condition": "collisions"
+        }
+      ]
+    },
+    "binary": {
+      "id": "binary",
+      "question": "How is binary engagement prediction evaluated?",
+      "branches": [
+        {
+          "condition": "video labels"
+        },
+        {
+          "condition": "probability scores"
+        }
+      ]
+    }
+  },
+  "l2": {
+    "limits": {
+      "id": "limits",
+      "question": "How many events fit into an ad training example?",
+      "answer": "The ad script defines limits of 100 watched videos, 200 historical ads and ten target ads. Its SID format has three code components inside delimiters.",
+      "action": "Inspect the three separate length constants.",
+      "check": "These are item counts before tokenization."
+    },
+    "mapping": {
+      "id": "mapping",
+      "question": "What happens to ads without a semantic code?",
+      "answer": "Conversion skips IDs absent from the mapping and concatenates three-part semantic IDs for those it finds. Missing input yields an empty string.",
+      "action": "Audit mapping coverage for both history and targets.",
+      "check": "Compare mapped and raw ID counts."
+    },
+    "messages": {
+      "id": "messages",
+      "question": "Which message contains the ad training label?",
+      "answer": "The builder selects a system prompt, joins user history with the task instruction and places the target answer in an assistant message. It serializes the messages as JSON.",
+      "action": "Inspect the assistant content before fine-tuning.",
+      "check": "Verify the answer is absent from the task instruction."
+    },
+    "history": {
+      "id": "history",
+      "question": "Can a user with no prior ad clicks still contribute?",
+      "answer": "The processor takes recent tails of long-view videos and ad clicks independently. It keeps an example if at least one mapped history supplies content at this step.",
+      "action": "Measure how many examples rely only on video history.",
+      "check": "A usable target is also required."
+    },
+    "targets": {
+      "id": "targets",
+      "question": "Why do some ad targets produce no row?",
+      "answer": "The script takes the first TARGET_MAX_LEN target IDs before mapping. It drops an empty mapped answer and emits a tagged row with a fresh UUID otherwise.",
+      "action": "Measure label coverage after the cap.",
+      "check": "A valid ID beyond the cap cannot rescue an empty prefix."
+    },
+    "generation": {
+      "id": "generation",
+      "question": "Which parameters govern decoding and the benchmark cutoffs?",
+      "answer": "Shared recommendations use three new tokens, 16 beams and eight thinking samples in the config. Evaluation lists cutoffs one and 32 with first_k and both SID and PID modes.",
+      "action": "Record actual overrides and strategy at runtime.",
+      "check": "The generation top_k parameter is distinct from evaluation cutoffs."
+    },
+    "select": {
+      "id": "select",
+      "question": "Can I sort predictions by model confidence?",
+      "answer": "The first_k branch preserves generation order. The alternative requires one log probability per generation, sorts descending and removes duplicate strings.",
+      "action": "Enable aligned log probabilities for top_k_by_logprobs.",
+      "check": "Check both mismatched lengths and repeated generations."
+    },
+    "parse": {
+      "id": "parse",
+      "question": "Which text is treated as the predicted identifier?",
+      "answer": "The parser uses text after the last closing reasoning marker. It handles SID delimiters, an unfinished marker and a plain string fallback.",
+      "action": "Inspect raw and parsed answers together.",
+      "check": "Malformed text may survive as a nonempty string."
+    },
+    "pass": {
+      "id": "pass",
+      "question": "What makes pass at k succeed?",
+      "answer": "A single predicted SID in the first k that belongs to the answer set is enough. Empty inputs yield false.",
+      "action": "Use this metric for any-hit questions.",
+      "check": "Compare with recall when several targets are valid."
+    },
+    "recall": {
+      "id": "recall",
+      "question": "Can repeated recommendations inflate recall?",
+      "answer": "The helper slices predictions first, intersects unique nonempty IDs with the truth set, then divides by the size of the truth set. Missing predictions or labels yield zero.",
+      "action": "Count distinct hits inside the cutoff.",
+      "check": "Repeats can consume positions without adding hits."
+    },
+    "resolve": {
+      "id": "resolve",
+      "question": "Why can item-level scores vary for identical predicted semantic IDs?",
+      "answer": "Original popularity selects the first entry. Downsampled popularity chooses randomly among tied maxima. A third strategy samples an arbitrary mapped item.",
+      "action": "Record the mapping strategy and seed.",
+      "check": "Check collisions before comparing PID and SID results."
+    },
+    "labels": {
+      "id": "labels",
+      "question": "How are binary video targets aligned?",
+      "answer": "The processor rejects missing or mismatched long-view masks, caps the aligned candidates and labels together and iterates over each pair.",
+      "action": "Validate mask lengths before filtering.",
+      "check": "This path describes video engagement, separate from the ad task."
+    },
+    "probability": {
+      "id": "probability",
+      "question": "Does the label scorer exponentiate the two supplied values?",
+      "answer": "Both keys must exist. The parser divides the positive value by the sum of the two parsed numbers and rejects a nonpositive sum.",
+      "action": "Inspect the input scale before evaluation.",
+      "check": "A two-to-one pair should give a score of two thirds."
+    },
+    "auc": {
+      "id": "auc",
+      "question": "Why does the binary evaluator return a neutral score?",
+      "answer": "Only IDs present in both mappings participate. An empty intersection gives zero. A single label class returns 0.5 before the sklearn call.",
+      "action": "Log class counts and join coverage.",
+      "check": "Distinguish the fallback from a measured chance-level result."
+    }
+  },
+  "evidence": {
+    "E01": {
+      "id": "E01",
+      "title": "Ad history and answer caps",
+      "kind": "source",
+      "claim": "The ad script defines limits of 100 watched videos, 200 historical ads and ten target ads. Its SID format has three code components inside delimiters.",
+      "limit": "These are item counts before tokenization.",
+      "spans": [
+        {
+          "path": "data/onerec_data/sft/ad_rec.py",
+          "first": 18,
+          "last": 21,
+          "span_sha256": "05dea9b8f622255030d5fb66ca41e7b9f5488972ac6ccb4677dd10169389daa5",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/data/onerec_data/sft/ad_rec.py#L18-L21"
+        }
+      ]
+    },
+    "E02": {
+      "id": "E02",
+      "title": "Product identifier conversion",
+      "kind": "source",
+      "claim": "Conversion skips IDs absent from the mapping and concatenates three-part semantic IDs for those it finds. Missing input yields an empty string.",
+      "limit": "Compare mapped and raw ID counts.",
+      "spans": [
+        {
+          "path": "data/onerec_data/sft/ad_rec.py",
+          "first": 59,
+          "last": 69,
+          "span_sha256": "1782ac68dac6bd1d50a38bec7097bab9ad7c3507cbc1356f84da0c551dde43e2",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/data/onerec_data/sft/ad_rec.py#L59-L69"
+        }
+      ]
+    },
+    "E03": {
+      "id": "E03",
+      "title": "Supervised conversation structure",
+      "kind": "source",
+      "claim": "The builder selects a system prompt, joins user history with the task instruction and places the target answer in an assistant message. It serializes the messages as JSON.",
+      "limit": "Verify the answer is absent from the task instruction.",
+      "spans": [
+        {
+          "path": "data/onerec_data/sft/ad_rec.py",
+          "first": 72,
+          "last": 81,
+          "span_sha256": "6f9308c41040cca054e947e7fab3ab92b74a2a151722b8e32a6bf8341e016370",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/data/onerec_data/sft/ad_rec.py#L72-L81"
+        }
+      ]
+    },
+    "E04": {
+      "id": "E04",
+      "title": "Two input streams for ads",
+      "kind": "source",
+      "claim": "The processor takes recent tails of long-view videos and ad clicks independently. It keeps an example if at least one mapped history supplies content at this step.",
+      "limit": "A usable target is also required.",
+      "spans": [
+        {
+          "path": "data/onerec_data/sft/ad_rec.py",
+          "first": 96,
+          "last": 119,
+          "span_sha256": "5cb4066196bd7608a5e2746f8784242fead45ed3d6b26ec1b62d2400871ca530",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/data/onerec_data/sft/ad_rec.py#L96-L119"
+        }
+      ]
+    },
+    "E05": {
+      "id": "E05",
+      "title": "Target truncation and row retention",
+      "kind": "source",
+      "claim": "The script takes the first TARGET_MAX_LEN target IDs before mapping. It drops an empty mapped answer and emits a tagged row with a fresh UUID otherwise.",
+      "limit": "A valid ID beyond the cap cannot rescue an empty prefix.",
+      "spans": [
+        {
+          "path": "data/onerec_data/sft/ad_rec.py",
+          "first": 122,
+          "last": 135,
+          "span_sha256": "96869b6a366497b65ac03e97f9d6028ef9d2dccc84f80159404f7bc7d5d23243",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/data/onerec_data/sft/ad_rec.py#L122-L135"
+        }
+      ]
+    },
+    "E06": {
+      "id": "E06",
+      "title": "Recommendation benchmark defaults",
+      "kind": "source",
+      "claim": "Shared recommendations use three new tokens, 16 beams and eight thinking samples in the config. Evaluation lists cutoffs one and 32 with first_k and both SID and PID modes.",
+      "limit": "The generation top_k parameter is distinct from evaluation cutoffs.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/recommendation/config.py",
+          "first": 19,
+          "last": 41,
+          "span_sha256": "9d6a851c99ef27a99b84618b8a4fd85007cb7aad13b31ccebfab4608c9126acf",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/recommendation/config.py#L19-L41"
+        }
+      ]
+    },
+    "E07": {
+      "id": "E07",
+      "title": "Order and score-based selection",
+      "kind": "source",
+      "claim": "The first_k branch preserves generation order. The alternative requires one log probability per generation, sorts descending and removes duplicate strings.",
+      "limit": "Check both mismatched lengths and repeated generations.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/recommendation/evaluator.py",
+          "first": 70,
+          "last": 103,
+          "span_sha256": "d31f0b6de2672005a61399367b886451a0ecfe569099427b9496d32515b25c6d",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/recommendation/evaluator.py#L70-L103"
+        }
+      ]
+    },
+    "E08": {
+      "id": "E08",
+      "title": "Extracting a generated code",
+      "kind": "source",
+      "claim": "The parser uses text after the last closing reasoning marker. It handles SID delimiters, an unfinished marker and a plain string fallback.",
+      "limit": "Malformed text may survive as a nonempty string.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/recommendation/utils.py",
+          "first": 73,
+          "last": 91,
+          "span_sha256": "ba2766726a11c07af79c98d24f2b6d3dd1085623c9276c6f02f4d5fa2c8b518f",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/recommendation/utils.py#L73-L91"
+        }
+      ]
+    },
+    "E09": {
+      "id": "E09",
+      "title": "Any match within cutoff",
+      "kind": "source",
+      "claim": "A single predicted SID in the first k that belongs to the answer set is enough. Empty inputs yield false.",
+      "limit": "Compare with recall when several targets are valid.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/recommendation/utils.py",
+          "first": 113,
+          "last": 125,
+          "span_sha256": "8df58679b593e28af9bde671038847cb9cfcf181394910a41b2536e3df356db8",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/recommendation/utils.py#L113-L125"
+        }
+      ]
+    },
+    "E10": {
+      "id": "E10",
+      "title": "Unique target coverage",
+      "kind": "source",
+      "claim": "The helper slices predictions first, intersects unique nonempty IDs with the truth set, then divides by the size of the truth set. Missing predictions or labels yield zero.",
+      "limit": "Repeats can consume positions without adding hits.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/recommendation/utils.py",
+          "first": 192,
+          "last": 207,
+          "span_sha256": "8dfb89e19713d18e04b2354d88a619a65f1142acce8183a5aefdd04769b15fb1",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/recommendation/utils.py#L192-L207"
+        }
+      ]
+    },
+    "E11": {
+      "id": "E11",
+      "title": "Resolving ambiguous item codes",
+      "kind": "source",
+      "claim": "Original popularity selects the first entry. Downsampled popularity chooses randomly among tied maxima. A third strategy samples an arbitrary mapped item.",
+      "limit": "Check collisions before comparing PID and SID results.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/recommendation/utils_by_pid.py",
+          "first": 112,
+          "last": 129,
+          "span_sha256": "5886490c5464ee7fccf95e82e8650962b2035b67c3d715300de7dd93ea1319b0",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/recommendation/utils_by_pid.py#L112-L129"
+        }
+      ]
+    },
+    "E12": {
+      "id": "E12",
+      "title": "Long-view candidate labels",
+      "kind": "source",
+      "claim": "The processor rejects missing or mismatched long-view masks, caps the aligned candidates and labels together and iterates over each pair.",
+      "limit": "This path describes video engagement, separate from the ad task.",
+      "spans": [
+        {
+          "path": "data/onerec_data/sft/label_pred.py",
+          "first": 132,
+          "last": 157,
+          "span_sha256": "472c86f09fb69c97749f955a2a79489e0d5dd6bce0820109752bc967da4c5c76",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/data/onerec_data/sft/label_pred.py#L132-L157"
+        }
+      ]
+    },
+    "E13": {
+      "id": "E13",
+      "title": "Two-token probability extraction",
+      "kind": "source",
+      "claim": "Both keys must exist. The parser divides the positive value by the sum of the two parsed numbers and rejects a nonpositive sum.",
+      "limit": "A two-to-one pair should give a score of two thirds.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/label_pred/utils.py",
+          "first": 84,
+          "last": 113,
+          "span_sha256": "f2ed1d18c2a9476c8f6feded0d58ea1d63c479f84d576fcf81a75380df09cf9f",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/label_pred/utils.py#L84-L113"
+        }
+      ]
+    },
+    "E14": {
+      "id": "E14",
+      "title": "AUC joins and fallback values",
+      "kind": "source",
+      "claim": "Only IDs present in both mappings participate. An empty intersection gives zero. A single label class returns 0.5 before the sklearn call.",
+      "limit": "Distinguish the fallback from a measured chance-level result.",
+      "spans": [
+        {
+          "path": "benchmarks/benchmark/tasks/v1_0/label_pred/utils.py",
+          "first": 172,
+          "last": 194,
+          "span_sha256": "42047bc506d1302713c127601d3904e621fdb6169163a738f32d059dcd59b73d",
+          "url": "https://github.com/Kuaishou-OneRec/OpenOneRec/blob/a969edcadd579a06c1966ae1db5984e02f48beff/benchmarks/benchmark/tasks/v1_0/label_pred/utils.py#L172-L194"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "ads",
+      "target": "limits",
+      "relation": "routes_to",
+      "reason": "How do I create ad recommendation training examples?"
+    },
+    {
+      "source": "tokens",
+      "target": "limits",
+      "relation": "routes_to",
+      "reason": "How are item IDs represented in a generative prompt?"
+    },
+    {
+      "source": "limits",
+      "target": "E01",
+      "relation": "supported_by",
+      "reason": "Ad history and answer caps"
+    },
+    {
+      "source": "tokens",
+      "target": "mapping",
+      "relation": "routes_to",
+      "reason": "How are item IDs represented in a generative prompt?"
+    },
+    {
+      "source": "ads",
+      "target": "mapping",
+      "relation": "routes_to",
+      "reason": "How do I create ad recommendation training examples?"
+    },
+    {
+      "source": "mapping",
+      "target": "E02",
+      "relation": "supported_by",
+      "reason": "Product identifier conversion"
+    },
+    {
+      "source": "tokens",
+      "target": "messages",
+      "relation": "routes_to",
+      "reason": "How are item IDs represented in a generative prompt?"
+    },
+    {
+      "source": "ads",
+      "target": "messages",
+      "relation": "routes_to",
+      "reason": "How do I create ad recommendation training examples?"
+    },
+    {
+      "source": "messages",
+      "target": "E03",
+      "relation": "supported_by",
+      "reason": "Supervised conversation structure"
+    },
+    {
+      "source": "ads",
+      "target": "history",
+      "relation": "routes_to",
+      "reason": "How do I create ad recommendation training examples?"
+    },
+    {
+      "source": "history",
+      "target": "E04",
+      "relation": "supported_by",
+      "reason": "Two input streams for ads"
+    },
+    {
+      "source": "ads",
+      "target": "targets",
+      "relation": "routes_to",
+      "reason": "How do I create ad recommendation training examples?"
+    },
+    {
+      "source": "targets",
+      "target": "E05",
+      "relation": "supported_by",
+      "reason": "Target truncation and row retention"
+    },
+    {
+      "source": "decode",
+      "target": "generation",
+      "relation": "routes_to",
+      "reason": "How are recommendation candidates generated and selected?"
+    },
+    {
+      "source": "eval",
+      "target": "generation",
+      "relation": "routes_to",
+      "reason": "How should I compare semantic and item-level ranking metrics?"
+    },
+    {
+      "source": "generation",
+      "target": "E06",
+      "relation": "supported_by",
+      "reason": "Recommendation benchmark defaults"
+    },
+    {
+      "source": "decode",
+      "target": "select",
+      "relation": "routes_to",
+      "reason": "How are recommendation candidates generated and selected?"
+    },
+    {
+      "source": "eval",
+      "target": "select",
+      "relation": "routes_to",
+      "reason": "How should I compare semantic and item-level ranking metrics?"
+    },
+    {
+      "source": "select",
+      "target": "E07",
+      "relation": "supported_by",
+      "reason": "Order and score-based selection"
+    },
+    {
+      "source": "tokens",
+      "target": "parse",
+      "relation": "routes_to",
+      "reason": "How are item IDs represented in a generative prompt?"
+    },
+    {
+      "source": "decode",
+      "target": "parse",
+      "relation": "routes_to",
+      "reason": "How are recommendation candidates generated and selected?"
+    },
+    {
+      "source": "parse",
+      "target": "E08",
+      "relation": "supported_by",
+      "reason": "Extracting a generated code"
+    },
+    {
+      "source": "eval",
+      "target": "pass",
+      "relation": "routes_to",
+      "reason": "How should I compare semantic and item-level ranking metrics?"
+    },
+    {
+      "source": "pass",
+      "target": "E09",
+      "relation": "supported_by",
+      "reason": "Any match within cutoff"
+    },
+    {
+      "source": "eval",
+      "target": "recall",
+      "relation": "routes_to",
+      "reason": "How should I compare semantic and item-level ranking metrics?"
+    },
+    {
+      "source": "recall",
+      "target": "E10",
+      "relation": "supported_by",
+      "reason": "Unique target coverage"
+    },
+    {
+      "source": "eval",
+      "target": "resolve",
+      "relation": "routes_to",
+      "reason": "How should I compare semantic and item-level ranking metrics?"
+    },
+    {
+      "source": "decode",
+      "target": "resolve",
+      "relation": "routes_to",
+      "reason": "How are recommendation candidates generated and selected?"
+    },
+    {
+      "source": "resolve",
+      "target": "E11",
+      "relation": "supported_by",
+      "reason": "Resolving ambiguous item codes"
+    },
+    {
+      "source": "binary",
+      "target": "labels",
+      "relation": "routes_to",
+      "reason": "How is binary engagement prediction evaluated?"
+    },
+    {
+      "source": "labels",
+      "target": "E12",
+      "relation": "supported_by",
+      "reason": "Long-view candidate labels"
+    },
+    {
+      "source": "binary",
+      "target": "probability",
+      "relation": "routes_to",
+      "reason": "How is binary engagement prediction evaluated?"
+    },
+    {
+      "source": "probability",
+      "target": "E13",
+      "relation": "supported_by",
+      "reason": "Two-token probability extraction"
+    },
+    {
+      "source": "binary",
+      "target": "auc",
+      "relation": "routes_to",
+      "reason": "How is binary engagement prediction evaluated?"
+    },
+    {
+      "source": "eval",
+      "target": "auc",
+      "relation": "routes_to",
+      "reason": "How should I compare semantic and item-level ranking metrics?"
+    },
+    {
+      "source": "auc",
+      "target": "E14",
+      "relation": "supported_by",
+      "reason": "AUC joins and fallback values"
+    }
+  ],
+  "reverse_edge_indices": {
+    "limits": [
+      0,
+      1
+    ],
+    "E01": [
+      2
+    ],
+    "mapping": [
+      3,
+      4
+    ],
+    "E02": [
+      5
+    ],
+    "messages": [
+      6,
+      7
+    ],
+    "E03": [
+      8
+    ],
+    "history": [
+      9
+    ],
+    "E04": [
+      10
+    ],
+    "targets": [
+      11
+    ],
+    "E05": [
+      12
+    ],
+    "generation": [
+      13,
+      14
+    ],
+    "E06": [
+      15
+    ],
+    "select": [
+      16,
+      17
+    ],
+    "E07": [
+      18
+    ],
+    "parse": [
+      19,
+      20
+    ],
+    "E08": [
+      21
+    ],
+    "pass": [
+      22
+    ],
+    "E09": [
+      23
+    ],
+    "recall": [
+      24
+    ],
+    "E10": [
+      25
+    ],
+    "resolve": [
+      26,
+      27
+    ],
+    "E11": [
+      28
+    ],
+    "labels": [
+      29
+    ],
+    "E12": [
+      30
+    ],
+    "probability": [
+      31
+    ],
+    "E13": [
+      32
+    ],
+    "auc": [
+      33,
+      34
+    ],
+    "E14": [
+      35
+    ]
+  },
+  "source_sha256": {
+    "data/onerec_data/sft/ad_rec.py": "e6a8830aab25ba5f418e95ccf183131606a5870620850fe1f5c0e446692bcbb0",
+    "benchmarks/benchmark/tasks/v1_0/recommendation/config.py": "73fd012fb2ced2f793a4fd0c1ec858ca0de4196a902cfbb9fd9e73c3f95dfd79",
+    "benchmarks/benchmark/tasks/v1_0/recommendation/evaluator.py": "9e8e3987195a33a74d4afcd57a59de16606ae5e2ef4c1e8b04f40424c618a911",
+    "benchmarks/benchmark/tasks/v1_0/recommendation/utils.py": "754fd8381d6db559e3c6c8b628849102571d58ff2d2536a970977e3157feb0ab",
+    "benchmarks/benchmark/tasks/v1_0/recommendation/utils_by_pid.py": "6a529b720085b3ee73554cf59595e53c545916a2f29ff91efbe7b3a7f045c35f",
+    "data/onerec_data/sft/label_pred.py": "355a8165db6eef932ab3d39b91584957bdab8321b388315b217a6594ddca709c",
+    "benchmarks/benchmark/tasks/v1_0/label_pred/utils.py": "9b9256a9e9d3b2b7c19a8d8f85ae3145995a06bb8e1cbd3bd6a23ef77093af31"
+  }
+}

@@ -11,10 +11,34 @@ From the repository root, run these commands. No API key, model download or trai
 ```bash
 python -m modelgrove demo
 python -m modelgrove benchmark
+python -m modelgrove impact
 python -m modelgrove ask recbole "Which optimizer and learning rate control training?" -k 1
 ```
 
 The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
+
+## Search eight model repositories
+
+Across 100 new questions, code search found all the required sources in the first three results 66 times. Curated playbooks found them 80 times. An exploratory combination found them **83 times**. The gain was smaller on real issue titles than on authored questions. [Read the comparison and limitations](results/README.md).
+
+| Name | Scope | Graph |
+|---|---|---|
+| `colbert` | Late interaction, indexing, distillation and recall | [ColBERT](modelgrove/assets/colbert.json) |
+| `splade` | Sparse search, sparsity control and postings | [SPLADE](modelgrove/assets/splade.json) |
+| `pygaggle` | MiniLM, MonoT5, DuoT5 and BERT reranking | [PyGaggle](modelgrove/assets/pygaggle.json) |
+| `rqvae` | Semantic item IDs, quantization and constrained generation | [RQ-VAE Recommender](modelgrove/assets/rqvae.json) |
+| `onerec` | Ad recommendation examples, semantic IDs and ranking metrics | [OpenOneRec](modelgrove/assets/onerec.json) |
+| `hstu` | Sequential retrieval | [HSTU](modelgrove/assets/hstu.json) |
+| `sasrec` | Self-attention for next-item prediction | [SASRec](modelgrove/assets/sasrec.json) |
+| `recbole` | SASRec and GRU4Rec pipelines | [RecBole](modelgrove/assets/recbole.json) |
+
+Specify a repository when known. Use `all` to explore across repositories. Every result carries its source links. The following queries work offline.
+
+```bash
+python -m modelgrove ask colbert "How to recall all top_k docs?" --mode combined -k 1
+python -m modelgrove ask all "Which passage scores come from MonoT5?"
+python -m modelgrove impact --json > impact.json
+```
 
 ## What grows
 
@@ -87,6 +111,8 @@ This minimal example illustrates the schema. Use more examples for an actual dec
 | `hybrid` | 40% lexical and 60% MiniLM similarity to L2 and evidence titles | Bundled examples |
 | `routed` | 80% hybrid and 20% best linked L1 similarity | Bundled examples |
 
+For the five new repos, `ask` also supports `code`, `flat` and `combined`. They score the same candidate IDs using the pinned source excerpts, the playbook text, or the mean of code and hybrid scores. The output always displays the linked playbook and evidence. The controls change ranking only. The matched source index covers the selected evidence, so use a separate code search for other files.
+
 For new semantic queries, install the optional encoder. The first command below installs dependencies. The second downloads the pinned MiniLM model on first use. Encoding runs locally. For offline use, replace `online` with a directory containing the same model and tokenizer files.
 
 ```bash
@@ -103,8 +129,13 @@ Complete@3 counts queries for which the top three include every required playboo
 | HSTU | 24 | 19 | 20 | 20 |
 | SASRec | 27 | 12 | 15 | 15 |
 | RecBole | 30 | 15 | 17 | 17 |
-| **Complete@3** | **81** | **46** | **52** | **52** |
-| **Recall@3** | | **65.4%** | **74.7%** | **74.7%** |
+| ColBERT | 22 | 16 | 19 | 19 |
+| SPLADE | 21 | 16 | 17 | 17 |
+| PyGaggle | 22 | 14 | 16 | 16 |
+| RQ-VAE Recommender | 22 | 13 | 16 | 16 |
+| OpenOneRec | 13 | 10 | 12 | 12 |
+| **Complete@3** | **181** | **115** | **132** | **132** |
+| **Recall@3** | | **70.4%** | **80.4%** | **80.4%** |
 
 Direct L1 embeddings did not increase complete retrieval in this sample. The [evaluation notes](EVALUATION.md) describe sampling, the six checks for promotion and the limits of these results. The benchmark measures playbook retrieval. It does not train recommenders or measure downstream model quality.
 

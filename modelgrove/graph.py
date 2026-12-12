@@ -6,7 +6,9 @@ from collections import defaultdict
 from pathlib import Path
 
 ASSETS = Path(__file__).with_name("assets")
-EXAMPLES = ("hstu", "sasrec", "recbole")
+ORIGINAL = ("hstu", "sasrec", "recbole")
+ADDITIONS = ("colbert", "splade", "pygaggle", "rqvae", "onerec")
+EXAMPLES = ORIGINAL + ADDITIONS
 
 
 def digest(data):
@@ -118,3 +120,24 @@ def verify(g, root):
             if hi > len(lines) or fingerprint(text.encode()) != span["span_sha256"]:
                 raise ValueError(f"Stale citation in {card['id']}")
     return len(cache)
+
+
+def union_graph(names=EXAMPLES):
+    """Merge scoped graphs for a corpus-wide search, keeping all identifiers distinct."""
+    g = dict(repo="all", l1={}, l2={}, evidence={}, edges=[], reverse_edge_indices={})
+    for name in names:
+        if name not in EXAMPLES:
+            raise ValueError(f"Unknown corpus {name}")
+        part = load(name)
+        for layer in ("l1", "l2", "evidence"):
+            for key, value in part[layer].items():
+                node_id = f"{name}/{key}"
+                if node_id in g[layer]:
+                    raise ValueError(f"Repeated graph {name}")
+                g[layer][node_id] = dict(value, id=node_id, repository=part["repo"],
+                                         revision=part["commit"])
+        for edge in part["edges"]:
+            link(g, f"{name}/{edge['source']}", f"{name}/{edge['target']}",
+                 edge["relation"], edge.get("reason", ""))
+    validate(g)
+    return g
