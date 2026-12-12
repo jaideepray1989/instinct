@@ -1,0 +1,287 @@
+[
+  {
+    "id": "506",
+    "query": "[💡SUG] Do you support the ability to extract recommendations after training and evaluation?",
+    "required": [
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/506",
+    "split": "discovery",
+    "group": "recommendation-extraction"
+  },
+  {
+    "id": "604",
+    "query": "[Question] Split train and test data by timestep",
+    "required": [
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/604",
+    "split": "discovery"
+  },
+  {
+    "id": "614",
+    "query": "[Question] How do I set data augmentation in config?",
+    "required": [
+      "prefix"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/614",
+    "split": "discovery"
+  },
+  {
+    "id": "615",
+    "query": "[QUESTION] Q about sequential models",
+    "required": [
+      "prefix",
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/615",
+    "split": "discovery"
+  },
+  {
+    "id": "616",
+    "query": "[Question] What is predicted in sequential recommendation?",
+    "required": [
+      "prefix",
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/616",
+    "split": "discovery"
+  },
+  {
+    "id": "632",
+    "query": "[💡SUG] Get a prediction",
+    "required": [
+      "predict",
+      "checkpoint"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/632",
+    "split": "discovery"
+  },
+  {
+    "id": "700",
+    "query": "[Question] Pre-split Dataset for Sequential Recommendation",
+    "required": [
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/700",
+    "split": "discovery"
+  },
+  {
+    "id": "718",
+    "query": "Unable to use TO_RS eval setting with sequential model",
+    "required": [
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/718",
+    "split": "discovery"
+  },
+  {
+    "id": "788",
+    "query": "[🐛BUG] GRU4Rec Defaults to Negative Sampling",
+    "required": [
+      "objective"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/788",
+    "split": "discovery"
+  },
+  {
+    "id": "871",
+    "query": "Question about data split",
+    "required": [
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/871",
+    "split": "discovery"
+  },
+  {
+    "id": "964",
+    "query": "how to load from pth file which created earlier and get prediction in recbole",
+    "required": [
+      "checkpoint",
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/964",
+    "split": "discovery"
+  },
+  {
+    "id": "1060",
+    "query": "Approach to 'Leave one out split' in case of Sequential Recommenders",
+    "required": [
+      "split",
+      "prefix"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1060",
+    "split": "discovery"
+  },
+  {
+    "id": "1135",
+    "query": "[💡SUG] Correct splitting of Sequential Recommender Benchmarks",
+    "required": [
+      "split",
+      "prefix"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1135",
+    "split": "discovery"
+  },
+  {
+    "id": "1157",
+    "query": "[🐛BUG] neg_sampling paramters isn't working with GRU4Rec",
+    "required": [
+      "objective"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1157",
+    "split": "discovery"
+  },
+  {
+    "id": "1235",
+    "query": "How to change loss_type for predicting embedding?",
+    "required": [
+      "objective",
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1235",
+    "split": "discovery"
+  },
+  {
+    "id": "1290",
+    "query": "Question about SASRec",
+    "required": [
+      "objective"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1290",
+    "split": "evaluation"
+  },
+  {
+    "id": "1314",
+    "query": "How can I predict for new user using sequential model?",
+    "required": [
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1314",
+    "split": "evaluation"
+  },
+  {
+    "id": "1400",
+    "query": "Clarifying questions about Evaluation",
+    "required": [
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1400",
+    "split": "evaluation"
+  },
+  {
+    "id": "1564",
+    "query": "Sequential recommendations list",
+    "required": [
+      "predict",
+      "full"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1564",
+    "split": "evaluation"
+  },
+  {
+    "id": "1649",
+    "query": "[🐛BUG] Data leakage in `data_augmentation`",
+    "required": [
+      "prefix",
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1649",
+    "split": "evaluation"
+  },
+  {
+    "id": "1667",
+    "query": "SASRec model should use Binary cross entropy loss",
+    "required": [
+      "objective"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1667",
+    "split": "evaluation"
+  },
+  {
+    "id": "1768",
+    "query": "Is there a way to give arbitrary sequence to sequential recommendator?",
+    "required": [
+      "predict",
+      "gather"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1768",
+    "split": "evaluation"
+  },
+  {
+    "id": "1836",
+    "query": "Add interactions from valid set to train set for retraining and evaluation",
+    "required": [
+      "split"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1836",
+    "split": "evaluation"
+  },
+  {
+    "id": "1848",
+    "query": "Question about ability to extract recommendations after training and evaluation (not working for version 1.1.1)",
+    "required": [
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1848",
+    "split": "discovery",
+    "group": "recommendation-extraction"
+  },
+  {
+    "id": "1854",
+    "query": "Question on finetuning of an arbitrary model",
+    "required": [
+      "checkpoint"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1854",
+    "split": "evaluation"
+  },
+  {
+    "id": "1857",
+    "query": "Question about prediction over test set",
+    "required": [
+      "predict",
+      "full"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1857",
+    "split": "evaluation"
+  },
+  {
+    "id": "1871",
+    "query": "Finetuning issues",
+    "required": [
+      "checkpoint"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1871",
+    "split": "evaluation"
+  },
+  {
+    "id": "1896",
+    "query": "Ability to use RecBole to produce top-n recommendation using a user's full profile of ratings",
+    "required": [
+      "predict",
+      "window"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1896",
+    "split": "evaluation"
+  },
+  {
+    "id": "1931",
+    "query": "How to build interaction for the method 'full_sort_predict'?",
+    "required": [
+      "predict"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1931",
+    "split": "evaluation"
+  },
+  {
+    "id": "1961",
+    "query": "Prediction part of the models",
+    "required": [
+      "predict",
+      "full"
+    ],
+    "url": "https://github.com/RUCAIBox/RecBole/issues/1961",
+    "split": "evaluation"
+  }
+]

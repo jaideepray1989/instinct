@@ -1,0 +1,1090 @@
+{
+  "repo": "RUCAIBox/RecBole",
+  "commit": "2d7158418d1181cd2b9f4fca94923d0aa96bf2ad",
+  "l1": {
+    "events": {
+      "id": "events",
+      "question": "How does sequential training build histories and targets?",
+      "branches": [
+        {
+          "condition": "Input order changes"
+        },
+        {
+          "condition": "Context length changes"
+        }
+      ]
+    },
+    "capacity": {
+      "id": "capacity",
+      "question": "Which architecture changes should I test under a fixed compute budget?",
+      "branches": [
+        {
+          "condition": "Attention capacity changes"
+        },
+        {
+          "condition": "Recurrent state dimensions change"
+        }
+      ]
+    },
+    "fit": {
+      "id": "fit",
+      "question": "How can I improve validation NDCG for next-item retrieval?",
+      "branches": [
+        {
+          "condition": "Training is unstable"
+        },
+        {
+          "condition": "Dropout affects multiple modules"
+        }
+      ]
+    },
+    "ranking": {
+      "id": "ranking",
+      "question": "Why do my offline ranking metrics differ?",
+      "branches": [
+        {
+          "condition": "Candidates change"
+        },
+        {
+          "condition": "The split or validation metric changes"
+        }
+      ]
+    },
+    "restore": {
+      "id": "restore",
+      "question": "How should I reproduce a run?",
+      "branches": [
+        {
+          "condition": "Continue from a checkpoint"
+        },
+        {
+          "condition": "Recreate an exact model configuration"
+        }
+      ]
+    }
+  },
+  "l2": {
+    "prefix": {
+      "id": "prefix",
+      "question": "How does RecBole augment sequential data?",
+      "answer": "Each event after the first yields an earlier prefix and a next item target.",
+      "action": "Sort by user and event time first.",
+      "check": "Verify n minus one examples before cuts."
+    },
+    "window": {
+      "id": "window",
+      "question": "How is a long interaction history truncated?",
+      "answer": "The rolling left boundary caps the number of earlier events.",
+      "action": "Set MAX_ITEM_LIST_LENGTH and keep the evaluation mask fixed.",
+      "check": "Check the oldest retained item for each target."
+    },
+    "gather": {
+      "id": "gather",
+      "question": "Which position provides the user representation?",
+      "answer": "The models gather the hidden state at length minus one.",
+      "action": "Use right padding and supply item sequence lengths.",
+      "check": "Compare with unpadded inference."
+    },
+    "mask": {
+      "id": "mask",
+      "question": "Does SASRec see future items or padding?",
+      "answer": "The unidirectional mask hides later positions and zero keys.",
+      "action": "Audit the triangular attention mask.",
+      "check": "Perturb a future item and compare earlier states."
+    },
+    "heads": {
+      "id": "heads",
+      "question": "How can I change SASRec attention heads at fixed width?",
+      "answer": "The hidden dimension must divide evenly among heads.",
+      "action": "Change n_heads and preserve hidden_size.",
+      "check": "Verify each projected head width."
+    },
+    "gru": {
+      "id": "gru",
+      "question": "Why are GRU4Rec hidden size and embedding size different?",
+      "answer": "A learned dense projection maps recurrent states back to item width.",
+      "action": "Check embedding_size, hidden_size and num_layers.",
+      "check": "Check the final dot product shapes."
+    },
+    "sas_input": {
+      "id": "sas_input",
+      "question": "How can I change only SASRec input dropout?",
+      "answer": "The top-level dropout acts on the normalized sum of position and item vectors.",
+      "action": "Override the input module probability alone.",
+      "check": "Verify the encoder dropout probabilities are unchanged."
+    },
+    "sas_drop": {
+      "id": "sas_drop",
+      "question": "Which SASRec dropout hyperparameters affect multiple layers?",
+      "answer": "Hidden dropout covers the input and encoder. Attention probabilities have a separate rate.",
+      "action": "Set both for a global dropout change.",
+      "check": "Inspect attention, feed-forward and input modules."
+    },
+    "gru_input": {
+      "id": "gru_input",
+      "question": "Where is GRU4Rec dropout applied?",
+      "answer": "The model drops item embeddings before the GRU.",
+      "action": "Change dropout_prob in isolation.",
+      "check": "Check that input features change only in training mode."
+    },
+    "optim": {
+      "id": "optim",
+      "question": "Which optimizer and learning rate control training?",
+      "answer": "The general configuration sets Adam and a learning rate of 0.001.",
+      "action": "Change the step size after loading optimizer state for a continuation.",
+      "check": "Inspect the effective parameter groups."
+    },
+    "regularize": {
+      "id": "regularize",
+      "question": "Can two regularizers penalize the same weights?",
+      "answer": "The trainer warns when both weight decay and a positive model regularizer are enabled.",
+      "action": "Check for overlapping L2 penalties.",
+      "check": "Verify the optimizer weight_decay and the model loss."
+    },
+    "objective": {
+      "id": "objective",
+      "question": "How do BPR and cross entropy differ for next-item loss?",
+      "answer": "BPR compares a positive and a negative. CE scores the item table.",
+      "action": "Choose negative sampling consistently with loss_type.",
+      "check": "Check the required input fields and logits."
+    },
+    "predict": {
+      "id": "predict",
+      "question": "How do I obtain predictions for one item or all items?",
+      "answer": "predict uses one test item. full_sort_predict multiplies the sequence vector by the item matrix.",
+      "action": "Choose the interface for the candidate set.",
+      "check": "Verify a single score against its full-sort column."
+    },
+    "full": {
+      "id": "full",
+      "question": "Why are scores minus infinity during full sort evaluation?",
+      "answer": "The trainer excludes the padding ID and supplied history indices.",
+      "action": "Inspect history_index before ranking.",
+      "check": "Check which candidates remain eligible."
+    },
+    "split": {
+      "id": "split",
+      "question": "Where are train, validation and test splits configured?",
+      "answer": "The general eval_args control split, group_by, order and evaluation mode.",
+      "action": "Specify temporal order and a per-user holdout for sequential tasks.",
+      "check": "Verify effective overrides after model-specific configuration."
+    },
+    "metric": {
+      "id": "metric",
+      "question": "What selects the best checkpoint in the general defaults?",
+      "answer": "The general validation metric is MRR@10 with larger scores preferred.",
+      "action": "Set valid_metric explicitly to match the objective.",
+      "check": "Verify the metric name and cutoff."
+    },
+    "checkpoint": {
+      "id": "checkpoint",
+      "question": "Can I resume training from an upstream checkpoint?",
+      "answer": "The trainer stores the model, optimizer, epoch and best validation score.",
+      "action": "Restore compatible architecture and training state.",
+      "check": "Check optimizer moments and the next epoch."
+    },
+    "defaults": {
+      "id": "defaults",
+      "question": "Do the published GRU4Rec and SASRec recipes use identical dimensions?",
+      "answer": "Their model configuration files specify distinct recurrent and attention settings.",
+      "action": "Record all effective model overrides.",
+      "check": "Separate the pilot recipe from library defaults."
+    }
+  },
+  "evidence": {
+    "E01": {
+      "id": "E01",
+      "kind": "source",
+      "title": "Next-item prefix augmentation",
+      "claim": "Each event after the first yields an earlier prefix and a next item target.",
+      "limit": "Verify n minus one examples before cuts.",
+      "spans": [
+        {
+          "path": "recbole/data/dataset/sequential_dataset.py",
+          "first": 76,
+          "last": 117,
+          "span_sha256": "1f06ba401f547f742448f0bcbaf686ebda6fdd66e87fa91810283cc384da366b",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/data/dataset/sequential_dataset.py#L76-L117"
+        }
+      ]
+    },
+    "E02": {
+      "id": "E02",
+      "kind": "source",
+      "title": "Rolling history cap",
+      "claim": "The rolling left boundary caps the number of earlier events.",
+      "limit": "Check the oldest retained item for each target.",
+      "spans": [
+        {
+          "path": "recbole/data/dataset/sequential_dataset.py",
+          "first": 98,
+          "last": 119,
+          "span_sha256": "794bff78829e708bfe37c5ddf0dac65cea1c62b2ef77021a515bae9e6d108e91",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/data/dataset/sequential_dataset.py#L98-L119"
+        }
+      ]
+    },
+    "E03": {
+      "id": "E03",
+      "kind": "source",
+      "title": "Gather by valid length",
+      "claim": "The models gather the hidden state at length minus one.",
+      "limit": "Compare with unpadded inference.",
+      "spans": [
+        {
+          "path": "recbole/model/abstract_recommender.py",
+          "first": 169,
+          "last": 173,
+          "span_sha256": "0a3d4155c9e10d39a4c5e736aabb43a98802862549933fd884afe79398809429",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/abstract_recommender.py#L169-L173"
+        }
+      ]
+    },
+    "E04": {
+      "id": "E04",
+      "kind": "source",
+      "title": "Last GRU state",
+      "claim": "The models gather the hidden state at length minus one.",
+      "limit": "Compare with unpadded inference.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/gru4rec.py",
+          "first": 78,
+          "last": 85,
+          "span_sha256": "08f77a7174779590501fb8c529b83e39472ebe4b4b24f31d8dbff5afceaec900",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/gru4rec.py#L78-L85"
+        }
+      ]
+    },
+    "E05": {
+      "id": "E05",
+      "kind": "source",
+      "title": "Last transformer state",
+      "claim": "The models gather the hidden state at length minus one.",
+      "limit": "Compare with unpadded inference.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/sasrec.py",
+          "first": 109,
+          "last": 114,
+          "span_sha256": "8e1d6aa2dc60a10cf92a763a68e3a5e87f3e48420f79cceed4360b08a2552b99",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/sasrec.py#L109-L114"
+        }
+      ]
+    },
+    "E06": {
+      "id": "E06",
+      "kind": "source",
+      "title": "Causal nonzero key mask",
+      "claim": "The unidirectional mask hides later positions and zero keys.",
+      "limit": "Perturb a future item and compare earlier states.",
+      "spans": [
+        {
+          "path": "recbole/model/abstract_recommender.py",
+          "first": 175,
+          "last": 184,
+          "span_sha256": "1141e99ed2342384d975cac9a4e43377f86ab1e872ddb5982377695acdc13adc",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/abstract_recommender.py#L175-L184"
+        }
+      ]
+    },
+    "E07": {
+      "id": "E07",
+      "kind": "source",
+      "title": "Head divisibility",
+      "claim": "The hidden dimension must divide evenly among heads.",
+      "limit": "Verify each projected head width.",
+      "spans": [
+        {
+          "path": "recbole/model/layers.py",
+          "first": 405,
+          "last": 421,
+          "span_sha256": "a5cf41c276a458f362ebbdba38150e0a58e5f0f85cd92b7e4d3d87070eb9f36a",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/layers.py#L405-L421"
+        }
+      ]
+    },
+    "E08": {
+      "id": "E08",
+      "kind": "source",
+      "title": "Transformer configuration",
+      "claim": "The hidden dimension must divide evenly among heads.",
+      "limit": "Verify each projected head width.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/sasrec.py",
+          "first": 59,
+          "last": 68,
+          "span_sha256": "c77103e82b09d7748f5c0e6790b19cf97b7e5a498bd6a0d5bb967be4d990e25c",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/sasrec.py#L59-L68"
+        }
+      ]
+    },
+    "E09": {
+      "id": "E09",
+      "kind": "source",
+      "title": "Recurrent projection",
+      "claim": "A learned dense projection maps recurrent states back to item width.",
+      "limit": "Check the final dot product shapes.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/gru4rec.py",
+          "first": 48,
+          "last": 60,
+          "span_sha256": "3b6ddbc12bfa2ab8378796a001346d0254426ff3978f4c86c24bdc6a653ae289",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/gru4rec.py#L48-L60"
+        }
+      ]
+    },
+    "E10": {
+      "id": "E10",
+      "kind": "source",
+      "title": "Input normalization and dropout",
+      "claim": "The top-level dropout acts on the normalized sum of position and item vectors.",
+      "limit": "Verify the encoder dropout probabilities are unchanged.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/sasrec.py",
+          "first": 95,
+          "last": 107,
+          "span_sha256": "e184ea6bc99c05c6b553b69169a48677728ad6b13f8ec9c951d547b511f15133",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/sasrec.py#L95-L107"
+        }
+      ]
+    },
+    "E11": {
+      "id": "E11",
+      "kind": "source",
+      "title": "Two constructor rates",
+      "claim": "Hidden dropout covers the input and encoder. Attention probabilities have a separate rate.",
+      "limit": "Inspect attention, feed-forward and input modules.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/sasrec.py",
+          "first": 59,
+          "last": 71,
+          "span_sha256": "bd746dbd6902d0bcd80db754b1ceded6ff8da631633c4c66de6b006a22951762",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/sasrec.py#L59-L71"
+        }
+      ]
+    },
+    "E12": {
+      "id": "E12",
+      "kind": "source",
+      "title": "Attention and output probabilities",
+      "claim": "Hidden dropout covers the input and encoder. Attention probabilities have a separate rate.",
+      "limit": "Inspect attention, feed-forward and input modules.",
+      "spans": [
+        {
+          "path": "recbole/model/layers.py",
+          "first": 425,
+          "last": 434,
+          "span_sha256": "457dab4e3e21c0d9a0b1c4b1ef37e713934ca9de9c99fe59b2c29041fb18bd92",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/layers.py#L425-L434"
+        }
+      ]
+    },
+    "E13": {
+      "id": "E13",
+      "kind": "source",
+      "title": "Embedding dropout module",
+      "claim": "The model drops item embeddings before the GRU.",
+      "limit": "Check that input features change only in training mode.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/gru4rec.py",
+          "first": 49,
+          "last": 58,
+          "span_sha256": "0c03a7a0a7bcc4f81f32f857cd6e4962c6bffce0ad4faafd7d53b6ac0db24e39",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/gru4rec.py#L49-L58"
+        }
+      ]
+    },
+    "E14": {
+      "id": "E14",
+      "kind": "source",
+      "title": "GRU inputs",
+      "claim": "The model drops item embeddings before the GRU.",
+      "limit": "Check that input features change only in training mode.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/gru4rec.py",
+          "first": 78,
+          "last": 82,
+          "span_sha256": "4b95a4c336b9ba67c2733773f2be626311d000bb48fb7abe505180019c115479",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/gru4rec.py#L78-L82"
+        }
+      ]
+    },
+    "E15": {
+      "id": "E15",
+      "kind": "source",
+      "title": "Adam default",
+      "claim": "The general configuration sets Adam and a learning rate of 0.001.",
+      "limit": "Inspect the effective parameter groups.",
+      "spans": [
+        {
+          "path": "recbole/properties/overall.yaml",
+          "first": 20,
+          "last": 24,
+          "span_sha256": "6b87be18da727479224a620cc4387b4f0bfc35ae5084d12fd69cd04089b49004",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/properties/overall.yaml#L20-L24"
+        }
+      ]
+    },
+    "E16": {
+      "id": "E16",
+      "kind": "source",
+      "title": "Optimizer construction",
+      "claim": "The general configuration sets Adam and a learning rate of 0.001.",
+      "limit": "Inspect the effective parameter groups.",
+      "spans": [
+        {
+          "path": "recbole/trainer/trainer.py",
+          "first": 157,
+          "last": 178,
+          "span_sha256": "3146217f771690741e83ccb6508884f70f51a75ee160a75cabf061b673241a06",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/trainer/trainer.py#L157-L178"
+        }
+      ]
+    },
+    "E17": {
+      "id": "E17",
+      "kind": "source",
+      "title": "Double penalty warning",
+      "claim": "The trainer warns when both weight decay and a positive model regularizer are enabled.",
+      "limit": "Verify the optimizer weight_decay and the model loss.",
+      "spans": [
+        {
+          "path": "recbole/trainer/trainer.py",
+          "first": 160,
+          "last": 178,
+          "span_sha256": "357b384c185659d77544be39bde7fdcb720331d1b29da9a2d2fa3e4829d35e0e",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/trainer/trainer.py#L160-L178"
+        }
+      ]
+    },
+    "E18": {
+      "id": "E18",
+      "kind": "source",
+      "title": "GRU loss branches",
+      "claim": "BPR compares a positive and a negative. CE scores the item table.",
+      "limit": "Check the required input fields and logits.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/gru4rec.py",
+          "first": 87,
+          "last": 104,
+          "span_sha256": "3ed0476c764a457ae57588fa89d9836a8d93e3abc057e5a6b7097b41832cd4da",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/gru4rec.py#L87-L104"
+        }
+      ]
+    },
+    "E19": {
+      "id": "E19",
+      "kind": "source",
+      "title": "SASRec loss branches",
+      "claim": "BPR compares a positive and a negative. CE scores the item table.",
+      "limit": "Check the required input fields and logits.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/sasrec.py",
+          "first": 116,
+          "last": 133,
+          "span_sha256": "3ed0476c764a457ae57588fa89d9836a8d93e3abc057e5a6b7097b41832cd4da",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/sasrec.py#L116-L133"
+        }
+      ]
+    },
+    "E20": {
+      "id": "E20",
+      "kind": "source",
+      "title": "GRU prediction",
+      "claim": "predict uses one test item. full_sort_predict multiplies the sequence vector by the item matrix.",
+      "limit": "Verify a single score against its full-sort column.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/gru4rec.py",
+          "first": 106,
+          "last": 123,
+          "span_sha256": "39e1102368035d0b8d7e85e1cab073688acbbfd8dd6224a906e767fe0f495a44",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/gru4rec.py#L106-L123"
+        }
+      ]
+    },
+    "E21": {
+      "id": "E21",
+      "kind": "source",
+      "title": "SASRec prediction",
+      "claim": "predict uses one test item. full_sort_predict multiplies the sequence vector by the item matrix.",
+      "limit": "Verify a single score against its full-sort column.",
+      "spans": [
+        {
+          "path": "recbole/model/sequential_recommender/sasrec.py",
+          "first": 135,
+          "last": 150,
+          "span_sha256": "0a96ffffa3074591b8e7d9c5e1e9cfeac2e69872dd5dc27f2162794f21b81664",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/model/sequential_recommender/sasrec.py#L135-L150"
+        }
+      ]
+    },
+    "E22": {
+      "id": "E22",
+      "kind": "source",
+      "title": "History and padding exclusion",
+      "claim": "The trainer excludes the padding ID and supplied history indices.",
+      "limit": "Check which candidates remain eligible.",
+      "spans": [
+        {
+          "path": "recbole/trainer/trainer.py",
+          "first": 521,
+          "last": 541,
+          "span_sha256": "82664fc5e5aab2dab5c740f53fdf09b83fc404f4fe6ba1b2ddecc662975d6d1e",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/trainer/trainer.py#L521-L541"
+        }
+      ]
+    },
+    "E23": {
+      "id": "E23",
+      "kind": "source",
+      "title": "General split defaults",
+      "claim": "The general eval_args control split, group_by, order and evaluation mode.",
+      "limit": "Verify effective overrides after model-specific configuration.",
+      "spans": [
+        {
+          "path": "recbole/properties/overall.yaml",
+          "first": 41,
+          "last": 46,
+          "span_sha256": "c7f46db21af48d5f1052ceee455c0301fb540da229d4ef6f9a83258c42335ce0",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/properties/overall.yaml#L41-L46"
+        }
+      ]
+    },
+    "E24": {
+      "id": "E24",
+      "kind": "source",
+      "title": "Early stopping metric",
+      "claim": "The general validation metric is MRR@10 with larger scores preferred.",
+      "limit": "Verify the metric name and cutoff.",
+      "spans": [
+        {
+          "path": "recbole/properties/overall.yaml",
+          "first": 47,
+          "last": 50,
+          "span_sha256": "e7740799859b8801edfd6dfeb2d561fc4cedd311c61bebeb6235e6b96b1d2ecd",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/properties/overall.yaml#L47-L50"
+        }
+      ]
+    },
+    "E25": {
+      "id": "E25",
+      "kind": "source",
+      "title": "Saved state dictionary",
+      "claim": "The trainer stores the model, optimizer, epoch and best validation score.",
+      "limit": "Check optimizer moments and the next epoch.",
+      "spans": [
+        {
+          "path": "recbole/trainer/trainer.py",
+          "first": 289,
+          "last": 308,
+          "span_sha256": "5c252c175df7326e7b24be064aa0b4afd741e1a43ed170da09cf11b21c358aec",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/trainer/trainer.py#L289-L308"
+        }
+      ]
+    },
+    "E26": {
+      "id": "E26",
+      "kind": "source",
+      "title": "GRU4Rec recipe",
+      "claim": "Their model configuration files specify distinct recurrent and attention settings.",
+      "limit": "Separate the pilot recipe from library defaults.",
+      "spans": [
+        {
+          "path": "recbole/properties/model/GRU4Rec.yaml",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "bae78c076562b82423115ac59d6b959b26d8024dbc05511d1e588a3e9bfe4a28",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/properties/model/GRU4Rec.yaml#L1-L5"
+        }
+      ]
+    },
+    "E27": {
+      "id": "E27",
+      "kind": "source",
+      "title": "SASRec recipe",
+      "claim": "Their model configuration files specify distinct recurrent and attention settings.",
+      "limit": "Separate the pilot recipe from library defaults.",
+      "spans": [
+        {
+          "path": "recbole/properties/model/SASRec.yaml",
+          "first": 1,
+          "last": 10,
+          "span_sha256": "53f6743cbfc98b064d3dfd4ff60bf61dad50087e3f51d3c4bc10c1da89f5e937",
+          "url": "https://github.com/RUCAIBox/RecBole/blob/2d7158418d1181cd2b9f4fca94923d0aa96bf2ad/recbole/properties/model/SASRec.yaml#L1-L10"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "events",
+      "target": "prefix",
+      "relation": "routes_to",
+      "reason": "How does sequential training build histories and targets?"
+    },
+    {
+      "source": "events",
+      "target": "window",
+      "relation": "routes_to",
+      "reason": "How does sequential training build histories and targets?"
+    },
+    {
+      "source": "events",
+      "target": "gather",
+      "relation": "routes_to",
+      "reason": "How does sequential training build histories and targets?"
+    },
+    {
+      "source": "events",
+      "target": "mask",
+      "relation": "routes_to",
+      "reason": "How does sequential training build histories and targets?"
+    },
+    {
+      "source": "capacity",
+      "target": "heads",
+      "relation": "routes_to",
+      "reason": "Which architecture changes should I test under a fixed compute budget?"
+    },
+    {
+      "source": "capacity",
+      "target": "gru",
+      "relation": "routes_to",
+      "reason": "Which architecture changes should I test under a fixed compute budget?"
+    },
+    {
+      "source": "capacity",
+      "target": "gather",
+      "relation": "routes_to",
+      "reason": "Which architecture changes should I test under a fixed compute budget?"
+    },
+    {
+      "source": "capacity",
+      "target": "mask",
+      "relation": "routes_to",
+      "reason": "Which architecture changes should I test under a fixed compute budget?"
+    },
+    {
+      "source": "fit",
+      "target": "optim",
+      "relation": "routes_to",
+      "reason": "How can I improve validation NDCG for next-item retrieval?"
+    },
+    {
+      "source": "fit",
+      "target": "regularize",
+      "relation": "routes_to",
+      "reason": "How can I improve validation NDCG for next-item retrieval?"
+    },
+    {
+      "source": "fit",
+      "target": "sas_input",
+      "relation": "routes_to",
+      "reason": "How can I improve validation NDCG for next-item retrieval?"
+    },
+    {
+      "source": "fit",
+      "target": "sas_drop",
+      "relation": "routes_to",
+      "reason": "How can I improve validation NDCG for next-item retrieval?"
+    },
+    {
+      "source": "fit",
+      "target": "gru_input",
+      "relation": "routes_to",
+      "reason": "How can I improve validation NDCG for next-item retrieval?"
+    },
+    {
+      "source": "fit",
+      "target": "objective",
+      "relation": "routes_to",
+      "reason": "How can I improve validation NDCG for next-item retrieval?"
+    },
+    {
+      "source": "ranking",
+      "target": "metric",
+      "relation": "routes_to",
+      "reason": "Why do my offline ranking metrics differ?"
+    },
+    {
+      "source": "ranking",
+      "target": "split",
+      "relation": "routes_to",
+      "reason": "Why do my offline ranking metrics differ?"
+    },
+    {
+      "source": "ranking",
+      "target": "full",
+      "relation": "routes_to",
+      "reason": "Why do my offline ranking metrics differ?"
+    },
+    {
+      "source": "ranking",
+      "target": "predict",
+      "relation": "routes_to",
+      "reason": "Why do my offline ranking metrics differ?"
+    },
+    {
+      "source": "ranking",
+      "target": "objective",
+      "relation": "routes_to",
+      "reason": "Why do my offline ranking metrics differ?"
+    },
+    {
+      "source": "restore",
+      "target": "checkpoint",
+      "relation": "routes_to",
+      "reason": "How should I reproduce a run?"
+    },
+    {
+      "source": "restore",
+      "target": "optim",
+      "relation": "routes_to",
+      "reason": "How should I reproduce a run?"
+    },
+    {
+      "source": "restore",
+      "target": "regularize",
+      "relation": "routes_to",
+      "reason": "How should I reproduce a run?"
+    },
+    {
+      "source": "restore",
+      "target": "split",
+      "relation": "routes_to",
+      "reason": "How should I reproduce a run?"
+    },
+    {
+      "source": "restore",
+      "target": "defaults",
+      "relation": "routes_to",
+      "reason": "How should I reproduce a run?"
+    },
+    {
+      "source": "prefix",
+      "target": "E01",
+      "relation": "supported_by",
+      "reason": "Next-item prefix augmentation"
+    },
+    {
+      "source": "window",
+      "target": "E02",
+      "relation": "supported_by",
+      "reason": "Rolling history cap"
+    },
+    {
+      "source": "gather",
+      "target": "E03",
+      "relation": "supported_by",
+      "reason": "Gather by valid length"
+    },
+    {
+      "source": "gather",
+      "target": "E04",
+      "relation": "supported_by",
+      "reason": "Last GRU state"
+    },
+    {
+      "source": "gather",
+      "target": "E05",
+      "relation": "supported_by",
+      "reason": "Last transformer state"
+    },
+    {
+      "source": "mask",
+      "target": "E06",
+      "relation": "supported_by",
+      "reason": "Causal nonzero key mask"
+    },
+    {
+      "source": "heads",
+      "target": "E07",
+      "relation": "supported_by",
+      "reason": "Head divisibility"
+    },
+    {
+      "source": "heads",
+      "target": "E08",
+      "relation": "supported_by",
+      "reason": "Transformer configuration"
+    },
+    {
+      "source": "gru",
+      "target": "E09",
+      "relation": "supported_by",
+      "reason": "Recurrent projection"
+    },
+    {
+      "source": "sas_input",
+      "target": "E10",
+      "relation": "supported_by",
+      "reason": "Input normalization and dropout"
+    },
+    {
+      "source": "sas_drop",
+      "target": "E11",
+      "relation": "supported_by",
+      "reason": "Two constructor rates"
+    },
+    {
+      "source": "sas_drop",
+      "target": "E12",
+      "relation": "supported_by",
+      "reason": "Attention and output probabilities"
+    },
+    {
+      "source": "gru_input",
+      "target": "E13",
+      "relation": "supported_by",
+      "reason": "Embedding dropout module"
+    },
+    {
+      "source": "gru_input",
+      "target": "E14",
+      "relation": "supported_by",
+      "reason": "GRU inputs"
+    },
+    {
+      "source": "optim",
+      "target": "E15",
+      "relation": "supported_by",
+      "reason": "Adam default"
+    },
+    {
+      "source": "optim",
+      "target": "E16",
+      "relation": "supported_by",
+      "reason": "Optimizer construction"
+    },
+    {
+      "source": "regularize",
+      "target": "E17",
+      "relation": "supported_by",
+      "reason": "Double penalty warning"
+    },
+    {
+      "source": "objective",
+      "target": "E18",
+      "relation": "supported_by",
+      "reason": "GRU loss branches"
+    },
+    {
+      "source": "objective",
+      "target": "E19",
+      "relation": "supported_by",
+      "reason": "SASRec loss branches"
+    },
+    {
+      "source": "predict",
+      "target": "E20",
+      "relation": "supported_by",
+      "reason": "GRU prediction"
+    },
+    {
+      "source": "predict",
+      "target": "E21",
+      "relation": "supported_by",
+      "reason": "SASRec prediction"
+    },
+    {
+      "source": "full",
+      "target": "E22",
+      "relation": "supported_by",
+      "reason": "History and padding exclusion"
+    },
+    {
+      "source": "split",
+      "target": "E23",
+      "relation": "supported_by",
+      "reason": "General split defaults"
+    },
+    {
+      "source": "metric",
+      "target": "E24",
+      "relation": "supported_by",
+      "reason": "Early stopping metric"
+    },
+    {
+      "source": "checkpoint",
+      "target": "E25",
+      "relation": "supported_by",
+      "reason": "Saved state dictionary"
+    },
+    {
+      "source": "defaults",
+      "target": "E26",
+      "relation": "supported_by",
+      "reason": "GRU4Rec recipe"
+    },
+    {
+      "source": "defaults",
+      "target": "E27",
+      "relation": "supported_by",
+      "reason": "SASRec recipe"
+    }
+  ],
+  "reverse_edge_indices": {
+    "prefix": [
+      0
+    ],
+    "window": [
+      1
+    ],
+    "gather": [
+      2,
+      6
+    ],
+    "mask": [
+      3,
+      7
+    ],
+    "heads": [
+      4
+    ],
+    "gru": [
+      5
+    ],
+    "optim": [
+      8,
+      20
+    ],
+    "regularize": [
+      9,
+      21
+    ],
+    "sas_input": [
+      10
+    ],
+    "sas_drop": [
+      11
+    ],
+    "gru_input": [
+      12
+    ],
+    "objective": [
+      13,
+      18
+    ],
+    "metric": [
+      14
+    ],
+    "split": [
+      15,
+      22
+    ],
+    "full": [
+      16
+    ],
+    "predict": [
+      17
+    ],
+    "checkpoint": [
+      19
+    ],
+    "defaults": [
+      23
+    ],
+    "E01": [
+      24
+    ],
+    "E02": [
+      25
+    ],
+    "E03": [
+      26
+    ],
+    "E04": [
+      27
+    ],
+    "E05": [
+      28
+    ],
+    "E06": [
+      29
+    ],
+    "E07": [
+      30
+    ],
+    "E08": [
+      31
+    ],
+    "E09": [
+      32
+    ],
+    "E10": [
+      33
+    ],
+    "E11": [
+      34
+    ],
+    "E12": [
+      35
+    ],
+    "E13": [
+      36
+    ],
+    "E14": [
+      37
+    ],
+    "E15": [
+      38
+    ],
+    "E16": [
+      39
+    ],
+    "E17": [
+      40
+    ],
+    "E18": [
+      41
+    ],
+    "E19": [
+      42
+    ],
+    "E20": [
+      43
+    ],
+    "E21": [
+      44
+    ],
+    "E22": [
+      45
+    ],
+    "E23": [
+      46
+    ],
+    "E24": [
+      47
+    ],
+    "E25": [
+      48
+    ],
+    "E26": [
+      49
+    ],
+    "E27": [
+      50
+    ]
+  },
+  "source_sha256": {
+    "recbole/data/dataset/sequential_dataset.py": "9271107a15f0deb980b90775ffbe98417c22d9eb4ed9e422ca6b2fb93f2665cc",
+    "recbole/model/abstract_recommender.py": "f7d0b66b4b2952a321aafd67f713da4ea81bbaa4c148eccbc824784ad30999d2",
+    "recbole/model/sequential_recommender/gru4rec.py": "2bc13857127a676225b09d981f9869275cb6e6cd813ce8a25d2fd6c67453c5f1",
+    "recbole/model/sequential_recommender/sasrec.py": "2e62bda44f1972116d4f33c3753b43c05f87b7477ed26b6fa9e8b171ce8866e5",
+    "recbole/model/layers.py": "4d1e03f7a78f4e9df7ff35cc09a64797bb75645048e9e6380cb21944e7f02f39",
+    "recbole/properties/overall.yaml": "d82f7ace4ee4a2548d801b268f339d6e355ff63fa3fe9fb6fd25f41b380e87bc",
+    "recbole/trainer/trainer.py": "8bdd0aec6a7cccd2c3237e114cd47ae3e557db8d695ff735dc2e2fbf4fe9a7bd",
+    "recbole/properties/model/GRU4Rec.yaml": "bae78c076562b82423115ac59d6b959b26d8024dbc05511d1e588a3e9bfe4a28",
+    "recbole/properties/model/SASRec.yaml": "53f6743cbfc98b064d3dfd4ff60bf61dad50087e3f51d3c4bc10c1da89f5e937"
+  }
+}

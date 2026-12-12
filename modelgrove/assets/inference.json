@@ -1,0 +1,11 @@
+{
+  "id": "inference",
+  "question": "How do I generate top-N recommendations from a trained sequential model?",
+  "branches": [
+    {"condition": "Load a saved checkpoint for prediction"},
+    {"condition": "Build the user history"},
+    {"condition": "Score one item or rank the full catalog"},
+    {"condition": "Exclude seen items from recommendations"}
+  ],
+  "children": ["checkpoint", "window", "gather", "predict", "full"]
+}
