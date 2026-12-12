@@ -1,0 +1,46 @@
+domain,model,bit,change,no_kb,kb,placebo,single_gain,factorial_effect
+ml100k,gr,0,Expand the recent history window from 5 to 20 items.,0.1899258651,0.214739197,0.2083178844,0.0015630123,-0.0004109006
+ml100k,gr,1,Apply dropout of 0.3 to pooled history during training.,0.1770610536,0.1491542726,0.159790073,-0.0032319278,-0.0017823263
+ml100k,gr,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.1840846675,0.1367720395,0.1552248421,0.0211755408,0.0232177559
+ml100k,gr,3,Group similar titles with balanced semantic codes in place of ID order.,0.2213236392,0.2393819261,0.2450705771,-0.0127267994,-0.0075105887
+ml100k,gr,4,Replace the mean history encoder with a gated recurrent unit (GRU).,0.2276047746,0.2599525648,0.2315966235,0.0044612025,0.0013829737
+ml100k,slm,0,Expand the recent history window from 5 to 20 items.,0.1936220431,0.1855156416,0.1851657685,-0.0043746093,-0.0085120127
+ml100k,slm,1,Apply dropout of 0.3 to pooled history during training.,0.1829553866,0.1723077808,0.1687367171,0.0006261958,-0.0035213937
+ml100k,slm,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.1973223597,0.1877820395,0.1880581323,0.0095077244,0.0044073373
+ml100k,slm,3,Use cosine similarity at temperature 0.1 instead of inner product.,0.2165403165,0.256130229,0.2550791219,0.0022608696,0.0017040563
+ml100k,slm,4,Use a trainable two-layer projection with GELU instead of one linear layer.,0.2095598942,0.1982643091,0.2029602603,-0.0024443958,-0.0039900333
+ml100k,dnn,0,Expand the recent history window from 5 to 20 items.,0.1799401274,0.182591346,0.1818346502,0.0010430777,-5.72729e-05
+ml100k,dnn,1,Apply dropout of 0.3 to pooled history during training.,0.177648871,0.1712061341,0.1506711532,-0.0002522602,-0.0025549345
+ml100k,dnn,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.1984537684,0.1976018296,0.1862987568,0.0176560611,0.0182888605
+ml100k,dnn,3,Share output weights with the input item embedding table.,0.2364459019,0.2481452746,0.2656832541,3.78337e-05,0.0006333005
+ml100k,dnn,4,Add a residual MLP layer with layer normalization to the user tower.,0.2075113312,0.2004554157,0.2155121857,0.0014981905,0.0057510298
+instruments,gr,0,Expand the recent history window from 5 to 20 items.,0.1886693596,0.2143058361,0.2085207517,0.0002227177,0.0003687541
+instruments,gr,1,Apply dropout of 0.3 to pooled history during training.,0.1779494133,0.1494528022,0.16088316,-0.0008501834,-6.21656e-05
+instruments,gr,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.1881602827,0.1409130865,0.158322104,0.0143124757,0.0046995415
+instruments,gr,3,Group similar titles with balanced semantic codes in place of ID order.,0.2207711651,0.2395124228,0.2434169374,-0.0027697586,-0.001856027
+instruments,gr,4,Replace the mean history encoder with a gated recurrent unit (GRU).,0.2244497792,0.2558158524,0.2288570469,0.0125826472,0.0049866993
+instruments,slm,0,Expand the recent history window from 5 to 20 items.,0.1911946681,0.1847261143,0.1860407583,-0.0006756169,0.0012315519
+instruments,slm,1,Apply dropout of 0.3 to pooled history during training.,0.1830273561,0.1715488469,0.1690884215,-0.0013789775,-0.0037569192
+instruments,slm,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.2001443895,0.1879126425,0.1878009514,0.0086731086,0.0088537924
+instruments,slm,3,Use cosine similarity at temperature 0.1 instead of inner product.,0.218092154,0.2569343257,0.2538536413,-0.009228633,-0.0110744768
+instruments,slm,4,Use a trainable two-layer projection with GELU instead of one linear layer.,0.2075414323,0.1988780706,0.2032162275,-0.0038736534,-0.0061866607
+instruments,dnn,0,Expand the recent history window from 5 to 20 items.,0.1783808805,0.1832446025,0.1811788958,-0.0006962723,0.0005427804
+instruments,dnn,1,Apply dropout of 0.3 to pooled history during training.,0.1775356084,0.1698711486,0.1502679138,-0.0006486238,0.0012315032
+instruments,dnn,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.200974551,0.1985278592,0.1875178177,0.0030186241,-0.0004556811
+instruments,dnn,3,Share output weights with the input item embedding table.,0.2359178984,0.2485726105,0.265704163,0.0015231275,0.0011443099
+instruments,dnn,4,Add a residual MLP layer with layer normalization to the user tower.,0.2071910616,0.1997837793,0.2153312097,0.0007690402,-0.0016693087
+music,gr,0,Expand the recent history window from 5 to 20 items.,0.1892176475,0.2136757386,0.2072607401,0.0009036786,0.000139624
+music,gr,1,Apply dropout of 0.3 to pooled history during training.,0.1779101374,0.1497910849,0.1610503637,-0.0012473116,-0.0013027518
+music,gr,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.1865459939,0.1398952838,0.1586330216,0.0230805165,0.0144390958
+music,gr,3,Group similar titles with balanced semantic codes in place of ID order.,0.2215071198,0.2399450824,0.2440558435,-0.0041600208,-0.0053946385
+music,gr,4,Replace the mean history encoder with a gated recurrent unit (GRU).,0.2248191014,0.2566928103,0.229000031,0.0032367615,-0.0003287503
+music,slm,0,Expand the recent history window from 5 to 20 items.,0.1923830083,0.1848767339,0.1854237524,-0.0008392918,0.0006419268
+music,slm,1,Apply dropout of 0.3 to pooled history during training.,0.1828652378,0.1716331549,0.1692757717,-0.0008185956,-0.0045274817
+music,slm,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.1989711835,0.1878489165,0.1887189632,0.014752547,0.0116272665
+music,slm,3,Use cosine similarity at temperature 0.1 instead of inner product.,0.2171045958,0.2565903351,0.2534425626,-0.0019944494,-0.0032398643
+music,slm,4,Use a trainable two-layer projection with GELU instead of one linear layer.,0.2086759746,0.1990508595,0.2031389501,-0.0008327356,-0.0027226385
+music,dnn,0,Expand the recent history window from 5 to 20 items.,0.1790736527,0.1834299925,0.182090748,0.0002426741,7.89311e-05
+music,dnn,1,Apply dropout of 0.3 to pooled history during training.,0.1778153138,0.1700899041,0.1506071729,-0.000195156,-0.0004741994
+music,dnn,2,Raise the AdamW learning rate from 0.003 to 0.01.,0.2001666725,0.1979790783,0.1867344641,0.0041697339,0.004955481
+music,dnn,3,Share output weights with the input item embedding table.,0.2360610038,0.2475198131,0.2644480162,-0.0014919869,-0.0007252651
+music,dnn,4,Add a residual MLP layer with layer normalization to the user tower.,0.2068833572,0.2009812119,0.2161195986,0.0007717174,0.0011821465

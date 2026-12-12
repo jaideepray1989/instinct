@@ -1,0 +1,7 @@
+excluded,metric,delta
+ml100k,aubc,-0.000458935
+ml100k,ndcg,-0.0005285782
+instruments,aubc,-0.0007547083
+instruments,ndcg,-0.0010150379
+music,aubc,-0.0004459594
+music,ndcg,-0.0007104852
