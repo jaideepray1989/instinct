@@ -1,4 +1,5 @@
 import csv
+import gzip
 import json
 from pathlib import Path
 import unittest
@@ -55,6 +56,31 @@ class NativeStudy(unittest.TestCase):
         self.assertEqual(sum(v.shape[-1] for v in users.values()), 6542)
         self.assertFalse({r["seed"] for r in lines("validation.jsonl.gz")} &
                          {r["seed"] for r in lines("refits.jsonl.gz")})
+
+    @unittest.skipUnless((OUT/"cases.json.gz").exists(), "Before case export")
+    def test_cases(self):
+        import sys
+        sys.path.insert(0, str(Path.cwd().parents[1]))
+        from modelgrove.graph import validate, verify
+        graph = json.loads(gzip.decompress((OUT/"cases.json.gz").read_bytes()))
+        validate(graph)
+        verify(graph, ".")
+        self.assertEqual([len(graph[k]) for k in ("l1","l2","evidence")], [9,36,180])
+        self.assertNotIn("test", next(csv.reader((OUT/"cases.csv").read_text().splitlines())))
+
+    @unittest.skipUnless((OUT/"cpu_selection.json").exists(), "Before common budget lock")
+    def test_cpu_choices(self):
+        from cpu_select import cutoffs
+        picks = cutoffs()
+        self.assertEqual(picks, json.loads((OUT/"cpu_selection.json").read_text()))
+        self.assertTrue(all(r["used"] <= r["seconds"]+1e-6 for r in picks.values()))
+
+    @unittest.skipUnless((OUT/"replay.csv").exists(), "Before validation replay")
+    def test_submitted_programs(self):
+        with (OUT/"replay.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 180)
+        self.assertTrue(all(abs(float(x["delta"])) < 1e-8 and int(x["losses_match"]) for x in rows))
 
 
 if __name__ == "__main__":

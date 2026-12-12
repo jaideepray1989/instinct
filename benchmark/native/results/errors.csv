@@ -1,0 +1,35 @@
+lab,domain,model,trial,cpu,error,late_ndcg
+J4,music,gr,15,13.47954,TimeoutError 4 CPU second limit per fit,
+J4,music,slm,15,13.19511,TimeoutError 4 CPU second limit per fit,
+J4,music,dnn,15,12.28615,TimeoutError 4 CPU second limit per fit,
+Q1,music,gr,8,4.15774,TimeoutError 4 CPU second limit per fit,
+Q2,music,gr,7,4.07475,Late finish over CPU cap,0.1014216979
+Q2,music,gr,11,3.99144,TimeoutError 4 CPU second limit per fit,
+Q2,music,gr,12,4.08397,TimeoutError 4 CPU second limit per fit,
+Q2,music,gr,15,4.03067,Late finish over CPU cap,0.1004172706
+Q2,music,slm,11,4.13205,TimeoutError 4 CPU second limit per fit,
+Q2,music,slm,15,4.03408,TimeoutError 4 CPU second limit per fit,
+Q2,music,dnn,12,3.96074,TimeoutError 4 CPU second limit per fit,
+Q2,music,dnn,15,3.98674,TimeoutError 4 CPU second limit per fit,
+Q5,music,gr,2,4.01585,TimeoutError 4 CPU second limit per fit,
+Q5,music,gr,3,3.97478,TimeoutError 4 CPU second limit per fit,
+Q5,music,gr,4,4.05669,TimeoutError 4 CPU second limit per fit,
+Q5,music,gr,5,4.06828,TimeoutError 4 CPU second limit per fit,
+Q5,music,slm,2,4.06526,TimeoutError 4 CPU second limit per fit,
+Q5,music,slm,3,3.99652,TimeoutError 4 CPU second limit per fit,
+Q5,music,slm,4,4.12808,TimeoutError 4 CPU second limit per fit,
+Q5,music,slm,5,4.03127,TimeoutError 4 CPU second limit per fit,
+Q5,music,dnn,2,4.11956,TimeoutError 4 CPU second limit per fit,
+Q5,music,dnn,3,4.14684,TimeoutError 4 CPU second limit per fit,
+Q5,music,dnn,4,4.10326,TimeoutError 4 CPU second limit per fit,
+Q5,music,dnn,5,4.12019,TimeoutError 4 CPU second limit per fit,
+Q5,music,gr,18,4.23885,TimeoutError 4 CPU second limit per fit,
+Q5,music,gr,19,4.24307,TimeoutError 4 CPU second limit per fit,
+H1,music,gr,4,4.06095,Late finish over CPU cap,0.0635354662
+H1,music,gr,5,4.03073,Late finish over CPU cap,0.0612095597
+H2,music,gr,10,4.08732,TimeoutError 4 CPU second limit per fit,
+H5,ml100k,gr,10,4.0249,Late finish over CPU cap,0.0924715429
+H5,ml100k,dnn,10,4.06972,Late finish over CPU cap,0.0926116549
+H5,music,gr,10,4.21062,Late finish over CPU cap,0.0797957483
+U1,music,dnn,8,4.17039,TimeoutError 4 CPU second limit per fit,
+U3,music,gr,5,4.17371,TimeoutError 4 CPU second limit per fit,

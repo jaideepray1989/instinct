@@ -15,7 +15,7 @@ def read(file):
 def main():
     navy, grey, grid = "#172d48", "#526679", "#dfe7ed"
     colors = ["#203c63", "#aa520a", "#8052af", "#007768"]
-    labels = ["No KB", "Raw files", "Graph", "Graph + results"]
+    labels = ["No KB", "Raw files", "Graph", "Graph + outcomes"]
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="486" viewBox="0 0 1230 486">',
            '<title>Native coding agents on recommendation tasks</title>',
            '<rect width="1230" height="486" fill="white"/>',
@@ -89,9 +89,10 @@ def main():
             line(xval(v), y-5, xval(v), y+5, c, 2)
         dot(xval(central), y, c, 6)
         for i, v in enumerate(points):
-            dot(xval(v), y-15-(i%2)*7, grey, 3)
+            dot(xval(v), y-11-i*5.5, grey, 3)
         txt(1212, y+4, f"{central:+.5f}", 14, c, True, "end")
-    txt(947, 102, "Lower than control                         Higher than control", 13, grey, align="middle")
+    txt((xval(0)+795)/2, 102, "Lower", 14, grey, align="middle")
+    txt((xval(0)+1114)/2, 102, "Higher", 14, grey, align="middle")
     txt(926, 429, "Five paired runs per condition", 15, navy, True, "middle")
     txt(926, 455, "Small dots show runs. Bars show paired 95% bootstrap intervals.", 13, grey, align="middle")
     (OUT/"comparison.svg").write_text("\n".join(svg+["</g>", "</svg>"])+"\n")
