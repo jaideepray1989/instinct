@@ -1,0 +1,3001 @@
+{
+ "repo": "auxiliary",
+ "l1": {
+  "exp-gr": {
+   "id": "exp-gr",
+   "question": "Which interventions improved next-item GR in a short training budget?"
+  },
+  "exp-slm": {
+   "id": "exp-slm",
+   "question": "Which interventions improved next-item SLM in a short training budget?"
+  },
+  "exp-dnn": {
+   "id": "exp-dnn",
+   "question": "Which interventions improved next-item DNN in a short training budget?"
+  }
+ },
+ "l2": {
+  "exp-gr-lr": {
+   "id": "exp-gr-lr",
+   "question": "Should I try lr?",
+   "answer": "ml1m vs base, mean validation NDCG@10 change +0.02074, per seed +0.01003, +0.02710, +0.02509. patio vs base, mean validation NDCG@10 change +0.02265, per seed +0.02682, +0.01959, +0.02155.",
+   "action": "Raise starter AdamW learning rate to 0.01.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-long": {
+   "id": "exp-gr-long",
+   "question": "Should I try long?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change -0.00341, per seed -0.00314, -0.00454, -0.00255. patio vs lr, mean validation NDCG@10 change -0.00422, per seed -0.00428, -0.00435, -0.00403.",
+   "action": "At 0.01, use 20 history items instead of 5.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-pop": {
+   "id": "exp-gr-pop",
+   "question": "Should I try pop?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.00089, per seed +0.00243, -0.00089, +0.00115. patio vs lr, mean validation NDCG@10 change -0.00669, per seed -0.00665, -0.00696, -0.00646.",
+   "action": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-content": {
+   "id": "exp-gr-content",
+   "question": "Should I try content?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.00678, per seed +0.00586, +0.00497, +0.00951. patio vs lr, mean validation NDCG@10 change +0.00965, per seed +0.00997, +0.00899, +0.00998.",
+   "action": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-pairs": {
+   "id": "exp-gr-pairs",
+   "question": "Should I try pairs?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.08729, per seed +0.08675, +0.08715, +0.08797. patio vs lr, mean validation NDCG@10 change +0.00797, per seed +0.00668, +0.00832, +0.00892.",
+   "action": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-balanced": {
+   "id": "exp-gr-balanced",
+   "question": "Should I try balanced?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.10388, per seed +0.10154, +0.10391, +0.10621. patio vs lr, mean validation NDCG@10 change +0.01217, per seed +0.01224, +0.00977, +0.01451.",
+   "action": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-recent": {
+   "id": "exp-gr-recent",
+   "question": "Should I try recent?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.09928, per seed +0.09908, +0.09841, +0.10034. patio vs lr, mean validation NDCG@10 change +0.01434, per seed +0.01428, +0.01516, +0.01359.",
+   "action": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-gr-mixed": {
+   "id": "exp-gr-mixed",
+   "question": "Should I try mixed?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.10140, per seed +0.09966, +0.10244, +0.10209. patio vs lr, mean validation NDCG@10 change +0.01832, per seed +0.01903, +0.01679, +0.01913.",
+   "action": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-lr": {
+   "id": "exp-slm-lr",
+   "question": "Should I try lr?",
+   "answer": "ml1m vs base, mean validation NDCG@10 change +0.01441, per seed +0.02136, +0.00851, +0.01335. patio vs base, mean validation NDCG@10 change +0.02098, per seed +0.02388, +0.01861, +0.02044.",
+   "action": "Raise starter AdamW learning rate to 0.01.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-long": {
+   "id": "exp-slm-long",
+   "question": "Should I try long?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change -0.01254, per seed -0.01817, -0.00821, -0.01125. patio vs lr, mean validation NDCG@10 change -0.00519, per seed -0.00296, -0.00546, -0.00715.",
+   "action": "At 0.01, use 20 history items instead of 5.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-pop": {
+   "id": "exp-slm-pop",
+   "question": "Should I try pop?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.00269, per seed +0.00034, +0.00350, +0.00422. patio vs lr, mean validation NDCG@10 change -0.00558, per seed -0.00844, -0.00375, -0.00456.",
+   "action": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-content": {
+   "id": "exp-slm-content",
+   "question": "Should I try content?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change -0.00286, per seed -0.00734, -0.00033, -0.00090. patio vs lr, mean validation NDCG@10 change -0.00429, per seed -0.00842, +0.00057, -0.00502.",
+   "action": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-pairs": {
+   "id": "exp-slm-pairs",
+   "question": "Should I try pairs?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.07296, per seed +0.07217, +0.07324, +0.07349. patio vs lr, mean validation NDCG@10 change +0.00771, per seed +0.00408, +0.00944, +0.00959.",
+   "action": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-balanced": {
+   "id": "exp-slm-balanced",
+   "question": "Should I try balanced?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.08697, per seed +0.08345, +0.09080, +0.08665. patio vs lr, mean validation NDCG@10 change +0.00935, per seed +0.00680, +0.01188, +0.00937.",
+   "action": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-recent": {
+   "id": "exp-slm-recent",
+   "question": "Should I try recent?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.08353, per seed +0.08058, +0.08588, +0.08412. patio vs lr, mean validation NDCG@10 change +0.01335, per seed +0.00911, +0.01730, +0.01363.",
+   "action": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-slm-mixed": {
+   "id": "exp-slm-mixed",
+   "question": "Should I try mixed?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.08407, per seed +0.08174, +0.08792, +0.08256. patio vs lr, mean validation NDCG@10 change +0.01129, per seed +0.00829, +0.01402, +0.01156.",
+   "action": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-lr": {
+   "id": "exp-dnn-lr",
+   "question": "Should I try lr?",
+   "answer": "ml1m vs base, mean validation NDCG@10 change -0.00016, per seed +0.00022, -0.00090, +0.00020. patio vs base, mean validation NDCG@10 change +0.01976, per seed +0.01865, +0.01656, +0.02407.",
+   "action": "Raise starter AdamW learning rate to 0.01.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-long": {
+   "id": "exp-dnn-long",
+   "question": "Should I try long?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change -0.00038, per seed -0.00053, -0.00018, -0.00042. patio vs lr, mean validation NDCG@10 change -0.00521, per seed -0.00422, -0.00193, -0.00948.",
+   "action": "At 0.01, use 20 history items instead of 5.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-pop": {
+   "id": "exp-dnn-pop",
+   "question": "Should I try pop?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.00241, per seed +0.00215, +0.00266, +0.00243. patio vs lr, mean validation NDCG@10 change -0.00496, per seed -0.00714, -0.00048, -0.00725.",
+   "action": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-content": {
+   "id": "exp-dnn-content",
+   "question": "Should I try content?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.01222, per seed +0.01245, +0.01203, +0.01219. patio vs lr, mean validation NDCG@10 change +0.00879, per seed +0.00827, +0.01122, +0.00689.",
+   "action": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-pairs": {
+   "id": "exp-dnn-pairs",
+   "question": "Should I try pairs?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.09411, per seed +0.09347, +0.09455, +0.09429. patio vs lr, mean validation NDCG@10 change +0.01668, per seed +0.01626, +0.01982, +0.01396.",
+   "action": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-balanced": {
+   "id": "exp-dnn-balanced",
+   "question": "Should I try balanced?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.11460, per seed +0.11657, +0.11485, +0.11237. patio vs lr, mean validation NDCG@10 change +0.02188, per seed +0.02133, +0.02482, +0.01950.",
+   "action": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-recent": {
+   "id": "exp-dnn-recent",
+   "question": "Should I try recent?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.10776, per seed +0.10810, +0.10893, +0.10623. patio vs lr, mean validation NDCG@10 change +0.02152, per seed +0.02182, +0.02435, +0.01838.",
+   "action": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "check": "Check ranking on the local validation set."
+  },
+  "exp-dnn-mixed": {
+   "id": "exp-dnn-mixed",
+   "question": "Should I try mixed?",
+   "answer": "ml1m vs lr, mean validation NDCG@10 change +0.10990, per seed +0.11122, +0.10964, +0.10884. patio vs lr, mean validation NDCG@10 change +0.02413, per seed +0.02506, +0.02620, +0.02115.",
+   "action": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "check": "Check ranking on the local validation set."
+  }
+ },
+ "evidence": {
+  "exp-gr-lr-ml1m": {
+   "id": "exp-gr-lr-ml1m",
+   "title": "Raise starter AdamW learning rate to 0.01.",
+   "claim": "ml1m vs base, mean validation NDCG@10 change +0.02074, per seed +0.01003, +0.02710, +0.02509.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 2,
+     "last": 2,
+     "span_sha256": "a1e8e036eec197e53b014d786f6f11e223c6ac98fd9ad52ae12f4a4fb31e7332"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 11,
+     "last": 11,
+     "span_sha256": "1b62704a856518a1966b6cfd3bf454d98e474ebe492ca57c2f78369e2f6c162c"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 20,
+     "last": 20,
+     "span_sha256": "9dc2deb0364e8164b867b505f59e1cd52553589d23d7777545168b4a9f232ddd"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    }
+   ]
+  },
+  "exp-gr-lr-patio": {
+   "id": "exp-gr-lr-patio",
+   "title": "Raise starter AdamW learning rate to 0.01.",
+   "claim": "patio vs base, mean validation NDCG@10 change +0.02265, per seed +0.02682, +0.01959, +0.02155.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 83,
+     "last": 83,
+     "span_sha256": "6391ce4d3d92dbe295ad7c5f781b6dd5399787bb61b2c5a32553bdd4b99a942a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 92,
+     "last": 92,
+     "span_sha256": "e60c81e3d3307fe01e9e75c5d22ec8b951064a364995a9466b3d3bcec7b0cf9b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 101,
+     "last": 101,
+     "span_sha256": "be8d84caf2817eb142b8fc99f813b7aa2ec9169a5d2d33f5407a90b0dd0f176c"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    }
+   ]
+  },
+  "exp-gr-long-ml1m": {
+   "id": "exp-gr-long-ml1m",
+   "title": "At 0.01, use 20 history items instead of 5.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change -0.00341, per seed -0.00314, -0.00454, -0.00255.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 4,
+     "last": 4,
+     "span_sha256": "00d15498f1526fa53cb671b789e96dea2323ed71db0542c4c81ea444cfc9049a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 13,
+     "last": 13,
+     "span_sha256": "6a3e3fd106c2a4cc82273a8d549b55929e2e4bbf38779269264fd934b3cc9f72"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 22,
+     "last": 22,
+     "span_sha256": "1df23462e812a19a47c065a7edac91b0e7de103d3f0a714f56fe55e11ea16358"
+    }
+   ]
+  },
+  "exp-gr-long-patio": {
+   "id": "exp-gr-long-patio",
+   "title": "At 0.01, use 20 history items instead of 5.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00422, per seed -0.00428, -0.00435, -0.00403.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 85,
+     "last": 85,
+     "span_sha256": "74a68c62a1465b4b06a836be5f28d2e1e53870a4fdc85a90640fef25ef9cf00d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 94,
+     "last": 94,
+     "span_sha256": "f5505170d1045521c33194d345baa3ed54df6bcf625acd5ba593632b45c6fab9"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 103,
+     "last": 103,
+     "span_sha256": "34e30ed706b659dd880d69c3d22100e8e71f367e6388afc81f57b417156139ce"
+    }
+   ]
+  },
+  "exp-gr-pop-ml1m": {
+   "id": "exp-gr-pop-ml1m",
+   "title": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.00089, per seed +0.00243, -0.00089, +0.00115.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 5,
+     "last": 5,
+     "span_sha256": "96dc46948507f1616cfeb6ebfe1b2f44d64feb0306b7f28c216f2c52663aefbf"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 14,
+     "last": 14,
+     "span_sha256": "f1338d87425df6ba7133f977b42ce336fd4d16225cf339382caa1b3cf5839b2a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 23,
+     "last": 23,
+     "span_sha256": "0a047fc0ee53f01e5954e3e8cf130a98bb145ade7a464883985e7f65960b2d3c"
+    }
+   ]
+  },
+  "exp-gr-pop-patio": {
+   "id": "exp-gr-pop-patio",
+   "title": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00669, per seed -0.00665, -0.00696, -0.00646.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 86,
+     "last": 86,
+     "span_sha256": "3bddaa68a6e0257daf9d14680df2beb01ff40352ce3eb231f8f79e3133b1d2c9"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 95,
+     "last": 95,
+     "span_sha256": "1e1160d8149f3ff2c68acadae60d20dfff82deabc4fea5f00e4de50b1de0b44a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 104,
+     "last": 104,
+     "span_sha256": "ecb861bfbea8071271901da5fa57d9fe15422bcacd05778f840f72d4183b5656"
+    }
+   ]
+  },
+  "exp-gr-content-ml1m": {
+   "id": "exp-gr-content-ml1m",
+   "title": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.00678, per seed +0.00586, +0.00497, +0.00951.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 6,
+     "last": 6,
+     "span_sha256": "d0a2a5016468120d289e08b7369d5990c6f98b04c67956292173eb1c5949e4e5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 15,
+     "last": 15,
+     "span_sha256": "d9a1053d6f998bb9470334bf9b94efe652e4b6f61496573ade48f2ed741d7d8d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 24,
+     "last": 24,
+     "span_sha256": "9884d14be54c36fa77c95b3d181a58c46a03875a1588c01fc04094238253e573"
+    }
+   ]
+  },
+  "exp-gr-content-patio": {
+   "id": "exp-gr-content-patio",
+   "title": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.00965, per seed +0.00997, +0.00899, +0.00998.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 87,
+     "last": 87,
+     "span_sha256": "2ef33f5023e248d13366b8a3abda03fdd488d201aa5e159f9e31f904055efcae"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 96,
+     "last": 96,
+     "span_sha256": "50fd2c24256be6b5f361b9912ff4ab4db12fb74dd2ed8d7f16a49afb63a2a0d0"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 105,
+     "last": 105,
+     "span_sha256": "94d7d3a3f726ce8b8c1e4cbb32167732f891347edf0f134df74e3298f50a88c6"
+    }
+   ]
+  },
+  "exp-gr-pairs-ml1m": {
+   "id": "exp-gr-pairs-ml1m",
+   "title": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.08729, per seed +0.08675, +0.08715, +0.08797.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 7,
+     "last": 7,
+     "span_sha256": "5c6bbc3750099caa61dc734ce4426a15fe643885be7dfe953e7add9f776b1847"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 16,
+     "last": 16,
+     "span_sha256": "3b2d0eadef0e3949110ba5aa58687a03835078b7c1d515a1745afa5f6233f165"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 25,
+     "last": 25,
+     "span_sha256": "9548152e9dd5cfdf3887648e869a6f4b2fdbeb354f7bbbe08a6bc90da2f0e8b4"
+    }
+   ]
+  },
+  "exp-gr-pairs-patio": {
+   "id": "exp-gr-pairs-patio",
+   "title": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.00797, per seed +0.00668, +0.00832, +0.00892.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 88,
+     "last": 88,
+     "span_sha256": "b71ed6346e6909438e511bdabc3ad348834c8d7e64bab628160bced039dc6076"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 97,
+     "last": 97,
+     "span_sha256": "79da3756c194517142445a0911fa6c07bda513d4cec38f156ec98be712494dbc"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 106,
+     "last": 106,
+     "span_sha256": "3d914cac018139220b43d98b8279a496cb6e21be177291f9c2359f2e433e9b92"
+    }
+   ]
+  },
+  "exp-gr-balanced-ml1m": {
+   "id": "exp-gr-balanced-ml1m",
+   "title": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.10388, per seed +0.10154, +0.10391, +0.10621.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 8,
+     "last": 8,
+     "span_sha256": "6ca47fb746f55a50e571fa13be740d8a92b97a01e065f12036e1fec6b8d3bcab"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 17,
+     "last": 17,
+     "span_sha256": "9b3b763784cf931e2cdd09f348a4c8a1dee71dbba7a9ff1f71ce1cc2c4a6732b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 26,
+     "last": 26,
+     "span_sha256": "1f7cdfe3ec8cbae6c64f800c07ec9a0fb10e89a48a37db754294a03dbd97a632"
+    }
+   ]
+  },
+  "exp-gr-balanced-patio": {
+   "id": "exp-gr-balanced-patio",
+   "title": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.01217, per seed +0.01224, +0.00977, +0.01451.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 89,
+     "last": 89,
+     "span_sha256": "f8d18a8e3661a8244d56ee2e9fd8e8e5f53ae2bb338926a30fec21a823fed17d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 98,
+     "last": 98,
+     "span_sha256": "cc00b10879d1cbae2a5b9bac5ea265ac527e6d1d8e322bcf22a1159438fbbeef"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 107,
+     "last": 107,
+     "span_sha256": "9a5bd1eb9e7e18c76a49b9ecc5ccbe44b7cb1fb0db9daa525b0d2dc895efd730"
+    }
+   ]
+  },
+  "exp-gr-recent-ml1m": {
+   "id": "exp-gr-recent-ml1m",
+   "title": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.09928, per seed +0.09908, +0.09841, +0.10034.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 9,
+     "last": 9,
+     "span_sha256": "f70efe42e6138dd4292595ed31e5f7838ed0680b6f6191a9812b1548d13fa1e3"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 18,
+     "last": 18,
+     "span_sha256": "a8ebb24f9fce862142498da0a2d104c567c2b909181c8e42e8f76dae0c1e0215"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 27,
+     "last": 27,
+     "span_sha256": "b49ff4ad8347ede0570ed575f180c5de997f35fb4e4e57a0788307c8d596d713"
+    }
+   ]
+  },
+  "exp-gr-recent-patio": {
+   "id": "exp-gr-recent-patio",
+   "title": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.01434, per seed +0.01428, +0.01516, +0.01359.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 90,
+     "last": 90,
+     "span_sha256": "82dec45df66a3afd07729ee857616595773a9c3c9d5187a2f1ae3c7b6f15aa95"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 99,
+     "last": 99,
+     "span_sha256": "92367d19af0e75d8e5971a649c3fa0e60d4712a6df2234dc97d5f5100f32d913"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 108,
+     "last": 108,
+     "span_sha256": "b7489be1658b06d17e9b47af0fbbd07861902b9af7584b21d22c8f312557ab80"
+    }
+   ]
+  },
+  "exp-gr-mixed-ml1m": {
+   "id": "exp-gr-mixed-ml1m",
+   "title": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.10140, per seed +0.09966, +0.10244, +0.10209.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 3,
+     "last": 3,
+     "span_sha256": "72d762d596b902eb90015813ad7c491b482efd569818438a14fa9c7233eee51d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 12,
+     "last": 12,
+     "span_sha256": "e2968e0f1e5d25f1b9672cb4cc25f464d3939f6778749dc24cc350a46a4aca33"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 21,
+     "last": 21,
+     "span_sha256": "83d0144ce6ec810a69fd667c4be740c852e975f7b751373fc8df65505e975c89"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 10,
+     "last": 10,
+     "span_sha256": "720d466fd6ce4875848dc13441037b0c5ce6dd39383ecfc9ef9e63e7719e6066"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 19,
+     "last": 19,
+     "span_sha256": "c53bac77bf4d1db2c00cde008321b0be9a5098d4af822fb44d13d0799227f191"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 28,
+     "last": 28,
+     "span_sha256": "acee3faeac0919f0895617578c5b04f6b6486309e9211753fb0438e18565964b"
+    }
+   ]
+  },
+  "exp-gr-mixed-patio": {
+   "id": "exp-gr-mixed-patio",
+   "title": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.01832, per seed +0.01903, +0.01679, +0.01913.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 84,
+     "last": 84,
+     "span_sha256": "9d84b4fd090c8a3d7c54c7cce3d048cc897756d6b5e4ff9a5b83f68f79122c34"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 93,
+     "last": 93,
+     "span_sha256": "cb65f39fa616e43502a80963c08195447adf92fabde9b0eb77a70bb08d86e342"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 102,
+     "last": 102,
+     "span_sha256": "4ba8c80a7c87c0fbdebbb0fcba1e4f92b31c5e7a854dd098f458b446f4f55514"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 91,
+     "last": 91,
+     "span_sha256": "557c6567a6b844c1da0cbdd6b1d9b2e4f669684ce41675d83948fe53a8f6addb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 100,
+     "last": 100,
+     "span_sha256": "9c1e06f7e33fb289342e1ce60809c4044b771aa0c7c0b3352fb36d26d36dfdc1"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 109,
+     "last": 109,
+     "span_sha256": "778b5fd6c72ef1d00d0de82341d38c5d3f2c10727cf12f595614e5b37fc67c8e"
+    }
+   ]
+  },
+  "exp-slm-lr-ml1m": {
+   "id": "exp-slm-lr-ml1m",
+   "title": "Raise starter AdamW learning rate to 0.01.",
+   "claim": "ml1m vs base, mean validation NDCG@10 change +0.01441, per seed +0.02136, +0.00851, +0.01335.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 29,
+     "last": 29,
+     "span_sha256": "61af895c3298f293c5807df2f8fd9b66334191e12e9e9cfd940a10769ba1fe1c"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 38,
+     "last": 38,
+     "span_sha256": "77ef5c8ac9f567a8e01dc9e00e1fee931bf61a63afce7d4adddf6dca65a90a12"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 47,
+     "last": 47,
+     "span_sha256": "96bc6246298ed0a2532513de06b74f3b23dbce4bbbb0152ec7f32186e32157d1"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    }
+   ]
+  },
+  "exp-slm-lr-patio": {
+   "id": "exp-slm-lr-patio",
+   "title": "Raise starter AdamW learning rate to 0.01.",
+   "claim": "patio vs base, mean validation NDCG@10 change +0.02098, per seed +0.02388, +0.01861, +0.02044.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 110,
+     "last": 110,
+     "span_sha256": "904936f7946e2aacba8aba4b6fca1332e0b47eb2c43b7fda10b739a4925e380b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 119,
+     "last": 119,
+     "span_sha256": "78fcdc6af97adc03c2c67761bddbc8137b66c520238029cf0842fa10740ecaa9"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 128,
+     "last": 128,
+     "span_sha256": "cbc5d3839ed840d25a9178c04aaf3fbd0d59c5b7dcdd6ce52fd0c1c70050f80b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    }
+   ]
+  },
+  "exp-slm-long-ml1m": {
+   "id": "exp-slm-long-ml1m",
+   "title": "At 0.01, use 20 history items instead of 5.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change -0.01254, per seed -0.01817, -0.00821, -0.01125.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 31,
+     "last": 31,
+     "span_sha256": "a074e70ab7b0cb6583b79930cd7e07c90106dbc3ad371830205e89cbf4736001"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 40,
+     "last": 40,
+     "span_sha256": "1c1991b48b9e8c9057d41f90e9074da7136a36e02e903ae63d87175da219e79d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 49,
+     "last": 49,
+     "span_sha256": "f24f6b7b446c89298f314649ebcc03ae775e1d0d29e01181c55ef1f842eace84"
+    }
+   ]
+  },
+  "exp-slm-long-patio": {
+   "id": "exp-slm-long-patio",
+   "title": "At 0.01, use 20 history items instead of 5.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00519, per seed -0.00296, -0.00546, -0.00715.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 112,
+     "last": 112,
+     "span_sha256": "1f494b9c2b43158bfb8bfab9f92b863372aa4c65c2afc4842880acbcd2746250"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 121,
+     "last": 121,
+     "span_sha256": "8136109140d0500e5f716ca4f295ba2ce641e325348c6e952e2b428df473271b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 130,
+     "last": 130,
+     "span_sha256": "39213bcf3d47a99d454a26eaa0fb1dea56f971c04aadd46d77024efeb4fc0c14"
+    }
+   ]
+  },
+  "exp-slm-pop-ml1m": {
+   "id": "exp-slm-pop-ml1m",
+   "title": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.00269, per seed +0.00034, +0.00350, +0.00422.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 32,
+     "last": 32,
+     "span_sha256": "048e7427a619038e4837e9562da6174a55d0ae3a92c456d4c88f07ea26055a58"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 41,
+     "last": 41,
+     "span_sha256": "d556dbb80abf4c889d5d34ec63df9a23ad830201dce8b15849a62949311c50c1"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 50,
+     "last": 50,
+     "span_sha256": "c9ee5ad69e906d9416028404c7072881382c61bcf86714f0a05ce4197a88372f"
+    }
+   ]
+  },
+  "exp-slm-pop-patio": {
+   "id": "exp-slm-pop-patio",
+   "title": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00558, per seed -0.00844, -0.00375, -0.00456.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 113,
+     "last": 113,
+     "span_sha256": "791859cc9d2962d81585c7aa15441ed91dab43ba4ea6eb4bca80d9d54a2c4780"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 122,
+     "last": 122,
+     "span_sha256": "2550ee098d0ec386edbfbdbf3c8c0ab9d278e55b25bb82cca875c06d4a8a96d4"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 131,
+     "last": 131,
+     "span_sha256": "5b9e9f0c70fb7bf2f9b008ad4d2cb4587614d55b4500a32cbb54bed9555acebd"
+    }
+   ]
+  },
+  "exp-slm-content-ml1m": {
+   "id": "exp-slm-content-ml1m",
+   "title": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change -0.00286, per seed -0.00734, -0.00033, -0.00090.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 33,
+     "last": 33,
+     "span_sha256": "e04788ba20a44b18ed8453c068e350b80880a647ccaec630ebd33b864b7f8e26"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 42,
+     "last": 42,
+     "span_sha256": "e63e451447d9ddd04374ee17a91b9396f63e975ec5877ea098d2cce1288cdf6e"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 51,
+     "last": 51,
+     "span_sha256": "01cee907ace2d16be0094aac3708c584a54c12438141f4989ad5b91f331580b4"
+    }
+   ]
+  },
+  "exp-slm-content-patio": {
+   "id": "exp-slm-content-patio",
+   "title": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00429, per seed -0.00842, +0.00057, -0.00502.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 114,
+     "last": 114,
+     "span_sha256": "8b11bb89204068ea6238fd64d9c5af297ef1d64537c017272d756c6428e9350f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 123,
+     "last": 123,
+     "span_sha256": "7e989f050aed2eecd9947ed9cbf955b2414553216c57c998bf6ebc0db365e7de"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 132,
+     "last": 132,
+     "span_sha256": "5cbea218046c892dadb0246f5852974492e15e589e6125f6a78a85eb3a5e8592"
+    }
+   ]
+  },
+  "exp-slm-pairs-ml1m": {
+   "id": "exp-slm-pairs-ml1m",
+   "title": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.07296, per seed +0.07217, +0.07324, +0.07349.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 34,
+     "last": 34,
+     "span_sha256": "6555b9a70469085af2eaed008f061aae2dd9ed4c3b49550c01b09b7e0a904220"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 43,
+     "last": 43,
+     "span_sha256": "2182a5839955f1b2f7b40ed55e495ba434720b4531f7df515eee4b16b6276863"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 52,
+     "last": 52,
+     "span_sha256": "2b56ff75651551cc260f475b1525e091161000743ab27c08e86f70edaae86636"
+    }
+   ]
+  },
+  "exp-slm-pairs-patio": {
+   "id": "exp-slm-pairs-patio",
+   "title": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.00771, per seed +0.00408, +0.00944, +0.00959.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 115,
+     "last": 115,
+     "span_sha256": "9d0eb246b26580689d61053ecb0b8a27daae76e44c261fdbab78060cd312fa74"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 124,
+     "last": 124,
+     "span_sha256": "794f8d8d150fe85334b1f7a6f4073e08289e646f4984f2f03cbe4f932b622a4a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 133,
+     "last": 133,
+     "span_sha256": "225ea6b58a5926547a008bd9a28d47585066f1df98f2d73606254fd57ef32ab7"
+    }
+   ]
+  },
+  "exp-slm-balanced-ml1m": {
+   "id": "exp-slm-balanced-ml1m",
+   "title": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.08697, per seed +0.08345, +0.09080, +0.08665.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 35,
+     "last": 35,
+     "span_sha256": "0ebc65bc98ac948b0751d81a72b5d9eb9c54195e1045ee44b3a086102d1d36cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 44,
+     "last": 44,
+     "span_sha256": "6d4b921d07f5ddc9e999fee41d06520541bdbbc9dbb46e7fbd696f712db66e95"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 53,
+     "last": 53,
+     "span_sha256": "7785d451a079ca5b0b41d49c4b22fcace33ea50fac0546e217c9cfe96b0099bc"
+    }
+   ]
+  },
+  "exp-slm-balanced-patio": {
+   "id": "exp-slm-balanced-patio",
+   "title": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.00935, per seed +0.00680, +0.01188, +0.00937.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 116,
+     "last": 116,
+     "span_sha256": "9f7c038e8efe7eda8564ad2ddbdd62754e9317e6a2bf2892c6b389fe95f46d10"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 125,
+     "last": 125,
+     "span_sha256": "a742a8a3f1bb937897bbbfb5e9c8436c082a56d2dcd1f6da91b67334a23c8d6c"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 134,
+     "last": 134,
+     "span_sha256": "eb69ae7103e2521eeeb8aa395a7d2ada0a1efa93a32d9f010222c30e7b3d7845"
+    }
+   ]
+  },
+  "exp-slm-recent-ml1m": {
+   "id": "exp-slm-recent-ml1m",
+   "title": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.08353, per seed +0.08058, +0.08588, +0.08412.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 36,
+     "last": 36,
+     "span_sha256": "30ccb9384dff4b102b29176f2218251a1d04bac9b20bda95405e93f2d0a9c019"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 45,
+     "last": 45,
+     "span_sha256": "0793c5b228b6ed553059b408e92f8700bbd594fdd5390ff33e29664fe8692a5d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 54,
+     "last": 54,
+     "span_sha256": "78c2287a74f0e6033986e0585fe8b3363f1e33496506ccac0f2d6c4b9aa3c7e7"
+    }
+   ]
+  },
+  "exp-slm-recent-patio": {
+   "id": "exp-slm-recent-patio",
+   "title": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.01335, per seed +0.00911, +0.01730, +0.01363.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 117,
+     "last": 117,
+     "span_sha256": "173db29906b4e69aa108aae9cebe2d981e254552cf57b2171d91b5233384475b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 126,
+     "last": 126,
+     "span_sha256": "e294bdd22c69314692ef6af84c5a479374de2317f3e9912eb1d85d1204bc38a3"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 135,
+     "last": 135,
+     "span_sha256": "ed67982b08ddf4562ab69434924cdf852ac83047f6498d3c3f2907ad9f88fc3f"
+    }
+   ]
+  },
+  "exp-slm-mixed-ml1m": {
+   "id": "exp-slm-mixed-ml1m",
+   "title": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.08407, per seed +0.08174, +0.08792, +0.08256.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 30,
+     "last": 30,
+     "span_sha256": "4cf660f8b4fec87da909df63b02360115ed1749d563667e31ae9214944cb5aa7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 39,
+     "last": 39,
+     "span_sha256": "fce027cec2ddeeca75244ef4295460e6c34ade163eb31ac3b25088490a2d4e4d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 48,
+     "last": 48,
+     "span_sha256": "f4593e9388432176f3f1c8f91e74824136c1d2060dc295c6152c837d74e9e0cb"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 37,
+     "last": 37,
+     "span_sha256": "20dca99881feefef5e0be7dcc0ab5a293aac53d35aebe8f3c282cdc37ff24799"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 46,
+     "last": 46,
+     "span_sha256": "1e3a0b735309860d0a25771a696ad15e02618b569f6a7e54768044dac54fe8e8"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 55,
+     "last": 55,
+     "span_sha256": "3e0b7e4071def7a303591a7d68996987a79cd7e1d7c529412ab8168f7c9b2d08"
+    }
+   ]
+  },
+  "exp-slm-mixed-patio": {
+   "id": "exp-slm-mixed-patio",
+   "title": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.01129, per seed +0.00829, +0.01402, +0.01156.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 111,
+     "last": 111,
+     "span_sha256": "d7d938b0f8fa1774f8296add0f1de26d980425ba7764eda5863d5ac348e6ab4f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 120,
+     "last": 120,
+     "span_sha256": "9b710d88544a50393403fd7041e8dd8bb10421d5357ff067b8bdc26c4e32f725"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 129,
+     "last": 129,
+     "span_sha256": "19dbb88b036b92915df1026059cf2e0be9a6a59fa32e558d79b035dc46dd1dbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 118,
+     "last": 118,
+     "span_sha256": "b85377f6b1a7f2c73ad0ada78bc56ca5790de99539096908ce4152fa32856423"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 127,
+     "last": 127,
+     "span_sha256": "1c961875e31b92bb5844fc99f18785bb185e940b4b2c12c1b6be474502a0a7b9"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 136,
+     "last": 136,
+     "span_sha256": "4a09e45ac23de84524ebd02987b744797b1a496a22c6f2fa4ff02028194a1dbe"
+    }
+   ]
+  },
+  "exp-dnn-lr-ml1m": {
+   "id": "exp-dnn-lr-ml1m",
+   "title": "Raise starter AdamW learning rate to 0.01.",
+   "claim": "ml1m vs base, mean validation NDCG@10 change -0.00016, per seed +0.00022, -0.00090, +0.00020.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 56,
+     "last": 56,
+     "span_sha256": "1978c2190247c5b3058c882d1ccc6e661260ca2af39116b76e91abea13aa028e"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 65,
+     "last": 65,
+     "span_sha256": "af2abde15a31eff27d3540c6ad96fa7dc4d4a8216a9329255e78c017f5ce9651"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 74,
+     "last": 74,
+     "span_sha256": "ea353d64305f2ab96157d21693ebfde971c30fa104aaa35f7f1ede55ab019302"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    }
+   ]
+  },
+  "exp-dnn-lr-patio": {
+   "id": "exp-dnn-lr-patio",
+   "title": "Raise starter AdamW learning rate to 0.01.",
+   "claim": "patio vs base, mean validation NDCG@10 change +0.01976, per seed +0.01865, +0.01656, +0.02407.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 137,
+     "last": 137,
+     "span_sha256": "c67cff887798deebdafb5cb51a0a17365ea0d9cc90d022ed8753b85a1fa90034"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 146,
+     "last": 146,
+     "span_sha256": "c284dc81a5321e8f86f5e69fc88fc601ea42bab7b4c6f7b995211845805795d5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 155,
+     "last": 155,
+     "span_sha256": "ab6aad1daebc8eed1036b44c656e61fe9328f657cce930c269102aa7884ac3e4"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    }
+   ]
+  },
+  "exp-dnn-long-ml1m": {
+   "id": "exp-dnn-long-ml1m",
+   "title": "At 0.01, use 20 history items instead of 5.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change -0.00038, per seed -0.00053, -0.00018, -0.00042.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 58,
+     "last": 58,
+     "span_sha256": "f5d46ee4ababd5d578395674d344aa47f98814bce4cff4368b0a7cba522b3a64"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 67,
+     "last": 67,
+     "span_sha256": "e6f3a4d297d5e0c1b4e31b26d4120216912abe4a2c6f4209814524cd60e393ce"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 76,
+     "last": 76,
+     "span_sha256": "f7ef156d73f7acb3fc32182591d9b40e3a01a51a6f8d669dd111c351f323380c"
+    }
+   ]
+  },
+  "exp-dnn-long-patio": {
+   "id": "exp-dnn-long-patio",
+   "title": "At 0.01, use 20 history items instead of 5.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00521, per seed -0.00422, -0.00193, -0.00948.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 139,
+     "last": 139,
+     "span_sha256": "5483b2acf8c84d690bb44cf68808b6153c7689bc8a39c6e7ac2f1a6c6ffe5f67"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 148,
+     "last": 148,
+     "span_sha256": "04294473755cde8b28c9a028e2e36f1349d97c49265dbb6cf3e28b8838819d92"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 157,
+     "last": 157,
+     "span_sha256": "5c1c8f2f847989e7ed6e244af3e7945a857ba47a9df05943d968a4137ab18e01"
+    }
+   ]
+  },
+  "exp-dnn-pop-ml1m": {
+   "id": "exp-dnn-pop-ml1m",
+   "title": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.00241, per seed +0.00215, +0.00266, +0.00243.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 59,
+     "last": 59,
+     "span_sha256": "c708286402f474739e95f3e5a0b6ac24f2fee801aefd99a83bed82cee416dc30"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 68,
+     "last": 68,
+     "span_sha256": "48f78ba4cf68d0337a478a475669dbee3b43602940672d2406199da197ebf6ea"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 77,
+     "last": 77,
+     "span_sha256": "f2e3252550ce0129efee3500d1cefb5163f4c978345e41490f1db0d40ed79546"
+    }
+   ]
+  },
+  "exp-dnn-pop-patio": {
+   "id": "exp-dnn-pop-patio",
+   "title": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+   "claim": "patio vs lr, mean validation NDCG@10 change -0.00496, per seed -0.00714, -0.00048, -0.00725.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 140,
+     "last": 140,
+     "span_sha256": "0278ca9916559a827971dfdd4e63165600e45ce93c9273fa07426802170f6b4a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 149,
+     "last": 149,
+     "span_sha256": "8cc829051db275ed5522f47f7bfa164914c8959549c51d9055735818f3373e6a"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 158,
+     "last": 158,
+     "span_sha256": "0499fa159b91c445e0ad1b11c6367f626b69cef74a91b4c50a1e49f773009d39"
+    }
+   ]
+  },
+  "exp-dnn-content-ml1m": {
+   "id": "exp-dnn-content-ml1m",
+   "title": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.01222, per seed +0.01245, +0.01203, +0.01219.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 60,
+     "last": 60,
+     "span_sha256": "0402b945243c239d39a5f636aea2754d934b9d63b0eff8f93dec8b83b7af1fef"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 69,
+     "last": 69,
+     "span_sha256": "b216913de23aaa6c7212a2ca3b717d25d5514f9fe4e34738a48af0006dd50f85"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 78,
+     "last": 78,
+     "span_sha256": "707efab7d1bee046eb109bd6fe16a6aec57caff347ff4fb38b9263e39f916940"
+    }
+   ]
+  },
+  "exp-dnn-content-patio": {
+   "id": "exp-dnn-content-patio",
+   "title": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.00879, per seed +0.00827, +0.01122, +0.00689.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 141,
+     "last": 141,
+     "span_sha256": "c8a343eeb06fae0a316d50c16f1226add3bb0f669c90dba5d58adf893d334781"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 150,
+     "last": 150,
+     "span_sha256": "604dea77a25e587ac06c4486bcfeb48336b819d96aa8c7b0ebd839c92ad5df24"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 159,
+     "last": 159,
+     "span_sha256": "8d2ceb88ecac9c79f4e520a69ed5aee47254bb2e30e4d58c64f4b58fcaa5ec41"
+    }
+   ]
+  },
+  "exp-dnn-pairs-ml1m": {
+   "id": "exp-dnn-pairs-ml1m",
+   "title": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.09411, per seed +0.09347, +0.09455, +0.09429.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 61,
+     "last": 61,
+     "span_sha256": "ba4a0475cd9c66647d72a7cd35b670ba9731191926ff148f41777a6a82e8557f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 70,
+     "last": 70,
+     "span_sha256": "ed133ee4ff3a2877a123b083431964a09eb8827de525991e5065e63af542064e"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 79,
+     "last": 79,
+     "span_sha256": "22e395189c18066f333b30ac753900e278508e05ac7e2cd8e98fafa175c818a4"
+    }
+   ]
+  },
+  "exp-dnn-pairs-patio": {
+   "id": "exp-dnn-pairs-patio",
+   "title": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.01668, per seed +0.01626, +0.01982, +0.01396.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 142,
+     "last": 142,
+     "span_sha256": "6f41af57b9ddc8c2a81a9aa17cda78ad8802010df0ef4e2bdedbfabcd1b0f973"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 151,
+     "last": 151,
+     "span_sha256": "c006d2078b67ee2722a857eff9ff505670a90b43e3ebe6fc40824f06133099e5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 160,
+     "last": 160,
+     "span_sha256": "bf65c59f689914bbc121a635fc5d75ef3742bc86891bae6f269a8029ff134565"
+    }
+   ]
+  },
+  "exp-dnn-balanced-ml1m": {
+   "id": "exp-dnn-balanced-ml1m",
+   "title": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.11460, per seed +0.11657, +0.11485, +0.11237.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 62,
+     "last": 62,
+     "span_sha256": "84ddd08ce9b7780bef33d3f52107fd2e76af35f4120bdb6b6fc4b5e277b2d88c"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 71,
+     "last": 71,
+     "span_sha256": "82362607569b5aae7fea314f794bb9d61f790e7fd4677c9ec93159a9fbdfba5b"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 80,
+     "last": 80,
+     "span_sha256": "2bbfeb4467b2c0307a200c79863cb6486fb9cde6a31421ecb6bbc3d8a8233cf6"
+    }
+   ]
+  },
+  "exp-dnn-balanced-patio": {
+   "id": "exp-dnn-balanced-patio",
+   "title": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.02188, per seed +0.02133, +0.02482, +0.01950.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 143,
+     "last": 143,
+     "span_sha256": "62557a6a7a49eddd1c96595edda8c2300ea89e739c7427cd82724f992937c3c0"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 152,
+     "last": 152,
+     "span_sha256": "d706fc5efbcad2ae81e6870799e03a778fcd4ca447937b40fa9294d5a01d9ab2"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 161,
+     "last": 161,
+     "span_sha256": "9eb46d229b23cb7f07bbb5999a4b856b2966a0c18b12eb24ce3665b25ff508f2"
+    }
+   ]
+  },
+  "exp-dnn-recent-ml1m": {
+   "id": "exp-dnn-recent-ml1m",
+   "title": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.10776, per seed +0.10810, +0.10893, +0.10623.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 63,
+     "last": 63,
+     "span_sha256": "59e4c314df53471db216c9a19e179f2b6e36281a1f3060b26d9119f24c4dc0fc"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 72,
+     "last": 72,
+     "span_sha256": "94fa1146cc0fc239ec7709bc59a8d39266c3744f0e36726cfe0cf0e651105bbe"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 81,
+     "last": 81,
+     "span_sha256": "addb7d6aaad48c80ad44318683a78ee5979c9d9ff15a9b281f85112c4c8efe54"
+    }
+   ]
+  },
+  "exp-dnn-recent-patio": {
+   "id": "exp-dnn-recent-patio",
+   "title": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.02152, per seed +0.02182, +0.02435, +0.01838.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 144,
+     "last": 144,
+     "span_sha256": "aec6eafedbc7646b43f68603f339390b938159b0c2df47f74ebde1b4287f8b66"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 153,
+     "last": 153,
+     "span_sha256": "b68d78e235401420974878eb1da30cab6f0e7f7b6b55d41e90d02cb26b292efa"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 162,
+     "last": 162,
+     "span_sha256": "920d1e28a02de0ed260c75fe3f3fa53ece5cbc0751e5a0f73dd9ba15dbaa5186"
+    }
+   ]
+  },
+  "exp-dnn-mixed-ml1m": {
+   "id": "exp-dnn-mixed-ml1m",
+   "title": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "claim": "ml1m vs lr, mean validation NDCG@10 change +0.10990, per seed +0.11122, +0.10964, +0.10884.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 57,
+     "last": 57,
+     "span_sha256": "f417cc0d0e566c5372dbd3d2289fd8984b6b601f23a90f057344473b66acaf03"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 66,
+     "last": 66,
+     "span_sha256": "fdf95cc100a7805fac7606ce529e5c8b0cf147d4f5d4937e595f1992e5e5e60d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 75,
+     "last": 75,
+     "span_sha256": "bd8bc91a86a8dac715614509b3e6bb2e30a59d5e8d44c7d461259060a24d4c6d"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 64,
+     "last": 64,
+     "span_sha256": "83d0cae29528e59cc03691ef5dbcb6ea5ce33374872de05ded4e5a54ce926ea7"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 73,
+     "last": 73,
+     "span_sha256": "8156f62f14ca6a5a1c3c00dce108f4b87284d0e16e1cc58d9e06425c31fc8a39"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 82,
+     "last": 82,
+     "span_sha256": "d0e6442a79c5baa756eae3dbe359f3189b5870609d6f34a3cc4ebe33b3a09090"
+    }
+   ]
+  },
+  "exp-dnn-mixed-patio": {
+   "id": "exp-dnn-mixed-patio",
+   "title": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference.",
+   "claim": "patio vs lr, mean validation NDCG@10 change +0.02413, per seed +0.02506, +0.02620, +0.02115.",
+   "kind": "measurement",
+   "limit": "Three seeds on an auxiliary dataset. Validate transfer locally.",
+   "spans": [
+    {
+     "path": "results/pilot.csv",
+     "first": 138,
+     "last": 138,
+     "span_sha256": "61895c9052640bad02b06f000617e91a13cfbe6eb6fb93bc8a5f8c233491d68f"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 147,
+     "last": 147,
+     "span_sha256": "e3b1acce23764fa28bdcdc182410fea15cb4ea42afd715937debc3de6bb13887"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 156,
+     "last": 156,
+     "span_sha256": "8f91693014f435325edefe97236d465a088f46b2718364027ea85152c25b16b5"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 145,
+     "last": 145,
+     "span_sha256": "4dc93ab9f959fbb2af99c07585934d1aab8f0b3aecffcf8331845821c5fd2240"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 154,
+     "last": 154,
+     "span_sha256": "56ae252df5bde4f7b25198d1fb72008dc2271607a5d032761624633bc3c69e98"
+    },
+    {
+     "path": "results/pilot.csv",
+     "first": 163,
+     "last": 163,
+     "span_sha256": "8507463244c6169107aa51f434db7278438eba8874d598ceaf1b0675dbffb786"
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "source": "exp-gr-lr",
+   "target": "exp-gr-lr-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-lr",
+   "target": "exp-gr-lr-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-lr",
+   "relation": "routes_to",
+   "reason": "lr"
+  },
+  {
+   "source": "exp-gr-long",
+   "target": "exp-gr-long-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-long",
+   "target": "exp-gr-long-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-long",
+   "relation": "routes_to",
+   "reason": "long"
+  },
+  {
+   "source": "exp-gr-pop",
+   "target": "exp-gr-pop-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-pop",
+   "target": "exp-gr-pop-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-pop",
+   "relation": "routes_to",
+   "reason": "pop"
+  },
+  {
+   "source": "exp-gr-content",
+   "target": "exp-gr-content-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-content",
+   "target": "exp-gr-content-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-content",
+   "relation": "routes_to",
+   "reason": "content"
+  },
+  {
+   "source": "exp-gr-pairs",
+   "target": "exp-gr-pairs-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-pairs",
+   "target": "exp-gr-pairs-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-pairs",
+   "relation": "routes_to",
+   "reason": "pairs"
+  },
+  {
+   "source": "exp-gr-balanced",
+   "target": "exp-gr-balanced-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-balanced",
+   "target": "exp-gr-balanced-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-balanced",
+   "relation": "routes_to",
+   "reason": "balanced"
+  },
+  {
+   "source": "exp-gr-recent",
+   "target": "exp-gr-recent-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-recent",
+   "target": "exp-gr-recent-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-recent",
+   "relation": "routes_to",
+   "reason": "recent"
+  },
+  {
+   "source": "exp-gr-mixed",
+   "target": "exp-gr-mixed-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr-mixed",
+   "target": "exp-gr-mixed-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-gr",
+   "target": "exp-gr-mixed",
+   "relation": "routes_to",
+   "reason": "mixed"
+  },
+  {
+   "source": "exp-slm-lr",
+   "target": "exp-slm-lr-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-lr",
+   "target": "exp-slm-lr-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-lr",
+   "relation": "routes_to",
+   "reason": "lr"
+  },
+  {
+   "source": "exp-slm-long",
+   "target": "exp-slm-long-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-long",
+   "target": "exp-slm-long-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-long",
+   "relation": "routes_to",
+   "reason": "long"
+  },
+  {
+   "source": "exp-slm-pop",
+   "target": "exp-slm-pop-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-pop",
+   "target": "exp-slm-pop-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-pop",
+   "relation": "routes_to",
+   "reason": "pop"
+  },
+  {
+   "source": "exp-slm-content",
+   "target": "exp-slm-content-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-content",
+   "target": "exp-slm-content-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-content",
+   "relation": "routes_to",
+   "reason": "content"
+  },
+  {
+   "source": "exp-slm-pairs",
+   "target": "exp-slm-pairs-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-pairs",
+   "target": "exp-slm-pairs-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-pairs",
+   "relation": "routes_to",
+   "reason": "pairs"
+  },
+  {
+   "source": "exp-slm-balanced",
+   "target": "exp-slm-balanced-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-balanced",
+   "target": "exp-slm-balanced-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-balanced",
+   "relation": "routes_to",
+   "reason": "balanced"
+  },
+  {
+   "source": "exp-slm-recent",
+   "target": "exp-slm-recent-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-recent",
+   "target": "exp-slm-recent-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-recent",
+   "relation": "routes_to",
+   "reason": "recent"
+  },
+  {
+   "source": "exp-slm-mixed",
+   "target": "exp-slm-mixed-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm-mixed",
+   "target": "exp-slm-mixed-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-slm",
+   "target": "exp-slm-mixed",
+   "relation": "routes_to",
+   "reason": "mixed"
+  },
+  {
+   "source": "exp-dnn-lr",
+   "target": "exp-dnn-lr-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-lr",
+   "target": "exp-dnn-lr-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-lr",
+   "relation": "routes_to",
+   "reason": "lr"
+  },
+  {
+   "source": "exp-dnn-long",
+   "target": "exp-dnn-long-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-long",
+   "target": "exp-dnn-long-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-long",
+   "relation": "routes_to",
+   "reason": "long"
+  },
+  {
+   "source": "exp-dnn-pop",
+   "target": "exp-dnn-pop-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-pop",
+   "target": "exp-dnn-pop-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-pop",
+   "relation": "routes_to",
+   "reason": "pop"
+  },
+  {
+   "source": "exp-dnn-content",
+   "target": "exp-dnn-content-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-content",
+   "target": "exp-dnn-content-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-content",
+   "relation": "routes_to",
+   "reason": "content"
+  },
+  {
+   "source": "exp-dnn-pairs",
+   "target": "exp-dnn-pairs-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-pairs",
+   "target": "exp-dnn-pairs-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-pairs",
+   "relation": "routes_to",
+   "reason": "pairs"
+  },
+  {
+   "source": "exp-dnn-balanced",
+   "target": "exp-dnn-balanced-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-balanced",
+   "target": "exp-dnn-balanced-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-balanced",
+   "relation": "routes_to",
+   "reason": "balanced"
+  },
+  {
+   "source": "exp-dnn-recent",
+   "target": "exp-dnn-recent-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-recent",
+   "target": "exp-dnn-recent-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-recent",
+   "relation": "routes_to",
+   "reason": "recent"
+  },
+  {
+   "source": "exp-dnn-mixed",
+   "target": "exp-dnn-mixed-ml1m",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn-mixed",
+   "target": "exp-dnn-mixed-patio",
+   "relation": "supported_by",
+   "reason": "Matched measurements"
+  },
+  {
+   "source": "exp-dnn",
+   "target": "exp-dnn-mixed",
+   "relation": "routes_to",
+   "reason": "mixed"
+  }
+ ],
+ "reverse_edge_indices": {
+  "exp-gr-lr-ml1m": [
+   0
+  ],
+  "exp-gr-lr-patio": [
+   1
+  ],
+  "exp-gr-lr": [
+   2
+  ],
+  "exp-gr-long-ml1m": [
+   3
+  ],
+  "exp-gr-long-patio": [
+   4
+  ],
+  "exp-gr-long": [
+   5
+  ],
+  "exp-gr-pop-ml1m": [
+   6
+  ],
+  "exp-gr-pop-patio": [
+   7
+  ],
+  "exp-gr-pop": [
+   8
+  ],
+  "exp-gr-content-ml1m": [
+   9
+  ],
+  "exp-gr-content-patio": [
+   10
+  ],
+  "exp-gr-content": [
+   11
+  ],
+  "exp-gr-pairs-ml1m": [
+   12
+  ],
+  "exp-gr-pairs-patio": [
+   13
+  ],
+  "exp-gr-pairs": [
+   14
+  ],
+  "exp-gr-balanced-ml1m": [
+   15
+  ],
+  "exp-gr-balanced-patio": [
+   16
+  ],
+  "exp-gr-balanced": [
+   17
+  ],
+  "exp-gr-recent-ml1m": [
+   18
+  ],
+  "exp-gr-recent-patio": [
+   19
+  ],
+  "exp-gr-recent": [
+   20
+  ],
+  "exp-gr-mixed-ml1m": [
+   21
+  ],
+  "exp-gr-mixed-patio": [
+   22
+  ],
+  "exp-gr-mixed": [
+   23
+  ],
+  "exp-slm-lr-ml1m": [
+   24
+  ],
+  "exp-slm-lr-patio": [
+   25
+  ],
+  "exp-slm-lr": [
+   26
+  ],
+  "exp-slm-long-ml1m": [
+   27
+  ],
+  "exp-slm-long-patio": [
+   28
+  ],
+  "exp-slm-long": [
+   29
+  ],
+  "exp-slm-pop-ml1m": [
+   30
+  ],
+  "exp-slm-pop-patio": [
+   31
+  ],
+  "exp-slm-pop": [
+   32
+  ],
+  "exp-slm-content-ml1m": [
+   33
+  ],
+  "exp-slm-content-patio": [
+   34
+  ],
+  "exp-slm-content": [
+   35
+  ],
+  "exp-slm-pairs-ml1m": [
+   36
+  ],
+  "exp-slm-pairs-patio": [
+   37
+  ],
+  "exp-slm-pairs": [
+   38
+  ],
+  "exp-slm-balanced-ml1m": [
+   39
+  ],
+  "exp-slm-balanced-patio": [
+   40
+  ],
+  "exp-slm-balanced": [
+   41
+  ],
+  "exp-slm-recent-ml1m": [
+   42
+  ],
+  "exp-slm-recent-patio": [
+   43
+  ],
+  "exp-slm-recent": [
+   44
+  ],
+  "exp-slm-mixed-ml1m": [
+   45
+  ],
+  "exp-slm-mixed-patio": [
+   46
+  ],
+  "exp-slm-mixed": [
+   47
+  ],
+  "exp-dnn-lr-ml1m": [
+   48
+  ],
+  "exp-dnn-lr-patio": [
+   49
+  ],
+  "exp-dnn-lr": [
+   50
+  ],
+  "exp-dnn-long-ml1m": [
+   51
+  ],
+  "exp-dnn-long-patio": [
+   52
+  ],
+  "exp-dnn-long": [
+   53
+  ],
+  "exp-dnn-pop-ml1m": [
+   54
+  ],
+  "exp-dnn-pop-patio": [
+   55
+  ],
+  "exp-dnn-pop": [
+   56
+  ],
+  "exp-dnn-content-ml1m": [
+   57
+  ],
+  "exp-dnn-content-patio": [
+   58
+  ],
+  "exp-dnn-content": [
+   59
+  ],
+  "exp-dnn-pairs-ml1m": [
+   60
+  ],
+  "exp-dnn-pairs-patio": [
+   61
+  ],
+  "exp-dnn-pairs": [
+   62
+  ],
+  "exp-dnn-balanced-ml1m": [
+   63
+  ],
+  "exp-dnn-balanced-patio": [
+   64
+  ],
+  "exp-dnn-balanced": [
+   65
+  ],
+  "exp-dnn-recent-ml1m": [
+   66
+  ],
+  "exp-dnn-recent-patio": [
+   67
+  ],
+  "exp-dnn-recent": [
+   68
+  ],
+  "exp-dnn-mixed-ml1m": [
+   69
+  ],
+  "exp-dnn-mixed-patio": [
+   70
+  ],
+  "exp-dnn-mixed": [
+   71
+  ]
+ }
+}

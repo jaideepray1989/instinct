@@ -1,0 +1,11 @@
+{
+  "base": "Use unmodified starter, five items, AdamW 0.003.",
+  "lr": "Raise starter AdamW learning rate to 0.01.",
+  "long": "At 0.01, use 20 history items instead of 5.",
+  "pop": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+  "content": "At 0.01, add 8 times cosine of mean last-5 title vector and candidate title at inference.",
+  "pairs": "At 0.01, add 2 log(1 + sum of directed prefix-to-target counts for last 5 items) at inference.",
+  "balanced": "As pairs, divide each count by sqrt((1 + prefix item count)(1 + target count)), multiply by 100 before log1p.",
+  "recent": "As balanced, collect counts from last 3 prefix items only. Score with last 3 items.",
+  "mixed": "As balanced, add 5 times title cosine and 0.3 log(1 + train item count) at inference."
+}

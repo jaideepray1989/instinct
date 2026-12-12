@@ -1,0 +1,36 @@
+{
+  "ml1m": {
+    "source_users": 1600,
+    "users": 1599,
+    "events": 262441,
+    "items": 3545,
+    "missing_titles": 0,
+    "train_pairs": 252105,
+    "train_events": 255992,
+    "train_unseen_items": 4,
+    "val_targets": 3387,
+    "val_cold_targets": 0,
+    "test_targets": 3034,
+    "test_cold_targets": 6,
+    "train_hash": "64c707a9f95da689c48baadf7fa741e6a31986a3375929758fdcd04c500e3aa6",
+    "val_hash": "e194d6cfc3d95a6858a665f5d033c686ad7d8b5d680a9a97453e80d8ae09072b",
+    "test_hash": "28494fffff3110e5b71a6d884f507075226584e001fc99ed14835e4397221eab"
+  },
+  "patio": {
+    "source_users": 1686,
+    "users": 1409,
+    "events": 13272,
+    "items": 962,
+    "missing_titles": 5,
+    "train_pairs": 6664,
+    "train_events": 8232,
+    "train_unseen_items": 20,
+    "val_targets": 1750,
+    "val_cold_targets": 31,
+    "test_targets": 1741,
+    "test_cold_targets": 109,
+    "train_hash": "9c7f11c1cc2d61fd8cc13639bb9b5d798cd7a835025185947a2f10b2141d4e40",
+    "val_hash": "bb9d063e2c3356a86a28759bfa5ddc5e72208da50dc04e9d31b48963267f4294",
+    "test_hash": "3fb3b2904156d1c7924a9efa633a4c328ec6a9f938d3753cd4173f57b5a6c512"
+  }
+}
