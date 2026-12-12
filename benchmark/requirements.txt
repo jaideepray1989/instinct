@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+numpy==2.5.5
+transformers==4.52.4
+accelerate==1.16.0
+safetensors==0.8.0
+openevolve @ git+https://github.com/algorithmicsuperintelligence/openevolve.git@45c483e456c2bff496af2b524965a3ca699ad94e
