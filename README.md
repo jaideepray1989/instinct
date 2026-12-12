@@ -1,6 +1,6 @@
 # ModelGrove
 
-**Turn ML repositories into questions you can answer with code.** ModelGrove links modeling decisions to playbooks and source evidence. When users miss the guidance they need, it proposes a new question and measures whether that question helps.
+**Give a modeling agent the code and the experiment history behind a decision.** ModelGrove connects L1 questions, L2 playbooks and evidence cards to measured outcomes, failures and training costs. It can also propose missing questions and test whether they improve retrieval.
 
 Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
@@ -16,6 +16,20 @@ python -m modelgrove ask recbole "Which optimizer and learning rate control trai
 ```
 
 The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
+
+## Use experimental memory
+
+The offline example includes **4,626 validation trials** across five datasets and three model families. The DNN popularity adjustment improved NDCG@10 on all three MovieLens 1M seeds and reduced it on all three Amazon Patio seeds. The same implementation needs different advice on these datasets.
+
+```bash
+python -m modelgrove memory seed
+python -m modelgrove memory compare --study pilot --model dnn --config '{"edit":"pop"}'
+python -m modelgrove memory search --outcome failure --model gr -k 1
+python -m modelgrove memory trace native/J1/ml100k/gr --target 0.08
+python -m modelgrove ask sasrec "How should I set the learning rate?" --memory .grove/memory.sqlite3 --study grid --model gr -k 1
+```
+
+Use [the memory guide](MEMORY.md) to record a new run, freeze a history for an agent or export an L1/L2 graph. The [replay audit](benchmark/memory/audit.json) checks both convergence metrics at 80 checkpoints. The [original GPT study](benchmark/native/README.md) measured the impact of a smaller set of outcome cards. The full archive contains target validation data. Keep it separate from blind agent evaluations.
 
 ## Search eight model repositories
 

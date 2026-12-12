@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "modelgrove"
-version = "0.2.0"
+version = "0.3.0"
 description = "Grow evidence-backed modeling questions from ML repositories and measure their retrieval value."
 requires-python = ">=3.10"
 dependencies = []
@@ -17,7 +17,7 @@ semantic = ["torch>=2.2", "transformers>=4.44,<5", "safetensors>=0.4"]
 modelgrove = "modelgrove.cli:main"
 
 [tool.setuptools]
-packages = ["modelgrove"]
+packages = ["modelgrove", "modelgrove.memory"]
 
 [tool.setuptools.package-data]
 modelgrove = ["assets/*.json", "assets/*.gz"]

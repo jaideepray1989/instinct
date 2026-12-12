@@ -1,6 +1,7 @@
 """Command-line entry points for the ModelGrove workflow."""
 import argparse
 import json
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -8,6 +9,7 @@ from pathlib import Path
 from .graph import ASSETS, EXAMPLES, examples, load, read_json, save, union_graph, verify
 from .grow import assess, check_queries, compare, discover, extend, measure, propose
 from .harvest import harvest
+from .memory import ExperimentMemory, cli as memory_cli
 from .search import Index, MODES, Vectors
 
 
@@ -58,6 +60,7 @@ def demo():
 def parser():
     main = argparse.ArgumentParser(prog="modelgrove", description=__doc__)
     commands = main.add_subparsers(dest="command", required=True)
+    memory_cli.add_commands(commands)
     commands.add_parser("demo", help="replay the proposed RecBole inference question")
     commands.add_parser("benchmark", help="compare three rankers across eight corpora")
     impact = commands.add_parser("impact", help="compare code, flat playbooks and graph search")
@@ -84,6 +87,8 @@ def parser():
         cmd.add_argument("--encoder", help="online for pinned MiniLM or path to local MiniLM files")
         if name == "ask":
             cmd.add_argument("question")
+            cmd.add_argument("--memory", help="also retrieve experimental evidence from this SQLite ledger")
+            memory_cli.add_filters(cmd)
             cmd.add_argument("-k", type=int, default=3)
             continue
         cmd.add_argument("--queries", help="JSON labels, defaults to the named example")
@@ -98,6 +103,8 @@ def parser():
 
 def run(args):
     cmd = args.command
+    if cmd == "memory":
+        return memory_cli.run(args)
     if cmd == "demo":
         return demo()
     if cmd == "benchmark":
@@ -127,7 +134,18 @@ def run(args):
             idx = MatchedIndex(args.graph, vectors)
         else:
             idx = Index(g, vectors)
-        return idx.ask(args.question, args.mode, args.k)
+        hits = idx.ask(args.question, args.mode, args.k)
+        scope = memory_cli.filters(args)
+        if not args.memory:
+            if scope:
+                raise ValueError("Experiment filters require --memory PATH")
+            return hits
+        prefix = args.graph + "/" if args.graph in EXAMPLES else ""
+        related = [prefix + hit["playbook"]["id"] for hit in hits]
+        with ExperimentMemory(args.memory, create=False) as db:
+            scope.setdefault("as_of", db.snapshot())
+            return dict(implementation=hits, snapshot=scope["as_of"],
+                        experiments=db.search(args.question, args.k, related=related, **scope))
     if args.queries:
         rows = json.loads(read_json(args.queries))
     elif args.graph in EXAMPLES:
@@ -158,7 +176,7 @@ def main():
         result = run(args)
         if result is not None:
             print(json.dumps(result, indent=2, ensure_ascii=False))
-    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, EOFError, sqlite3.Error, subprocess.CalledProcessError) as exc:
         print(f"modelgrove: {exc}", file=sys.stderr)
         return 2
     return 0

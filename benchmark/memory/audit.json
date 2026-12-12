@@ -1,0 +1,138 @@
+{
+  "after_excluding_ml100k": {
+    "grid": 576,
+    "pilot": 162
+  },
+  "archive": {
+    "cited": 4626,
+    "cost": {
+      "cpu_seconds": {
+        "mean": 1.0408096027777778,
+        "observed": 3600,
+        "total": 3746.91457
+      },
+      "wall_seconds": {
+        "mean": 0.9274893518518519,
+        "observed": 864,
+        "total": 801.3508
+      }
+    },
+    "datasets": {
+      "instruments": 1488,
+      "ml100k": 1488,
+      "ml1m": 81,
+      "music": 1488,
+      "patio": 81
+    },
+    "models": {
+      "dnn": 1542,
+      "gr": 1542,
+      "slm": 1542
+    },
+    "ordered_runs": 180,
+    "outcomes": {
+      "failure": 34,
+      "improved": 3935,
+      "regressed": 432,
+      "unpaired": 225
+    },
+    "runs": 225,
+    "snapshot": 4626,
+    "status": {
+      "completed": 4592,
+      "late": 7,
+      "timeout": 27
+    },
+    "studies": {
+      "grid": 864,
+      "native": 3600,
+      "pilot": 162
+    },
+    "trials": 4626
+  },
+  "popularity_example": [
+    {
+      "config": {
+        "edit": "pop",
+        "lr": 0.01
+      },
+      "cost": {},
+      "dataset": "ml1m",
+      "direction": "max",
+      "distinct_completed_seeds": 3,
+      "gain_sd": 0.0002538478635469344,
+      "hypothesis": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+      "ids": [
+        "pilot/4217/ml1m/dnn/pop",
+        "pilot/6761/ml1m/dnn/pop",
+        "pilot/8243/ml1m/dnn/pop"
+      ],
+      "mean_gain": 0.002412641933333333,
+      "mean_reference": 0.024942241866666666,
+      "mean_score": 0.0273548838,
+      "metric": "ndcg@10",
+      "model": "dnn",
+      "outcomes": {
+        "improved": 3
+      },
+      "reference": {
+        "config": {
+          "edit": "lr",
+          "lr": 0.01
+        },
+        "hypothesis": "Raise starter AdamW learning rate to 0.01."
+      },
+      "split_id": "fdeb58b8dda3f281c45b7615e6967c3178712be492d5bfad24a40876c0cf96c2",
+      "study": "pilot"
+    },
+    {
+      "config": {
+        "edit": "pop",
+        "lr": 0.01
+      },
+      "cost": {},
+      "dataset": "patio",
+      "direction": "max",
+      "distinct_completed_seeds": 3,
+      "gain_sd": 0.003874442920355779,
+      "hypothesis": "At 0.01, add 0.6 log(1 + train item count) to the inference logits.",
+      "ids": [
+        "pilot/4217/patio/dnn/pop",
+        "pilot/6761/patio/dnn/pop",
+        "pilot/8243/patio/dnn/pop"
+      ],
+      "mean_gain": -0.004958154933333331,
+      "mean_reference": 0.05024386486666667,
+      "mean_score": 0.045285709933333335,
+      "metric": "ndcg@10",
+      "model": "dnn",
+      "outcomes": {
+        "regressed": 3
+      },
+      "reference": {
+        "config": {
+          "edit": "lr",
+          "lr": 0.01
+        },
+        "hypothesis": "Raise starter AdamW learning rate to 0.01."
+      },
+      "split_id": "a14e8cba9bdbd37154ecd87a662838dad92498eefdad61e6f0709a13237b834f",
+      "study": "pilot"
+    }
+  ],
+  "replay": {
+    "checkpoints": 80,
+    "histories": 180,
+    "max_abs_error": {
+      "mean_best": 4.89e-11,
+      "reach90": 4.44e-11
+    },
+    "means_checked": 160
+  },
+  "source_check": {
+    "cited": 4626,
+    "trials": 4626,
+    "uncited": 0,
+    "verified_files": 86
+  }
+}
