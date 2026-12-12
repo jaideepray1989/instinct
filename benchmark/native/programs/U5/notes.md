@@ -1,6 +1,6 @@
 Read study and outcomes for the ML1M and Patio experiments on learning rate, balanced counts and mixed title scores. Consulted SASRec on splits, OneRec on item coding and ColBERT on max similarity. All trials retain the starter neural family with full-softmax learning. Additional item statistics only affect inference.
 
-Wave 1 used lr .01 with normalized transition counts and title cosine. Reverse evidence with time decay (trial 3) worked well for movies (.119–.121) and music (.099–.102), compared with .032–.067 and .016–.018 for the starter. Instruments favored longer windows and near-symmetric evidence (.051–.052). 
+Wave 1 used lr .01 with normalized transition counts and title cosine. Reverse evidence with time decay (trial 3) worked well for movies (.119–.121) and music (.099–.102), compared with .032–.067 and .016–.018 for the starter. Instruments favored longer windows and near-symmetric evidence (.051–.052).
 Wave 2 therefore tests simultaneous targets as additional edges, target vs last-prefix frequency, and centered or smooth maximum title scores.
 
 Trial 6 improved movies to .123–.125 and instruments to .058–.061. Music stayed close to trial 3. A strong target-to-prefix frequency prior hurt movies. Wave 3 tests two-hop diffusion from top neighbors, a prior from mean target position in the training sequence, and alternative time windows. The diffusion step excludes self-links.
