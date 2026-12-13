@@ -10,6 +10,7 @@ from .graph import ASSETS, CATALOG, EXAMPLES, examples, load, read_json, save, u
 from .grow import assess, check_queries, compare, discover, extend, measure, propose
 from .harvest import harvest
 from .memory import ExperimentMemory, cli as memory_cli
+from .reflection import reflect
 from .search import Index, MODES, Vectors
 
 
@@ -61,6 +62,21 @@ def parser():
     main = argparse.ArgumentParser(prog="modelgrove", description=__doc__)
     commands = main.add_subparsers(dest="command", required=True)
     memory_cli.add_commands(commands)
+    review = commands.add_parser("reflect", help="review relevant evidence and validate an agent choice")
+    review.add_argument("graph", help="all, a corpus name or an implementation graph path")
+    review.add_argument("question")
+    review.add_argument("--dataset", required=True, help="target dataset excluded from background evidence")
+    review.add_argument("--model", required=True)
+    review.add_argument("--metric", default="ndcg@10")
+    review.add_argument("--direction", choices=("min", "max"), default="max")
+    review.add_argument("--memory", help="existing SQLite experiment ledger")
+    review.add_argument("--run", help="explicit target validation run for feedback")
+    review.add_argument("--as-of", type=int, help="inclusive ledger snapshot")
+    review.add_argument("--baseline", type=json.loads, help="required reference config fields as JSON")
+    review.add_argument("--conditions", type=json.loads, help="required trial conditions as JSON")
+    review.add_argument("--context", default="", help="local code facts and constraints for the agent")
+    review.add_argument("--decision", help="file with an agent decision, or - for stdin")
+    review.add_argument("-k", type=int, default=5, help="maximum selectable ideas")
     commands.add_parser("demo", help="replay the proposed RecBole inference question")
     commands.add_parser("benchmark", help="compare three rankers across eight corpora")
     impact = commands.add_parser("impact", help="compare code, flat playbooks and graph search")
@@ -103,6 +119,19 @@ def parser():
 
 def run(args):
     cmd = args.command
+    if cmd == "reflect":
+        options = vars(args).copy()
+        options.pop("command")
+        path = options.pop("memory")
+        if args.decision is not None:
+            value = json.load(sys.stdin) if args.decision == "-" else json.loads(read_json(args.decision))
+            if not isinstance(value, dict):
+                raise ValueError("Supply a decision object with a choice or null choice")
+            options["decision"] = value
+        if path is None:
+            return reflect(**options)
+        with ExperimentMemory(path, create=False) as db:
+            return reflect(memory=db, **options)
     if cmd == "memory":
         return memory_cli.run(args)
     if cmd == "demo":

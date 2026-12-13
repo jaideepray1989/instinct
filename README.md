@@ -17,6 +17,17 @@ python -m modelgrove ask recbole "Which optimizer and learning rate control trai
 
 The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
 
+## Let a coding agent choose the next experiment
+
+`reflect` gives the agent a shortlist of implementation evidence, matched validation outcomes and local feedback. The agent selects one idea or abstains. ModelGrove checks the selection against the current packet and returns the tags to log with the next trial.
+
+```bash
+python -m modelgrove memory --db .grove/patio-review.db seed --study patio
+python -m modelgrove reflect all "description brand" --dataset music --model dnn --memory .grove/patio-review.db
+```
+
+This command shows the offline policy. [Connect your coding agent](REFLECT.md) with a Python callback or a second CLI call. See the [replay and limitations](benchmark/reflect/README.md) before using the policy to skip trials.
+
 ## Use experimental memory
 
 The offline example includes **4,626 validation trials** across five datasets and three model families. The DNN popularity adjustment improved NDCG@10 on all three MovieLens 1M seeds and reduced it on all three Amazon Patio seeds. The same implementation needs different advice on these datasets.
