@@ -1,0 +1,526 @@
+{
+  "sha256": {
+    "PLAN.md": "c9aec3814383f39abeeaa82cb96c52db069108e8f68727313f27a40e5d15337b",
+    "PROMPT.txt": "e0159479cccfd94cb89f9acbf6ffbf53a3917ba5e9138823c21eef4903829924",
+    "TASK.md": "16ee410b395d390310297ae5a89899ee82bced601f8e9747d2fa71e9894fd83c",
+    "design.py": "b1c6bea48b512da8060dc9bed9df498255e50b44574df3eb5cc762e3dcee404d",
+    "engine.py": "ffa2c4062dbd10c8558553541cff1fd7f08ca596e7d70e951a96eca7fb3b6cb3",
+    "lock.py": "6e15a6a573fc86369c17b8481df18c3b600039c5f1957060b78491b6f84a727b",
+    "matrix.py": "73aa5938c6c1d8a4f2341eda84546269f35aa0009e25151a36861dd41e01c278",
+    "packs.py": "aa0579184f4de3d0da16f93852c648a7ebb22078cb1d9a675f8f07a76e198f97",
+    "programs/L01/wave1.py": "714be8f46575aa1d27ca9a4c997152c3b67b4ef0accd76db9498d9d45d269e5c",
+    "programs/L01/wave2.py": "6cbcead80d2ea66d6f9f00659718d900323cac03370cae91258f8968760fe05b",
+    "programs/L02/wave1.py": "811be0760ac6ea578ad3a294f19f9064ef7d4186bd8ee79b27b6f73375770592",
+    "programs/L02/wave2.py": "b82f0446da0181e7b2c5f0ca12ceb1bbf9a00b4c7c84c0e59c2b6f200b6d12a9",
+    "programs/L03/wave1.py": "78e1c7b891c7bbbe8db51204722aa41ec7d5a5e1fb4f1ff5c3aed45105953e51",
+    "programs/L03/wave2.py": "9095da63c1c05533b12d7ee4bace6959cb90ec5d07dae4c52a64febe571985b9",
+    "programs/L04/wave1.py": "182af9b5d5b3e990afa7fc4bc8b7dafc5a78b33d80698f70d8144cd9ae7c7646",
+    "programs/L04/wave2.py": "40df9f40aaf899c9f66f45cb74b804ddd5e18ced3983ecb1930592b4640da582",
+    "programs/L05/wave1.py": "5c68ccba46b5b3a9cf95f804e6c6cf2e2dbff7eaec4acdcdd7e75f305775e770",
+    "programs/L05/wave2.py": "9dfdb4e388febe1455681cc9f94fc0afca97b0a4a9e591221f2a12e1c5a771e0",
+    "programs/L06/wave1.py": "6b3bb4e13b31d2eb52019118afe2d842eddf97e4c363746c951eb165dc71f07d",
+    "programs/L06/wave2.py": "f511b62a9a0ff7e5fd065a57a77db1105c9c94d7f351d502c734318ce6f6394b",
+    "programs/L07/wave1.py": "7edc93847b4d40be346f84f92fa017fa83b7afa3e122750b42086db0c3a47bb9",
+    "programs/L07/wave2.py": "8ec42492a283026b5578f22edffa3cbd30e46a0803f667e8e6629b38b89d1a36",
+    "programs/L08/wave1.py": "aedd6beaa81245f322a5dc67000bda41c3c8e32c565e16be3eaf7eb798f9c1b8",
+    "programs/L08/wave2.py": "ff55c69783108725a6e0509fa806938bb9b7a5e79eeaecf1b3653336b82aa361",
+    "programs/L09/wave1.py": "e1ca10393790baa162c7b289a5dbb3b41884f32038e8f4be0923109709ad3010",
+    "programs/L09/wave2.py": "351e5ae81dbaa192be552e2e80d027fc4de3a1cb6948b520faad43a5eb808b97",
+    "programs/L10/wave1.py": "c2c5822231769452823c7033fb29dc3df4f39c133cc7c585821a8e236a4e5ca1",
+    "programs/L10/wave2.py": "38f832a5159bb8e5a15bdb23bf4d0b8842cb2ebe4b5486a1007892a5412a634f",
+    "programs/L11/wave1.py": "a49501382d5c2aaee0f1ddb751ed62dceb5614037666acb00e883a436736d63f",
+    "programs/L11/wave2.py": "f6635c72c3895f713ebfb8d55216369f2b42fc08f29a495d37a69482103e2400",
+    "programs/L12/wave1.py": "4ab28e111c71982b968293942f26ce28668d9a721d6fdac09bbe1bbc675f1147",
+    "programs/L12/wave2.py": "e9f73495e1cbad7b60a969a8a5d33d9f109e475f00f0cc5700a419bae6abd33a",
+    "programs/L13/wave1.py": "7e6ff887bc67a371edd74962603f6f92dad630e6621e7c6add8181611c1120dd",
+    "programs/L13/wave2.py": "927120a2c701ce761f63dd8a2fd3c6bb143f002c22c3d666bbeda53143df8314",
+    "programs/L14/wave1.py": "85ef1ca48d1d42d97d1f904f4507a12ee3673b17c47125d24b41f0f8abef894f",
+    "programs/L14/wave2.py": "48c5a6ec6bcf49b904400410e78353efb59ccd98ae7565ca107ce58aa5e6d9af",
+    "programs/L15/wave1.py": "da55caa0cb7d568769c8ff92d6264f76dd598251b2d126e6f3c72ba3f4297340",
+    "programs/L15/wave2.py": "7f6a5fda3c11dfe76f097943c503f0772e6998435c0342e51b9b1af551aede96",
+    "programs/L16/wave1.py": "70005b7cff20315d324de8198cf0a85f0be1e76549bd7805fe50dbe8cda21e7b",
+    "programs/L16/wave2.py": "704819cd508e8871bf48709f1630e51602ccf6c160560be2e4400bf0bcd4a7c4",
+    "programs/L17/wave1.py": "8bdca4ab651b233d7d793fc4ba648b19bde846c48c0b679952ddb990cb0f2b26",
+    "programs/L17/wave2.py": "1b16410bf3f1ca3ad8a3a438a0d0a05ee56195d70f593ec25c54d9301969535a",
+    "programs/L18/wave1.py": "f71b59f22b2b187874a72fbc326c3de74c479fdbc9efcb5efa057c12e7b48c3c",
+    "programs/L18/wave2.py": "6589e95105f1bec2c7e83bd6a70256761daba3f351b3abc459ff2b08702f7e0c",
+    "provision.py": "e0cc25ca397f20a18cbf7e04be76064382edd38ba624a123900e27f35b6e67bc",
+    "refit.py": "49f160789c6ab063458fa87d972fcd92dd2afa3974e71ac90ae75415b65ff3e9",
+    "results/assignment.json": "5b841be066942cc1730db763ad149706f93e32eb810e0375d77e68cf82c75e99",
+    "results/expanded.md": "2dbff2f9155e88d0d2199adf090806b48b318b6ea113009de352fba60a1a14af",
+    "results/input_hashes.json": "7d8b77cd140375e511bdd854a1fb2ef0fc8021380b9272705503f036b86f76c9",
+    "results/original.md": "98d020599408857ebc3468e86dc190848ee364b44dfeddfbfcacc6f4de73c42b",
+    "results/validation.jsonl.gz": "e7dc751c251e2e654369ce4eabbe826d70b60a21a54eb4b9743fc43d2cac6ee6",
+    "results/validation_inputs.json": "501c9a4d0c0745dbe97b9dea8aaf124e1eae686801a27d3febd5fa9efbdc476e"
+  },
+  "winners": {
+    "L01": {
+      "instruments/dnn": [
+        1,
+        4
+      ],
+      "instruments/gr": [
+        1,
+        1
+      ],
+      "instruments/slm": [
+        1,
+        1
+      ],
+      "music/dnn": [
+        3,
+        5
+      ],
+      "music/gr": [
+        3,
+        5
+      ],
+      "music/slm": [
+        3,
+        5
+      ]
+    },
+    "L02": {
+      "instruments/dnn": [
+        2,
+        6
+      ],
+      "instruments/gr": [
+        2,
+        6
+      ],
+      "instruments/slm": [
+        2,
+        6
+      ],
+      "music/dnn": [
+        2,
+        5
+      ],
+      "music/gr": [
+        2,
+        5
+      ],
+      "music/slm": [
+        2,
+        5
+      ]
+    },
+    "L03": {
+      "instruments/dnn": [
+        1,
+        4
+      ],
+      "instruments/gr": [
+        1,
+        5
+      ],
+      "instruments/slm": [
+        1,
+        4
+      ],
+      "music/dnn": [
+        1,
+        6
+      ],
+      "music/gr": [
+        1,
+        1
+      ],
+      "music/slm": [
+        1,
+        6
+      ]
+    },
+    "L04": {
+      "instruments/dnn": [
+        2,
+        4
+      ],
+      "instruments/gr": [
+        2,
+        4
+      ],
+      "instruments/slm": [
+        2,
+        4
+      ],
+      "music/dnn": [
+        2,
+        2
+      ],
+      "music/gr": [
+        2,
+        2
+      ],
+      "music/slm": [
+        2,
+        6
+      ]
+    },
+    "L05": {
+      "instruments/dnn": [
+        1,
+        1
+      ],
+      "instruments/gr": [
+        3,
+        5
+      ],
+      "instruments/slm": [
+        3,
+        3
+      ],
+      "music/dnn": [
+        3,
+        6
+      ],
+      "music/gr": [
+        3,
+        6
+      ],
+      "music/slm": [
+        3,
+        6
+      ]
+    },
+    "L06": {
+      "instruments/dnn": [
+        2,
+        5
+      ],
+      "instruments/gr": [
+        2,
+        6
+      ],
+      "instruments/slm": [
+        2,
+        5
+      ],
+      "music/dnn": [
+        2,
+        6
+      ],
+      "music/gr": [
+        2,
+        6
+      ],
+      "music/slm": [
+        2,
+        6
+      ]
+    },
+    "L07": {
+      "instruments/dnn": [
+        1,
+        4
+      ],
+      "instruments/gr": [
+        1,
+        1
+      ],
+      "instruments/slm": [
+        2,
+        4
+      ],
+      "music/dnn": [
+        1,
+        6
+      ],
+      "music/gr": [
+        1,
+        5
+      ],
+      "music/slm": [
+        1,
+        5
+      ]
+    },
+    "L08": {
+      "instruments/dnn": [
+        1,
+        5
+      ],
+      "instruments/gr": [
+        1,
+        5
+      ],
+      "instruments/slm": [
+        1,
+        5
+      ],
+      "music/dnn": [
+        2,
+        6
+      ],
+      "music/gr": [
+        2,
+        6
+      ],
+      "music/slm": [
+        2,
+        6
+      ]
+    },
+    "L09": {
+      "instruments/dnn": [
+        3,
+        3
+      ],
+      "instruments/gr": [
+        3,
+        5
+      ],
+      "instruments/slm": [
+        3,
+        5
+      ],
+      "music/dnn": [
+        2,
+        5
+      ],
+      "music/gr": [
+        2,
+        2
+      ],
+      "music/slm": [
+        2,
+        5
+      ]
+    },
+    "L10": {
+      "instruments/dnn": [
+        1,
+        4
+      ],
+      "instruments/gr": [
+        1,
+        5
+      ],
+      "instruments/slm": [
+        1,
+        4
+      ],
+      "music/dnn": [
+        2,
+        6
+      ],
+      "music/gr": [
+        2,
+        6
+      ],
+      "music/slm": [
+        2,
+        6
+      ]
+    },
+    "L11": {
+      "instruments/dnn": [
+        3,
+        6
+      ],
+      "instruments/gr": [
+        3,
+        6
+      ],
+      "instruments/slm": [
+        3,
+        6
+      ],
+      "music/dnn": [
+        1,
+        6
+      ],
+      "music/gr": [
+        1,
+        6
+      ],
+      "music/slm": [
+        1,
+        6
+      ]
+    },
+    "L12": {
+      "instruments/dnn": [
+        2,
+        6
+      ],
+      "instruments/gr": [
+        2,
+        6
+      ],
+      "instruments/slm": [
+        0,
+        5
+      ],
+      "music/dnn": [
+        2,
+        5
+      ],
+      "music/gr": [
+        2,
+        5
+      ],
+      "music/slm": [
+        2,
+        5
+      ]
+    },
+    "L13": {
+      "instruments/dnn": [
+        3,
+        6
+      ],
+      "instruments/gr": [
+        3,
+        3
+      ],
+      "instruments/slm": [
+        3,
+        3
+      ],
+      "music/dnn": [
+        3,
+        6
+      ],
+      "music/gr": [
+        3,
+        3
+      ],
+      "music/slm": [
+        3,
+        4
+      ]
+    },
+    "L14": {
+      "instruments/dnn": [
+        2,
+        6
+      ],
+      "instruments/gr": [
+        2,
+        6
+      ],
+      "instruments/slm": [
+        2,
+        6
+      ],
+      "music/dnn": [
+        1,
+        6
+      ],
+      "music/gr": [
+        1,
+        6
+      ],
+      "music/slm": [
+        2,
+        6
+      ]
+    },
+    "L15": {
+      "instruments/dnn": [
+        3,
+        3
+      ],
+      "instruments/gr": [
+        3,
+        3
+      ],
+      "instruments/slm": [
+        3,
+        3
+      ],
+      "music/dnn": [
+        3,
+        6
+      ],
+      "music/gr": [
+        3,
+        3
+      ],
+      "music/slm": [
+        3,
+        6
+      ]
+    },
+    "L16": {
+      "instruments/dnn": [
+        2,
+        2
+      ],
+      "instruments/gr": [
+        2,
+        4
+      ],
+      "instruments/slm": [
+        2,
+        5
+      ],
+      "music/dnn": [
+        1,
+        6
+      ],
+      "music/gr": [
+        1,
+        6
+      ],
+      "music/slm": [
+        1,
+        6
+      ]
+    },
+    "L17": {
+      "instruments/dnn": [
+        2,
+        6
+      ],
+      "instruments/gr": [
+        1,
+        4
+      ],
+      "instruments/slm": [
+        1,
+        1
+      ],
+      "music/dnn": [
+        2,
+        5
+      ],
+      "music/gr": [
+        2,
+        5
+      ],
+      "music/slm": [
+        2,
+        5
+      ]
+    },
+    "L18": {
+      "instruments/dnn": [
+        2,
+        5
+      ],
+      "instruments/gr": [
+        2,
+        5
+      ],
+      "instruments/slm": [
+        2,
+        5
+      ],
+      "music/dnn": [
+        2,
+        5
+      ],
+      "music/gr": [
+        2,
+        5
+      ],
+      "music/slm": [
+        2,
+        5
+      ]
+    }
+  }
+}
