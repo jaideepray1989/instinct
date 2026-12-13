@@ -34,7 +34,7 @@ def add_commands(commands):
     verbs = root.add_subparsers(dest="verb", required=True)
     verbs.add_parser("init", help="initialize a local ledger")
     seed = verbs.add_parser("seed", help="load bundled validation experiments")
-    seed.add_argument("--study", choices=STUDIES)
+    seed.add_argument("--study", choices=STUDIES, help="default loads the original archive. Patio screening requires --study patio")
     seed.add_argument("--source", type=Path)
     load = verbs.add_parser("import", help="import JSONL or JSONL.gz atomically")
     load.add_argument("path")

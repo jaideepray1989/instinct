@@ -59,8 +59,11 @@ def key_for(text):
 
 @lru_cache(maxsize=1)
 def fixture_vectors():
-    with gzip.open(ASSETS / "minilm.json.gz", "rt", encoding="utf-8") as fp:
-        return json.load(fp)
+    cache = {}
+    for filename in ("minilm.json.gz", "patio-vectors.json.gz"):
+        with gzip.open(ASSETS / filename, "rt", encoding="utf-8") as fp:
+            cache.update(json.load(fp))
+    return cache
 
 
 class Vectors:

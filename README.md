@@ -31,6 +31,19 @@ python -m modelgrove ask sasrec "How should I set the learning rate?" --memory .
 
 Use [the memory guide](MEMORY.md) to record a new run, freeze a history for an agent or export an L1/L2 graph. The [replay audit](benchmark/memory/audit.json) checks both convergence metrics at 80 checkpoints. The [original GPT study](benchmark/native/README.md) measured the impact of a smaller set of outcome cards. The full archive contains target validation data. Keep it separate from blind agent evaluations.
 
+## Choose data for Amazon Patio
+
+Adding product description similarity to the pilot mixed score raised mean held-out NDCG@10 from **0.05353 to 0.05889** across GR, SLM and DNN on the 2014 five-core review dataset. [See the experiment and limits](benchmark/patio/README.md) and [six paper and repository reviews](benchmark/patio/knowledge/README.md).
+
+```bash
+python -m modelgrove memory seed --study patio
+python -m modelgrove ask patio "Which product description embeddings could help beyond short catalog titles?" --memory .grove/memory.sqlite3 --study patio -k 1
+python -m modelgrove memory compare --study patio --config '{"edit":"description"}'
+python -m modelgrove evaluate patio --mode hybrid
+```
+
+The `patio` graph is also part of `ask all`. Its 108 validation records require explicit loading. The original eight-repository retrieval benchmark and the original archive remain fixed.
+
 ## Search eight model repositories
 
 Across 100 new questions, code search found all the required sources in the first three results 66 times. Curated playbooks found them 80 times. An exploratory combination found them **83 times**. The gain was smaller on real issue titles than on authored questions. [Read the comparison and limitations](results/README.md).

@@ -1,0 +1,1313 @@
+{
+  "repo": "jaideepray1989/modelgrove",
+  "commit": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+  "kind": "research",
+  "l1": {
+    "q-catalog": {
+      "id": "q-catalog",
+      "question": "Which Amazon Patio catalog metadata can help rank products with sparse history?"
+    },
+    "q-short": {
+      "id": "q-short",
+      "question": "How should I use short review sequences, tied dates and time gaps?"
+    },
+    "q-edges": {
+      "id": "q-edges",
+      "question": "Which training relationships can connect complementary or related products?"
+    },
+    "q-control": {
+      "id": "q-control",
+      "question": "What should I ablate before adding more data or a larger model?"
+    }
+  },
+  "l2": {
+    "mixed": {
+      "id": "mixed",
+      "question": "What is the mixed reference model for the Patio experiment?",
+      "answer": "The same trained network can score all interventions for a given family and seed.",
+      "action": "Start with normalized directed pairs, title cosine and 0.3 log popularity at LR 0.01.",
+      "check": "Reproduce all nine original mixed scores on the same masked catalog.",
+      "patterns": [
+        "normalized-pairs",
+        "title-similarity",
+        "popularity"
+      ]
+    },
+    "leaf": {
+      "id": "leaf",
+      "question": "Does the leaf category capture product intent?",
+      "answer": "Amazon taxonomy paths can distinguish products with similar names. A common root alone carries little signal.",
+      "action": "Add twice the fraction of recent items sharing a complete category path.",
+      "check": "Count a match only once when products have multiple category paths.",
+      "patterns": [
+        "category-path"
+      ]
+    },
+    "brand": {
+      "id": "brand",
+      "question": "Should a repeated manufacturer or brand receive a boost?",
+      "answer": "Brand affinity can be tested independently of category. Missing brands are unknown.",
+      "action": "Add twice the fraction of recent items with the same nonempty normalized brand.",
+      "check": "Mask missing brands and compare to the same candidate pool.",
+      "patterns": [
+        "brand"
+      ]
+    },
+    "attributes": {
+      "id": "attributes",
+      "question": "How should DIF-SR or S3-Rec use side information and auxiliary attribute prediction?",
+      "answer": "DIF-SR fuses attribute attention channels. S3-Rec predicts attributes at visible and masked positions.",
+      "action": "Add separate brand and category matches before testing learned fusion or self-supervised pretraining.",
+      "check": "Compare both single fields with their sum. An additive score cannot validate either training objective.",
+      "patterns": [
+        "attributes",
+        "brand",
+        "category-path"
+      ]
+    },
+    "description": {
+      "id": "description",
+      "question": "Which additional product data should I try beyond short titles?",
+      "answer": "UniSRec motivates semantic transfer from description text. Frozen MiniLM vectors give a simple local test.",
+      "action": "Add three times the cosine between a candidate description and the recent description centroid.",
+      "check": "Center available catalog vectors, give missing descriptions zero weight and keep review text out.",
+      "patterns": [
+        "description",
+        "semantic-text"
+      ]
+    },
+    "intervals": {
+      "id": "intervals",
+      "question": "Can elapsed time between review dates improve recency weighting?",
+      "answer": "TiSASRec learns interval attention. A fixed decay can test whether review gaps have predictive value.",
+      "action": "Replace the title centroid with a 90-day half-life average anchored to the latest visible review.",
+      "check": "Do not use the timestamp of the event being predicted.",
+      "patterns": [
+        "time-gaps",
+        "recency"
+      ]
+    },
+    "same_day": {
+      "id": "same_day",
+      "question": "How should simultaneous reviews and basket ties be treated?",
+      "answer": "Reviews on one date do not establish purchase order or a shared shopping basket.",
+      "action": "Add symmetric co-review counts within each training date, with one unit of outgoing weight per source.",
+      "check": "Keep ties in one split. Exclude validation and test items from the edge construction.",
+      "patterns": [
+        "same-day",
+        "co-occurrence"
+      ]
+    },
+    "reverse": {
+      "id": "reverse",
+      "question": "Should I reverse directed prefix-to-target transitions?",
+      "answer": "A reverse transition can suggest a related product but can also invert a one-way dependency.",
+      "action": "Add transposed normalized training pair counts as a separate reverse score.",
+      "check": "Check the forward-only control. The additional score also changes the total weight on pairs.",
+      "patterns": [
+        "reverse-transitions",
+        "pair-counts"
+      ]
+    },
+    "graph": {
+      "id": "graph",
+      "question": "Can LightGCN style graph neighbors find products through shared reviewers?",
+      "answer": "Two hops through a reviewer can connect different items. Degree normalization reduces the influence of prolific users.",
+      "action": "Add a fixed normalized two-hop walk over training-only reviewer and item incidence.",
+      "check": "Exclude the diagonal and mask seen products. A learned graph model requires another experiment.",
+      "patterns": [
+        "two-hop",
+        "graph"
+      ]
+    },
+    "combined": {
+      "id": "combined",
+      "question": "Should I combine every relationship and product attribute at once?",
+      "answer": "The features can overlap. Additive scores can count the same affinity more than once.",
+      "action": "Combine category, brand, same-day links and two-hop graph features as a fixed bundle.",
+      "check": "Inspect the individual changes and keep the bundle separate from single-field effects.",
+      "patterns": [
+        "combined",
+        "attributes",
+        "graph"
+      ]
+    },
+    "no_pop": {
+      "id": "no_pop",
+      "question": "Can we remove the item popularity prior?",
+      "answer": "An explicit prior may duplicate popularity already encoded in the trained weights or the pair counts.",
+      "action": "Remove the explicit log popularity term while preserving normalized pair scoring.",
+      "check": "This diagnostic removes only one source of popularity bias.",
+      "patterns": [
+        "popularity",
+        "ablation"
+      ]
+    },
+    "no_title": {
+      "id": "no_title",
+      "question": "How much does the title similarity score contribute?",
+      "answer": "A frozen text score can change ranking independently of learned item representations.",
+      "action": "Remove only the explicit title cosine from the mixed score.",
+      "check": "The SLM ranker still sees titles through its trained projection.",
+      "patterns": [
+        "title-similarity",
+        "ablation"
+      ]
+    }
+  },
+  "evidence": {
+    "paper-dif": {
+      "id": "paper-dif",
+      "kind": "paper",
+      "title": "Decoupled Side Information Fusion for Sequential Recommendation",
+      "claim": "DIF-SR keeps item, position and attribute attention scores separate until fusion. This lets the attention mechanism weight the channels differently.",
+      "limit": "The Patio probe adds explicit matching scores at inference. It does not train the paper's attention or auxiliary attribute predictors.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 1,
+          "last": 1,
+          "span_sha256": "cf7203c8bde25e0137762053c775e25943a1ec7929252b540c0563221ee2d4d4"
+        }
+      ],
+      "url": "https://arxiv.org/pdf/2204.11046#page=4",
+      "section": "§4.2 and §5.4.3"
+    },
+    "code-dif": {
+      "id": "code-dif",
+      "kind": "code",
+      "title": "AIM-SE/DIF-SR",
+      "claim": "DIFMultiHeadAttention forms separate item, position and per-attribute query-key scores. The layer supports sum, concatenation and gating, then masks scores before softmax.",
+      "limit": "The Patio probe adds explicit matching scores at inference. It does not train the paper's attention or auxiliary attribute predictors.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 1,
+          "last": 1,
+          "span_sha256": "cf7203c8bde25e0137762053c775e25943a1ec7929252b540c0563221ee2d4d4"
+        }
+      ],
+      "repo": "AIM-SE/DIF-SR",
+      "commit": "b60005275579b050bcab6af2c3a2c10c015b5d8b",
+      "upstream": [
+        {
+          "first": 473,
+          "kind": "implementation",
+          "last": 495,
+          "path": "recbole/model/layers.py",
+          "repo": "AIM-SE/DIF-SR",
+          "revision": "b60005275579b050bcab6af2c3a2c10c015b5d8b",
+          "sha256": "556d03765bd4afcf79add635d539da95b3deaf18108f241f1f6839ac5dbecf20",
+          "span_sha256": "783bb6c106e7aeeedfb14fcd2dadbd0e7d82a46076e286aebdbef1a5bfe513b0",
+          "url": "https://github.com/AIM-SE/DIF-SR/blob/b60005275579b050bcab6af2c3a2c10c015b5d8b/recbole/model/layers.py#L473-L495"
+        },
+        {
+          "first": 496,
+          "kind": "implementation",
+          "last": 517,
+          "path": "recbole/model/layers.py",
+          "repo": "AIM-SE/DIF-SR",
+          "revision": "b60005275579b050bcab6af2c3a2c10c015b5d8b",
+          "sha256": "556d03765bd4afcf79add635d539da95b3deaf18108f241f1f6839ac5dbecf20",
+          "span_sha256": "28675b538f9963b1b465bf76c8a4456ac429246d5d4fd7b8298c57449a6f3ceb",
+          "url": "https://github.com/AIM-SE/DIF-SR/blob/b60005275579b050bcab6af2c3a2c10c015b5d8b/recbole/model/layers.py#L496-L517"
+        }
+      ]
+    },
+    "paper-s3": {
+      "id": "paper-s3",
+      "kind": "paper",
+      "title": "S3-Rec: Self-Supervised Learning for Sequential Recommendation with Mutual Information Maximization",
+      "claim": "S3-Rec uses self-supervised tasks over items, attributes and sequence segments. It can recover catalog labels at visible and masked positions.",
+      "limit": "An exact brand or category match is a cheap test of attribute signal. The value of masked attribute pretraining on Patio remains open.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 2,
+          "last": 2,
+          "span_sha256": "0b72563ae076d15e9074accf1e3b9eb049b26a84c28f31e7198ea09b74f81dbe"
+        }
+      ],
+      "url": "https://arxiv.org/pdf/2008.07873#page=4",
+      "section": "§4.3.1 and §4.3.3"
+    },
+    "code-s3": {
+      "id": "code-s3",
+      "kind": "code",
+      "title": "RUCAIBox/CIKM2020-S3Rec",
+      "claim": "The visible-item attribute head computes a score for each attribute from a projected sequence state. Pretraining uses complementary masks for visible and masked attribute losses.",
+      "limit": "An exact brand or category match is a cheap test of attribute signal. The value of masked attribute pretraining on Patio remains open.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 2,
+          "last": 2,
+          "span_sha256": "0b72563ae076d15e9074accf1e3b9eb049b26a84c28f31e7198ea09b74f81dbe"
+        }
+      ],
+      "repo": "RUCAIBox/CIKM2020-S3Rec",
+      "commit": "2a81540ae18615d88ef88227b0c066e5b74781e5",
+      "upstream": [
+        {
+          "first": 29,
+          "kind": "implementation",
+          "last": 39,
+          "path": "models.py",
+          "repo": "RUCAIBox/CIKM2020-S3Rec",
+          "revision": "2a81540ae18615d88ef88227b0c066e5b74781e5",
+          "sha256": "cdb7dd02f870b9bd16e2e6d9fb094be29ef490f5b7d19f85e2b72994761bd27a",
+          "span_sha256": "f42812c161773c9f3d64fafd3da9a5212f5aa1aac52cd20e5137980421aa00c8",
+          "url": "https://github.com/RUCAIBox/CIKM2020-S3Rec/blob/2a81540ae18615d88ef88227b0c066e5b74781e5/models.py#L29-L39"
+        },
+        {
+          "first": 101,
+          "kind": "implementation",
+          "last": 124,
+          "path": "models.py",
+          "repo": "RUCAIBox/CIKM2020-S3Rec",
+          "revision": "2a81540ae18615d88ef88227b0c066e5b74781e5",
+          "sha256": "cdb7dd02f870b9bd16e2e6d9fb094be29ef490f5b7d19f85e2b72994761bd27a",
+          "span_sha256": "539e6e3e55cffa457f248b09ab383a713f818bd6b8a2a7ac742dbf17fe5cc57f",
+          "url": "https://github.com/RUCAIBox/CIKM2020-S3Rec/blob/2a81540ae18615d88ef88227b0c066e5b74781e5/models.py#L101-L124"
+        }
+      ]
+    },
+    "paper-uni": {
+      "id": "paper-uni",
+      "kind": "paper",
+      "title": "Towards Universal Sequence Representation Learning for Recommender Systems",
+      "claim": "UniSRec uses product language as a shared feature space and adapts pretrained vectors with a gated mixture of experts for domain transfer.",
+      "limit": "The local probe uses frozen MiniLM cosine similarity. It omits cross-domain pretraining and the learned adaptor.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 3,
+          "last": 3,
+          "span_sha256": "206cff03f4eb4fd9dbcb05f8385c1bb51f3f641c8c83465bf9e3c717e3c40471"
+        }
+      ],
+      "url": "https://arxiv.org/pdf/2206.05941#page=3",
+      "section": "§2.2, especially §2.2.3"
+    },
+    "code-uni": {
+      "id": "code-uni",
+      "kind": "code",
+      "title": "RUCAIBox/UniSRec",
+      "claim": "The adaptor combines multiple projected vectors with a learned gating distribution. Full ranking projects the historical and candidate text vectors, optionally adds item IDs, then normalizes for scoring.",
+      "limit": "The local probe uses frozen MiniLM cosine similarity. It omits cross-domain pretraining and the learned adaptor.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 3,
+          "last": 3,
+          "span_sha256": "206cff03f4eb4fd9dbcb05f8385c1bb51f3f641c8c83465bf9e3c717e3c40471"
+        }
+      ],
+      "repo": "RUCAIBox/UniSRec",
+      "commit": "05aa5cba2809112c32808f70d16abc61c05c6538",
+      "upstream": [
+        {
+          "first": 28,
+          "kind": "implementation",
+          "last": 59,
+          "path": "unisrec.py",
+          "repo": "RUCAIBox/UniSRec",
+          "revision": "05aa5cba2809112c32808f70d16abc61c05c6538",
+          "sha256": "9a8d83a5031164daa3bd53f5951aee8016b6410e24663f25da20066c9afac211",
+          "span_sha256": "75a8839102695a8de95871cdebb9a03f005f651a67e8eb7739889cc023df271f",
+          "url": "https://github.com/RUCAIBox/UniSRec/blob/05aa5cba2809112c32808f70d16abc61c05c6538/unisrec.py#L28-L59"
+        },
+        {
+          "first": 174,
+          "kind": "implementation",
+          "last": 187,
+          "path": "unisrec.py",
+          "repo": "RUCAIBox/UniSRec",
+          "revision": "05aa5cba2809112c32808f70d16abc61c05c6538",
+          "sha256": "9a8d83a5031164daa3bd53f5951aee8016b6410e24663f25da20066c9afac211",
+          "span_sha256": "b842664aedb8c1e1db01af22a360340cfbfac48055149c62efeba7388a17406f",
+          "url": "https://github.com/RUCAIBox/UniSRec/blob/05aa5cba2809112c32808f70d16abc61c05c6538/unisrec.py#L174-L187"
+        }
+      ]
+    },
+    "paper-time": {
+      "id": "paper-time",
+      "kind": "paper",
+      "title": "Time Interval Aware Self-Attention for Sequential Recommendation",
+      "claim": "TiSASRec represents elapsed time between history items in addition to their positions. A fixed number of events need not span a fixed time.",
+      "limit": "Patio supplies coarse review dates. The tested decay is a fixed history reweighting and does not use the target date or train interval attention.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 4,
+          "last": 4,
+          "span_sha256": "aba83096777f88cae534f72d09fb7164e4c18a38b210b8e4bf4618ced28680b7"
+        }
+      ],
+      "url": "https://cseweb.ucsd.edu/~jmcauley/pdfs/wsdm20b.pdf#page=4",
+      "section": "§3.4"
+    },
+    "code-time": {
+      "id": "code-time",
+      "kind": "code",
+      "title": "JiachengLi1995/TiSASRec",
+      "claim": "Preprocessing constructs pairwise absolute time gaps capped by a maximum span. The attention logits include both relative time and absolute position terms. Time-specific values contribute to the attention output.",
+      "limit": "Patio supplies coarse review dates. The tested decay is a fixed history reweighting and does not use the target date or train interval attention.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 4,
+          "last": 4,
+          "span_sha256": "aba83096777f88cae534f72d09fb7164e4c18a38b210b8e4bf4618ced28680b7"
+        }
+      ],
+      "repo": "JiachengLi1995/TiSASRec",
+      "commit": "0e831e161a89b3be6b0bd7164db30c85d6f91955",
+      "upstream": [
+        {
+          "first": 16,
+          "kind": "implementation",
+          "last": 27,
+          "path": "util.py",
+          "repo": "JiachengLi1995/TiSASRec",
+          "revision": "0e831e161a89b3be6b0bd7164db30c85d6f91955",
+          "sha256": "fc7b8c5ca19f62883c3560279be5e455ea0cc155a30c4f84b2b0441b57907cc6",
+          "span_sha256": "2c39030b2790ab0790f960124223386c9e132dc2e6a80da960d3851ec3a581e9",
+          "url": "https://github.com/JiachengLi1995/TiSASRec/blob/0e831e161a89b3be6b0bd7164db30c85d6f91955/util.py#L16-L27"
+        },
+        {
+          "first": 181,
+          "kind": "implementation",
+          "last": 193,
+          "path": "modules.py",
+          "repo": "JiachengLi1995/TiSASRec",
+          "revision": "0e831e161a89b3be6b0bd7164db30c85d6f91955",
+          "sha256": "71b03768438acf9f0a51cd1590cfba4f0180cd6ec82607722ff4a8506254b8ff",
+          "span_sha256": "6e2b6e435b8af6296f8fb51fd9f4239ebfac476ada164b09395f871806e3ec2c",
+          "url": "https://github.com/JiachengLi1995/TiSASRec/blob/0e831e161a89b3be6b0bd7164db30c85d6f91955/modules.py#L181-L193"
+        },
+        {
+          "first": 221,
+          "kind": "implementation",
+          "last": 230,
+          "path": "modules.py",
+          "repo": "JiachengLi1995/TiSASRec",
+          "revision": "0e831e161a89b3be6b0bd7164db30c85d6f91955",
+          "sha256": "71b03768438acf9f0a51cd1590cfba4f0180cd6ec82607722ff4a8506254b8ff",
+          "span_sha256": "a4792c22de91bd834c31f2c1aafc70b14291e68140d636f5d38981b21b9cd451",
+          "url": "https://github.com/JiachengLi1995/TiSASRec/blob/0e831e161a89b3be6b0bd7164db30c85d6f91955/modules.py#L221-L230"
+        }
+      ]
+    },
+    "paper-light": {
+      "id": "paper-light",
+      "kind": "paper",
+      "title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+      "claim": "LightGCN propagates embeddings on a normalized user-item graph. Two hops connect items through a shared user. Normalization discounts high-degree nodes.",
+      "limit": "The Patio probe uses a fixed two-hop matrix. It does not train LightGCN embeddings or its pairwise objective.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 5,
+          "last": 5,
+          "span_sha256": "550dbc88487001d2f986d8836669d6e8755d9fff701006a019ee550061d4276d"
+        }
+      ],
+      "url": "https://arxiv.org/pdf/2002.02126#page=5",
+      "section": "§3.1 and §3.2.3"
+    },
+    "code-light": {
+      "id": "code-light",
+      "kind": "code",
+      "title": "gusye1234/LightGCN-PyTorch",
+      "claim": "The loader builds both directions of the bipartite adjacency and scales both sides by inverse square root degree. Propagation uses sparse matrix multiplication and averages the initial and propagated embeddings.",
+      "limit": "The Patio probe uses a fixed two-hop matrix. It does not train LightGCN embeddings or its pairwise objective.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 5,
+          "last": 5,
+          "span_sha256": "550dbc88487001d2f986d8836669d6e8755d9fff701006a019ee550061d4276d"
+        }
+      ],
+      "repo": "gusye1234/LightGCN-PyTorch",
+      "commit": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+      "upstream": [
+        {
+          "first": 340,
+          "kind": "implementation",
+          "last": 358,
+          "path": "code/dataloader.py",
+          "repo": "gusye1234/LightGCN-PyTorch",
+          "revision": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+          "sha256": "093419d07f7a475fb8c410c753b276a6fc7ac1de195f417a6d6c8d66559475e7",
+          "span_sha256": "7015c6a371dded8a06da945667dbd95907ea1422c17e89d64ad59c9c1f9f839a",
+          "url": "https://github.com/gusye1234/LightGCN-PyTorch/blob/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/code/dataloader.py#L340-L358"
+        },
+        {
+          "first": 140,
+          "kind": "implementation",
+          "last": 172,
+          "path": "code/model.py",
+          "repo": "gusye1234/LightGCN-PyTorch",
+          "revision": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+          "sha256": "987351a5071065cddc4acda8fdaeda127a5e180a8716cf63132bf76c34dde32e",
+          "span_sha256": "fd85bdfd22b0d5ad8372f88674e910622b739947cde1eb58fe07c26b7897db54",
+          "url": "https://github.com/gusye1234/LightGCN-PyTorch/blob/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/code/model.py#L140-L172"
+        }
+      ]
+    },
+    "paper-knn": {
+      "id": "paper-knn",
+      "kind": "paper",
+      "title": "Empirical Analysis of Session-Based Recommendation Algorithms",
+      "claim": "Session-based recommenders can exploit co-occurrence, direction and recency separately. Neighbor methods are useful controls before adding model complexity.",
+      "limit": "A group of reviews on one date is a proxy for concurrent interest. The data cannot establish that the products were ordered together.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 6,
+          "last": 6,
+          "span_sha256": "6fcc049b56ab1ab60ae794cce0edbdd32a1147ab14722e1e6ce3149a001c9447"
+        }
+      ],
+      "url": "https://arxiv.org/pdf/1910.12781#page=5",
+      "section": "Algorithm descriptions on page 5"
+    },
+    "code-knn": {
+      "id": "code-knn",
+      "kind": "code",
+      "title": "rn5l/session-rec",
+      "claim": "ItemKNN counts session co-occurrences, excludes the item itself and normalizes by item support. Vector session KNN weights neighbor votes by the position of the latest overlapping item and can exclude seen items. STAN defines distinct exponential weights for session position and time.",
+      "limit": "A group of reviews on one date is a proxy for concurrent interest. The data cannot establish that the products were ordered together.",
+      "spans": [
+        {
+          "path": "benchmark/patio/knowledge/sources.jsonl",
+          "first": 6,
+          "last": 6,
+          "span_sha256": "6fcc049b56ab1ab60ae794cce0edbdd32a1147ab14722e1e6ce3149a001c9447"
+        }
+      ],
+      "repo": "rn5l/session-rec",
+      "commit": "5dcd583cbd8d44703a5248b9a308945f24b91390",
+      "upstream": [
+        {
+          "first": 65,
+          "kind": "implementation",
+          "last": 84,
+          "path": "algorithms/knn/iknn.py",
+          "repo": "rn5l/session-rec",
+          "revision": "5dcd583cbd8d44703a5248b9a308945f24b91390",
+          "sha256": "b16ed3c1a821c982b8ddd8d609bcb2d82a6659155f8544ea1d56753b70225dfb",
+          "span_sha256": "688f852542536a55dfd7427cc83ed3f611fdb3aaf092179e9e20e36e510ae502",
+          "url": "https://github.com/rn5l/session-rec/blob/5dcd583cbd8d44703a5248b9a308945f24b91390/algorithms/knn/iknn.py#L65-L84"
+        },
+        {
+          "first": 595,
+          "kind": "implementation",
+          "last": 619,
+          "path": "algorithms/knn/vsknn.py",
+          "repo": "rn5l/session-rec",
+          "revision": "5dcd583cbd8d44703a5248b9a308945f24b91390",
+          "sha256": "3c25af638119f6139552ad48d8b2d26ee0d15ab934ae8443ed9bb85b7c52d4e7",
+          "span_sha256": "aeafe65523b836b09fb40ae16f5615291a55d9b05a68d907faf8b7d793000c98",
+          "url": "https://github.com/rn5l/session-rec/blob/5dcd583cbd8d44703a5248b9a308945f24b91390/algorithms/knn/vsknn.py#L595-L619"
+        },
+        {
+          "first": 414,
+          "kind": "implementation",
+          "last": 420,
+          "path": "algorithms/knn/stan.py",
+          "repo": "rn5l/session-rec",
+          "revision": "5dcd583cbd8d44703a5248b9a308945f24b91390",
+          "sha256": "f3a90f99a07b19940d6c27cfa9b2147291367ab8fb7f76b61a6e94dc4c434fd5",
+          "span_sha256": "1f44cefa4f5ef8a541659e3f9a141204a485ac69d24dd0f74a4462e9007dfd51",
+          "url": "https://github.com/rn5l/session-rec/blob/5dcd583cbd8d44703a5248b9a308945f24b91390/algorithms/knn/stan.py#L414-L420"
+        }
+      ]
+    },
+    "local-mixed": {
+      "id": "local-mixed",
+      "kind": "local",
+      "title": "Patio probe mixed",
+      "claim": "Start with normalized directed pairs, title cosine and 0.3 log popularity at LR 0.01.",
+      "limit": "Reproduce all nine original mixed scores on the same masked catalog.",
+      "spans": [
+        {
+          "path": "benchmark/native/pilot.py",
+          "first": 32,
+          "last": 64,
+          "kind": "implementation",
+          "sha256": "1dd3eb40b6dd93e0ae48fa05daff17e0ad45d94441653d7af2cb8425a5e3300c",
+          "span_sha256": "95c791dc38bd4e76b23ef02dbcc9bc5738de41260ce159ee1b401f8e8d0f04e2",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/native/pilot.py#L32-L64"
+        }
+      ]
+    },
+    "local-leaf": {
+      "id": "local-leaf",
+      "kind": "local",
+      "title": "Patio probe leaf",
+      "claim": "Add twice the fraction of recent items sharing a complete category path.",
+      "limit": "Count a match only once when products have multiple category paths.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-brand": {
+      "id": "local-brand",
+      "kind": "local",
+      "title": "Patio probe brand",
+      "claim": "Add twice the fraction of recent items with the same nonempty normalized brand.",
+      "limit": "Mask missing brands and compare to the same candidate pool.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-attributes": {
+      "id": "local-attributes",
+      "kind": "local",
+      "title": "Patio probe attributes",
+      "claim": "Add separate brand and category matches before testing learned fusion or self-supervised pretraining.",
+      "limit": "Compare both single fields with their sum. An additive score cannot validate either training objective.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-description": {
+      "id": "local-description",
+      "kind": "local",
+      "title": "Patio probe description",
+      "claim": "Add three times the cosine between a candidate description and the recent description centroid.",
+      "limit": "Center available catalog vectors, give missing descriptions zero weight and keep review text out.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-intervals": {
+      "id": "local-intervals",
+      "kind": "local",
+      "title": "Patio probe intervals",
+      "claim": "Replace the title centroid with a 90-day half-life average anchored to the latest visible review.",
+      "limit": "Do not use the timestamp of the event being predicted.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-same_day": {
+      "id": "local-same_day",
+      "kind": "local",
+      "title": "Patio probe same_day",
+      "claim": "Add symmetric co-review counts within each training date, with one unit of outgoing weight per source.",
+      "limit": "Keep ties in one split. Exclude validation and test items from the edge construction.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-reverse": {
+      "id": "local-reverse",
+      "kind": "local",
+      "title": "Patio probe reverse",
+      "claim": "Add transposed normalized training pair counts as a separate reverse score.",
+      "limit": "Check the forward-only control. The additional score also changes the total weight on pairs.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-graph": {
+      "id": "local-graph",
+      "kind": "local",
+      "title": "Patio probe graph",
+      "claim": "Add a fixed normalized two-hop walk over training-only reviewer and item incidence.",
+      "limit": "Exclude the diagonal and mask seen products. A learned graph model requires another experiment.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-combined": {
+      "id": "local-combined",
+      "kind": "local",
+      "title": "Patio probe combined",
+      "claim": "Combine category, brand, same-day links and two-hop graph features as a fixed bundle.",
+      "limit": "Inspect the individual changes and keep the bundle separate from single-field effects.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-no_pop": {
+      "id": "local-no_pop",
+      "kind": "local",
+      "title": "Patio probe no_pop",
+      "claim": "Remove the explicit log popularity term while preserving normalized pair scoring.",
+      "limit": "This diagnostic removes only one source of popularity bias.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    },
+    "local-no_title": {
+      "id": "local-no_title",
+      "kind": "local",
+      "title": "Patio probe no_title",
+      "claim": "Remove only the explicit title cosine from the mixed score.",
+      "limit": "The SLM ranker still sees titles through its trained projection.",
+      "spans": [
+        {
+          "path": "benchmark/patio/features.py",
+          "first": 104,
+          "last": 135,
+          "kind": "implementation",
+          "sha256": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2",
+          "span_sha256": "0b076b3c98df08bbe255bcb82df1b9c8296776b150131d2a985a7594b831ad56",
+          "repo": "jaideepray1989/modelgrove",
+          "revision": "bb84e22ce6851d16b836dd2e4920f63eaa1c939b",
+          "url": "https://github.com/jaideepray1989/modelgrove/blob/bb84e22ce6851d16b836dd2e4920f63eaa1c939b/benchmark/patio/features.py#L104-L135"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "q-control",
+      "target": "mixed",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "mixed",
+      "target": "paper-knn",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "mixed",
+      "target": "code-knn",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "mixed",
+      "target": "paper-uni",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "mixed",
+      "target": "code-uni",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "mixed",
+      "target": "local-mixed",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-catalog",
+      "target": "leaf",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "leaf",
+      "target": "paper-dif",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "leaf",
+      "target": "code-dif",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "leaf",
+      "target": "paper-s3",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "leaf",
+      "target": "code-s3",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "leaf",
+      "target": "local-leaf",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-catalog",
+      "target": "brand",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "brand",
+      "target": "paper-s3",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "brand",
+      "target": "code-s3",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "brand",
+      "target": "paper-dif",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "brand",
+      "target": "code-dif",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "brand",
+      "target": "local-brand",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-catalog",
+      "target": "attributes",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "attributes",
+      "target": "paper-dif",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "attributes",
+      "target": "code-dif",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "attributes",
+      "target": "paper-s3",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "attributes",
+      "target": "code-s3",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "attributes",
+      "target": "local-attributes",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-catalog",
+      "target": "description",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "q-short",
+      "target": "description",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "description",
+      "target": "paper-uni",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "description",
+      "target": "code-uni",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "description",
+      "target": "local-description",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-short",
+      "target": "intervals",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "intervals",
+      "target": "paper-time",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "intervals",
+      "target": "code-time",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "intervals",
+      "target": "paper-knn",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "intervals",
+      "target": "code-knn",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "intervals",
+      "target": "local-intervals",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-short",
+      "target": "same_day",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "q-edges",
+      "target": "same_day",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "same_day",
+      "target": "paper-knn",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "same_day",
+      "target": "code-knn",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "same_day",
+      "target": "local-same_day",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-edges",
+      "target": "reverse",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "reverse",
+      "target": "paper-knn",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "reverse",
+      "target": "code-knn",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "reverse",
+      "target": "local-reverse",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-edges",
+      "target": "graph",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "graph",
+      "target": "paper-light",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "graph",
+      "target": "code-light",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "graph",
+      "target": "local-graph",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-edges",
+      "target": "combined",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "q-catalog",
+      "target": "combined",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "combined",
+      "target": "paper-light",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "combined",
+      "target": "code-light",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "combined",
+      "target": "paper-knn",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "combined",
+      "target": "code-knn",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "combined",
+      "target": "paper-dif",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "combined",
+      "target": "code-dif",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "combined",
+      "target": "local-combined",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-control",
+      "target": "no_pop",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "no_pop",
+      "target": "paper-knn",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "no_pop",
+      "target": "code-knn",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "no_pop",
+      "target": "local-no_pop",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    },
+    {
+      "source": "q-control",
+      "target": "no_title",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "q-catalog",
+      "target": "no_title",
+      "relation": "routes_to",
+      "reason": "Patio data decision"
+    },
+    {
+      "source": "no_title",
+      "target": "paper-uni",
+      "relation": "motivated_by",
+      "reason": "Research motivation from a different setting"
+    },
+    {
+      "source": "no_title",
+      "target": "code-uni",
+      "relation": "qualified_by",
+      "reason": "Related implementation and transfer limits"
+    },
+    {
+      "source": "no_title",
+      "target": "local-no_title",
+      "relation": "supported_by",
+      "reason": "Implementation of the local comparison"
+    }
+  ],
+  "reverse_edge_indices": {
+    "mixed": [
+      0
+    ],
+    "paper-knn": [
+      1,
+      32,
+      37,
+      41,
+      52,
+      58
+    ],
+    "code-knn": [
+      2,
+      33,
+      38,
+      42,
+      53,
+      59
+    ],
+    "paper-uni": [
+      3,
+      26,
+      63
+    ],
+    "code-uni": [
+      4,
+      27,
+      64
+    ],
+    "local-mixed": [
+      5
+    ],
+    "leaf": [
+      6
+    ],
+    "paper-dif": [
+      7,
+      15,
+      19,
+      54
+    ],
+    "code-dif": [
+      8,
+      16,
+      20,
+      55
+    ],
+    "paper-s3": [
+      9,
+      13,
+      21
+    ],
+    "code-s3": [
+      10,
+      14,
+      22
+    ],
+    "local-leaf": [
+      11
+    ],
+    "brand": [
+      12
+    ],
+    "local-brand": [
+      17
+    ],
+    "attributes": [
+      18
+    ],
+    "local-attributes": [
+      23
+    ],
+    "description": [
+      24,
+      25
+    ],
+    "local-description": [
+      28
+    ],
+    "intervals": [
+      29
+    ],
+    "paper-time": [
+      30
+    ],
+    "code-time": [
+      31
+    ],
+    "local-intervals": [
+      34
+    ],
+    "same_day": [
+      35,
+      36
+    ],
+    "local-same_day": [
+      39
+    ],
+    "reverse": [
+      40
+    ],
+    "local-reverse": [
+      43
+    ],
+    "graph": [
+      44
+    ],
+    "paper-light": [
+      45,
+      50
+    ],
+    "code-light": [
+      46,
+      51
+    ],
+    "local-graph": [
+      47
+    ],
+    "combined": [
+      48,
+      49
+    ],
+    "local-combined": [
+      56
+    ],
+    "no_pop": [
+      57
+    ],
+    "local-no_pop": [
+      60
+    ],
+    "no_title": [
+      61,
+      62
+    ],
+    "local-no_title": [
+      65
+    ]
+  },
+  "source_sha256": {
+    "benchmark/patio/knowledge/sources.jsonl": "53ebe6b1078bc440f2f0c73d02fbd00719e2af2c8ffa4b967933104961e40b13",
+    "benchmark/native/pilot.py": "1dd3eb40b6dd93e0ae48fa05daff17e0ad45d94441653d7af2cb8425a5e3300c",
+    "benchmark/patio/features.py": "d81b2341306b9e8d11848e0dcafbb2ee4a06694d488890d207391beb697268e2"
+  }
+}

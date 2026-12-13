@@ -130,6 +130,12 @@ python -m modelgrove memory verify --source .
 
 Graph verification checks the exported JSONL file and each cited line. Memory verification checks the original files against whole-file and line-range SHA-256 fingerprints. For compressed logs the range uses decompressed lines. `Sources(root, "owner/repo", commit_sha).cite("fit.py", 10, 40)` adds a pinned GitHub link. Supply the appropriate checkout for the original files. Local trials may be uncited. Verification counts them separately.
 
+## Add the Patio feature comparisons
+
+Run `python -m modelgrove memory seed --study patio` to load 108 additional validation scores from [the Patio screen](benchmark/patio/README.md). Plain `memory seed` still loads the original 4,626 records. The new study reuses nine fitted networks for twelve scoring policies each. Its CPU field counts ranking from shared logits. The original log reports fit and logit cost once per model and seed, repeated on each related row. Deduplicate that cost before accounting. Description encoding and feature preparation are excluded.
+
+Use `--study patio` for the screen or `--study pilot --dataset patio` for the earlier design. A standalone `ask patio` retrieves implementation evidence. Adding `--memory PATH` scopes experiment retrieval to the Patio dataset unless you explicitly select another dataset.
+
 ## Keep evaluations independent
 
 The archive is for retrospective analysis. **Do not give the full archive to a blind evaluation agent.** Start with an empty database or provision only prior permitted observations.

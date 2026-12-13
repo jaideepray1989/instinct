@@ -10,7 +10,8 @@ from .records import Sources, Trial, encode, permalink
 from .store import Ledger, outcome
 
 __all__ = ["ExperimentMemory", "Sources", "Trial"]
-STUDIES = ("pilot", "grid", "native")
+ARCHIVE = ("pilot", "grid", "native")
+STUDIES = ARCHIVE + ("patio",)
 
 
 def read_trials(path):
@@ -34,7 +35,7 @@ class ExperimentMemory(Ledger):
     def seed(self, study=None, *, source=None):
         if study is not None and study not in STUDIES:
             raise ValueError(f"Expected one of {STUDIES}")
-        names = [study] if study else STUDIES
+        names = [study] if study else ARCHIVE
         return self.ingest((row for name in names for row in
                             read_trials(ASSETS / f"memory-{name}.jsonl.gz")), source=source)
 

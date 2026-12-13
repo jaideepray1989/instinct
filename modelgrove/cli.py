@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .graph import ASSETS, EXAMPLES, examples, load, read_json, save, union_graph, verify
+from .graph import ASSETS, CATALOG, EXAMPLES, examples, load, read_json, save, union_graph, verify
 from .grow import assess, check_queries, compare, discover, extend, measure, propose
 from .harvest import harvest
 from .memory import ExperimentMemory, cli as memory_cli
@@ -77,7 +77,7 @@ def parser():
         ("assess", "compare a candidate against the original graph"),
     ]:
         cmd = commands.add_parser(name, help=help_text)
-        cmd.add_argument("graph", help=", ".join(EXAMPLES) + ", a JSON path, or all for ask")
+        cmd.add_argument("graph", help=", ".join(CATALOG) + ", a JSON path, or all for ask")
         if name == "verify":
             cmd.add_argument("--source", type=Path)
             continue
@@ -119,7 +119,7 @@ def run(args):
         g = harvest(args.root, args.repo)
         save(args.out, g)
         return {k: len(g[k]) for k in ("l1", "l2", "evidence", "skipped")}
-    g = union_graph() if cmd == "ask" and args.graph == "all" else load(args.graph)
+    g = union_graph(CATALOG) if cmd == "ask" and args.graph == "all" else load(args.graph)
     if cmd == "verify":
         result = {k: len(g[k]) for k in ("l1", "l2", "evidence")}
         if args.source:
@@ -140,15 +140,17 @@ def run(args):
             if scope:
                 raise ValueError("Experiment filters require --memory PATH")
             return hits
-        prefix = args.graph + "/" if args.graph in EXAMPLES else ""
+        prefix = args.graph + "/" if args.graph in CATALOG else ""
         related = [prefix + hit["playbook"]["id"] for hit in hits]
+        if args.graph == "patio":
+            scope.setdefault("dataset", "patio")
         with ExperimentMemory(args.memory, create=False) as db:
             scope.setdefault("as_of", db.snapshot())
             return dict(implementation=hits, snapshot=scope["as_of"],
                         experiments=db.search(args.question, args.k, related=related, **scope))
     if args.queries:
         rows = json.loads(read_json(args.queries))
-    elif args.graph in EXAMPLES:
+    elif args.graph in CATALOG:
         rows = examples(args.graph)
     else:
         raise ValueError("Supply --queries for your custom graph")

@@ -8,7 +8,8 @@ from pathlib import Path
 ASSETS = Path(__file__).with_name("assets")
 ORIGINAL = ("hstu", "sasrec", "recbole")
 ADDITIONS = ("colbert", "splade", "pygaggle", "rqvae", "onerec")
-EXAMPLES = ORIGINAL + ADDITIONS
+EXAMPLES = ORIGINAL + ADDITIONS  # Frozen corpus for the original benchmark
+CATALOG = EXAMPLES + ("patio",)
 
 
 def digest(data):
@@ -20,7 +21,7 @@ def read_json(path):
 
 
 def load(name):
-    path = ASSETS / (name + ".json") if name in EXAMPLES else Path(name)
+    path = ASSETS / (name + ".json") if name in CATALOG else Path(name)
     graph = json.loads(read_json(path))
     validate(graph)
     return graph
@@ -126,7 +127,7 @@ def union_graph(names=EXAMPLES):
     """Merge scoped graphs for a corpus-wide search, keeping all identifiers distinct."""
     g = dict(repo="all", l1={}, l2={}, evidence={}, edges=[], reverse_edge_indices={})
     for name in names:
-        if name not in EXAMPLES:
+        if name not in CATALOG:
             raise ValueError(f"Unknown corpus {name}")
         part = load(name)
         for layer in ("l1", "l2", "evidence"):
