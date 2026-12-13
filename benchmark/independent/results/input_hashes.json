@@ -1,0 +1,30 @@
+{
+  "instruments": {
+    "brands": 794,
+    "descriptions": 695,
+    "digests": {
+      "desc": "e45d38236e8c506105b3dda4563b7186d0cd506c76d82ee2c34a9782760f24c6",
+      "graph": "9b31f9febdc569f18f18621a8df0a5edfd5d53dddca414709e57f6cb3c543217",
+      "leaf": "7a789d5f12522d4a87be8b97b36b982a1110f96d6f3e8516ba1a63d27f1f8f21",
+      "maker": "411e28e2ae06637baffcee9204251dcd63c4c98768256308c0735984f70abe9a",
+      "tied": "2d42391d916e02b2b47df1ee0a51728cb1ec801f7d021e8fcb388d7c024a3a0a"
+    },
+    "items": 900,
+    "paths": 900,
+    "users": 811
+  },
+  "music": {
+    "brands": 429,
+    "descriptions": 2470,
+    "digests": {
+      "desc": "a175a7f00e1cc8f989f099eab8d1e2e1769c7f1323dd7ffa0cb125da2db8df03",
+      "graph": "981161e9360fcd4b09b8bb6d8adf3820de3b54ecf434d7ddc7efc37bad172a66",
+      "leaf": "b0b830e7f6787b7a2fcae556941522a18855e9fde3d1a09e35159e6682cd2a53",
+      "maker": "06263a8782204cf9fda8910457d3da49e8fd0a2279900ed719b2af827f3344b8",
+      "tied": "3f3b24f1a2e633a47ab34555f2fe1a79f973407ad348e562aaf876a98bddd566"
+    },
+    "items": 3568,
+    "paths": 3568,
+    "users": 4788
+  }
+}

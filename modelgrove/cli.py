@@ -10,7 +10,7 @@ from .graph import ASSETS, CATALOG, EXAMPLES, examples, load, read_json, save, u
 from .grow import assess, check_queries, compare, discover, extend, measure, propose
 from .harvest import harvest
 from .memory import ExperimentMemory, cli as memory_cli
-from .reflection import reflect
+from .critique import reflect
 from .search import Index, MODES, Vectors
 
 
@@ -74,6 +74,8 @@ def parser():
     review.add_argument("--as-of", type=int, help="inclusive ledger snapshot")
     review.add_argument("--baseline", type=json.loads, help="required reference config fields as JSON")
     review.add_argument("--conditions", type=json.loads, help="required trial conditions as JSON")
+    review.add_argument("--mode", choices=("review", "critique"), default="review")
+    review.add_argument("--scope", type=json.loads, help="JSON object of available signals and actions for critique")
     review.add_argument("--context", default="", help="local code facts and constraints for the agent")
     review.add_argument("--decision", help="file with an agent decision, or - for stdin")
     review.add_argument("-k", type=int, default=5, help="maximum selectable ideas")
