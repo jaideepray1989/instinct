@@ -1,0 +1,19 @@
+{
+  "test": {
+    "hits-instruments-32003.npz": "f7c773390f1b05ed4cabd949d4bd6a2dbb313dfbf1d548bd94ce71729a86570d",
+    "hits-instruments-32013.npz": "2900355263605b4c4122f459ec7146a614e08f38c508148189022450b83bd4d7",
+    "hits-instruments-32027.npz": "4c3027e5b28e2970396d655c7c0f86b4564c7768ced76dbe205d22ac1028aa10",
+    "hits-instruments-32031.npz": "2b7128693e4ca40e0eab9c944672ec3b1cdca73bcbe903869a8d14fe5bcd91d5",
+    "hits-instruments-32037.npz": "b0292e6d074e1645613dd5613ad35d3540024b399aaaa90475a39f30d96c7c83",
+    "hits-music-32003.npz": "40a3718b67fa31de54134228dabaedb30f74e68d8062211919641a383919e55d",
+    "hits-music-32013.npz": "d47a25d4cad95ef763be6d9f775014c2b6482193c0af066e9bc0ef9f306b1ba2",
+    "hits-music-32027.npz": "b428747f81e0c3d38ec8ec4461f53acfbabd7bab50078d421eb50f35f6ebab1f",
+    "hits-music-32031.npz": "b6144d1f738b925f9605b1a5cf72e80261615e432d863830d0908492d308061c",
+    "hits-music-32037.npz": "b73a6c2556becbade78eea2d2b31ccc50ac9db1ef9b4a40d2df93bd21df8b7c3"
+  },
+  "validation": {
+    "lock_sha256": "e0a8909aeae05b0e2c3640624c502890cf030454d939be92d4986d263844cd3a",
+    "max_abs_error": 0.0,
+    "records": 756
+  }
+}
