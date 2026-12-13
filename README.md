@@ -17,6 +17,10 @@ python -m modelgrove ask recbole "Which optimizer and learning rate control trai
 
 The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
 
+## Start AutoResearch with independent ideas
+
+The [two-round search adapter](REFLECT.md) asks the coding agent for three proposals and scores them before querying the KB. Reflect then filters out unavailable inputs, previously tried changes and ideas without replicated support. The agent can ignore all suggestions. A separate warning can motivate a diagnostic. Each follow-up competes with the best local result. [See the matched no-KB evaluation](benchmark/independent/README.md).
+
 ## Let a coding agent choose the next experiment
 
 `reflect` gives the agent a shortlist of implementation evidence, matched validation outcomes and local feedback. The agent selects one idea or abstains. ModelGrove checks the selection against the current packet and returns the tags to log with the next trial.

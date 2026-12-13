@@ -1,8 +1,61 @@
-# Reflect before changing a model
+# Independent search with optional Reflect feedback
+
+For AutoResearch, let the coding agent design and score its first three experiments without seeing the KB. Keep its strongest validation result as the reference for all follow-ups. Give it the option to ignore every suggestion. The same keep rule applies to all ideas.
+
+```mermaid
+flowchart TD
+    A["Agent proposes three edits"] --> V["Validate against starter"]
+    V --> W["Keep best local result"]
+    W --> F{"Use Reflect?"}
+    F -->|Yes| G["Filter by task, inputs and prior attempts"]
+    G --> C["Optional ideas and counterevidence"]
+    F -->|No| B["Agent proposes three follow-ups"]
+    C --> B
+    B --> S["Validate against current winner"]
+    W --> K["Keep best validation score"]
+    S --> K
+```
+
+Use the two-round adapter when the harness controls proposals and validation. The caller provides a fresh ordered run with a single completed starter in the ledger. Its config includes `signals`, the active input names. Each proposal is a dictionary with `hypothesis` and `config`, including the signals used. For a full example with fixture scores, see [the search tests](tests/test_critique.py). For real model scoring, see [the matched experiment](benchmark/independent/README.md).
+
+```python
+from modelgrove.autoresearch import search
+
+# This mapping belongs to the runner. Keep it out of the first agent prompt.
+scope = {
+    "available": ["title", "desc", "pop", "graph"],
+    "actions": {
+        "patio/description": {"add": "desc", "requires": ["title"]},
+        "patio/no_pop": {"drop": "pop"},
+        "patio/graph": {"add": "graph"},
+    },
+}
+
+result = search(
+    "Improve product ranking using the available catalog and reviewer signals.",
+    memory=db, starter="music/dnn/starter",
+    propose=coding_agent, evaluate=validate_config,
+    scope=scope, baseline={"edit": "mixed"},
+)
+print(result["independent_winner"], result["winner"])
+```
+
+`coding_agent(question, history, evidence)` returns three distinct proposals per call. It receives copies of the validation history. The first call gets only the starter and `evidence=None`. The second gets the starter, all three results and the filtered review. A follow-up may include a `decision` matching the choice contract below. Unattributed ideas need no decision. `validate_config(config)` must return a finite score on the same validation data. The adapter logs each result, uses the current winner as its reference and keeps the earliest best score. Evaluator exceptions are logged and propagated. Omit `scope` for an unaided run. Use a separate clean run for each search.
+
+### Using the filter in an existing harness
+
+Call `modelgrove.reflect(..., mode="critique", scope=scope, memory=db, run=run_id, baseline=...)` after the first round. The CLI accepts `--mode critique --scope '<JSON>'`. Use the same dataset, model, metric, direction and conditions as the validation run. Freeze the snapshot with `as_of` for replay. The filter requires an ordered starter followed by three or more distinct completed hypotheses tagged `independent`, paired to that starter. Include `config["signals"]` on every row. Keep KB tags and playbooks out of the blind run.
+
+* The runner maps a known evidence ID to one signal to add or drop and any required inputs. It supplies the list of usable inputs after checking local constraints such as coverage and cost. Unmapped actions are excluded. The filter sees up to 20 retrieved matches. A relevant action outside that pool can be missed.
+* A new suggestion must be feasible, unexplored in the supplied run and supported by gains on at least two distinct external seeds per matched group with no contrary outcomes. A separate field shows at most one conflicting or unfavorable comparison for an active decision. A warning can motivate an ablation. It cannot be selected as a positive intervention.
+* The packet reports gaps to the best local score, the number rejected by reason, and hashes of the scope and history. There is no default recommendation. Without a callback or submitted choice, `decision` is null. An empty shortlist is valid.
+* The harness controls isolation. Use separate agent contexts and restrict early access to KB files, prior decisions and held-out results. The API checks the ledger and tags. It cannot verify what the agent read elsewhere or prove that an entire model improvement came from one signal.
+
+## Direct review for an individual decision
 
 Use `reflect` to give a coding agent a specific decision. Which piece of evidence applies to this code, and what validation result would change the decision?
 
-In the [paired GPT benchmark](benchmark/incremental/README.md), the Patio expansion displaced all eight retrieved implementation guides and reduced final test NDCG@10 by 4.25%. This API makes the agent review transfer risk before choosing one intervention. The [offline audit](benchmark/reflect/README.md) tests retrieval and feedback. A fresh paired agent experiment is still needed to measure downstream impact.
+In the [paired GPT benchmark](benchmark/incremental/README.md), the Patio expansion displaced all eight retrieved implementation guides and reduced final test NDCG@10 by 4.25%. This API makes the agent review transfer risk before choosing one intervention. The [offline audit](benchmark/reflect/README.md) tests retrieval and feedback. The [two-arm study](benchmark/agent_reflect/README.md) found no reliable test gain from showing Reflect at both rounds.
 
 ```mermaid
 flowchart TD
