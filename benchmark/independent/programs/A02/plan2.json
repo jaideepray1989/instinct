@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 5,
+    "choice": "patio/same_day",
+    "why": "Trial 2 led all six local tasks. Trial 4 extends its emphasis on low-degree shared reviewers and popularity. The warning motivates trial 5, a diagnostic that reallocates the tied-date and reverse bonuses to chronological transitions while retaining shared reviewers. Trial 6 pools edge counts and smooths them with a prior that grows with prefix length and candidate frequency.",
+    "check": "Compare each proposal's validation NDCG@10 with trial 2 separately for each task. Trial 5 tests the directional bundle and cannot isolate the effect of tied reviews."
+  }
+}

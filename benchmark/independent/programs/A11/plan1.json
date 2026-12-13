@@ -1,0 +1,5 @@
+[
+  "Blend directed transitions with inverse-degree co-review evidence and a popularity prior. Bound the learned logits so their scale is comparable across families.",
+  "Pool edge counts before taking the log to limit double counting. Give more weight to centered text, recency and matching product attributes.",
+  "Estimate neighbor support from co-review mass and directional links, partially undo target frequency normalization, and use a stronger popularity prior with modest content weights."
+]

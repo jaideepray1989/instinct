@@ -1,0 +1,5 @@
+[
+  "Pool overlapping transition and co-review counts before taking logs, then add centered text, metadata, popularity and calibrated neural logits.",
+  "Favor shared reviewers, recent transitions and popular candidates, rewarding agreement of several collaborative signals.",
+  "Use a stronger semantic prior with time decay, centered descriptions and rare metadata matches, plus a smaller collaborative boost."
+]

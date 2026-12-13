@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Trial 4 adjusts each domain's first-round winner. It raises the popularity prior for Instruments and favors forward transitions for Music. Trial 5 gives shared reviewers more weight and gives large text similarities a bonus. Trial 6 tests recent forward transitions with more neural input and reduces the effect of sparse links for short Instruments histories.",
+    "check": "Compare validation NDCG@10 separately for each family against trial 3 on Instruments and trial 1 on Music. Check whether any gain repeats across model families."
+  }
+}

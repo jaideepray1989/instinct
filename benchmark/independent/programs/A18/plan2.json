@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Trial 1 led every task. Trial 4 gives more weight to order and short histories. Trial 5 keeps the winning edge weights and boosts matching attributes and text agreement. Trial 6 softens weak edges and restores part of the target frequency within each edge transform, keeping separate graph and forward terms.",
+    "check": "Compare validation NDCG@10 for trials 4 through 6 with trial 1 for each domain and family. Check whether the direction of change holds across model families before drawing any domain-level conclusions."
+  }
+}

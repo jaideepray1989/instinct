@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 6,
+    "choice": "patio/same_day",
+    "why": "Trial 4 emphasizes shared reviewers within the winning score form for each domain. Trial 5 pools overlapping counts, discounts links to frequent items, and preserves strong title matches. The warning about tied reviews motivated trial 6, which drops the explicit same-date term and favors ordered transitions. It tests the combination and cannot isolate the effect of tied reviews.",
+    "check": "Compare each trial's validation NDCG@10 to trial 3 for each Instruments family and trial 1 for each Music family. Retain the independent winner whenever none improves it."
+  }
+}

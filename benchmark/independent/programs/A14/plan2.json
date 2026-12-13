@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Instruments favored pooled counts in trial 3. Music favored the directional hybrid in trial 1. Trial 4 adjusts each winner toward popularity and gives Music more shared-reviewer weight. Trial 5 emphasizes inverse-degree reviewer overlap. Trial 6 pools recent and forward counts and dampens isolated links before taking logarithms.",
+    "check": "Compare each new validation NDCG@10 against trial 3 on Instruments and trial 1 on Music within the same family. Check whether the improvement holds across families."
+  }
+}

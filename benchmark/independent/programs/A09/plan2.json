@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Trial 3 won all three music tasks and was close to trial 1 on instruments. Trial 4 shifts some weight from text and short windows to shared reviewers. Trial 5 puts more weight on weak reviewer links and pools overlapping counts. Trial 6 tests stronger popularity and direction, retaining raw neural scores and pooled counts for instruments.",
+    "check": "Compare each proposal with the best prior validation NDCG@10 in each task. The reference is trial 1 for instruments/dnn and instruments/slm and trial 3 for the other four tasks. Check whether improvements hold across families within each domain."
+  }
+}

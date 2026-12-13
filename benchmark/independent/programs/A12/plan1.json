@@ -1,0 +1,5 @@
+[
+  "Keep the learned prior and emphasize forward transitions. Add recent and reverse edges, centered text, and product attributes.",
+  "Use a popularity prior with a small standardized neural correction. Pool co-review counts in linear space and shrink weak evidence for popular items.",
+  "Favor close reviewer neighborhoods and recent interests. Combine inverse-degree links with bidirectional transitions and boost text matches supported by attributes."
+]

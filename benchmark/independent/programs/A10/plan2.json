@@ -1,0 +1,26 @@
+{
+  "instruments/gr": {
+    "trial": 4,
+    "choice": "patio/same_day",
+    "why": "Test whether a stronger popularity prior and a smaller pooled link boost work without the separate same-day term. Trials 5 and 6 retain that term and test agreement across windows and brand affinity.",
+    "check": "Compare all trials against trial 2. This is a joint change, so a gain cannot establish a separate effect of same-day links."
+  },
+  "instruments/slm": {
+    "trial": 4,
+    "choice": "patio/same_day",
+    "why": "Remove the separate same-day term while shrinking weak links and increasing the weight of the learned title model. Trials 5 and 6 retain same-day links and test multiple windows and brand affinity.",
+    "check": "Compare each bundle with trial 2. Do not attribute changes solely to same-day links."
+  },
+  "instruments/dnn": {
+    "trial": 4,
+    "choice": "patio/same_day",
+    "why": "Reduce the boost for weak links and remove the separate same-day contribution. Trials 5 and 6 keep it while testing agreement across windows and brand affinity.",
+    "check": "Compare all bundles to trial 2. The simultaneous changes do not isolate the effect of the same-day contribution."
+  },
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "The two strongest local Music proposals emphasize different link types. Trial 4 blends ordered transitions with reviewer links. Trial 5 puts more weight on reviewer links. Trial 6 boosts high text similarity.",
+    "check": "Compare validation NDCG@10 for trials 4 through 6 with trial 3 for each Music family."
+  }
+}

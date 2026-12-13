@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Trial 1 won in every task. Trial 4 isolates a weaker but positive popularity prior because the more popularity-heavy trial 3 lost. Trial 5 rewards forward and short-window support relative to bidirectional counts, with more weight on music descriptions and instrument brands. Trial 6 gives more weight to links from reviewers with short histories and reduces duplicate credit from pair counts.",
+    "check": "Compare each new validation NDCG@10 to trial 1 within task. Check whether the prior change alone helps and whether directional or reviewer evidence gives the larger gain across families."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Trial 2 won all six tasks. Trial 4 raises popularity and reduces the text weights. Trial 5 emphasizes shared reviewers and same-day edges. Trial 6 partially reverses the candidate degree correction before compressing recent and forward evidence, and adds a bonus for close semantic matches.",
+    "check": "Compare each trial's validation NDCG@10 against trial 2 separately for each domain and family. Keep the earlier winner on ties."
+  }
+}

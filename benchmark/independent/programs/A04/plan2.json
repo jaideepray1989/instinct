@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": null,
+    "choice": null,
+    "why": "Trial 4 combines the directional agreement from trial 3 with selective description matching in music and less weight on the SLM and DNN. Trial 5 favors the inverse-degree reviewer graph. Trial 6 pools recent and older directed counts with graph evidence and tests a higher popularity prior.",
+    "check": "Compare NDCG@10 for each new proposal against the best of trials 0 through 3 in that task. Preserve the earlier winner on ties."
+  }
+}

@@ -1,0 +1,5 @@
+[
+  "Pool forward, reverse, recent and same-day edge counts before taking logs. Blend with the reviewer graph, a moderate popularity prior and light text evidence.",
+  "Favor close semantic matches using centered titles, descriptions, recency and brand. Reward agreement across text fields and retain a smoother collaborative prior.",
+  "Start from a strong popularity prior and add collaborative lift from count-smoothed graph and directional evidence, with a small learned residual."
+]
