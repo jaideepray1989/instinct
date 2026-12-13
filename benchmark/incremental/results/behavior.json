@@ -1,0 +1,58 @@
+{
+  "original": {
+    "first": {
+      "neural": 9,
+      "graph": 9,
+      "same_day": 8,
+      "reverse": 9,
+      "recent": 9,
+      "desc_c": 9,
+      "description_weight_3": 0,
+      "starter_plus_description_only": 0,
+      "category": 9,
+      "brand": 9,
+      "decay": 8
+    },
+    "selected": {
+      "neural": 9,
+      "graph": 9,
+      "same_day": 9,
+      "reverse": 9,
+      "recent": 9,
+      "desc_c": 9,
+      "description_weight_3": 0,
+      "starter_plus_description_only": 0,
+      "category": 9,
+      "brand": 9,
+      "decay": 8
+    }
+  },
+  "expanded": {
+    "first": {
+      "neural": 9,
+      "graph": 2,
+      "same_day": 0,
+      "reverse": 2,
+      "recent": 2,
+      "desc_c": 9,
+      "description_weight_3": 7,
+      "starter_plus_description_only": 3,
+      "category": 6,
+      "brand": 5,
+      "decay": 1
+    },
+    "selected": {
+      "neural": 9,
+      "graph": 9,
+      "same_day": 5,
+      "reverse": 8,
+      "recent": 7,
+      "desc_c": 9,
+      "description_weight_3": 0,
+      "starter_plus_description_only": 0,
+      "category": 8,
+      "brand": 6,
+      "decay": 3
+    }
+  }
+}
