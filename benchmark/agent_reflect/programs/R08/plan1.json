@@ -1,0 +1,1 @@
+{"*":{"trial":1,"choice":"Pool reviewer overlap with directional and same-date co-reviews","why":"Short prefixes can have no forward edges to the target. Shared reviewers and the reverse direction can still identify related products.","check":"Compare against the starter in each cell and check whether the graph emphasis beats the text-heavy and popularity-heavy alternatives."}}

@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 1,
+    "choice": "Pool co-review and transition counts before taking a log",
+    "why": "Reviewers can buy related items in either order or on one day. The forward signal misses some of these pairs. Pooling counts limits the extra credit for pairs repeated across several signals.",
+    "check": "Compare NDCG@10 to the starter across all six tasks. Check whether the gain persists against the more content-heavy and popularity-heavy variants."
+  }
+}

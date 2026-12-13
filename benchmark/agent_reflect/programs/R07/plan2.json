@@ -1,0 +1,6 @@
+{
+  "*":{"trial":4,"choice":"Raise popularity relative to pair counts on Instruments while retaining semantic similarity","why":"The balanced mix was strongest for all Instruments families. The text-heavy option lost ground, but the stronger pair mix with less text also lost. Keep text and increase the popularity prior relative to pairs.","check":"Compare trial 4 with trial 1 in each Instruments family and check whether it also beats the stronger metadata blend."},
+  "music/gr":{"trial":4,"choice":"Favor forward and recent links on Music","why":"Trial 3 won with more directional evidence and less text. Test a further shift toward observed transitions.","check":"Compare with trial 3 and the shared-reviewer emphasis of trial 5."},
+  "music/slm":{"trial":4,"choice":"Favor forward and recent links on Music","why":"The Music projection model improved most under trial 3. Directional evidence may add more than similar titles.","check":"Compare with trial 3 and the shared-reviewer emphasis of trial 5."},
+  "music/dnn":{"trial":4,"choice":"Favor forward and recent links on Music","why":"The Music MLP improved most under trial 3. Increasing sequence weight may support a further gain.","check":"Compare with trial 3 and the shared-reviewer emphasis of trial 5."}
+}

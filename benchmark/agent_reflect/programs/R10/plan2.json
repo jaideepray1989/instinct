@@ -1,0 +1,26 @@
+{
+  "*": {
+    "trial": 4,
+    "choice": "patio/description",
+    "why": "Centered descriptions improved all three music starters. The strongest first-wave music blend uses a smaller description contribution. Increase only that contribution to see if it still adds information beyond shared reviews.",
+    "check": "Compare trial 4 against trial 3 for the same music family and check whether the direction agrees across families."
+  },
+  "instruments/gr": {
+    "trial": 4,
+    "choice": "patio/leaf",
+    "why": "Patio showed a small consistent GR gain. The strongest local blend used only a modest category weight, and instrument accessories with similar titles can serve different purposes.",
+    "check": "Compare a larger category weight in trial 4 with trial 2, holding the other terms fixed."
+  },
+  "instruments/slm": {
+    "trial": 4,
+    "choice": "patio/leaf",
+    "why": "The projected title features could overlap taxonomy. Patio SLM showed mixed gains, so test whether matching category adds useful specificity to the strongest local blend.",
+    "check": "Compare trial 4 with trial 2 on instruments SLM, changing only the category coefficient."
+  },
+  "instruments/dnn": {
+    "trial": 4,
+    "choice": "patio/leaf",
+    "why": "The DNN may benefit from a direct category match when pair counts are sparse. Patio's limited gain merits an isolated comparison.",
+    "check": "Compare trial 4 with trial 2 on instruments DNN, changing only the category coefficient."
+  }
+}

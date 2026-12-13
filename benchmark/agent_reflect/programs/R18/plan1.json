@@ -1,0 +1,1 @@
+{"*":{"trial":1,"choice":"Add complementary co-review evidence to the starter","why":"The next review can involve products that other users reviewed in reverse order or on the same date. These signals extend the coverage of forward counts.","check":"Compare trial 1 to the starter in every family and domain. Compare against trials 2 and 3 to see if broader reweighting helps."}}

@@ -1,0 +1,22 @@
+{
+  "*": {
+    "trial": 4,
+    "choice": "patio/description",
+    "why": "Adding centered descriptions improved music across families and instruments GR. Increase the coefficient on the stronger trial 2 mixture and check whether the local gains persist.",
+    "check": "Compare trial 4 with trial 2 in each cell. Only the description weight changes."
+  },
+  "instruments/slm": {
+    "trial": 4,
+    "choice": "patio/description",
+    "why": "The description boost reduced SLM accuracy in trial 1. Trial 2 still used descriptions while changing the other signals.",
+    "retest": "Ablate descriptions from trial 2 while keeping its edge and title mixture fixed.",
+    "check": "Check whether trial 4 improves on trial 2 for instruments SLM."
+  },
+  "instruments/dnn": {
+    "trial": 4,
+    "choice": "patio/description",
+    "why": "The DNN did worse with descriptions alone in trial 1. The improved trial 2 mixture includes the same term.",
+    "retest": "Set its coefficient to zero on the new trial 2 mixture while retaining all other weights.",
+    "check": "Check whether trial 4 improves on trial 2 for instruments DNN."
+  }
+}

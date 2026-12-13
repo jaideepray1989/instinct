@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 1,
+    "choice": "Pool directional, same-day and shared-reviewer evidence before taking the logarithm",
+    "why": "Several signals can come from the same reviewer. A shared log transform can reward corroborating paths without counting every source as independent.",
+    "check": "Compare validation NDCG@10 against the starter for each task, then compare with the stronger text and graph alternatives in trials 2 and 3."
+  }
+}

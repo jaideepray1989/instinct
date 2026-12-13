@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 1,
+    "choice": "patio/description",
+    "why": "All three Patio models gained consistently from description similarity. A centered description may add details about an instrument or an artist that titles omit. Missing descriptions add zero.",
+    "check": "Compare trial 1 with each unchanged starter on validation NDCG@10. Check both domains separately because music has lower coverage."
+  }
+}

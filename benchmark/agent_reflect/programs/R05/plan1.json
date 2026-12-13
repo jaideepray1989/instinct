@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 1,
+    "choice": "Blend forward transitions with shared-reviewer and reverse links",
+    "why": "A user may review related products in either order. A second source of pair evidence should help when forward transitions are sparse.",
+    "check": "Compare the blend against the starter in each cell and check whether a stronger graph emphasis in trial 2 helps."
+  }
+}

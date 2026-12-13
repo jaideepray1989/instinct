@@ -1,0 +1,8 @@
+{
+    "*": {
+        "trial": 4,
+        "choice": "Increase popularity within each domain's strongest shared graph blend",
+        "why": "Trial 1 led in all Instruments families, and trial 2 was strongest on average in Music. Both normalize pair counts by item frequency. A stronger popularity term may recover useful information lost in that normalization.",
+        "check": "Compare validation NDCG@10 to trial 1 for Instruments and trial 2 for Music across families. In Instruments the neural coefficient also decreases slightly."
+    }
+}

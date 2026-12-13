@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 4,
+    "choice": "Tune the popularity prior by catalog and reduce neural weight",
+    "why": "Trial 1 led for all music models. Trial 3 with its stronger popularity term led on two instrument models. I will lower the popularity prior for music and raise it for instruments while retaining pooled counts.",
+    "check": "Compare trial 4 against trial 1 within each family, and check whether it also clears trial 3 on instruments. The neural term changes too, so gains cannot be attributed to popularity alone."
+  }
+}

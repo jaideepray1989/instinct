@@ -1,0 +1,6 @@
+{
+"*":{"trial":4,"choice":"patio/description","why":"Trial 1 improved all music tasks. Trial 2 was strongest overall. Test whether increasing its centered description coefficient from 1.6 to 4.6 helps after pooling relationships.","check":"Compare trial 4 with trial 2 on each music task."},
+"instruments/gr":{"trial":4,"choice":"patio/description","why":"Trial 1 hurt all instruments tasks. Trial 2 performed best with a smaller description weight.","retest":"Remove the description term from trial 2 while retaining its pooled relationships and all other terms.","check":"Compare trial 4 with trial 2. A gain favors removal."},
+"instruments/slm":{"trial":4,"choice":"patio/description","why":"Trial 1 hurt all instruments tasks. Trial 2 performed best with a smaller description weight.","retest":"Remove the description term from trial 2 while retaining its pooled relationships and all other terms.","check":"Compare trial 4 with trial 2. A gain favors removal."},
+"instruments/dnn":{"trial":4,"choice":"patio/description","why":"Trial 1 hurt all instruments tasks. Trial 2 performed best with a smaller description weight.","retest":"Remove the description term from trial 2 while retaining its pooled relationships and all other terms.","check":"Compare trial 4 with trial 2. A gain favors removal."}
+}

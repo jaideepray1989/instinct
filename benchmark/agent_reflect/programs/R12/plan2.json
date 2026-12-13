@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 4,
+    "choice": "patio/graph",
+    "why": "Trial 3 led in all six comparisons but changed several terms together. Shared reviewers may add evidence beyond immediate neighbors. The weak and negative external results, particularly for the decoder, make this an uncertain hypothesis.",
+    "check": "Compare trial 4 against trial 3 within each family to isolate whether a higher weight for shared reviewers helps. Check for disagreement between domains."
+  }
+}

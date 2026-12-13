@@ -1,0 +1,15 @@
+{
+  "*": {
+    "trial": 4,
+    "choice": "patio/description",
+    "why": "The description-only change improved five cells. Test a stronger contribution for Music where all models gained, and a smaller one for Instruments where the validation evidence was mixed.",
+    "check": "Compare trial 4 directly with trial 2 in each cell. Only the coefficient for centered descriptions changes."
+  },
+  "instruments/slm": {
+    "trial": 4,
+    "choice": "patio/description",
+    "why": "The large description boost hurt the starter for this family. Test whether reducing it further helps the stronger graph-based scorer.",
+    "retest": "Use trial 2 as reference and lower the description coefficient from 0.85 to 0.15. The failed starter test increased the coefficient from zero to 2.5.",
+    "check": "A gain over trial 2 would favor more shrinkage of the description signal in this family."
+  }
+}

@@ -1,0 +1,5 @@
+Trial 5 gave the best validation NDCG@10 in all six tasks. It pooled forward, reverse and recent pair counts before taking the logarithm, then added a reviewer graph score. Instruments used a stronger popularity prior. Music used a stronger description score. This comparison changed several weights at once, so it cannot isolate the benefit of pooling counts.
+
+The Patio results motivated testing centered descriptions alone. Trial 1 improved all three Music families by 0.0036 to 0.0039 over the starter. Instruments showed mixed results. Both blends in trials 2 and 3 improved on the starter across all tasks.
+
+Patio also showed that extra graph evidence could hurt. Lowering only the Instruments graph weight from 2.25 in trial 3 to 1.05 in trial 4 helped every family. On Music, doubling only the description weight from trial 2 to trial 4 hurt every family. These checks support moderate weights in the blends. Trial 6 also fell short of trial 5 in both domains. Results are from validation only.

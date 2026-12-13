@@ -1,0 +1,8 @@
+{
+  "*": {
+    "trial": 1,
+    "choice": "patio/description",
+    "why": "The centered description probe improved all three families across the matched Patio runs. A modest second text term can distinguish items with short titles, while absent descriptions contribute zero.",
+    "check": "Compare trial 1 with the starter separately in all six cells. Check whether the direction agrees across families within each catalog."
+  }
+}
