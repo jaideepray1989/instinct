@@ -6,7 +6,18 @@ The Python package and command remain `modelgrove`. Historical studies use the o
 
 Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
-## Can an agent suggest the change that won?
+## Can an agent improve a neural architecture?
+
+[**Instinct AutoResearch**](benchmark/autoresearch/README.md) gives an agent eight experiments to improve a trainable PyTorch model. The agent can change an architecture, observe validation scores and freeze a final submission for paired evaluation on new seeds.
+
+| Edition | Tasks | What the agent does |
+|---|---:|---|
+| [V2 · AutoResearch](benchmark/autoresearch/v2/README.md) | 20 | Develop an architecture on a reproducible CPU workload with a public test split. |
+| [V3 · Discovery](benchmark/autoresearch/v3/README.md) | 50 | Design for transfer to an evaluator-held dataset or shifted workload. |
+
+Start with [mixed-scale ad features](benchmark/autoresearch/v2/quality/dnn/ad-fields.md), [compact GR decoding](benchmark/autoresearch/v2/perf/gr/basket-compression.md) or [memory for key-value retrieval](benchmark/autoresearch/v3/quality/slm/binding.md). [Run the benchmark](benchmark/autoresearch/README.md#run-an-experiment) or inspect the [evaluation protocol](benchmark/autoresearch/PROTOCOL.md).
+
+## V1 · Can an agent suggest the change that won?
 
 [**Browse all 205 IdeaBench cases**](benchmark/idea_bench/cases/README.md) by [quality](benchmark/idea_bench/cases/quality/README.md) or [performance](benchmark/idea_bench/cases/perf/README.md), then by model family or workload. Each page explains the problem, constraints, tested changes, measured results and sources.
 

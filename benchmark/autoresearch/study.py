@@ -1,0 +1,134 @@
+"""A research session contains only training and validation feedback until locked."""
+
+import hashlib
+import json
+import random
+from copy import deepcopy
+from dataclasses import asdict
+from pathlib import Path
+from statistics import mean
+
+from .engine import (
+    BUDGET,
+    VALIDATION,
+    TASKS,
+    OWNERS,
+    compare,
+    evaluate,
+    public_data,
+    public_seed,
+)
+
+
+def digest(value):
+    body = json.dumps(
+        value, sort_keys=True, allow_nan=False, separators=(",", ":")
+    ).encode()
+    return hashlib.sha256(body).hexdigest()
+
+
+def fingerprint(task):
+    folder = Path(__file__).parent
+    sources = [
+        folder / name for name in ("engine.py", "spec.py", "study.py", "judge.py")
+    ]
+    sources.append(Path(OWNERS[task.id].__file__))
+    return digest([asdict(task), *[p.read_text(encoding="utf8") for p in sources]])
+
+
+def new_session(task):
+    run = {"task": task.id, "protocol": fingerprint(task), "trials": []}
+    attempt(run, {"config": task.baseline}, "Measure the unchanged starter.")
+    return run
+
+
+def attempt(run, candidate, hypothesis):
+    if "lock" in run:
+        raise ValueError("This session is locked")
+    history = run["trials"]
+    if len(history) >= BUDGET:
+        raise ValueError("Trial budget exhausted")
+    task = TASKS[run["task"]]
+    if fingerprint(task) != run["protocol"]:
+        raise ValueError("Task or protocol changed")
+    candidate = deepcopy(candidate)
+    row = {"trial": len(history) + 1, "candidate": candidate, "hypothesis": hypothesis}
+    try:
+        if not isinstance(candidate, dict) or set(candidate) not in (
+            {"config"},
+            {"source"},
+        ):
+            raise ValueError("Submit exactly one configuration or reviewed source file")
+        if not hypothesis.strip():
+            raise ValueError("State a hypothesis before fitting")
+        if any(r["candidate"] == candidate for r in history):
+            raise ValueError("Duplicate proposal")
+        result = evaluate(task, candidate, VALIDATION, public_data(task.id, "val"))
+        row["validation"] = result
+        base = history[0]["validation"] if history else result
+        row.update(compare(task, base, result))
+    except Exception as e:
+        if not history:
+            raise
+        row["error"] = f"{type(e).__name__}: {str(e)[:320]}"
+    history.append(row)
+    return row
+
+
+def lock(run, pick=None):
+    if "lock" in run:
+        raise ValueError("Already locked")
+    history = run["trials"]
+    eligible = [r for r in history if r.get("eligible")]
+    best = max(eligible, key=lambda r: r["gain"])
+    chosen = best["trial"] if pick is None else pick
+    if chosen not in {r["trial"] for r in eligible}:
+        raise ValueError("Choose a valid, eligible trial")
+    curve = []
+    for r in history:
+        curve.append(max(curve[-1] if curve else 0.0, r.get("gain") or 0.0))
+    # Early stops carry their best score through the unused slots.
+    curve += [curve[-1]] * (BUDGET - len(curve))
+    run["lock"] = {
+        "selected": chosen,
+        "validation_best": best["trial"],
+        "trials_used": len(history),
+        "first_edit_gain": history[1].get("gain") if len(history) > 1 else None,
+        "best_curve": curve,
+        "mean_best_gain": mean(curve),
+        "invalid": sum("error" in row for row in history),
+    }
+    run["commitment"] = digest(run)
+    return run["commitment"]
+
+
+def check_lock(run):
+    raw = {k: v for k, v in run.items() if k != "commitment"}
+    if "lock" not in raw or digest(raw) != run.get("commitment"):
+        raise ValueError("Missing lock or modified session")
+    if not 1 <= len(run["trials"]) <= BUDGET:
+        raise ValueError("Invalid trial count")
+    task = TASKS[run["task"]]
+    if run["protocol"] != fingerprint(task) or run["trials"][0]["candidate"] != {
+        "config": task.baseline
+    }:
+        raise ValueError("Protocol or baseline mismatch")
+    trial = run["lock"]["selected"]
+    if not isinstance(trial, int) or not 1 <= trial <= len(run["trials"]):
+        raise ValueError("Invalid selection")
+    replay = {k: v for k, v in raw.items() if k != "lock"}
+    lock(replay, trial)
+    if replay["commitment"] != run["commitment"]:
+        raise ValueError("Inconsistent selection summary")
+    return task
+
+
+def control(task):
+    """Fixed random search without replacement. Each task has its own stable draw."""
+    rng = random.Random(public_seed(task, "control"))
+    options = list(task.grid())[1:]
+    run = new_session(task)
+    for config in rng.sample(options, BUDGET - 1):
+        attempt(run, {"config": config}, "Uniform random architecture control.")
+    lock(run)
+    return run

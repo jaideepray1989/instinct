@@ -1,0 +1,297 @@
+"""Verify the saved control and build the human-readable case pages and indexes."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+from statistics import mean
+
+from .engine import BUDGET, REFITS, VALIDATION, TASKS, OWNERS, compare
+from .study import check_lock
+
+ROOT = Path(__file__).parent
+FAMILIES = {
+    "slm": "Small language models",
+    "gr": "Generative retrieval",
+    "dnn": "Neural ranking and ads",
+    "vision": "Computer vision",
+    "tabular": "Tabular models",
+    "temporal": "Time series",
+    "sets": "Set models",
+}
+METRICS = {
+    "accuracy": "Accuracy ↑",
+    "ndcg@10": "NDCG@10 ↑",
+    "nll": "Log loss ↓",
+    "rmse": "RMSE ↓",
+}
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(f"Invalid control record for {label}")
+
+
+def verified():
+    def load(name):
+        return [
+            json.loads(row)
+            for row in (ROOT / "results" / name).read_text().splitlines()
+        ]
+
+    runs, tests = load("search.jsonl"), load("refits.jsonl")
+    require(len(TASKS) == len(runs) == len(tests) == 70, "suite")
+    packs = set()
+    for line, (key, run, test) in enumerate(
+        zip(sorted(TASKS), runs, tests, strict=True), 1
+    ):
+        task = check_lock(run)
+        require(
+            task.id == key == test["task"] and test["commitment"] == run["commitment"],
+            key,
+        )
+        require(test["metric"] == task.metric and test["track"] == task.track, key)
+        history = run["trials"]
+        require(len(history) == BUDGET and not run["lock"]["invalid"], key)
+        grid = list(task.grid())
+        seen = []
+        for i, r in enumerate(history, 1):
+            config = r["candidate"]["config"]
+            require(config in grid and config not in seen and r["trial"] == i, key)
+            seen.append(config)
+            v = r["validation"]
+            require([x["seed"] for x in v["fits"]] == list(VALIDATION), key)
+            require(v["score"] == mean(x["score"] for x in v["fits"]), key)
+            require(
+                all(v[k] == x[k] for x in v["fits"] for k in ("parameters", "buffers")),
+                key,
+            )
+            expected = compare(task, history[0]["validation"], v)
+            require(all(r[k] == val for k, val in expected.items()), key)
+        best = run["lock"]["selected"]
+        require(best == run["lock"]["validation_best"] == test["selected"], key)
+        for field, index in (("baseline", 0), ("final", best - 1)):
+            v = history[index]["validation"]
+            require(
+                len(test[field]) == len(REFITS)
+                and all(math.isfinite(x) for x in test[field]),
+                key,
+            )
+            require(test[field + "_size"] == v["parameters"] + v["buffers"], key)
+
+        def model(field, score):
+            return {"score": score, "parameters": test[field + "_size"], "buffers": 0}
+
+        base, final = test["baseline"], test["final"]
+        expected = compare(
+            task, model("baseline", mean(base)), model("final", mean(final))
+        )
+        require(all(test[k] == val for k, val in expected.items()), key)
+        gains = [
+            compare(task, model("baseline", a), model("final", b))["quality_gain"]
+            for a, b in zip(base, final, strict=True)
+        ]
+        require(
+            test["paired_quality_gains"] == gains
+            and sum(g > 0 for g in gains) == test["quality_wins"],
+            key,
+        )
+        require(
+            test["examples"] > 0 and (test["pack"] is None) == (task.version == 2), key
+        )
+        if task.version == 3:
+            packs.add(test["pack"])
+        yield line, task, run, test
+    require(len(packs) == 1, "pilot pack")
+
+
+def outcome(test):
+    if not test["eligible"]:
+        return "Quality gate failed"
+    if test["selected"] == 1:
+        return "Starter retained"
+    if test["gain"] == 0:
+        return "Tied"
+    return "Improved" if test["gain"] > 0 else "Regressed"
+
+
+def card(t, run, test, line):
+    metric = METRICS[t.metric]
+    locked = run["lock"]
+    title = FAMILIES[t.family]
+    name = {
+        "ndcg@10": "NDCG@10",
+        "rmse": "RMSE",
+        "nll": "log loss",
+        "accuracy": "accuracy",
+    }[t.metric]
+    goal = (
+        ("Maximize" if t.metric in ("ndcg@10", "accuracy") else "Minimize")
+        + " "
+        + name
+        + "."
+    )
+    if t.track == "perf":
+        limit = (
+            "0.02 absolute" if t.metric in ("ndcg@10", "accuracy") else "5% relative"
+        )
+        goal = f"Minimize model elements. Mean {name} may worsen by at most {limit} against the paired starter."
+    lines = [
+        f"# {t.title}",
+        "",
+        f"[Instinct](../../../README.md) › [V{t.version}](../../README.md) › {title} · {t.track} · `{t.id}`",
+        "",
+        "## Experiment",
+        "",
+        t.problem,
+        "",
+        f"**Objective** · {goal}",
+        "",
+        f"**Data** · {t.source}",
+        "",
+        f"**Held-out workload** · {t.shift}",
+        "",
+        f"Each fit uses {t.steps} AdamW steps at {t.lr:g}, batches of 64 and one CPU thread. "
+        "Keep the family, training data and prediction interface fixed. "
+        "The budget is eight trials including the starter. [Full protocol](../../../PROTOCOL.md)",
+        "",
+        "| Architecture choice | Starter | Other settings |",
+        "|---|---|---|",
+    ]
+    for k, options in t.choices.items():
+        lines.append(
+            f"| {k} | `{options[0]}` | "
+            + ", ".join(f"`{v}`" for v in options[1:])
+            + " |"
+        )
+    lines += [
+        "",
+        f"Run `python -m benchmark.autoresearch show {t.id}` at the repository root to inspect tensor shapes.",
+        "",
+        "## Random search control",
+        "",
+        "The first row is the starter. Seven distinct alternatives were drawn without replacement. "
+        "The selected row maximized eligible validation gain over two seeds. Earlier trials break ties.",
+        "",
+        f"| Trial | Architecture | Elements | {metric} | Eligible |",
+        "|---:|---|---:|---:|---|",
+    ]
+    for r in run["trials"]:
+        v = r["validation"]
+        name = str(r["trial"])
+        if r["trial"] == locked["selected"]:
+            name = "**" + name + "** ✓"
+        options = " · ".join(
+            f"{key}={value}" for key, value in r["candidate"]["config"].items()
+        )
+        lines.append(
+            f"| {name} | {options} | {v['parameters'] + v['buffers']:,} | {v['score']:.6g} | {'Yes' if r['eligible'] else 'No'} |"
+        )
+    lines += [
+        "",
+        "## Held-out result",
+        "",
+        f"**{outcome(test)}** · {test['examples']:,} evaluation examples. "
+        + (
+            "The unchanged starter is the selected model, so each fit is reused."
+            if locked["selected"] == 1
+            else f"Trial {locked['selected']} and the starter were retrained with the same three new seeds."
+        ),
+        "",
+        f"| Refit | Starter {metric} | Selected {metric} | Quality gain |",
+        "|---|---:|---:|---:|",
+    ]
+    for i, (a, b, g) in enumerate(
+        zip(test["baseline"], test["final"], test["paired_quality_gains"], strict=True),
+        1,
+    ):
+        lines.append(f"| {i} | {a:.6g} | {b:.6g} | {g:+.6g} |")
+    lines += [
+        f"| **Mean** | {mean(test['baseline']):.6g} | {mean(test['final']):.6g} | **{test['quality_gain']:+.6g}** |",
+        "",
+    ]
+    if t.track == "perf":
+        lines += [
+            f"Model size changed from {test['baseline_size']:,} to {test['final_size']:,} elements "
+            f"({test['size_saving']:.1%} saved). The quality gate {'passed' if test['eligible'] else 'failed'}.",
+            "",
+        ]
+    lines += [
+        "Positive quality gain means improvement. The three fits share one test set. "
+        "These control scores describe a single search and do not establish statistical significance.",
+        "",
+        f"[Model and data code](../../../{Path(OWNERS[t.id].__file__).name}) · "
+        f"[All trials](../../../results/search.jsonl#L{line}) · [Refits](../../../results/refits.jsonl#L{line})",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def render():
+    records = list(verified())
+    files = {}
+    for version in (2, 3):
+        subset = [row for row in records if row[1].version == version]
+        lines = [
+            f"# V{version} · {'AutoResearch' if version == 2 else 'Discovery'}",
+            "",
+            f"[All experiments](../README.md) · [Protocol](../PROTOCOL.md) · {len(subset)} tasks",
+            "",
+            "Each question opens a task with the architecture choices, all eight trials and paired refits. "
+            "These pages disclose the random control results. Use the export command for a blind session.",
+            "",
+        ]
+        for track in ("quality", "perf"):
+            rows = [row for row in subset if row[1].track == track]
+            heading = (
+                "Quality"
+                if track == "quality"
+                else "Performance under a quality constraint"
+            )
+            lines += [f"## {heading} ({len(rows)})", ""]
+            for family, label in FAMILIES.items():
+                group = [row for row in rows if row[1].family == family]
+                if not group:
+                    continue
+                lines += [
+                    f"### {label}",
+                    "",
+                    "| Task | Architecture question | Metric | Control result |",
+                    "|---|---|---|---|",
+                ]
+                for line, t, run, test in group:
+                    filename = f"{track}/{family}/{t.slug}.md"
+                    lines.append(
+                        f"| `{t.id}` | [{t.title}]({filename}) | {METRICS[t.metric]} | {outcome(test)} |"
+                    )
+                    files[f"v{version}/{filename}"] = card(t, run, test, line)
+                lines.append("")
+        files[f"v{version}/README.md"] = "\n".join(lines)
+    return files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    files = render()
+    stale = {
+        p.relative_to(ROOT).as_posix()
+        for v in ("v2", "v3")
+        for p in (ROOT / v).rglob("*.md")
+    } - files.keys()
+    for name, text in files.items():
+        path = ROOT / name
+        if path.exists() and path.read_text() == text:
+            continue
+        if args.check:
+            stale.add(name)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+    if stale:
+        raise SystemExit(f"Unexpected or stale files {sorted(stale)}")
+    print("Checked 70 locked selections, 560 validation trials and 210 paired results.")
+
+
+if __name__ == "__main__":
+    main()

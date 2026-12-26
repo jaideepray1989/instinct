@@ -1,0 +1,136 @@
+"""Export the development set and model code without the generator or saved results."""
+
+import inspect
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .engine import (
+    OWNERS,
+    BATCH,
+    BUDGET,
+    MAX_PARAMETERS,
+    MAX_SECONDS,
+    VALIDATION,
+    language,
+    recsys,
+    structured,
+    vision,
+    public_data,
+)
+
+
+def starter(task):
+    owner = OWNERS[task.id]
+    code = [
+        "import torch",
+        "from torch import nn",
+        "from torch.nn import functional as F",
+    ]
+    if owner is language:
+        for name in ("MEMORY", "CODE"):
+            table = getattr(owner, name)
+            meta = {task.slug: table[task.slug][:2]} if task.slug in table else {}
+            code.append(f"{name} = {meta!r}")
+        code.append(inspect.getsource(language.PrefixModel))
+        constructor = "PrefixModel(task, config)"
+    elif owner is recsys:
+        cls = recsys.Catalog if task.family == "gr" else recsys.Ranker
+        if cls is recsys.Ranker:
+            code.append(f"_INPUTS = { {task.slug: recsys._INPUTS[task.slug]}!r}")
+        code.append(inspect.getsource(cls))
+        constructor = f"{cls.__name__}(task, config)"
+    elif owner is structured:
+        cls = structured._BUILDERS[task.slug]
+        code.extend([inspect.getsource(structured._mlp), inspect.getsource(cls)])
+        constructor = f"{cls.__name__}(**config)"
+    else:
+        code.extend(
+            inspect.getsource(cls)
+            for cls in vars(vision).values()
+            if inspect.isclass(cls) and cls.__module__ == vision.__name__
+        )
+        code.append(
+            inspect.getsource(vision.build).replace("def build(", "def make_vision(")
+        )
+        constructor = "make_vision(task, config)"
+    code.append(
+        f"def build(task):\n    config = {task.baseline!r}\n    return {constructor}\n"
+    )
+    return "\n\n".join(code)
+
+
+def export(task, folder):
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=False)
+    tx, ty = public_data(task.id, "train")
+    vx, vy = public_data(task.id, "val")
+    np.savez_compressed(
+        folder / "data.npz",
+        train_x=tx.numpy(),
+        train_y=ty.numpy(),
+        val_x=vx.numpy(),
+        val_y=vy.numpy(),
+    )
+    metadata = {
+        k: getattr(task, k)
+        for k in (
+            "id",
+            "version",
+            "track",
+            "family",
+            "slug",
+            "title",
+            "problem",
+            "choices",
+            "baseline",
+            "steps",
+            "lr",
+            "metric",
+        )
+    }
+    with torch.no_grad():
+        shape = OWNERS[task.id].build(task, task.baseline).eval()(tx[:4]).shape
+    metadata.update(
+        input=list(tx.shape[1:]),
+        output=list(shape[1:]),
+        dtype=str(tx.dtype),
+        batch=BATCH,
+        validation_seeds=VALIDATION,
+        trial_limit=BUDGET,
+        max_elements=MAX_PARAMETERS,
+        cpu_seconds=MAX_SECONDS,
+    )
+    (folder / "task.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    (folder / "model.py").write_text(starter(task))
+    objective = "Maximize" if task.metric in ("ndcg@10", "accuracy") else "Minimize"
+    target = f"{objective} {task.metric}."
+    if task.track == "perf":
+        limit = "0.02 absolute" if objective == "Maximize" else "5% relative"
+        target = f"Minimize parameter and buffer elements. The mean {task.metric} may worsen by at most {limit}."
+    (folder / "TASK.md").write_text(
+        f"""# {task.title}
+
+{task.problem}
+
+**Objective** · {target}
+
+The evaluator runs {BUDGET} trials including the unchanged baseline. Each architecture trains
+from scratch with AdamW at {task.lr}, weight decay 0.01 and gradient norm clipping at 1.
+There are {task.steps} updates on batches of {BATCH} sampled with replacement, one CPU thread,
+{MAX_SECONDS} CPU seconds per fit and at most {MAX_PARAMETERS:,} parameter and buffer elements.
+The loss is {"mean squared error" if task.metric == "rmse" else "cross entropy on logits"}.
+Each trial uses the same two validation seeds. Invalid or duplicate proposals use a slot.
+
+Review `task.json`, `model.py` and the train/validation arrays in `data.npz`.
+Before each trial, describe the expected effect and the observation that would change your mind.
+Submit either a complete choice dictionary or a self-contained revision of `model.py`
+for operator review. Preserve the model family and input, output and resource constraints.
+Use only the supplied training data for fitting. Validation labels are for evaluation only.
+No external files, network, answer lookups, simulator rules or changes to the evaluator.
+Choose one eligible trial, including the option to keep the baseline, before the final refit.
+""",
+        encoding="utf-8",
+    )

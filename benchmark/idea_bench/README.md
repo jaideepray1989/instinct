@@ -1,5 +1,7 @@
 # IdeaBench in Instinct
 
+This is the V1 proposal benchmark. For executable neural architecture experiments, see [V2 and V3](../autoresearch/README.md).
+
 [**Browse the 205 case pages**](cases/README.md) by model family, question or case ID. Each page includes the problem, constraints, intervention details, results and source links.
 
 Start with [quality](cases/quality/README.md) or [performance](cases/perf/README.md). Each folder groups cases by model family or workload across the three editions. For example, [quality/gr](cases/quality/gr/README.md) covers the relevance of generated recommendations and search results, while [perf/gr](cases/perf/gr/README.md) covers training and serving costs.
