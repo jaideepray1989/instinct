@@ -1,0 +1,717 @@
+{
+  "q01-ads-cvr-mixed-features": {
+    "title": "What improves post-click conversion prediction with mixed ad features?",
+    "finding": "Removing the richer encoding of numeric features and pretrained vectors lowered test AUC by 0.009496, the largest drop among the nine ablations."
+  },
+  "q02-sponsored-search-history": {
+    "title": "Which shopper actions should a sponsored search ranker use to predict orders?",
+    "finding": "Without older actions matched to the query and product, the full ranker lost 2.80 percentage points of relative seven-day order AUC. Its result went from 2.19% above production to 0.61% below."
+  },
+  "q03-generative-retrieval-tail": {
+    "title": "How can a generative retriever find more long-tail items at the same beam width?",
+    "finding": "Requiring exact item IDs instead of accepting partial matches cut long-tail Recall@200 from 20.54% to 6.97%, a loss of 13.57 percentage points."
+  },
+  "q04-reranker-distillation": {
+    "title": "How should an 8B reranker learn from a larger teacher and still score in one pass?",
+    "finding": "Having the teacher score remaining documents as the student built its ranking raised mean nDCG@10 by 0.695 points over RankNet alone across four evaluation suites."
+  },
+  "q05-ctr-saturated-architecture": {
+    "title": "What can raise ad click prediction AUC once deeper interaction blocks stop helping?",
+    "finding": "Training one model to reproduce the average predictions of several independent runs raised AUC from 81.59% to 81.68%, a gain of 0.09 percentage points."
+  },
+  "q06-continued-pretraining-flat": {
+    "title": "How should a multilingual model spend a billion tokens on Arabic pretraining?",
+    "finding": "At one billion tokens, cleaning, learned filtering, selection of Modern Standard Arabic and deduplication together beat raw text by 3.51 points. Cleaning and heuristic filtering alone accounted for 0.65 points."
+  },
+  "q07-tabular-foundation-regression": {
+    "title": "How can synthetic pretraining improve regression on real tables?",
+    "finding": "Improving the variety and realism of synthetic training tables added 228 regression Elo points to the 1,688 baseline. Architecture changes added a further 108 points."
+  },
+  "q08-delayed-conversions": {
+    "title": "How can an ad model learn when conversion labels take up to 12 days to arrive?",
+    "finding": "The benchmark accepts two winners. Against training on mature labels alone, weighting recent clicks gained 7.477 RCE points and separate prediction heads for each delay window gained 7.402."
+  },
+  "q09-learned-sparse-product-search": {
+    "title": "What would improve top-ten hits in learned sparse product search?",
+    "finding": "Removing the training cap that kept only the strongest query and product terms cut Hit@10 from 50.7% to 36.2%, a loss of 14.5 percentage points."
+  },
+  "q10-discovery-generative-retrieval": {
+    "title": "How can a visual feed predict the next item with one token per past interaction?",
+    "finding": "Removing semantic ID embeddings from past items’ history tokens cut Recall@100 from 4.00% to 2.92%, a 27% relative drop."
+  },
+  "q11-behaviour-sequence-encoder": {
+    "title": "How should a ranker encode noisy clicks that occur at irregular intervals?",
+    "finding": "Encoding time gaps alongside event order in attention raised offline AUC by 0.12% relative to the baseline for that comparison."
+  },
+  "q12-text-to-sql-agent": {
+    "title": "What helps a text-to-SQL agent return the correct result set?",
+    "finding": "Skipping the step that selected relevant tables, columns and values before SQL generation cut execution accuracy on BIRD dev from 74.95% to 66.42%, a loss of 8.53 percentage points."
+  },
+  "q13-ecommerce-generative-search": {
+    "title": "What should a product search generator learn in one more supervised training stage?",
+    "finding": "Adding recent searches and a summary of long-term interests to the prompt raised HR@10 by 0.26 percentage points over the supervised model."
+  },
+  "q14-pointwise-reranker-objective": {
+    "title": "How can a passage reranker improve ordering while keeping a useful score cutoff?",
+    "finding": "Combining binary cross-entropy with losses that compare passages for the same query improved BEIR nDCG@10 by 1.33 points over binary cross-entropy on hard labels alone."
+  },
+  "q15-legal-reranker-negatives": {
+    "title": "Which training negatives help a reranker find relevant legal provisions?",
+    "finding": "Fine-tuning with a fixed set of highly ranked but irrelevant documents from the first retriever raised CSAID NDCG by 0.0435 over the off-the-shelf reranker."
+  },
+  "q16-noisy-conversion-labels": {
+    "title": "What protects ad conversion predictions as label errors change?",
+    "finding": "Removing the check against a stable reference model reduced relative AUC lift from 0.31% to 0.12%, a loss of 0.19 percentage points."
+  },
+  "q17-detector-few-labels": {
+    "title": "How can a waste detector improve when only 5% of images have box labels?",
+    "finding": "Fine-tuning SAM 3 on the labeled 5% and using it to label the rest raised the small detector’s mAP50–95 by 15.41 points over training on human labels alone."
+  },
+  "q18-rl-hurts-generative-search": {
+    "title": "How can reinforcement learning recover lost accuracy in generative product search?",
+    "finding": "Keeping a supervised loss on all known positive items during GRPO raised order-query HR@6 by 0.0250 over GRPO alone, from 0.3910 to 0.4160."
+  },
+  "q19-llm-query-recommender": {
+    "title": "How can a film recommender train a query writer without human search queries?",
+    "finding": "Skipping the check that generated training queries actually retrieved the chosen item cut Recall@10 from 8.00% to 6.36%, a loss of 1.64 percentage points."
+  },
+  "q20-personalised-search-generation": {
+    "title": "How can a personalized search model retrieve more relevant documents in its top ten?",
+    "finding": "Adding what other users clicked for the same query to the user’s own history raised Recall@10 from 69.88% to 77.44%. This first step contributed 7.56 percentage points."
+  },
+  "q21-graph-cf-noisy-clicks": {
+    "title": "How should a graph recommender handle accidental clicks?",
+    "finding": "Removing the check for how well each interaction matched the user’s other preferences cut Recall@5 from 0.1126 to 0.1003, a 10.9% relative loss."
+  },
+  "q22-ctr-content-features": {
+    "title": "How can product content improve click prediction in shopping search?",
+    "finding": "The best model using discrete content codes beat the ID-only click ranker by 0.25 AUC percentage points. It also used query-guided attention and pretraining on query–product relevance."
+  },
+  "q23-conversational-music-fusion": {
+    "title": "How should a conversational music system combine 14 ranked track lists?",
+    "finding": "A trained reranker using each retriever’s ranks and scores plus conversation and track features beat reciprocal rank fusion by 0.0279 nDCG@20. Retriever features alone gained 0.0154."
+  },
+  "q24-ctr-history-depth": {
+    "title": "What improves deep attention over shopper histories at a fixed compute budget?",
+    "finding": "At similar compute, six layers that updated behavior tokens using the request beat a 16-layer stack that reused unchanged history by 0.15 AUC percentage points."
+  },
+  "q25-audio-app-three-domains": {
+    "title": "How can one model improve recommendations for songs, playlists and podcasts?",
+    "finding": "Removing item content representations from the full model reduced NDCG@10 by 18.7% on average across songs, playlists and podcasts."
+  },
+  "q26-llm-ranker-item-vectors": {
+    "title": "How can a book recommender rank better with just one cached vector per title?",
+    "finding": "Training the book ranker to match the full-text teacher’s scores alongside the label loss raised NDCG@10 from 0.5502 to 0.5621, a gain of 0.0119 over labels alone at the selected checkpoint."
+  },
+  "q27-one-pass-codes-hard-labels": {
+    "title": "How should a recommender train to predict 48 parts of an item code at once?",
+    "finding": "Learning from the ID model’s full probability distribution over items raised Recall@10 by 0.0154 over training on one-hot targets, from 0.0940 to 0.1094."
+  },
+  "q28-resume-vacancy-matching": {
+    "title": "How can cached résumé and job embeddings reproduce a language model’s grades?",
+    "finding": "Teaching the bi-encoder to match the cross-encoder’s grade probabilities raised macro-F1 from 0.825 to 0.840 over hard grades alone. This 0.015 gain came before the later loss changes."
+  },
+  "q29-product-query-expansion": {
+    "title": "How can generated product queries add useful terms without drifting off topic?",
+    "finding": "Training T5 on pairs of generated queries ranked by a relevance model reduced the share of irrelevant top-five queries by 49.87% relative to supervised fine-tuning alone."
+  },
+  "q30-feed-confounded-signal": {
+    "title": "How should a social feed use predicted viewing time to rank posts?",
+    "finding": "Weighting the probability of viewing a post for over ten seconds and its excess over the request baseline separately increased time in the feed by 1.65% versus omitting both terms."
+  },
+  "q31-million-item-negatives": {
+    "title": "Which negatives help predict the next item among 1.9 million products?",
+    "finding": "Scoring a large pool first, resampling negatives and correcting the loss for that sampling raised Recall@20 by 18% relative to uniform negative sampling with gBCE."
+  },
+  "q32-two-tower-easy-negatives": {
+    "title": "Where should a two-tower feed retriever get more informative negatives?",
+    "finding": "Drawing extra negatives from the positive item’s semantic cluster raised HR@50 by 32.2% on average across four datasets relative to using only other items in the batch."
+  },
+  "q33-store-search-generator": {
+    "title": "How can one-step product ID generation return more relevant search results?",
+    "finding": "Widening the beam from 100 to 250 and using a trained reranker raised OneDCG@10 from 0.2804 to 0.3365, a gain of 0.0561 over the original generator alone."
+  },
+  "q34-one-pass-genrec-interests": {
+    "title": "How can a toy store recommend products for several interests in one pass?",
+    "finding": "Replacing 32 parallel item codes in the full model with four residual codes cost 1.54 points on the 100-point NDCG@10 scale for toys."
+  },
+  "q35-search-ads-ambiguous-queries": {
+    "title": "How can search ads cover several meanings of a short query?",
+    "finding": "Replacing four query intent vectors with one cut Recall@100 by 8.91 percentage points, from 74.57% to 65.66%. The comparison also changed how many clicked products supplied training labels."
+  },
+  "q36-ads-compressed-history": {
+    "title": "How can compressed user histories improve display ad click prediction?",
+    "finding": "Letting each ad attend to stored history tokens and distilling a larger teacher together reduced normalized entropy by 0.814% relative to the two-tower dot-product model."
+  },
+  "q37-taxi-fare": {
+    "title": "What reduces New York taxi fare errors within a 15-minute training budget?",
+    "finding": "Using at least ten times as many training rows cut taxi fare RMSE by 0.1047 dollars on average compared with the one-million-row LightGBM model. Both versions used airport distances."
+  },
+  "q38-tabular-playground": {
+    "title": "How should a classifier use 28 numeric fields and a ten-letter string?",
+    "finding": "Against LightGBM, a neural network raised mean test AUC by 0.0148 and adding whole-string features raised it by 0.0145. Both count as winners because the two implementations ranked them differently."
+  },
+  "q39-author-identification": {
+    "title": "How can a classifier tell three horror authors apart from a single sentence?",
+    "finding": "Training a second model on out-of-fold predictions from several sparse text models cut test log loss by 0.1221 versus one logistic regression in the 15-minute runs."
+  },
+  "q40-plants-in-plot-photos": {
+    "title": "How can single-plant training photos help identify every species in a plot?",
+    "finding": "As components were removed in sequence, dropping the penalty for species unlikely at the plot’s location cost 0.041 in private macro-F1, from 0.445 to 0.404."
+  },
+  "q41-wetland-soundscapes": {
+    "title": "What improves species detection in wetland recordings under a CPU time limit?",
+    "finding": "Adding labeled recordings of underrepresented species raised private macro ROC AUC by 0.006 over the preceding setup. The comparison used the best seed for each setup."
+  },
+  "q42-knee-mri-report-labels": {
+    "title": "How should a knee MRI classifier learn with 58 expert reads reserved for validation?",
+    "finding": "Replacing report-based labels with labels from the MRI images raised mean out-of-fold AUC by 0.0162 against the new labels. AUC rose by 0.026 and 0.028 on the 58 expert-read studies."
+  },
+  "q43-tree-species-from-bark": {
+    "title": "How can a model identify tree species more accurately from bark photos?",
+    "finding": "Using larger bark patches raised photo accuracy from 90.8% with 224-pixel patches to 94.7%, a gain of 3.9 percentage points with the same voting rule."
+  },
+  "q44-bat-calls-few-labels": {
+    "title": "How can unlabeled calls improve recognition of 18 bat species?",
+    "finding": "Training on the model’s own labels for the remaining bat calls raised species macro-F1 from 62.47% to 73.45%, up 10.98 percentage points over training on the labeled 10% alone."
+  },
+  "q45-xray-rare-findings": {
+    "title": "How can a chest X-ray classifier detect rare findings more reliably?",
+    "finding": "Adding synthetic X-rays of rare findings raised mean average precision by 0.069, from 0.3671 to 0.4361, before the team changed attention or modeled co-occurring labels."
+  },
+  "q46-essay-scores-few-labels": {
+    "title": "How can 100 graded essays help a language model agree with human raters?",
+    "finding": "Fitting a regression on three model scores and essay length raised quadratic weighted kappa by 0.183 over the best uncalibrated model, from 0.575 to 0.758 across 40 splits."
+  },
+  "q47-retail-sales-forecast": {
+    "title": "What makes total sales forecasts more accurate over a replenishment window?",
+    "finding": "Removing known business conditions from the full forecast cut its planning-window accuracy advantage over the old model from 18.99% to 16.03%, a loss of 2.96 percentage points."
+  },
+  "q48-who-said-what": {
+    "title": "How can a multilingual transcript assign words to speakers more accurately?",
+    "finding": "Fine-tuning the speaker detection model on challenge conversations was the first change. It cut the combined word and speaker error rate from 22.78% to 16.40%, down 6.38 percentage points."
+  },
+  "q49-solar-filaments": {
+    "title": "What improves detection and segmentation of solar filaments in telescope images?",
+    "finding": "Across 707 images, a model that scored and merged filament candidates from several model families gained 0.019 in panoptic quality over averaging probability maps from one family."
+  },
+  "q50-drone-small-objects": {
+    "title": "How can a small detector find tiny vehicles and people in drone photos?",
+    "finding": "Merging tile and full-image predictions before extracting boxes gained 1.8 AP points over one 2048-pixel pass after refinement on this dataset. The original method gained 1.05 points."
+  },
+  "q51-mlp-tabular-regression": {
+    "title": "Which training change reduces regression error across 41 tabular datasets?",
+    "finding": "Replacing AdamW with Muon while keeping squared error reduced RMSE by a median 1.5% across 41 datasets. It won on 18, tied on 19 and lost on four."
+  },
+  "q52-entity-tagging-with-search": {
+    "title": "How can a language model use web search to tag unfamiliar named entities?",
+    "finding": "Removing supervised practice in tagging, searching and merging results before reinforcement learning cut mean micro-F1 by 17.03 points, from 87.52 to 70.49 across four datasets."
+  },
+  "q53-emotion-text-rare-classes": {
+    "title": "How should synthetic comments help an emotion classifier learn rare classes?",
+    "finding": "Compared with no augmentation, oversampling minority examples in embedding space raised macro-F1 by 0.110 and small text edits raised it by 0.102. The study reported a statistical tie."
+  },
+  "q54-tabular-models-latency": {
+    "title": "Which tabular model setup scores highest within a 0.8-second budget?",
+    "finding": "Averaging one pass each of Kumo and LimiX gained 146.7 Elo points over one Kumo pass in 0.581 seconds. Blending four Kumo passes with one LimiX pass gained 189.6 points in 0.673 seconds."
+  },
+  "p01-rec-training-sparse-frontend": {
+    "title": "What speeds up ad model training with 519 embedding tables on eight GPUs?",
+    "finding": "Combining duplicate embedding requests and distributing rows by hash raised throughput by 85.9% in the first step, from 385.19 to 716.26 examples per second per GPU."
+  },
+  "p02-rec-training-sparse-path": {
+    "title": "How can a video ranker cut training time with embeddings on parameter servers?",
+    "finding": "Removing the overlap of embedding lookups and communication with dense computation increased step time by 12.7% versus the full plan, to 426 ms."
+  },
+  "p03-cpu-speculative-decoding": {
+    "title": "How can speculative decoding run faster on eight CPU threads?",
+    "finding": "Running the draft and target models in one persistent graph with a shared thread pool raised CPU throughput by 23.4% in the first step, from 6.47 to 7.98 tokens per second."
+  },
+  "p04-rl-trainer-offload": {
+    "title": "How can an expert model train faster on long trajectories with CPU offloading?",
+    "finding": "On the eight-layer model, keeping expert gradients on the GPU across micro-steps raised throughput by 154% over the preceding setup, to 8,587 tokens per second per GPU."
+  },
+  "p05-single-user-decode-speed": {
+    "title": "What speeds up single-user decoding in a sparse mixture of experts?",
+    "finding": "With a simulated average of 5.5 accepted tokens per step, adding speculative decoding to the tensor-parallel setup raised single-user speed by 294%, from 133 to 524 tokens per second."
+  },
+  "p06-speculative-decode-bubbles": {
+    "title": "How can a coding assistant reduce idle time between speculative decoding steps?",
+    "finding": "Letting the next speculative decoding step launch without waiting for the CPU raised end-to-end throughput by 11% over synchronous scheduling at batch size one."
+  },
+  "p07-nanogpt-speedrun": {
+    "title": "How can NanoGPT reach its target validation loss faster on eight H100 GPUs?",
+    "finding": "By removing one change at a time and adjusting for loss differences, the team attributed 8.4 of the 34 seconds saved to the combination of sampled softmax, prefix cross-entropy and a fused kernel."
+  },
+  "p08-recommender-grpo-step": {
+    "title": "Where can a generative recommender save time in a GRPO step?",
+    "finding": "Sharing each prompt across 32 candidates during scoring and updates, together with an eightfold larger micro-batch, cut that phase from 29.5 to 5.8 seconds, saving 23.7 seconds per step."
+  },
+  "p09-moe-offload-one-gpu": {
+    "title": "How can a single GPU decode faster when some experts must run on the CPU?",
+    "finding": "Choosing after routing whether to run each missing expert on the CPU or move it to the GPU raised decoding throughput by 24.7%, from 72.44 to 90.31 tokens per second without prefetching."
+  },
+  "p10-rollout-kv-pressure": {
+    "title": "How can long reinforcement learning rollouts stay fast as the KV cache fills?",
+    "finding": "Adjusting concurrency to cache pressure and moving overflow to host memory raised throughput by 7.9% over recomputing evicted entries at a fixed limit of 256 sequences."
+  },
+  "p11-activation-swapping": {
+    "title": "How can GPT-2 XL train faster with half the memory needed for activations?",
+    "finding": "In simulation, restoring per-layer waits for activation transfers cut throughput from 97.6% with the full system to 62.2% of the unlimited-memory rate, a loss of 35.4 percentage points."
+  },
+  "p12-serverless-cold-start": {
+    "title": "What cuts the time to first token on a fresh vLLM server?",
+    "finding": "Disabling cross-server reuse of compiled model code and Triton kernels added 26.2 seconds to cold starts, from 16.3 seconds with the full system to 42.5 seconds."
+  },
+  "p13-node-failure-recovery": {
+    "title": "How can a 256-GPU training job resume sooner after a node fails?",
+    "finding": "Without shared caches of compiled graphs and kernels, recovery to the first completed training step took 715 seconds, 459 seconds longer than the full system’s 256 seconds."
+  },
+  "p14-constrained-beam-serving": {
+    "title": "How can constrained beam search serve more catalog queries at the same latency?",
+    "finding": "Reading the shared prompt once per group of beams raised closed-loop throughput by 152% over the baseline without changing token filtering. The measurements came from different builds."
+  },
+  "p15-all-reduce-suspect": {
+    "title": "What should be fixed first when all-reduce dominates an eight-GPU prefill trace?",
+    "finding": "Changing the kernel path and expanding graph capture to reduce CPU launch stalls cut cumulative time on the slowest GPU by 2.17 seconds, from 6.11 to 3.94 seconds."
+  },
+  "p16-rag-ttft": {
+    "title": "How can a RAG service reduce first-token latency while preserving throughput?",
+    "finding": "Moving from eight two-GPU replicas to two eight-GPU replicas and raising engine limits cut 90th-percentile time to first token by 691 ms, from 995 to 304 ms. The wider replicas alone performed worst."
+  },
+  "p17-compile-time": {
+    "title": "What speeds up PyTorch compilation for a recommender with a cold cache?",
+    "finding": "Pruning the Triton tuning search cut cold compilation by 1,021 seconds on the scaled-down model, from 1,721 to 700 seconds after earlier changes to shape handling and tracing."
+  },
+  "p18-agent-serving-disaggregated": {
+    "title": "How can separate prefill and decode servers handle more coding agent requests?",
+    "finding": "Routing by load and expected cache reuse while evicting entries unlikely to be reused raised throughput by 22.3% over asynchronous fetching alone. The two results were 1.37 and 1.12 times baseline throughput."
+  },
+  "slm-q01": {
+    "title": "How can a 500M decoder use more weights with little extra work per token?",
+    "finding": "Adding memory for short token sequences at multiple layers, with a separate gate per channel, raised the 478M backbone’s mean score across 11 tasks from 21.63% to 24.91%."
+  },
+  "slm-q02": {
+    "title": "Which training strategy lowers loss at a 1B decoder’s inference budget?",
+    "finding": "Starting with a larger model and learning which attention and feed-forward sublayers to remove during training yielded 0.727 bits per byte versus 0.739 for a fixed shallow model at equal training compute."
+  },
+  "slm-p01": {
+    "title": "How can eight H100s train a causal decoder faster on 64K-token sequences?",
+    "finding": "On eight H100s, projecting each group of eight tokens into one position raised 64K training throughput from 220,400 original tokens per second without compression to 632,000. The timing did not establish 64K quality."
+  },
+  "slm-q03": {
+    "title": "How should a narrow 48-layer decoder normalize its residual stream?",
+    "finding": "Combining two scalar LayerNorms per sublayer, scaled residual updates and a variance penalty cut the best validation perplexity across three seeds from 20.24 with pre-LayerNorm to 19.08."
+  },
+  "slm-q04": {
+    "title": "How should a 142M decoder spend an extra vocabulary table’s worth of weights?",
+    "finding": "Averaging inputs from two vocabulary tables and mixing their output probabilities by input token reduced loss from 2.8069 to 2.7868 nats per token versus one shared table."
+  },
+  "slm-q05": {
+    "title": "How can grouped-query attention improve accuracy with just two KV heads?",
+    "finding": "Expanding queries per group and mixing attention outputs across heads raised mean zero-shot accuracy from 52.38% to 54.50% across eight tasks. Both designs used two KV heads."
+  },
+  "slm-q06": {
+    "title": "Which recurrent mixer lowers perplexity on a blend of web text and Python?",
+    "finding": "Filtering only half the query heads over two tokens cut mean web and Python perplexity from 87.9 to 82.0 across five seeds. The baseline filtered all queries, keys and values over four tokens."
+  },
+  "slm-q07": {
+    "title": "Which recurrent state update improves zero-shot language understanding?",
+    "finding": "Symmetric erasure and decay-controlled residual writes raised mean accuracy on nine zero-shot tasks from 49.91% to 50.53% versus the original asymmetric update. WikiText perplexity worsened."
+  },
+  "slm-q08": {
+    "title": "How should a router choose four of 32 experts to lower next-token loss?",
+    "finding": "Using the four selected experts’ raw sigmoid weights instead of rescaling them to sum to one reduced FineWeb validation loss from 3.6688 to 3.6542 nats after 3,000 steps."
+  },
+  "slm-q09": {
+    "title": "Which sparse decoder design lowers loss on 32K sequences at fixed compute?",
+    "finding": "Stacking blocks that process selected tokens between periodic dense layers lowered 32K validation loss from 2.692 with alternating blocks to 2.549. The same compute budget covered more training tokens."
+  },
+  "slm-q10": {
+    "title": "How should a 12-block decoder distribute expert capacity across layers?",
+    "finding": "Using more narrow experts in the first four routed blocks and fewer wide experts in the next seven reduced validation loss from 2.2305 with wide experts throughout to 2.2234 after 20B tokens."
+  },
+  "slm-q11": {
+    "title": "How should a 665M decoder handle positions and attention across 32K tokens?",
+    "finding": "Alternating local and global attention and using rotary positions only in local layers raised the 32K RULER score from 43.3 with global rotary attention throughout to 53.9 out of 100."
+  },
+  "slm-q12": {
+    "title": "How can a recurrent model recall facts after reading a million tokens?",
+    "finding": "Saving short passages and replaying one relevant passage through the frozen decoder raised mean retrieval accuracy at one million tokens from 1.7% with recurrent state alone to 59.8% on six synthetic tasks."
+  },
+  "slm-q13": {
+    "title": "How can a vision-language model judge spatial relations without labeled examples?",
+    "finding": "Learning one answer-slot vector from spatial labels inferred from attention raised two-choice accuracy from 77.7% for the unmodified vision-language model to 91.8% without human answer labels."
+  },
+  "slm-q14": {
+    "title": "How should four item prediction slots learn to rank the next product?",
+    "finding": "Giving each of four slots more training credit when it assigned higher probability to the full item code raised Toys NDCG@10 from 5.703 with equal weighting to 6.535 on the 100-point scale."
+  },
+  "slm-p02": {
+    "title": "How can one H100 train a two-pass decoder with a shared core faster?",
+    "finding": "On one H100, fusing two-stream operations, reusing projections and applying FP8 to selected backbone projections raised training throughput from 6,500 tokens per second with eager BF16 to 34,100."
+  },
+  "slm-p03": {
+    "title": "Which sequence mixer trains a 350M decoder fastest on four GH200s?",
+    "finding": "On four GH200s, a delta-rule mixer with scalar decay in every layer trained fastest. Softmax attention reached 81.7% of that rate and had lower held-out loss at 2.413 versus 2.433."
+  },
+  "slm-p04": {
+    "title": "How can a phone decode faster at 4K context while meeting a quality floor?",
+    "finding": "On a Galaxy S25 CPU at 4K context, a narrower 650M model with tied embeddings and attention in 8 of 13 blocks decoded 60.74 tokens per second versus 25.69 for the 1.8B parent. It cleared the 48% quality floor."
+  },
+  "slm-p05": {
+    "title": "How can a ternary model process a 512-token prompt faster on an M1 Pro?",
+    "finding": "On six M1 Pro CPU threads, sharing both activation quantization and lookup table construction raised median 512-token prefill throughput from 383.175 to 704.714 prompt tokens per second."
+  },
+  "slm-p06": {
+    "title": "How can a four-pass decoder commit more tokens per second on a Snapdragon?",
+    "finding": "On a OnePlus 15, storing KV entries in the accelerator’s native layout and overlapping weight preparation with projection raised throughput from 19.50 to 25.55 committed tokens per second versus joint attention alone."
+  },
+  "slm-p07": {
+    "title": "How can a 1.7B assistant decode faster without changing its greedy output?",
+    "finding": "On one A5500, a single layer that predicted hidden features and built a confidence-ranked draft tree delivered a mean 1.81× speedup over ordinary greedy decoding across six tasks."
+  },
+  "slm-p08": {
+    "title": "How should a speculative decoder allocate its 64 draft tree nodes?",
+    "finding": "On an RTX 5090, correcting draft scores for token associations with the previous two tokens, more strongly after a fork, raised decoding from 515 to 554 tokens per second versus independent scores."
+  },
+  "slm-p09": {
+    "title": "How can a hybrid decoder process a 512K-token prompt faster on an H200?",
+    "finding": "On one H200, selecting similar keys in clusters averaging 2,048 tokens cut 512K prefill time from 40.1 seconds with dense attention to 14.8 seconds. Retrieval scores fell on two separate tests."
+  },
+  "slm-p10": {
+    "title": "Which paged KV cache policy improves throughput for 64 long generations?",
+    "finding": "On an A100 with 64 requests, token scoring by value-to-key norm ratio and eviction of whole pages raised combined input and output throughput from about 2,200 tokens per second with a full cache to about 3,020."
+  },
+  "slm-p11": {
+    "title": "Which weight format speeds up decoding while preserving tool-use quality?",
+    "finding": "On one A100, 8-bit weights with one scale per 32 weights increased single-stream generation from 251.1 tokens per second with BF16 to 273.8. This was the fastest format to pass the primary tool-use checks."
+  },
+  "slm-p12": {
+    "title": "How can pruning about 20% of a decoder’s weights cut GPU latency?",
+    "finding": "On an H200 NVL, removing individual attention or feed-forward branches by calibration perplexity cut median decoding from 16.36 to 11.57 ms per token. Mean zero-shot accuracy fell from 66.50% to 53.63%."
+  },
+  "slm-p13": {
+    "title": "How can faster math rollouts raise training throughput per GPU?",
+    "finding": "On eight H100s, the policy drafted with selected history and verified with full attention. With adaptive scheduling, training reached 3,213.8 tokens per second per GPU versus 2,308.6 with dense rollouts."
+  },
+  "oss-q001": {
+    "title": "Which model best predicts the next movie from a viewer’s last five rated films?"
+  },
+  "oss-q002": {
+    "title": "Which network design helps rank music gear when product pairs rarely repeat?"
+  },
+  "oss-q003": {
+    "title": "How can a two-token recommender improve instrument and accessory rankings?"
+  },
+  "oss-q004": {
+    "title": "How should a movie ranker combine title embeddings with viewing history?"
+  },
+  "oss-q005": {
+    "title": "Which signals from past ratings improve a movie decoder’s ranking at inference?"
+  },
+  "oss-q006": {
+    "title": "Which catalog field improves garden product rankings without retraining?"
+  },
+  "oss-q007": {
+    "title": "What should a playbook index include beyond the question?"
+  },
+  "oss-q008": {
+    "title": "How should search match support queries that mix prose and code identifiers?"
+  },
+  "oss-q009": {
+    "title": "How much weight should repeated names carry in code search?"
+  },
+  "oss-q010": {
+    "title": "Which evidence field helps users find code by describing its behavior?"
+  },
+  "oss-q011": {
+    "title": "How can code search preserve relevance with just 384 bits per embedding?"
+  },
+  "oss-q012": {
+    "title": "How can search distinguish playbooks that share a parent topic?"
+  },
+  "oss-q013": {
+    "title": "How should a code search tool route queries across five repositories?"
+  },
+  "oss-q014": {
+    "title": "How can recent sales predict tomorrow’s bestsellers as demand shifts?"
+  },
+  "oss-q015": {
+    "title": "Which browsing patterns help predict the next click in a session?"
+  },
+  "oss-q016": {
+    "title": "How should a feed weigh past events when a user’s interests change?"
+  },
+  "oss-q017": {
+    "title": "How should a shopping feed weigh views, saves and purchases?"
+  },
+  "oss-q018": {
+    "title": "How can a ranker estimate click rates if every offer gets equal exposure?"
+  },
+  "oss-q019": {
+    "title": "How should a movie recommender account for differences in how viewers rate films?"
+  },
+  "oss-q020": {
+    "title": "How can a recommender rank new products from catalog metadata alone?"
+  },
+  "oss-q021": {
+    "title": "How should a retriever score a passage when only a few words match the query?"
+  },
+  "oss-q022": {
+    "title": "How can ten recommendations cover more of a shopper’s preferred categories?"
+  },
+  "oss-q023": {
+    "title": "How can vector search recover near neighbors across index cell boundaries?"
+  },
+  "oss-q024": {
+    "title": "How can a recommender find related products in short and long browsing sessions?"
+  },
+  "oss-q025": {
+    "title": "How should an offer ranker compare price with a shopper’s budget?"
+  },
+  "oss-q026": {
+    "title": "Which training negatives help a reranker reject misleading keyword matches?"
+  },
+  "oss-q027": {
+    "title": "Which tree ensemble gives better probability estimates for wine cultivars?"
+  },
+  "oss-q028": {
+    "title": "Which two numbers should a wine analyzer send to a cultivar classifier?"
+  },
+  "oss-q029": {
+    "title": "How should a flower classifier model correlations among petal and sepal sizes?"
+  },
+  "oss-q030": {
+    "title": "Can unlabeled flowers improve species identification with only nine labels?"
+  },
+  "oss-q031": {
+    "title": "How can a diagnostic classifier screen 330 measurements with about 400 samples?"
+  },
+  "oss-q032": {
+    "title": "How should an SVM turn its margin into the probability of a benign finding?"
+  },
+  "oss-q033": {
+    "title": "How can a classifier balance recall with only twelve malignant training examples?"
+  },
+  "oss-q034": {
+    "title": "How should predicted probabilities change when benign findings rise to 90%?"
+  },
+  "oss-q035": {
+    "title": "How should a model handle lab values that go missing more often when high?"
+  },
+  "oss-q036": {
+    "title": "How can a regression model withstand inflated disease progression scores?"
+  },
+  "oss-q037": {
+    "title": "How can a model estimate the 90th percentile of annual disease progression?"
+  },
+  "oss-q038": {
+    "title": "How should a conversion model encode merchant IDs with few observations?"
+  },
+  "oss-q039": {
+    "title": "How can an inspection model capture interactions among process signals?"
+  },
+  "oss-q040": {
+    "title": "Which alert threshold improves F1 when failures are rare?"
+  },
+  "oss-q041": {
+    "title": "How can a classifier stay reliable when its primary sensor drops out?"
+  },
+  "oss-q042": {
+    "title": "How should a claims model handle policies lasting from one day to a year?"
+  },
+  "oss-q043": {
+    "title": "How can a model predict spending per visit when most shoppers buy nothing?"
+  },
+  "oss-q044": {
+    "title": "How can a repair shop reduce absolute errors on widely varying bills?"
+  },
+  "oss-q045": {
+    "title": "How can a model account for differences across branches with few records?"
+  },
+  "oss-q046": {
+    "title": "How should a pressure model represent bearings near the 360-degree boundary?"
+  },
+  "oss-q047": {
+    "title": "How can a calibration curve capture a sensor’s response near saturation?"
+  },
+  "oss-q048": {
+    "title": "How can 80 sensor channels predict five related quality scores with few samples?"
+  },
+  "oss-q049": {
+    "title": "How can a model predict power draw beyond the highest tested load?"
+  },
+  "oss-q050": {
+    "title": "How should a model adapt when a sensor’s relationship to the outcome reverses?"
+  },
+  "oss-q051": {
+    "title": "How can a digit reader handle one-pixel shifts in scanned handwriting?"
+  },
+  "oss-q052": {
+    "title": "Which training views help a digit reader recognize tilted handwriting?"
+  },
+  "oss-q053": {
+    "title": "How should a handwriting reader choose just six templates per digit?"
+  },
+  "oss-q054": {
+    "title": "How should a digit classifier account for variation in nearby pixels?"
+  },
+  "oss-q055": {
+    "title": "How can unlabeled scans help a reader with three labeled samples per digit?"
+  },
+  "oss-q056": {
+    "title": "How can a scanner detect a digit missing from its training set?"
+  },
+  "oss-q057": {
+    "title": "How can a scanner remove salt-and-pepper noise without losing thin strokes?"
+  },
+  "oss-q058": {
+    "title": "How can a scanner reduce Gaussian noise in low-resolution glyphs?"
+  },
+  "oss-q059": {
+    "title": "How can a scanner reconstruct a failed column in an 8×8 digit image?"
+  },
+  "oss-q060": {
+    "title": "How can a decoder undo known optical blur in noisy glyph images?"
+  },
+  "oss-q061": {
+    "title": "How can a decoder reconstruct an 8×8 digit from a 4×4 thumbnail?"
+  },
+  "oss-q062": {
+    "title": "Which ten coefficients best preserve a handwritten digit image?"
+  },
+  "oss-q063": {
+    "title": "Which four gray levels minimize pixel error in digit images?"
+  },
+  "oss-q064": {
+    "title": "How should a scanner separate ink from background as exposure changes?"
+  },
+  "oss-q065": {
+    "title": "How can an image counter distinguish overlapping bright spots?"
+  },
+  "oss-q066": {
+    "title": "Which edge detector best locates circular boundaries in noisy images?"
+  },
+  "oss-q067": {
+    "title": "How can a camera estimate the orientation of a noisy fabric pattern?"
+  },
+  "oss-q068": {
+    "title": "How can an imager locate a bright spot against uneven illumination?"
+  },
+  "oss-q069": {
+    "title": "How can a camera measure the shift between two noisy views of a disk?"
+  },
+  "oss-q070": {
+    "title": "How can a sensor remove horizontal bands that repeat every four rows?"
+  },
+  "oss-q071": {
+    "title": "How can three mixed sensor channels reveal three independent image layers?"
+  },
+  "oss-q072": {
+    "title": "How can clustering separate two interlocking crescents in an embedding?"
+  },
+  "oss-q073": {
+    "title": "Which model separates overlapping clusters with different shapes?"
+  },
+  "oss-q074": {
+    "title": "How can a sensor group materials by spectrum despite changes in brightness?"
+  },
+  "oss-q075": {
+    "title": "How should a model estimate the number of elongated clusters in a point cloud?"
+  },
+  "oss-q076": {
+    "title": "How can 48 paired examples align the features of two image encoders?"
+  },
+  "oss-q077": {
+    "title": "Which 2D map preserves neighborhoods among handwritten digits?"
+  },
+  "oss-q078": {
+    "title": "How much byte history helps compress unfamiliar Python code?"
+  },
+  "oss-q079": {
+    "title": "How should a streaming compressor adapt to naming patterns in each Python file?"
+  },
+  "oss-q080": {
+    "title": "Which nearby tokens help restore a missing Python separator?"
+  },
+  "oss-q081": {
+    "title": "How can an editor predict whether a Python identifier starts a call?"
+  },
+  "oss-q082": {
+    "title": "How can a migration tool restore missing underscores in Python names?"
+  },
+  "oss-q083": {
+    "title": "How can a formatter infer indentation changes between two Python lines?"
+  },
+  "oss-q084": {
+    "title": "How should an editor complete a Python name after just two characters?"
+  },
+  "oss-q085": {
+    "title": "Which identifier best matches a typo when several names fit one deletion?"
+  },
+  "oss-q086": {
+    "title": "Which text features identify the source package of a Python snippet?",
+    "limits": "The same library supplies all folds. The answer key says the leader varies by fold. The recorded scores below put character shingles first in all three folds, with a smaller margin in the third."
+  },
+  "oss-q087": {
+    "title": "Which feature helps distinguish Python comments from code without a tokenizer?"
+  },
+  "oss-p001": {
+    "title": "How can a CPU score 64 queries against 341 document vectors faster?"
+  },
+  "oss-p002": {
+    "title": "How can a reranker return the top 20 of 60,000 scores faster?"
+  },
+  "oss-p003": {
+    "title": "How can a CPU sum 80,000 gradient updates with repeated row IDs faster?"
+  },
+  "oss-p004": {
+    "title": "How can a pipeline compute every 256-sample moving average faster?"
+  },
+  "oss-p005": {
+    "title": "How can a decision tree classify 256 digit images faster?"
+  },
+  "oss-p006": {
+    "title": "How can a CPU compute all pairwise squared embedding distances faster?"
+  },
+  "oss-p007": {
+    "title": "How can a worker count scores at or above 512 cutoffs faster?"
+  },
+  "oss-p008": {
+    "title": "How can a fixed triangular transform whiten 96 observations faster?"
+  },
+  "oss-p009": {
+    "title": "How can a feature tower project 1,024 category IDs faster?"
+  },
+  "oss-p010": {
+    "title": "How can a 9×9 averaging filter run faster with reflected image borders?"
+  },
+  "oss-p011": {
+    "title": "How can a linear head with fixed channel scaling and shifting run faster?"
+  },
+  "oss-p012": {
+    "title": "How can a classifier speed up stable softmax across 1,024 rows?"
+  },
+  "oss-p013": {
+    "title": "Which layout stores sparse document term counts in the fewest bytes?"
+  },
+  "oss-p014": {
+    "title": "How can a digit archive shrink binary foreground masks without loss?"
+  },
+  "oss-p015": {
+    "title": "Which compact pixel format preserves all 17 gray levels and direct access?"
+  },
+  "oss-p016": {
+    "title": "How can a tokenizer shrink a sorted vocabulary of variable-length names?"
+  },
+  "oss-p017": {
+    "title": "How can training logs use less space while preserving exact JSON lines?"
+  },
+  "oss-p018": {
+    "title": "How can a cache shrink sentence embeddings while preserving every float32 bit?"
+  },
+  "oss-p019": {
+    "title": "How can retrieval batches use less space for variable-length documents?"
+  }
+}

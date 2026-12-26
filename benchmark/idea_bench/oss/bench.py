@@ -222,7 +222,7 @@ def catalog(rows):
         "This page reveals the winners. Give proposers only the [blind cases](data/cases.jsonl).",
         "",
         (
-            "Each decision links to its prompt. Each winner links to the answer and its matching rules. "
+            "Each ID opens its case page. Each decision links to its prompt. Each winner links to the answer and its matching rules. "
             "The last column links to the raw scores and counts how often the mean winner placed first, including ties. "
             "Arrows indicate the preferred metric direction. Values are rounded for display."
         ),
@@ -254,7 +254,7 @@ def catalog(rows):
         arrow = "↑" if m["direction"] == "higher" else "↓"
         metric = m["metric"].replace("CPU microseconds per call", "µs per call")
         lines.append(
-            f"| {c['id']} | [{c['domain']}](data/cases.jsonl#L{i}) | {metric} {arrow} | "
+            f"| [{c['id']}](../cases/{c['id']}.md) | [{c['domain']}](data/cases.jsonl#L{i}) | {metric} {arrow} | "
             f"{a['baseline_value']:.6g} | [{winner['name']}](data/answers.jsonl#L{i}) | "
             f"{winner['measured_value']:.6g} | [{m['support']}/{len(m['values']['base'])}](data/measurements.jsonl#L{i}) |"
         )

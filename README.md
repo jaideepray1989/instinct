@@ -8,7 +8,9 @@ Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
 ## Can an agent suggest the change that won?
 
-[IdeaBench](benchmark/idea_bench/README.md) includes **106 new OSS cases** and the [99-case original and SLM archive](benchmark/idea_bench/archive/README.md). Each new case asks for an engineering change, then compares proposals with measured alternatives. Start with the [blind prompts](benchmark/idea_bench/oss/data/cases.jsonl) or inspect the [catalog with results](benchmark/idea_bench/oss/catalog.md).
+[**Browse all 205 IdeaBench cases**](benchmark/idea_bench/cases/README.md) across the original, small language model and open-source suites. Each page explains the problem, constraints, tested changes, measured results and sources.
+
+Start with [ad conversion prediction](benchmark/idea_bench/cases/q01-ads-cvr-mixed-features.md) or [Python name completion](benchmark/idea_bench/cases/oss-q084.md). For a blind evaluation, use the [prompt files only](benchmark/idea_bench/README.md).
 
 For example, a Python editor completed identifiers correctly 43.8% of the time using a training dictionary. Preferring the most recent matching name in the current file raised accuracy to 65.0% across three held-out file splits. [Check the three measurements](benchmark/idea_bench/oss/data/measurements.jsonl#L84).
 

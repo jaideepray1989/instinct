@@ -2,7 +2,7 @@
 
 **106 engineering decisions, 227 measured alternatives, 1,493 observations.** Each case has a baseline, two or three tested changes and a unique mean winner. The unit is a decision in open-source software. Multiple cases use the same libraries, repositories and datasets.
 
-[Blind cases](data/cases.jsonl) · [Catalog with winners](catalog.md) · [Measurements](data/measurements.jsonl) · [Answer key](data/answers.jsonl) · [Judge calibration](data/judge_gold.jsonl) · [Release record](data/release.json)
+[All case pages](../cases/README.md) · [Blind cases](data/cases.jsonl) · [Catalog with winners](catalog.md) · [Measurements](data/measurements.jsonl) · [Answer key](data/answers.jsonl) · [Judge calibration](data/judge_gold.jsonl) · [Release record](data/release.json)
 
 | Area | Cases | Evidence |
 |---|---:|---|
