@@ -1,6 +1,8 @@
 # IdeaBench in Instinct
 
-[**Browse the 205 case pages**](cases/README.md) by topic, question or case ID. Each page includes the problem, constraints, intervention details, results and source links.
+[**Browse the 205 case pages**](cases/README.md) by model family, question or case ID. Each page includes the problem, constraints, intervention details, results and source links.
+
+Start with [quality](cases/quality/README.md) or [performance](cases/perf/README.md). Each folder groups cases by model family or workload across the three editions. For example, [quality/gr](cases/quality/gr/README.md) covers the relevance of generated recommendations and search results, while [perf/gr](cases/perf/gr/README.md) covers training and serving costs.
 
 Can an agent propose a change that beat the alternatives when someone tried it? Give the agent one situation, an objective, and constraints. A separate judge maps its proposals to tested changes. The measured effects determine credit.
 
@@ -28,4 +30,13 @@ The first command verifies the original bundle and replays its saved reports. Th
 
 ## Maintaining the case pages
 
-The [index](cases/README.md) and individual pages come from the canonical JSONL files. The [editorial guide](case_guide.json) supplies question titles and short summaries of the archived findings. It also flags a discrepancy between the written note and recorded scores for [OSS Q086](cases/oss-q086.md#measured-results). OSS summaries use the saved measurements. To refresh the pages, run `python benchmark/idea_bench/pages.py` from the repository root. Use `--check` to detect missing, stale or extra pages without writing files. The generator leaves all three datasets untouched.
+Each case has one Markdown page at `cases/<track>/<family>/<id>.md`. The prompt determines the track (`quality` or `perf`). The [editorial guide](case_guide.json) supplies the family, title and short summaries of archived findings. The SLM suite stays together in `slm` within each track. Other cases use the main model family, such as `gr` for models that generate item or document IDs, or a workload such as `vision` for comparisons across architectures.
+
+The generator uses the canonical JSONL files and leaves the three datasets untouched. OSS summaries use the saved measurements. The guide flags a discrepancy between the written note and recorded scores for [OSS Q086](cases/quality/code/oss-q086.md#measured-results).
+
+After changing a family, move the page to its new folder and refresh the indexes, links and OSS catalog from the repository root. Use `pages.py --check` to detect missing, stale or extra Markdown files.
+
+```bash
+python benchmark/idea_bench/pages.py
+python benchmark/idea_bench/oss/bench.py catalog > benchmark/idea_bench/oss/catalog.md
+```

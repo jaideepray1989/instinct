@@ -3,6 +3,7 @@
 import argparse
 import ast
 import json
+import posixpath
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -17,19 +18,25 @@ SUITES = {
     "archive/slm": "SLM IdeaBench",
     "oss": "OSS IdeaBench",
 }
-# Section order is also the previous/next reading order. Source files keep their own order.
-SECTIONS = {
-    "recsys-ads-search": "Original ranking and search",
-    "ml-bench": "Original machine learning tasks",
-    "performance": "Original performance",
-    "slm-architecture-quality": "Small model quality",
-    "slm-architecture-performance": "Small model performance",
-    "oss-ranking": "OSS recommendation and search",
-    "oss-tabular": "OSS tabular modeling",
-    "oss-vision": "OSS vision and representations",
-    "oss-code": "OSS code modeling",
-    "oss-runtime": "OSS CPU performance",
-    "oss-storage": "OSS storage",
+# These folder names also determine the previous/next reading order.
+TRACKS = {"quality": "quality", "performance": "perf"}
+FAMILIES = {
+    "slm": "Small language models (SLM)",
+    "gr": "Generative retrieval and recommendation (GR)",
+    "dnn": "Deep neural network rankers (DNN)",
+    "llm": "Large language models (LLM)",
+    "moe": "Mixture of experts (MoE)",
+    "recsys": "Recommender systems",
+    "ads": "Ads and click prediction",
+    "search": "Search and reranking",
+    "tabular": "Tabular models and forecasting",
+    "vision": "Computer vision",
+    "embeddings": "Embeddings and clustering",
+    "audio": "Audio and speech",
+    "nlp": "Text classification",
+    "code": "Code models and tooling",
+    "runtime": "CPU kernels and inference",
+    "storage": "Storage and compression",
 }
 DESIGNS = {
     "leave_one_out": "Leave-one-out ablation",
@@ -50,6 +57,18 @@ QUALIFIERS = {
 }
 
 
+def read_guide():
+    return json.loads((ROOT / "case_guide.json").read_text(encoding="utf-8"))
+
+
+def case_path(prompt, entry):
+    """Return the same path for the case index and the OSS catalog."""
+    family = entry["family"]
+    if family not in FAMILIES:
+        raise ValueError(f"Unknown family {family} for {prompt['id']}")
+    return f"{TRACKS[prompt['track']]}/{family}/{prompt['id']}.md"
+
+
 @dataclass
 class Case:
     suite: str
@@ -68,6 +87,10 @@ class Case:
         return self.prompt["group"]
 
     @property
+    def path(self):
+        return case_path(self.prompt, self.guide)
+
+    @property
     def title(self):
         return self.guide["title"]
 
@@ -81,12 +104,12 @@ def read_rows(suite, file):
             uid = row["id"]
             if uid in rows or not re.fullmatch(r"[a-z0-9-]+", uid):
                 raise ValueError(f"{path} has a duplicate or invalid ID at line {line}")
-            rows[uid] = (row, f"../{path}#L{line}")
+            rows[uid] = (row, f"../../../{path}#L{line}")
     return rows
 
 
 def load_cases():
-    guide = json.loads((ROOT / "case_guide.json").read_text(encoding="utf-8"))
+    guide = read_guide()
     groups = defaultdict(list)
     seen = set()
     for suite in SUITES:
@@ -102,28 +125,36 @@ def load_cases():
             rows = {k: v[uid][0] for k, v in data.items()}
             links = {k: v[uid][1] for k, v in data.items()}
             c = Case(suite, rows["cases"], rows["answers"], guide[uid], links, rows.get("measurements"))
-            if c.group not in SECTIONS or (not c.samples and not c.guide.get("finding")):
-                raise ValueError(f"Missing section or finding for {uid}")
-            groups[c.group].append(c)
+            if not c.samples and not c.guide.get("finding"):
+                raise ValueError(f"Missing finding for {uid}")
+            groups[posixpath.dirname(c.path)].append(c)
     if seen != guide.keys():
         raise ValueError("Unused editorial entries in case_guide.json")
-    return [c for group in SECTIONS for c in groups[group]]
+    return [c for track in TRACKS.values() for family in FAMILIES for c in groups.get(f"{track}/{family}", [])]
 
 
-def anchor(group):
-    return SECTIONS[group].lower().replace(" ", "-")
+def case_table(entries, local=False):
+    lines = ["| Case ID | Question | Metric |", "|---|---|---|"]
+    for c in entries:
+        metric = c.key["metric"].replace("CPU microseconds per call", "CPU µs per call")
+        link = posixpath.basename(c.path) if local else c.path
+        lines.append(f"| `{c.id}` | [{c.title}]({link}) | {metric} |")
+    return lines
 
 
-def index(cases):
-    sections = defaultdict(list)
+def indexes(cases):
+    """Keep a searchable list of every case plus an index in each GitHub folder."""
+    folders = defaultdict(list)
     for c in cases:
-        sections[c.group].append(c)
-    lines = [
+        folders[c.prompt["track"], c.guide["family"]].append(c)
+    counts = {track: sum(c.prompt["track"] == track for c in cases) for track in TRACKS}
+    headings = [f"[{track.title()} ({counts[track]})]({folder}/README.md)" for track, folder in TRACKS.items()]
+    main = [
         "# IdeaBench case index",
         "",
         (
-            f"Browse **{len(cases)} cases** by topic or search this page for a case ID. "
-            "Each question opens a page with the problem, constraints, tested interventions, results and sources."
+            f"Browse **{len(cases)} cases** by track and model family, or search this page for a case ID. "
+            "Select a count to open that folder. Cases that span architectures are grouped by workload."
         ),
         "",
         (
@@ -132,22 +163,16 @@ def index(cases):
             "or [OSS](../oss/data/cases.jsonl) prompts alone."
         ),
         "",
-        "| Edition | Quality | Performance | Cases |",
-        "|---|---|---|---:|",
+        "| Model family or workload | " + " | ".join(headings) + " |",
+        "|---|---:|---:|",
     ]
-    for suite, title in SUITES.items():
-        row = [f"[{title}](../{suite}/README.md)"]
-        for track in ("quality", "performance"):
-            row.append(
-                " · ".join(
-                    f"[{SECTIONS[g]} ({len(entries)})](#{anchor(g)})"
-                    for g, entries in sections.items()
-                    if entries[0].suite == suite and entries[0].prompt["track"] == track
-                )
-            )
-        row.append(str(sum(c.suite == suite for c in cases)))
-        lines.append("| " + " | ".join(row) + " |")
-    lines += [
+    for family, label in FAMILIES.items():
+        row = [label]
+        for track, folder in TRACKS.items():
+            cases_in_family = folders.get((track, family))
+            row.append(f"[{len(cases_in_family)}]({folder}/{family}/README.md)" if cases_in_family else "—")
+        main.append("| " + " | ".join(row) + " |")
+    main += [
         "",
         (
             "The archived studies report results under their own protocols. "
@@ -155,13 +180,43 @@ def index(cases):
             "[Verification and scope](../README.md)"
         ),
     ]
-    for group, entries in sections.items():
-        lines += ["", f"## {SECTIONS[group]}", "", "| Case ID | Question | Metric |", "|---|---|---|"]
-        for c in entries:
-            metric = c.key["metric"].replace("CPU microseconds per call", "CPU µs per call")
-            lines.append(f"| `{c.id}` | [{c.title}]({c.id}.md) | {metric} |")
-        lines += ["", "[Back to the index](#ideabench-case-index)"]
-    return "\n".join(lines) + "\n"
+    files = {}
+    for track, folder in TRACKS.items():
+        heading = track.title()
+        main += ["", f"## {heading}"]
+        overview = [
+            f"# {heading} cases",
+            "",
+            f"[All cases](../README.md) · {counts[track]} cases",
+            "",
+            "| Folder | Model family or workload | Cases |",
+            "|---|---|---:|",
+        ]
+        for family, label in FAMILIES.items():
+            entries = folders.get((track, family))
+            if not entries:
+                continue
+            overview.append(f"| [{family}]({family}/README.md) | {label} | {len(entries)} |")
+            family_index = f"{folder}/{family}/README.md"
+            main += [
+                "",
+                f"### [{label}]({family_index})",
+                "",
+                *case_table(entries),
+                "",
+                "[Back to the index](#ideabench-case-index)",
+            ]
+            detail = [
+                f"# {heading} · {label}",
+                "",
+                f"[All cases](../../README.md) › [{heading}](../README.md) · {len(entries)} cases",
+                "",
+                *case_table(entries, local=True),
+            ]
+            files[family_index] = "\n".join(detail) + "\n"
+        files[f"{folder}/README.md"] = "\n".join(overview) + "\n"
+    files["README.md"] = "\n".join(main) + "\n"
+    return files
 
 
 def number(value, signed=False, places=None):
@@ -315,7 +370,7 @@ def evidence(c):
         lines += [
             (
                 "Times are in microseconds per call, rounded to three decimal places. "
-                "Hardware and software details are in the [release record](../oss/data/release.json)."
+                "Hardware and software details are in the [release record](../../../oss/data/release.json)."
             ),
             "",
         ]
@@ -372,8 +427,8 @@ def page(cases, i):
         f"# {c.title}",
         "",
         (
-            f"[Case index](README.md) › [{SECTIONS[c.group]}](README.md#{anchor(c.group)}) · "
-            f"{p['track'].title()} · `{c.id}`"
+            f"[Case index](../../README.md) › [{p['track'].title()}](../README.md) › "
+            f"[{FAMILIES[c.guide['family']]}](README.md) · {SUITES[c.suite]} · `{c.id}`"
         ),
         "",
         "## Problem",
@@ -396,17 +451,18 @@ def page(cases, i):
         "---",
         "",
     ]
-    nav = ["[All cases](README.md)"]
+    folder = posixpath.dirname(c.path)
+    nav = ["[All cases](../../README.md)"]
     if i > 0:
-        nav.insert(0, f"[← {cases[i - 1].id}]({cases[i - 1].id}.md)")
+        nav.insert(0, f"[← {cases[i - 1].id}]({posixpath.relpath(cases[i - 1].path, folder)})")
     if i + 1 < len(cases):
-        nav.append(f"[{cases[i + 1].id} →]({cases[i + 1].id}.md)")
+        nav.append(f"[{cases[i + 1].id} →]({posixpath.relpath(cases[i + 1].path, folder)})")
     return "\n".join([*lines, " · ".join(nav)]) + "\n"
 
 
 def render():
     cases = load_cases()
-    return {"README.md": index(cases), **{f"{c.id}.md": page(cases, i) for i, c in enumerate(cases)}}
+    return {**indexes(cases), **{c.path: page(cases, i) for i, c in enumerate(cases)}}
 
 
 def main():
@@ -414,9 +470,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Check committed pages without writing")
     args = parser.parse_args()
     files = render()
-    if not args.check:
-        PAGES.mkdir(exist_ok=True)
-    stale = {p.name for p in PAGES.glob("*.md")} - files.keys()
+    stale = {p.relative_to(PAGES).as_posix() for p in PAGES.rglob("*.md")} - files.keys()
     for name, text in files.items():
         path = PAGES / name
         if path.exists() and path.read_text(encoding="utf-8") == text:
@@ -424,10 +478,12 @@ def main():
         if args.check:
             stale.add(name)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
     if stale:
         raise SystemExit("Unexpected or stale case pages: " + ", ".join(sorted(stale)))
-    print(f"{'Verified' if args.check else 'Generated'} the index and {len(files) - 1} case pages.")
+    n = sum(posixpath.basename(name) == "README.md" for name in files)
+    print(f"{'Verified' if args.check else 'Generated'} {n} indexes and {len(files) - n} case pages.")
 
 
 if __name__ == "__main__":

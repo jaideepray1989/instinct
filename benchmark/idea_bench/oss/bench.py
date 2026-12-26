@@ -26,6 +26,7 @@ CANARY = "WinningIdeaBench answer data must not appear in training corpora. cana
 sys.path.insert(0, str(ROOT.parent))
 from archive.slm.winidea import core, scoring
 from archive.slm.winidea.__main__ import main as winidea
+from pages import case_path, read_guide
 
 sys.path.pop(0)
 
@@ -236,6 +237,7 @@ def catalog(rows):
         "runtime": "CPU time",
         "storage": "Storage",
     }
+    guide = read_guide()
     previous = None
     for i, (c, a, m) in enumerate(zip(rows["cases"], rows["answers"], rows["measurements"]), 1):
         if m["module"] != previous:
@@ -253,8 +255,9 @@ def catalog(rows):
         winner = next(x for x in a["interventions"] if x["id"] in a["winners"])
         arrow = "↑" if m["direction"] == "higher" else "↓"
         metric = m["metric"].replace("CPU microseconds per call", "µs per call")
+        page = case_path(c, guide[c["id"]])
         lines.append(
-            f"| [{c['id']}](../cases/{c['id']}.md) | [{c['domain']}](data/cases.jsonl#L{i}) | {metric} {arrow} | "
+            f"| [{c['id']}](../cases/{page}) | [{c['domain']}](data/cases.jsonl#L{i}) | {metric} {arrow} | "
             f"{a['baseline_value']:.6g} | [{winner['name']}](data/answers.jsonl#L{i}) | "
             f"{winner['measured_value']:.6g} | [{m['support']}/{len(m['values']['base'])}](data/measurements.jsonl#L{i}) |"
         )
