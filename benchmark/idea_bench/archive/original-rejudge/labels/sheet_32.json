@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Overlaps CPU and GPU work across sequence groups without changing expert placement."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Fuses and optimizes CPU kernels without changing where experts run."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Places experts by offline hit frequency, not current routing or next-layer predictions."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Allocates resident slots by measured aggregate hits, not individual routing decisions."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Batches tokens for expert GEMMs on the CPU without moving experts."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Optimizes expert batching and threading within the CPU path."
+    },
+    {
+      "rank": 7,
+      "match": "B",
+      "reason": "Uses current hidden states to predict and prefetch the next layer’s experts."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Shrinks memory reservations to fit more permanently resident experts."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Fuses CPU expert work and reduces barriers without assigning experts to the GPU."
+    },
+    {
+      "rank": 10,
+      "match": "A",
+      "reason": "Uses actual routing counts to upload busy experts and run the rest on CPU."
+    },
+    {
+      "rank": 11,
+      "match": "B",
+      "reason": "Predicts next-layer routing from hidden states and starts copying experts early."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Refreshes residency from recent hit counts, not current dispatch or next-layer routing predictions."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Rebalances work among CPU cores, not between CPU and GPU."
+    },
+    {
+      "rank": 14,
+      "match": "A",
+      "reason": "Uses actual routing to split busy and light experts across GPU and CPU."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Swaps cached experts by historical popularity, not predicted next-layer routing."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Changes CPU memory placement and thread affinity, not expert dispatch."
+    },
+    {
+      "rank": 17,
+      "match": "B",
+      "reason": "Predicts next-layer routing and prefetches its busiest missing experts."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Quantizes CPU expert weights without changing their placement or dispatch."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Uses historical counts for background cache swaps, not routing-driven execution decisions."
+    },
+    {
+      "rank": 20,
+      "match": "A",
+      "reason": "Balances GPU uploads and CPU execution using the current layer’s actual token counts."
+    },
+    {
+      "rank": 21,
+      "match": "A",
+      "reason": "Dispatches routed missing experts across CPU and GPU using a measured cost model."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Speculates on output tokens, not on which experts the next layer needs."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Frees GPU cache memory for resident experts without changing routing-time dispatch."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Interleaves microbatches without reassigning experts or prefetching next-layer experts."
+    },
+    {
+      "rank": 25,
+      "match": "B",
+      "reason": "Predicts next-layer expert workloads from current states and uploads the busiest missing experts."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Pipelines microbatches across existing CPU and GPU paths without changing expert placement."
+    },
+    {
+      "rank": 27,
+      "match": "A",
+      "reason": "After routing, uploads heavy experts to balance GPU and remaining CPU time."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Assigns missing experts after routing to minimize the slower path’s completion time."
+    }
+  ]
+}

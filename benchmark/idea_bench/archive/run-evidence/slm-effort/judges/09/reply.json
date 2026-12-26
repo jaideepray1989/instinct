@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p06",
+      "matches": [
+        {
+          "rank": 1,
+          "match": "NONE",
+          "reason": "Merges launches across rounds without changing the cache layout."
+        },
+        {
+          "rank": 2,
+          "match": "NONE",
+          "reason": "Prefetches weights without pipelining unpacking or changing the cache layout."
+        },
+        {
+          "rank": 3,
+          "match": "B",
+          "reason": "Writes native per-round tiles and leaves projection scheduling unchanged."
+        },
+        {
+          "rank": 4,
+          "match": "A",
+          "reason": "Pairs native per-round writes with overlapped weight fetch and unpacking."
+        },
+        {
+          "rank": 5,
+          "match": "B",
+          "reason": "Writes per-round cache tiles directly in the attention kernel's read layout."
+        },
+        {
+          "rank": 6,
+          "match": "NONE",
+          "reason": "Fuses whole-layer operations rather than changing cache writes or weight preparation."
+        },
+        {
+          "rank": 7,
+          "match": "NONE",
+          "reason": "Shares each unpacked tile across rows without pipelining weight preparation."
+        },
+        {
+          "rank": 8,
+          "match": "NONE",
+          "reason": "Keeps the original layout and repacks on read."
+        }
+      ]
+    },
+    {
+      "case_id": "slm-p07",
+      "matches": [
+        {
+          "rank": 1,
+          "match": "B",
+          "reason": "Uses a shallow target prefix, trained adapter, and confidence stop."
+        },
+        {
+          "rank": 2,
+          "match": "NONE",
+          "reason": "Uses position-specific token heads rather than feature autoregression."
+        },
+        {
+          "rank": 3,
+          "match": "C",
+          "reason": "Rolls features forward with one block and ranks tree branches by confidence."
+        },
+        {
+          "rank": 4,
+          "match": "NONE",
+          "reason": "Independent heads predict future tokens directly."
+        },
+        {
+          "rank": 5,
+          "match": "NONE",
+          "reason": "Uses direct token prediction from fused multilayer features."
+        },
+        {
+          "rank": 6,
+          "match": "B",
+          "reason": "Uses a shallow target prefix and adapter with confidence-gated drafting."
+        },
+        {
+          "rank": 7,
+          "match": "NONE",
+          "reason": "Predicts a masked block in one pass without Jacobi iterations."
+        },
+        {
+          "rank": 8,
+          "match": "D",
+          "reason": "Copies one continuation from an earlier suffix match in the active context."
+        }
+      ]
+    },
+    {
+      "case_id": "slm-p08",
+      "matches": [
+        {
+          "rank": 1,
+          "match": "NONE",
+          "reason": "Reruns the drafter instead of applying a count-based correction."
+        },
+        {
+          "rank": 2,
+          "match": "NONE",
+          "reason": "Penalizes verifier cost rather than applying an n-gram correction."
+        },
+        {
+          "rank": 3,
+          "match": "B",
+          "reason": "Applies smoothed immediate-parent PMI with one tree-wide weight."
+        },
+        {
+          "rank": 4,
+          "match": "D",
+          "reason": "Applies trigram PMI with a uniform coefficient."
+        },
+        {
+          "rank": 5,
+          "match": "NONE",
+          "reason": "Substitutes measured acceptance rates for draft probabilities."
+        },
+        {
+          "rank": 6,
+          "match": "NONE",
+          "reason": "Adjusts logit temperature rather than applying a branch n-gram correction."
+        },
+        {
+          "rank": 7,
+          "match": "NONE",
+          "reason": "Mixes raw probabilities instead of adding a log conditional score."
+        },
+        {
+          "rank": 8,
+          "match": "C",
+          "reason": "Uses branch-local trigram PMI with greater weight after divergence."
+        }
+      ]
+    }
+  ]
+}

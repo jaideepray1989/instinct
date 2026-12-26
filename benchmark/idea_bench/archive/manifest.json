@@ -1,0 +1,82 @@
+{
+  "format_version": 1,
+  "bundle_date": "2026-12-26",
+  "release_archives": [
+    {
+      "label": "Original WinningIdeaBench",
+      "file": "release-archives/winning-idea-bench.zip",
+      "extracted_copy": "original"
+    },
+    {
+      "label": "SLM pilot",
+      "file": "release-archives/slm-idea-bench.zip"
+    },
+    {
+      "label": "SLM dataset expansion",
+      "file": "release-archives/slm-idea-bench-expanded.zip"
+    },
+    {
+      "label": "Full Sol evaluation",
+      "file": "release-archives/slm-idea-bench-sol-xhigh-evaluated.zip"
+    },
+    {
+      "label": "Opus effort comparison",
+      "file": "release-archives/slm-idea-bench-effort-comparison.zip"
+    },
+    {
+      "label": "Matched-model comparison",
+      "file": "release-archives/slm-idea-bench-matched-models.zip",
+      "extracted_copy": "slm"
+    }
+  ],
+  "published_suites": {
+    "WinningIdeaBench": {
+      "data": "original/data",
+      "cases": 72,
+      "tracks": {
+        "quality": 54,
+        "performance": 18
+      },
+      "answer_rows": 72,
+      "calibration_items": 216
+    },
+    "SLM IdeaBench": {
+      "data": "slm/data",
+      "cases": 27,
+      "tracks": {
+        "quality": 14,
+        "performance": 13
+      },
+      "answer_rows": 27,
+      "calibration_items": 81
+    }
+  },
+  "published_cases": 99,
+  "published_calibration_items": 297,
+  "original_rejudge": {
+    "judging_sheets": 70,
+    "scored_cases": 70,
+    "rejudged_replies": 348,
+    "rejudged_proposals": 1740,
+    "scored_calibration_items": 210,
+    "analysis": "original-rejudge/analysis.txt"
+  },
+  "run_evidence": {
+    "slm-pilot": 7,
+    "slm-expansion/proposers": 48,
+    "slm-expansion/judges": 12,
+    "slm-effort/proposers/xhigh": 36,
+    "slm-effort/proposers/max": 36,
+    "slm-effort/judges": 26,
+    "slm-effort/interim-checkpoint": 10,
+    "slm-matched-models/proposers": 24,
+    "slm-matched-models/judges": 12
+  },
+  "authoring": {
+    "pilot_draft_cases": 3,
+    "expansion_candidate_cases": 35,
+    "selected_for_release": 24,
+    "not_released": 11,
+    "mapping": "authoring/draft-case-map.jsonl"
+  }
+}

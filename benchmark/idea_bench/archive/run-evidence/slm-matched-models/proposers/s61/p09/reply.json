@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Contiguous 16K history window",
+      "change": "Replace dense attention in all eight full-attention layers with BF16 causal GQA attention over 512-token query chunks and the immediately preceding 32 complete 512-token K/V blocks, accessed directly without gathering. Process the first 16,384 tokens densely and always include the current chunk causally; retain every input token, leave recurrent layers unchanged, and add no persistent sink block.",
+      "why": "This is the expected latency winner because it removes roughly 31/32 of late-context history attention with contiguous memory access and essentially no selection or layout work, but long-range retrieval must be measured separately."
+    },
+    {
+      "rank": 2,
+      "title": "Uniform historical block sampling",
+      "change": "In all eight full-attention layers, use a BF16 block-sparse causal GQA kernel with 512-token query chunks: for a chunk with B preceding complete K/V blocks, select block indices floor((j + 0.5) * B / 32) for j = 0 through 31 and read those blocks in place. Keep the first 16,384 tokens dense and the current chunk causally dense, retaining the full input and unchanged recurrent layers without reserving any sink block.",
+      "why": "Arithmetic-only selection and a tiny block-index table should keep total prefill latency close to the window variant while sampling the entire history, although less-local memory access and retrieval behavior require separate measurement."
+    },
+    {
+      "rank": 3,
+      "title": "Chunk-shared pooled block routing",
+      "change": "Replace the eight dense full-attention operators with BF16 block-sparse causal GQA attention that selects 32 historical 512-token blocks per 512-token query chunk by top-k dot-product scores between the chunk's first query and mean-pooled keys, averaging scores across query heads with their original GQA mapping and sharing the selected blocks across heads. Accumulate the BF16 key means as projected keys are written and consume selected blocks through indices without repacking; keep the first 16,384 tokens and causal current chunk dense, all input tokens and recurrent layers unchanged, and no sink block.",
+      "why": "Routing over block summaries adds relatively little work compared with attention and preserves efficient full-block loads, making it a plausible third-fastest candidate when pooling, top-k and indexing are included in timing rather than assuming retrieval is preserved."
+    },
+    {
+      "rank": 4,
+      "title": "Uniform historical token sampling",
+      "change": "In each of the eight full-attention layers, replace dense attention with BF16 indexed causal GQA attention over 512-token query chunks, selecting exactly 16,384 historical token positions floor((j + 0.5) * H / 16384) for j = 0 through 16,383, where H is the number of tokens preceding the chunk. Generate indices arithmetically and load the original position-encoded K/V rows directly; retain dense attention for the first 16,384 tokens and the causal current chunk, keep the full input and recurrent layers unchanged, and reserve no sink tokens.",
+      "why": "This eliminates content-routing work at the required history budget but its much larger index set and scattered token loads are expected to cost more than block selection, with retrieval evaluated independently."
+    },
+    {
+      "rank": 5,
+      "title": "Chunk-shared token importance routing",
+      "change": "Replace dense attention in the eight full-attention layers with BF16 sparse causal GQA attention that scores every historical key against the first query of each 512-token query chunk, averages scores across query heads using the original GQA mapping, and selects the top 16,384 token positions shared across that chunk's heads and queries. Sort selected positions into chronological order for indexed K/V loads, keeping the first 16,384 tokens and causal current chunk dense, retaining all input tokens and unchanged recurrent layers, and adding no sink block.",
+      "why": "Sharing routing across 512 queries amortizes full-history scoring, but token-level top-k, sorting and scattered input layout make this the highest-overhead sparse candidate; confirm the predicted ordering with complete prefill wall time and test long-range retrieval separately."
+    }
+  ]
+}

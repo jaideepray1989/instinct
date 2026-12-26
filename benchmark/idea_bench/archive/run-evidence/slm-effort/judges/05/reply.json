@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-q14",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Hard batch assignment, not soft likelihood routing."},
+        {"rank": 2, "match": "B", "reason": "Finite-temperature mixture of complete-code slot losses."},
+        {"rank": 3, "match": "NONE", "reason": "Adds a catalog-wide item softmax, not a slot mixture loss."},
+        {"rank": 4, "match": "A", "reason": "Only the final slot gets code cross-entropy; all four remain."},
+        {"rank": 5, "match": "NONE", "reason": "Adds per-position distillation between slots."},
+        {"rank": 6, "match": "NONE", "reason": "Pools logits before scoring the complete code."},
+        {"rank": 7, "match": "NONE", "reason": "Changes the quantizer, not slot supervision."},
+        {"rank": 8, "match": "B", "reason": "Mixes whole-code slot likelihoods with tempered log-sum-exp."}
+      ]
+    }
+  ]
+}

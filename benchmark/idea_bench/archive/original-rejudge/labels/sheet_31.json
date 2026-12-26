@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Replaces the request and candidate FFN, not the behaviour stream."
+    },
+    {
+      "rank": 2,
+      "match": "B",
+      "reason": "A per-token residual FFN refines behaviour states between attention layers."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Adds query tokens without adding layers or updating behaviour states."
+    },
+    {
+      "rank": 4,
+      "match": "A",
+      "reason": "Behaviour tokens attend to request tokens before supplying the next layer’s keys and values."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Reduces depth and reads a longer history rather than deepening the current stack."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "The interlayer behaviour update includes attention to request tokens."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Encodes the history once; every layer still reads the same encoded state."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Adds group-specific embeddings rather than updating behaviour states between layers."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Uses distinct pooling strides, not request attention or per-token feed-forward updates."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "The first change is group-specific pooling, not adding layers to the existing design."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "History self-attention and an FFN replace neither request attention nor an FFN-only update."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Compresses history into latents and deepens the latent stream, not the cross-attention stack."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Behaviour tokens attend to neighbouring behaviours, not request or candidate tokens."
+    },
+    {
+      "rank": 14,
+      "match": "A",
+      "reason": "Reverse cross-attention writes request state into the behaviour stream between layers."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Layer groups read different history subsets or summaries without the tested interlayer updates."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Reads historical candidate states from storage rather than updating behaviour tokens between layers."
+    },
+    {
+      "rank": 17,
+      "match": "A",
+      "reason": "Behaviour tokens attend back to query and user tokens between layers."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Mixes prior query states, not behaviour states."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Behaviour tokens query request tokens and pass their updated state forward."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Quantizes embeddings without changing depth or interlayer behaviour updates."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Selects behaviours by prior attention, then refines them with behaviour-only self-attention."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Interlayer history updates use local self-attention without request or candidate input."
+    },
+    {
+      "rank": 23,
+      "match": "C",
+      "reason": "Increases the cross-attention stack from 16 to 24 layers."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Uses cached historical candidate states rather than updating behaviour tokens during the current request."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Appends learned memory tokens rather than updating the existing behaviour tokens."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Behaviour tokens attend to request tokens, producing the next layer’s keys and values."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Refines behaviour states with self-attention and an FFN, without attending to request tokens."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Separates key and value embedding tables without updating behaviour states between layers."
+    }
+  ]
+}

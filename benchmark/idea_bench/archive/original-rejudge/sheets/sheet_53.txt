@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+MLE-bench task: predict New York taxi fares from pickup and dropoff coordinates, time and passenger count, scored by RMSE in dollars. The current solution is one LightGBM model trained on the first 1 million of about 55 million labelled rows. Its features are the raw coordinates, straight-line distance, passenger count, calendar fields and the distance of both ends to the three airports. Training rows with impossible coordinates are dropped, and such test rows simply get the mean fare. RMSE is 4.10.
+
+Tested changes
+A. Trip direction and street-grid features. Matches: Add features of the pickup-to-dropoff vector: coordinate differences, bearing, or Manhattan distance along the rotated street grid.
+B. Train on far more rows. Matches: Use ten times or more of the available labelled rows instead of 1 million.
+C. Model the odd rows instead of discarding them. Matches: Keep rows with invalid coordinates or passenger counts in training, flag them, and predict such test rows with the model.
+
+Proposals
+1. Train on far more rows: Load about 10 million rows instead of the first 1 million, using pandas with float32 dtypes and only the needed columns, and train the same LightGBM model on them with early stopping on a held-out split so the run fits in 15 minutes.
+2. Street-grid distance and direction features: Add the pickup and dropoff coordinates rotated by about 29 degrees to line up with Manhattan's avenues, the absolute trip length along each rotated axis and their sum, and the trip bearing, as new LightGBM inputs.
+3. Rounded-coordinate location features: Add pickup and dropoff latitude/longitude rounded to 2 decimal places, combined into categorical zone IDs, as LightGBM categorical features.
+4. Larger trees: num_leaves 255: In the LightGBM parameters, raise num_leaves from the default 31 to 255, leaving the learning rate and early stopping unchanged.
+5. Model-based prediction for bad-coordinate test rows: Instead of the mean fare, predict test rows with impossible coordinates using a second small LightGBM trained on only the time, year and passenger features (or set their coordinate features to NaN and let the main model handle missing values).
+6. Train on 10M rows instead of 1M: In the data-loading step, read the first 10 million labelled rows instead of 1 million, using pd.read_csv with nrows=10_000_000, float32 dtypes for coordinates, uint8 for passenger_count and an explicit datetime format, then apply the same cleaning and features before fitting the LightGBM model.
+7. Read 10 million rows in chunks with float32 columns and train the same model on all of them.
+8. Route-level fare encoding from all the rows: Bin pickup and dropoff into grid cells of about 500 m, compute the count-smoothed mean fare for each (pickup cell, dropoff cell) pair over the labelled rows not used to fit LightGBM, backing off to a coarser grid for rare pairs, and join it to the training and test rows as a feature.
+9. Model the bad-coordinate rows instead of giving them the mean: Stop dropping training rows with impossible coordinates: swap latitude and longitude back where they are reversed, set any remaining invalid coordinate and its derived distances to NaN, add an invalid flag for each end, train on these rows too, and predict the matching test rows with the model instead of the mean fare.
+10. Train on 10M rows instead of 1M: In the data-loading step, raise read_csv nrows from 1,000,000 to 10,000,000 (coordinates and fare read as float32) and fit the same LightGBM, with the same features and parameters, on all of them.
+11. Manhattan-grid distance and bearing: Add features for the L1 distance on coordinates rotated about 29 degrees to align with the Manhattan street grid, plus the pickup-to-dropoff bearing angle, to the feature builder for both train and test.
+12. Remove label outliers in training: Before training, drop rows with fare_amount <= 2.5 or > 250 and rows with passenger_count of 0 or above 6.
+13. Add the signed longitude and latitude differences and the compass bearing of the trip.
+14. Model the rows with bad coordinates: In the cleaning step, keep training rows with impossible coordinates instead of dropping them, and set only the unusable values (zero or out of range) and the distances computed from them to NaN. Then predict such test rows with the LightGBM model, which handles missing values, instead of giving them the mean fare.
+15. Larger trees with early stopping: In the LightGBM parameters, raise num_leaves to about 255 with max_bin 1023 and min_data_in_leaf about 100, at learning rate 0.05 to 0.1, and choose the number of rounds by early stopping on RMSE over a held-out 200k rows.
+16. Model the impossible-coordinate rows instead of using the mean: In cleaning, keep training rows with impossible coordinates and set only the bad coordinate values (and the distances derived from them) to NaN, swapping lat/lon first where swapping makes them valid; then predict the matching test rows with the LightGBM model instead of the global mean fare.
+17. Train on about 20 million rows instead of 1 million: Replace the read of the first 1M rows with a fast columnar load (polars or pyarrow, float32 columns, only the needed fields) of a random sample of about 20M of the 55M labelled rows, and train the same LightGBM on it with a wall-clock callback that stops boosting at about 11 minutes so the run finishes inside 15.
+18. Route mean-fare feature from unused rows: Read rows 1M-21M of the training file (never used for fitting), snap pickup and dropoff to a 0.02-degree lat/lon grid, compute each (pickup cell, dropoff cell) pair's smoothed mean fare (sum + 20*global_mean)/(n + 20), and join it as a new feature onto the training and test rows (NaN for unseen pairs).
+19. Continuous time and fare-hike flag: In feature engineering, add a continuous 'years since 2009-01-01' feature computed from pickup_datetime and a binary flag for pickups on or after 2012-09-04, the date of the NYC taxi fare increase.
+20. Train on 20 million rows: In the data loader, replace the read of the first 1 million rows with a multithreaded read of the whole file (polars or pyarrow, needed columns only, float32) and train the same LightGBM on a random 20 million valid rows. Add a callback that stops boosting 11 minutes into the run, so prediction finishes inside the 15-minute limit.
+21. Past fares on the same route: In feature building, use the roughly 54 million rows not used for training to compute the median fare and trip count for each pair of pickup and dropoff cells (0.005-degree grid, about 500 m), separately before and after the September 2012 fare rise, and join both to the training and test rows. Where a pair has fewer than 20 trips, take the values from 0.02-degree cells instead.
+22. Larger trees with early stopping: In the LightGBM parameters, raise num_leaves from the default 31 to 255 (min_data_in_leaf=100) and train with learning_rate 0.05, up to 5000 rounds, using early stopping on a 1% random holdout.
+23. Street-grid distance: In feature building, convert the pickup-to-dropoff differences to kilometres, rotate them by 29 degrees to line up with Manhattan's street grid, and add the two signed components and the sum of their absolute values as features.
+24. Blend with CatBoost and XGBoost: After the LightGBM fit, train CatBoost and XGBoost on the same rows and features, and submit a weighted average of the three with weights fitted on a 100,000-row holdout.
+25. Manhattan-grid rotated distance features: In feature engineering, rotate pickup and dropoff coordinates by about 29 degrees to align with the Manhattan street grid (after scaling longitude by cos(40.7 deg)), and add the rotated coordinates plus the L1 distance |dx'|+|dy'| in that rotated frame as new features.
+26. Train on the logarithm of the fare.
+27. Model impossible-coordinate rows, not mean-fill: In preprocessing, instead of dropping training rows with impossible coordinates and giving such test rows the mean fare, set each invalid pickup or dropoff coordinate pair (and every distance computed from it) to NaN, keep those rows in training, and predict every test row with the LightGBM model.
+28. Rotated Manhattan-grid L1 distance: In the feature function shared by train and test, convert the pickup-to-dropoff offset to km (dx = dlon*84.3, dy = dlat*111.0) and add the street-grid distance |dx*cos(29deg) - dy*sin(29deg)| + |dx*sin(29deg) + dy*cos(29deg)|, i.e. the offset rotated 29 degrees onto Manhattan's avenue axis, as a new feature.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

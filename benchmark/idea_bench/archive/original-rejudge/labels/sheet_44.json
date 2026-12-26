@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "F",
+      "reason": "Tensor-shards attention and experts so every GPU serves the request."
+    },
+    {
+      "rank": 2,
+      "match": "C",
+      "reason": "Drafts multiple tokens with MTP and verifies them together."
+    },
+    {
+      "rank": 3,
+      "match": "F",
+      "reason": "Replaces expert placement with tensor sharding within each expert."
+    },
+    {
+      "rank": 4,
+      "match": "B",
+      "reason": "Residual-stream mixing is the first named operation group being fused."
+    },
+    {
+      "rank": 5,
+      "match": "C",
+      "reason": "Uses a draft head and verifies several draft tokens in one pass."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Integrates direct peer transfers into the compute kernels."
+    },
+    {
+      "rank": 7,
+      "match": "B",
+      "reason": "Fuses hyper-connection mixing and normalization at the residual-stream boundary."
+    },
+    {
+      "rank": 8,
+      "match": "A",
+      "reason": "Fuses the replacement all-reduce with neighboring residual and norm computation."
+    },
+    {
+      "rank": 9,
+      "match": "C",
+      "reason": "Drafts a token block and verifies it with one main-model pass."
+    },
+    {
+      "rank": 10,
+      "match": "A",
+      "reason": "Combines a tensor-parallel collective and neighboring compute in one kernel."
+    },
+    {
+      "rank": 11,
+      "match": "A",
+      "reason": "Fuses GPU-to-GPU communication into the result-producing kernel."
+    },
+    {
+      "rank": 12,
+      "match": "B",
+      "reason": "Fuses the residual-stream update and next sublayer\u2019s input preparation."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Adds replicas, which does not change single-request decode execution."
+    },
+    {
+      "rank": 14,
+      "match": "A",
+      "reason": "Fuses the all-reduce with neighboring compute and launches dependents early."
+    },
+    {
+      "rank": 15,
+      "match": "C",
+      "reason": "Adds a block drafter with single-pass target verification."
+    },
+    {
+      "rank": 16,
+      "match": "F",
+      "reason": "Switches both attention and experts to tensor parallelism."
+    },
+    {
+      "rank": 17,
+      "match": "F",
+      "reason": "Tensor-shards routed and shared experts instead of using expert parallelism."
+    },
+    {
+      "rank": 18,
+      "match": "F",
+      "reason": "Replaces the DP-attention and EP-MoE layout with full tensor parallelism."
+    },
+    {
+      "rank": 19,
+      "match": "B",
+      "reason": "Fuses the hyper-connection residual-stream mixing path."
+    },
+    {
+      "rank": 20,
+      "match": "F",
+      "reason": "Tensor-shards attention heads, projections, and KV cache instead of replicating attention."
+    },
+    {
+      "rank": 21,
+      "match": "C",
+      "reason": "Drafts several tokens with MTP and verifies them in one pass."
+    },
+    {
+      "rank": 22,
+      "match": "C",
+      "reason": "Uses a multi-token drafter with a single target verification pass."
+    },
+    {
+      "rank": 23,
+      "match": "B",
+      "reason": "First fuses residual-stream mixing with normalization and attention, before the MoE fusion."
+    },
+    {
+      "rank": 24,
+      "match": "F",
+      "reason": "Switches attention from data parallelism to tensor parallelism."
+    },
+    {
+      "rank": 25,
+      "match": "F",
+      "reason": "Tensor-shards attention heads and KV cache across GPUs."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Overlaps independent weight prefetch with an in-flight collective on another stream."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "First switches to DeepEP low-latency dispatch; fusion comes later."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Uses programmatic dependent launch to overlap successive decode kernels."
+    }
+  ]
+}

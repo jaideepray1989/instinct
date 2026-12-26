@@ -1,0 +1,99 @@
+{"suite": "WinningIdeaBench", "case_id": "q01-ads-cvr-mixed-features", "track": "quality", "group": "recsys-ads-search", "domain": "ads conversion ranking"}
+{"suite": "WinningIdeaBench", "case_id": "q02-sponsored-search-history", "track": "quality", "group": "recsys-ads-search", "domain": "sponsored product ranking"}
+{"suite": "WinningIdeaBench", "case_id": "q03-generative-retrieval-tail", "track": "quality", "group": "recsys-ads-search", "domain": "generative recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q04-reranker-distillation", "track": "quality", "group": "recsys-ads-search", "domain": "document reranking"}
+{"suite": "WinningIdeaBench", "case_id": "q05-ctr-saturated-architecture", "track": "quality", "group": "recsys-ads-search", "domain": "click-through-rate prediction"}
+{"suite": "WinningIdeaBench", "case_id": "q06-continued-pretraining-flat", "track": "quality", "group": "ml-bench", "domain": "LLM domain adaptation"}
+{"suite": "WinningIdeaBench", "case_id": "q07-tabular-foundation-regression", "track": "quality", "group": "ml-bench", "domain": "tabular foundation models"}
+{"suite": "WinningIdeaBench", "case_id": "q08-delayed-conversions", "track": "quality", "group": "recsys-ads-search", "domain": "ads conversion prediction"}
+{"suite": "WinningIdeaBench", "case_id": "q09-learned-sparse-product-search", "track": "quality", "group": "recsys-ads-search", "domain": "product search retrieval"}
+{"suite": "WinningIdeaBench", "case_id": "q10-discovery-generative-retrieval", "track": "quality", "group": "recsys-ads-search", "domain": "generative recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q11-behaviour-sequence-encoder", "track": "quality", "group": "recsys-ads-search", "domain": "recommendation ranking"}
+{"suite": "WinningIdeaBench", "case_id": "q12-text-to-sql-agent", "track": "quality", "group": "ml-bench", "domain": "text-to-SQL"}
+{"suite": "WinningIdeaBench", "case_id": "q13-ecommerce-generative-search", "track": "quality", "group": "recsys-ads-search", "domain": "product search retrieval"}
+{"suite": "WinningIdeaBench", "case_id": "q14-pointwise-reranker-objective", "track": "quality", "group": "recsys-ads-search", "domain": "document reranking"}
+{"suite": "WinningIdeaBench", "case_id": "q15-legal-reranker-negatives", "track": "quality", "group": "recsys-ads-search", "domain": "document reranking"}
+{"suite": "WinningIdeaBench", "case_id": "q16-noisy-conversion-labels", "track": "quality", "group": "recsys-ads-search", "domain": "ads conversion prediction"}
+{"suite": "WinningIdeaBench", "case_id": "q17-detector-few-labels", "track": "quality", "group": "ml-bench", "domain": "object detection"}
+{"suite": "WinningIdeaBench", "case_id": "q18-rl-hurts-generative-search", "track": "quality", "group": "recsys-ads-search", "domain": "generative search"}
+{"suite": "WinningIdeaBench", "case_id": "q19-llm-query-recommender", "track": "quality", "group": "recsys-ads-search", "domain": "LLM-based recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q20-personalised-search-generation", "track": "quality", "group": "recsys-ads-search", "domain": "personalised search"}
+{"suite": "WinningIdeaBench", "case_id": "q21-graph-cf-noisy-clicks", "track": "quality", "group": "recsys-ads-search", "domain": "collaborative filtering"}
+{"suite": "WinningIdeaBench", "case_id": "q22-ctr-content-features", "track": "quality", "group": "recsys-ads-search", "domain": "click-through-rate prediction"}
+{"suite": "WinningIdeaBench", "case_id": "q23-conversational-music-fusion", "track": "quality", "group": "recsys-ads-search", "domain": "conversational recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q24-ctr-history-depth", "track": "quality", "group": "recsys-ads-search", "domain": "click-through-rate prediction"}
+{"suite": "WinningIdeaBench", "case_id": "q25-audio-app-three-domains", "track": "quality", "group": "recsys-ads-search", "domain": "multi-domain recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q26-llm-ranker-item-vectors", "track": "quality", "group": "recsys-ads-search", "domain": "LLM-based recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q27-one-pass-codes-hard-labels", "track": "quality", "group": "recsys-ads-search", "domain": "generative recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q28-resume-vacancy-matching", "track": "quality", "group": "recsys-ads-search", "domain": "job matching"}
+{"suite": "WinningIdeaBench", "case_id": "q29-product-query-expansion", "track": "quality", "group": "recsys-ads-search", "domain": "product search"}
+{"suite": "WinningIdeaBench", "case_id": "q30-feed-confounded-signal", "track": "quality", "group": "recsys-ads-search", "domain": "feed ranking"}
+{"suite": "WinningIdeaBench", "case_id": "q31-million-item-negatives", "track": "quality", "group": "recsys-ads-search", "domain": "sequential recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q32-two-tower-easy-negatives", "track": "quality", "group": "recsys-ads-search", "domain": "retrieval for recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q33-store-search-generator", "track": "quality", "group": "recsys-ads-search", "domain": "product search"}
+{"suite": "WinningIdeaBench", "case_id": "q34-one-pass-genrec-interests", "track": "quality", "group": "recsys-ads-search", "domain": "generative recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "q35-search-ads-ambiguous-queries", "track": "quality", "group": "recsys-ads-search", "domain": "search advertising"}
+{"suite": "WinningIdeaBench", "case_id": "q36-ads-compressed-history", "track": "quality", "group": "recsys-ads-search", "domain": "ads click prediction"}
+{"suite": "WinningIdeaBench", "case_id": "q37-taxi-fare", "track": "quality", "group": "ml-bench", "domain": "tabular regression"}
+{"suite": "WinningIdeaBench", "case_id": "q38-tabular-playground", "track": "quality", "group": "ml-bench", "domain": "tabular classification"}
+{"suite": "WinningIdeaBench", "case_id": "q39-author-identification", "track": "quality", "group": "ml-bench", "domain": "text classification"}
+{"suite": "WinningIdeaBench", "case_id": "q40-plants-in-plot-photos", "track": "quality", "group": "ml-bench", "domain": "image classification"}
+{"suite": "WinningIdeaBench", "case_id": "q41-wetland-soundscapes", "track": "quality", "group": "ml-bench", "domain": "audio classification"}
+{"suite": "WinningIdeaBench", "case_id": "q42-knee-mri-report-labels", "track": "quality", "group": "ml-bench", "domain": "medical imaging"}
+{"suite": "WinningIdeaBench", "case_id": "q43-tree-species-from-bark", "track": "quality", "group": "ml-bench", "domain": "image classification"}
+{"suite": "WinningIdeaBench", "case_id": "q44-bat-calls-few-labels", "track": "quality", "group": "ml-bench", "domain": "audio classification"}
+{"suite": "WinningIdeaBench", "case_id": "q45-xray-rare-findings", "track": "quality", "group": "ml-bench", "domain": "medical imaging"}
+{"suite": "WinningIdeaBench", "case_id": "q46-essay-scores-few-labels", "track": "quality", "group": "ml-bench", "domain": "automated essay scoring"}
+{"suite": "WinningIdeaBench", "case_id": "q47-retail-sales-forecast", "track": "quality", "group": "ml-bench", "domain": "time-series forecasting"}
+{"suite": "WinningIdeaBench", "case_id": "q48-who-said-what", "track": "quality", "group": "ml-bench", "domain": "speech recognition"}
+{"suite": "WinningIdeaBench", "case_id": "q49-solar-filaments", "track": "quality", "group": "ml-bench", "domain": "image segmentation"}
+{"suite": "WinningIdeaBench", "case_id": "q50-drone-small-objects", "track": "quality", "group": "ml-bench", "domain": "object detection"}
+{"suite": "WinningIdeaBench", "case_id": "q51-mlp-tabular-regression", "track": "quality", "group": "ml-bench", "domain": "tabular regression"}
+{"suite": "WinningIdeaBench", "case_id": "q52-entity-tagging-with-search", "track": "quality", "group": "ml-bench", "domain": "named entity recognition"}
+{"suite": "WinningIdeaBench", "case_id": "q53-emotion-text-rare-classes", "track": "quality", "group": "ml-bench", "domain": "text classification"}
+{"suite": "WinningIdeaBench", "case_id": "q54-tabular-models-latency", "track": "quality", "group": "ml-bench", "domain": "tabular foundation models"}
+{"suite": "WinningIdeaBench", "case_id": "p01-rec-training-sparse-frontend", "track": "performance", "group": "performance", "domain": "recommendation model training"}
+{"suite": "WinningIdeaBench", "case_id": "p02-rec-training-sparse-path", "track": "performance", "group": "performance", "domain": "recommendation model training"}
+{"suite": "WinningIdeaBench", "case_id": "p03-cpu-speculative-decoding", "track": "performance", "group": "performance", "domain": "LLM inference on CPU"}
+{"suite": "WinningIdeaBench", "case_id": "p04-rl-trainer-offload", "track": "performance", "group": "performance", "domain": "LLM RL training"}
+{"suite": "WinningIdeaBench", "case_id": "p05-single-user-decode-speed", "track": "performance", "group": "performance", "domain": "LLM serving"}
+{"suite": "WinningIdeaBench", "case_id": "p06-speculative-decode-bubbles", "track": "performance", "group": "performance", "domain": "LLM serving"}
+{"suite": "WinningIdeaBench", "case_id": "p07-nanogpt-speedrun", "track": "performance", "group": "performance", "domain": "small LLM pretraining"}
+{"suite": "WinningIdeaBench", "case_id": "p08-recommender-grpo-step", "track": "performance", "group": "performance", "domain": "RL training for recommendation"}
+{"suite": "WinningIdeaBench", "case_id": "p09-moe-offload-one-gpu", "track": "performance", "group": "performance", "domain": "LLM inference with offloading"}
+{"suite": "WinningIdeaBench", "case_id": "p10-rollout-kv-pressure", "track": "performance", "group": "performance", "domain": "RL rollout generation"}
+{"suite": "WinningIdeaBench", "case_id": "p11-activation-swapping", "track": "performance", "group": "performance", "domain": "memory-constrained training"}
+{"suite": "WinningIdeaBench", "case_id": "p12-serverless-cold-start", "track": "performance", "group": "performance", "domain": "LLM serving cold start"}
+{"suite": "WinningIdeaBench", "case_id": "p13-node-failure-recovery", "track": "performance", "group": "performance", "domain": "large-scale training reliability"}
+{"suite": "WinningIdeaBench", "case_id": "p14-constrained-beam-serving", "track": "performance", "group": "performance", "domain": "generative retrieval serving"}
+{"suite": "WinningIdeaBench", "case_id": "p15-all-reduce-suspect", "track": "performance", "group": "performance", "domain": "LLM serving diagnosis"}
+{"suite": "WinningIdeaBench", "case_id": "p16-rag-ttft", "track": "performance", "group": "performance", "domain": "LLM serving configuration"}
+{"suite": "WinningIdeaBench", "case_id": "p17-compile-time", "track": "performance", "group": "performance", "domain": "training job start-up"}
+{"suite": "WinningIdeaBench", "case_id": "p18-agent-serving-disaggregated", "track": "performance", "group": "performance", "domain": "LLM serving for agents"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q01", "track": "quality", "group": "slm-architecture-quality", "domain": "small language model parameter allocation"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q02", "track": "quality", "group": "slm-architecture-quality", "domain": "small transformer topology at fixed compute"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p01", "track": "performance", "group": "slm-architecture-performance", "domain": "small language model long-context training throughput"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q03", "track": "quality", "group": "slm-architecture-quality", "domain": "normalization and residual layout in a deep dense decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q04", "track": "quality", "group": "slm-architecture-quality", "domain": "embedding and vocabulary-head design in a compact dense decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q05", "track": "quality", "group": "slm-architecture-quality", "domain": "attention head and projection layout in a dense 1.7B decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q06", "track": "quality", "group": "slm-architecture-quality", "domain": "local mixing and recurrent state in a hybrid decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q07", "track": "quality", "group": "slm-architecture-quality", "domain": "recurrent state-update stabilization in a hybrid decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q08", "track": "quality", "group": "slm-architecture-quality", "domain": "expert-router scoring in a sub-billion decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q09", "track": "quality", "group": "slm-architecture-quality", "domain": "conditional-compute architecture for long-context pretraining"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q10", "track": "quality", "group": "slm-architecture-quality", "domain": "allocation of latent expert capacity by depth"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q11", "track": "quality", "group": "slm-architecture-quality", "domain": "position encoding for long-context retrieval"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q12", "track": "quality", "group": "slm-architecture-quality", "domain": "episodic memory for a fixed-state recurrent decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q13", "track": "quality", "group": "slm-architecture-quality", "domain": "compact readout for spatial reasoning in a vision-language decoder"}
+{"suite": "SLM IdeaBench", "case_id": "slm-q14", "track": "quality", "group": "slm-architecture-quality", "domain": "Credit assignment across parallel recommendation heads"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p02", "track": "performance", "group": "slm-architecture-performance", "domain": "execution of weight-shared, multi-pass decoder training"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p03", "track": "performance", "group": "slm-architecture-performance", "domain": "sequence-mixer architecture for small-decoder pretraining"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p04", "track": "performance", "group": "slm-architecture-performance", "domain": "compact decoder architecture for phone CPU inference"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p05", "track": "performance", "group": "slm-architecture-performance", "domain": "shared work in ternary small-model CPU prefill"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p06", "track": "performance", "group": "slm-architecture-performance", "domain": "compact execution of a weight-sharing recurrent decoder on a phone NPU"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p07", "track": "performance", "group": "slm-architecture-performance", "domain": "draft architecture for small-model greedy decoding"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p08", "track": "performance", "group": "slm-architecture-performance", "domain": "candidate scoring in small-model draft trees"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p09", "track": "performance", "group": "slm-architecture-performance", "domain": "long-context prefill on a data-center GPU"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p10", "track": "performance", "group": "slm-architecture-performance", "domain": "KV-cache retention policies for concurrent GPU serving"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p11", "track": "performance", "group": "slm-architecture-performance", "domain": "weight formats for single-stream GPU decode"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p12", "track": "performance", "group": "slm-architecture-performance", "domain": "structural pruning for single-stream GPU decoding"}
+{"suite": "SLM IdeaBench", "case_id": "slm-p13", "track": "performance", "group": "slm-architecture-performance", "domain": "Generating on-policy rollouts from a small reasoning model"}

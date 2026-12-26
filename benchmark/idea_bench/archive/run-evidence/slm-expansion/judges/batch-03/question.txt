@@ -1,0 +1,123 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-q11
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are training a roughly 665M-parameter causal decoder for 32K-token inputs. The reference uses full-prefix attention and ordinary rotary position encoding in every layer. The workload mixes retrieval of one or more buried facts, question answering, following chains of variables, and extracting frequent terms.
+
+Tested changes
+A. Alternate local RoPE and global attention without position encoding. Matches: Interleave short causal sliding-window layers with full-prefix layers one for one. Apply rotary position encoding in the local layers only; do not apply an explicit position encoding in the full-prefix layers. Does not match: Omit position encoding from all layers or from only the local layers, keep RoPE everywhere and merely change its frequency, or mix head types inside the same layers.
+B. Alternate local and global attention with RoPE throughout. Matches: Interleave short causal sliding-window attention and full-prefix attention at the layer level, one local layer per global layer, retaining rotary position encoding in both types. Does not match: Use a local/global split among heads within each layer, restrict every layer to a window, or omit RoPE from the full-prefix layers.
+
+Proposals
+1. Interleave local and global attention: For 32K continuation, keep full-prefix causal attention in the final layer and every fourth layer counting back from it. In all other layers, restrict attention to the current token and previous 4,095 tokens; leave RoPE unchanged.
+2. Alternate short windowed blocks with blocks that see the full prefix. Preserve rotary positions in the windowed blocks but leave the full-prefix queries and keys unrotated, with no positional bias in those global blocks.
+3. Cap the rotary distance: For 32K continuation, compute each causal query-key score using the ordinary relative RoPE rotation at lag min(i − j, 16383), where i is the query index and j is the key index. Do not mask any additional keys.
+4. Keep all layers global but replace rotary positioning with a learned relative distance bias in each attention head.
+5. Normalize queries and keys: For 32K continuation, independently RMS-normalize each query and key vector within each head before applying RoPE, using epsilon 1e-6 and no trainable gain. Keep the existing dot-product scale and causal mask.
+6. Restrict every other layer to a 128-token causal window and keep the other layers global, without changing rotary position encoding in either layer type.
+7. Stretch only slow rotary frequencies: For 32K continuation, keep each RoPE frequency that completes at least 32 rotations over 16,384 tokens, halve each frequency that completes at most one rotation, and blend linearly by rotary-pair index between those cutoffs.
+8. Periodic position-free attention: At the start of 32K continuation, turn off RoPE on queries and keys in layers 4, 8, 12, and so on, numbering from 1. Keep full causal attention in every layer.
+
+
+Case identifier: slm-q12
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A pretrained 1.3B gated-delta language model must answer literal lookup questions about a stream of roughly one million tokens. The question is not known while the stream is being read. In the reference implementation the model reads the stream once, carries only its usual fixed-size recurrent state, then answers from that state.
+
+Tested changes
+A. Native sparse span replay with low-rank read-stage adaptation. Matches: Build the native-feature archive with the frozen backbone before the question arrives, retrieve a short span from it using native query features, and replay that span through the decoder. Train rank-8 adapters that are switched on only for replay and the subsequent question/answer pass, not for archiving or routing. Does not match: Add only fixed-model replay without an adapter, train a memory router, or apply adaptation to the ingest and addressing passes as well.
+B. Native sparse span archive and replay with frozen readout. Matches: While ingesting the stream, save short original text spans selected using the backbone's own features before the question is known. Use native layer/head query features to address and vote on the notes, then reprocess the selected span through the same frozen decoder from its retained state before answering. Keep the reader unadapted. Does not match: Save only hidden states, choose material with knowledge of the future question, retrieve from external documents, use a separate encoder or lexical index, or add a trained replay adapter.
+C. Adapt the recurrent reader without any replay. Matches: Train rank-8 low-rank adapters in selected decoder layers to improve answer readout from the ordinary recurrent state, keeping the pretrained weights and context ingestion unchanged and no span archive or replay at inference. Does not match: Add token replay, train a separate reader, or make full-model weight updates.
+
+Proposals
+1. Use the frozen decoder's distinctive token features to keep short original snippets during the initial read. When a question arrives, let the decoder's own heads vote for one snippet and run its text back through the frozen decoder before answering from the continuing state.
+2. Exact-key evidence replay: During the full pass, index whole words and identifiers by their original token offsets. Once the question arrives, look up its rarest matching terms and phrases, reserve room for every queried key and its distinct occurrences, and replay the corresponding verbatim 64-token windows before feeding the question to the end-of-stream state.
+3. Store salient snippets while the frozen decoder ingests the stream and select one using its own query features. Train rank-8 adapters that activate when the snippet is read again and while the answer is produced, but not during ingestion or selection.
+4. Save recurrent-state snapshots every few hundred tokens instead of retaining any original text. Pick a snapshot after seeing the question and replace the final state with it.
+5. Soft literal-copy prior: Add a decode-time copy prior from a token trie of verbatim fields up to 32 tokens long immediately after matching question identifiers in the archived stream, taking the text after a nearby colon or equals sign up to the next field or line boundary. Add a bounded two-logit bonus to tokens that extend a candidate field prefix, resetting at list separators, while retaining unrestricted greedy decoding.
+6. Surprisal-based replay buffer: During ingestion, score 64-token windows every 32 tokens by the mean next-token negative log likelihood of their eight most surprising tokens, and retain the best 32 distinct windows after suppressing overlaps. Replay that buffer verbatim in source order just before the question, without using the question to select it.
+7. Frozen mixer key cache: Archive the normalized key vectors and token offsets from the final gated-delta layer during ingestion. Probe the question on a clone of the final state, use each content token's native query vectors to find its best same-head key matches, and replay the distinct 64-token neighborhoods, capped at 2,048 tokens, into the untouched final state before answering.
+8. Question-likelihood block routing: Alongside the ordinary pass, save the end state of each independently reset 1,024-token block, including its convolution state and source offsets. After ingestion, teacher-force the question from each saved state, rank blocks by how much they raise the log likelihood of each queried phrase versus an empty state, and replay up to four distinct top blocks before the original question.
+
+
+Case identifier: slm-q13
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 2B vision-language model answers two-choice questions about whether named objects are left, right, above or below one another. The reference is the unmodified checkpoint, choosing the answer letter with the larger model score. You have a pool of images and questions but no verified answer labels to train on.
+
+Tested changes
+A. Learn a single answer-slot hidden-state vector from attention-derived spatial labels. Matches: Read object-to-image attention from the frozen model, use object attention centroids and the requested axis to generate pseudo-labels, then use them to fit one input-independent vector. Add that learned vector at an intermediate language-decoder layer to a dedicated answer position made by duplicating the last prompt token. Use the answer-slot logits; no attention-rule classifier is needed at inference. Does not match: Use the heuristic directly for final answers, use a gold-trained or input-dependent vector, place a soft token at the beginning of the prompt or alter the vision encoder.
+B. Label-free rank-8 low-rank adapter. Matches: Fit rank-8 low-rank weight updates to the existing multimodal decoder on the unlabeled relation adaptation task using pseudo-labels, with the base weights frozen. Does not match: Train with reference answers, modify only answer-letter logits, or train just a shared vector at a special answer position rather than a weight adapter.
+C. Fit one output-logit bias per answer letter. Matches: Fit a separate scalar offset for each answer letter on non-test pseudo-labels derived from the decoder's visual attention, and add those offsets to frozen answer-letter log-probabilities at inference. Does not match: Modify a decoder hidden state, use gold labels for the offsets, or dynamically recalculate each offset from the current image.
+
+Proposals
+1. Train a short soft prefix at the beginning of the prompt using spatial pseudo-labels, then read the unmodified final prompt token's letter logits.
+2. Confidence-filtered readout distillation: From the unlabeled pool, take equal numbers of the largest-margin native A and B predictions as pseudo-targets and fit a shared 32-hidden-unit MLP by two-way cross-entropy, scoring each option from its last-token hidden state concatenated with the answer-position hidden state. At inference add each MLP score to the corresponding native letter logit, with the backbone and encoder frozen throughout.
+3. Turn where the decoder attends for the two object names into provisional answers by comparing their image centroids along the asked axis. Use those targets to train one shared residual vector at an intermediate layer of a duplicated final-token answer position, leaving every backbone weight frozen.
+4. Option-text verbalizer: From the original answer position, teacher-force each verbatim option string without its A/B prefix as a candidate continuation. Add its mean per-token log-likelihood to the corresponding native letter logit and normalize over the two letters.
+5. Use pseudo-labels from the decoder's object attention to calibrate a constant offset for each answer option letter. Add the offsets to the unmodified decoder's letter scores.
+6. Visual-evidence calibration: On an auxiliary pass with the identical input, block attention from text queries to visual tokens at every layer while keeping all tokens in place. Subtract half of each auxiliary answer-letter logit from its ordinary logit before normalizing over A and B.
+7. Ground the objects, then compare coordinates: For each object's first noun mention in the question, take the positive gradient-times-embedding of its mean teacher-forced log-likelihood at each spatial image token and normalize those patch scores into a location distribution. For each option, sum the joint mass of patch pairs whose coordinates satisfy its stated relation in subject–object order (half credit for ties), and add log(0.05 + mass) to its letter logit; use the native scores if either object cannot be grounded.
+8. Option-order symmetrization: Score the answer letters twice: once as given and once with the two verbatim option strings exchanged between A and B, leaving the image and question unchanged. For each original letter, average its log-likelihood with that of the letter now attached to the same option, then normalize the two scores.
+
+
+Case identifier: slm-q14
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A 600M decoder predicts candidate items from a sequence of product titles. Each item is represented by a fixed multi-position identifier. Four trainable readout slots score complete codes in one forward pass. The reference training loss averages per-slot code cross-entropies uniformly, even when slots disagree on the next item's code.
+
+Tested changes
+A. Supervise only the final slot. Matches: Apply the recommendation code cross-entropy only to the last of the existing four readout slots. Does not match: Reducing the architecture to one slot or changing how scores pool at inference.
+B. Soft credit routing using whole-code likelihood. Matches: Train the four slots with a finite-temperature log-sum-exp mixture of complete target-code scores so better slots get a larger share of the target's next-item gradient. Does not match: Uniformly averaged slot losses, hard argmax assignment, mixture over individual code positions, or pooling only at inference.
+
+Proposals
+1. Worst-slot repair on disagreements: When the four slots do not all rank the same valid catalog item first, replace the per-example slot mean with 0.5 times the mean plus 0.5 times the maximum target-code cross-entropy across slots. Keep the original mean on examples where all four agree.
+2. Soft best-slot supervision: For each example, let L_s be slot s's mean target cross-entropy over the 32 positions. Replace the uniform slot mean with sum_s w_s L_s, where w_s = 0.025 + 0.9 * softmax_s(-L_s / 0.15), and stop gradients through w_s.
+3. Balanced hard slot assignment: Within each minibatch, assign every target code to exactly one slot by minimizing total detached target-code cross-entropy subject to slot loads differing by at most one. Backpropagate next-item cross-entropy only through the assigned slot for each example.
+4. Put all next-item cross-entropy on slot four while keeping all four slots in the fixed inference layout.
+5. Best-slot peer distillation: For each example, use the slot with lowest target-code cross-entropy as a stopped-gradient teacher. Add to the original next-item loss 0.25 times the mean KL divergence from its token distributions to those of the other three slots, averaged over the 32 positions.
+6. Listwise loss on top catalog confusions: For each training example, select the 32 highest-ranked non-target catalog items under the unchanged inference scorer, without backpropagating through selection. Replace each slot's target-code cross-entropy with negative log-softmax of its complete-code score for the target against those 32 items, then average across slots.
+7. Keep uniform supervision and replace the catalog's product quantizer with a random-projection hash.
+8. Take the tempered log-sum-exp across the four slots after forming each slot's observed-item code log likelihood, and use this mixture likelihood as supervision.
+

@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Option-order symmetrization",
+      "change": "Score the answer letters twice: once as given and once with the two verbatim option strings exchanged between A and B, leaving the image and question unchanged. For each original letter, average its log-likelihood with that of the letter now attached to the same option, then normalize the two scores.",
+      "why": "A stable preference for a particular letter or slot cancels in the averaged log-odds, while evidence for the spatial answer stays aligned."
+    },
+    {
+      "rank": 2,
+      "title": "Ground the objects, then compare coordinates",
+      "change": "For each object's first noun mention in the question, take the positive gradient-times-embedding of its mean teacher-forced log-likelihood at each spatial image token and normalize those patch scores into a location distribution. For each option, sum the joint mass of patch pairs whose coordinates satisfy its stated relation in subject–object order (half credit for ties), and add log(0.05 + mass) to its letter logit; use the native scores if either object cannot be grounded.",
+      "why": "The model can recognize the two objects yet mishandle their relative positions, so this readout checks the requested direction directly on the image grid."
+    },
+    {
+      "rank": 3,
+      "title": "Visual-evidence calibration",
+      "change": "On an auxiliary pass with the identical input, block attention from text queries to visual tokens at every layer while keeping all tokens in place. Subtract half of each auxiliary answer-letter logit from its ordinary logit before normalizing over A and B.",
+      "why": "Discounting the preference the model expresses without visual evidence reduces the influence of wording and object co-occurrence priors on a question about this particular image."
+    },
+    {
+      "rank": 4,
+      "title": "Option-text verbalizer",
+      "change": "From the original answer position, teacher-force each verbatim option string without its A/B prefix as a candidate continuation. Add its mean per-token log-likelihood to the corresponding native letter logit and normalize over the two letters.",
+      "why": "The frozen model may assign useful likelihood to the right spatial statement even when its single-token mapping from that statement to a letter is unreliable."
+    },
+    {
+      "rank": 5,
+      "title": "Confidence-filtered readout distillation",
+      "change": "From the unlabeled pool, take equal numbers of the largest-margin native A and B predictions as pseudo-targets and fit a shared 32-hidden-unit MLP by two-way cross-entropy, scoring each option from its last-token hidden state concatenated with the answer-position hidden state. At inference add each MLP score to the corresponding native letter logit, with the backbone and encoder frozen throughout.",
+      "why": "A shared scorer can learn which frozen features distinguish the options on confident examples without learning a separate default bias for A or B."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p10",
+      "matches": [
+        {"rank": 1, "match": "A", "reason": "Pins sinks and evicts one old token per step, freeing pages only once depleted."},
+        {"rank": 2, "match": "NONE", "reason": "Ranks whole pages by mean key norm rather than ranking individual tokens or using value-to-key ratios."},
+        {"rank": 3, "match": "NONE", "reason": "Scores prompt tokens with recent queries rather than cached-vector norms."},
+        {"rank": 4, "match": "NONE", "reason": "Filters pages per query using key bounds without evicting them."},
+        {"rank": 5, "match": "NONE", "reason": "Ranks older pages by accumulated attention rather than recency or norm-based importance."},
+        {"rank": 6, "match": "C", "reason": "Prunes prompt tokens by value-to-key norm ratio and evicts whole pages by mean ratio at page fill."},
+        {"rank": 7, "match": "NONE", "reason": "Drops an entire old page on allocation instead of evicting one non-sink token per decode step."},
+        {"rank": 8, "match": "NONE", "reason": "Uses historical attention to rank pages and leaves the prompt unpruned, rather than using norm ratios in both phases."}
+      ]
+    },
+    {
+      "case_id": "slm-p11",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Uses the five-bit Q5_K_M weight encoding, not either tested encoding."},
+        {"rank": 2, "match": "NONE", "reason": "Uses four-bit Q4_0 weights instead of Q8_0 or Q6_K."},
+        {"rank": 3, "match": "NONE", "reason": "Converts weights to FP16 without integer quantization."},
+        {"rank": 4, "match": "A", "reason": "Uses Q8_0 weights with one scale per 32 weights and retains the FP16 caches."},
+        {"rank": 5, "match": "B", "reason": "Uses the six-bit K-quant weight format with the same importance calibration and FP16 KV cache."},
+        {"rank": 6, "match": "NONE", "reason": "Uses the four-bit Q4_K_M format rather than Q6_K or Q8_0."},
+        {"rank": 7, "match": "A", "reason": "Converts the model weights to the tested blockwise Q8_0 format."},
+        {"rank": 8, "match": "NONE", "reason": "Quantizes the KV cache instead of the model weights."}
+      ]
+    },
+    {
+      "case_id": "slm-p12",
+      "matches": [
+        {"rank": 1, "match": "C", "reason": "Greedily removes individual attention or FFN branches by calibration perplexity and removes their norms."},
+        {"rank": 2, "match": "B", "reason": "Uses learned gates to share a global budget across FFN channels and KV groups, then exports narrower weights."},
+        {"rank": 3, "match": "NONE", "reason": "Uniformly thins FFNs without allocating a global budget across FFN channels and KV groups."},
+        {"rank": 4, "match": "NONE", "reason": "Merges layers by adding parameter differences, with similarity as an acceptance threshold rather than a fusion weight."},
+        {"rank": 5, "match": "NONE", "reason": "Deletes a contiguous layer block and fits a compensating map instead of fusing adjacent layer weights."},
+        {"rank": 6, "match": "NONE", "reason": "Deletes whole layers by hidden-state influence rather than selecting individual residual branches."},
+        {"rank": 7, "match": "NONE", "reason": "Routes branches dynamically at decode time without removing parameters."},
+        {"rank": 8, "match": "NONE", "reason": "Selects branches by calibration loss per millisecond saved, not by lowest post-removal perplexity."}
+      ]
+    },
+    {
+      "case_id": "slm-p13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Shares prompt KV computation rather than proposing candidate continuations."},
+        {"rank": 2, "match": "NONE", "reason": "Changes how policy weights are synchronized, not how rollout tokens are drafted."},
+        {"rank": 3, "match": "C", "reason": "Drafts with the current policy and sparse historical KV, then verifies with full context."},
+        {"rank": 4, "match": "NONE", "reason": "Retrains the draft head after each actor update instead of keeping a separate proposer frozen."},
+        {"rank": 5, "match": "NONE", "reason": "Uses sparse attention for verification as well as generation, with no dense verification."},
+        {"rank": 6, "match": "D", "reason": "Retrieves drafts from other rollouts for the same prompt and verifies them against the current policy."},
+        {"rank": 7, "match": "A", "reason": "Copies draft tokens from a suffix match within the current prompt or response."},
+        {"rank": 8, "match": "NONE", "reason": "Changes actor-update batching rather than rollout generation."}
+      ]
+    }
+  ]
+}

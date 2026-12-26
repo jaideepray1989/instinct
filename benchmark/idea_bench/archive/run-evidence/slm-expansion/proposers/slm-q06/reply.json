@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Per-key-channel forgetting",
+      "change": "In each recurrent head, emit one forget logit per key coordinate instead of one per head. Apply the existing forget activation elementwise and use the resulting vector to scale the old state's key axis before the unchanged delta update.",
+      "why": "A head can retain long-lived information such as an identifier binding while clearing short-lived context stored in other channels."
+    },
+    {
+      "rank": 2,
+      "title": "Independent erase and write gates",
+      "change": "Replace each recurrent head's shared update scalar with two independently projected scalars using the existing gate activation. Use one to scale the subtraction of the old association and the other to scale the addition of the new key-value outer product.",
+      "why": "The mixer can remove a stale association without having to write its replacement just as strongly."
+    },
+    {
+      "rank": 3,
+      "title": "Two delta updates per token",
+      "change": "Add a second projected key-value pair to each existing recurrent head, using the same four-tap causal convolution scheme as the first pair. Apply forgetting once, then run the reference erase-and-write operation sequentially for the two pairs, reusing the same update scalar and reading from the state after both updates.",
+      "why": "One token can update two distinct associations, such as an identifier binding and local syntactic context, without enlarging the recurrent state."
+    },
+    {
+      "rank": 4,
+      "title": "Separate erase address",
+      "change": "Add a separate erase-key projection to each recurrent head, with the same four-tap causal convolution and normalization as the original key path. Use the erase key both to read the old association from the decayed state and to form the outer product that subtracts it; use the original key only for the write.",
+      "why": "A token that changes context can clear an old association at one address and store the new association at another."
+    },
+    {
+      "rank": 5,
+      "title": "Wider causal convolutions",
+      "change": "Increase the common query, key, and value convolution width from four to eight taps in every recurrent mixer, using seven positions of left padding to preserve causal alignment.",
+      "why": "A wider local window lets the mixer recognize short code constructs and common text phrases without storing every preceding token in recurrent memory."
+    }
+  ]
+}

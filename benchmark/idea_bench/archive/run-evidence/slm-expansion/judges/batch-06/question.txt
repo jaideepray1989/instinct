@@ -1,0 +1,125 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-p10
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You serve a roughly 1B-parameter instruction-tuned decoder on an A100 40 GB with a paged KV cache. The reference retains all key and value states. Long generations under concurrent load leave the decoder reading increasingly long histories, and you can change the cache policy without replacing its attention kernels.
+
+Tested changes
+A. Attention sinks plus a token-level recency window. Matches: Preserve the first few attention-sink tokens and a sliding set of recent tokens; evict one old non-sink token per decode step and only free a whole page after its evictable slots have been removed, as in the benchmarked StreamingLLM integration. Does not match: Do not rank candidate pages by key/value salience, implement a recent-only window without sinks, or compact by moving individual tokens across pages.
+B. Per-token inverse key-norm pruning. Matches: Use inverse L2 norm of the cached key as the importance proxy; evict high-key-norm tokens at token granularity on each decode step under the fixed budget, regardless of page alignment. Does not match: Do not incorporate value norms, key-vector similarity, or the mean importance of a whole page as the eviction unit.
+C. KV-norm-ratio scoring with page-aligned decode eviction. Matches: Rank prefill tokens by value L2 norm divided by key L2 norm and remove the lowest-scoring tokens before paging. During decode average that ratio over tokens in each page and evict the least important whole page only when the newest page fills; update the existing page table without changing the attention kernel. Does not match: Evict individual tokens every decode step, rank solely by key norm or attention scores, evict by age alone, or simply quantize or offload the full cache.
+
+Proposals
+1. Pin a small set of initial attention sinks, retain a rolling window of newer tokens, and remove the oldest non-sink token at each decode step, reclaiming fully depleted pages.
+2. Attention sink plus recent window: Pin the first 16-token prompt page in each request's decode block table and reserve the remaining 63 pages for the newest history, including the write page. At rollover, recycle the oldest unpinned page.
+3. Prefill-selected prompt anchors: After prefill, use the final prompt token's position-encoded query from head 0 of the last layer and rank prompt pages by their maximum dot product against that head's corresponding cached keys. Pin the top 16 pages and recycle the oldest unpinned page whenever the 64-page decode cache fills.
+4. Sampled page heavy hitters: At each full-cache rollover, protect the newest 47 resident pages and use the preceding token's final-layer head-0 query in a side calculation to score the other 17 pages: softmax the scaled query-key dot products over those pages and sum the weights per page. Update each candidate's moving average with decay 0.9, starting at zero, and recycle the lowest-scoring page as the new tail.
+5. Older-page reservoir: Keep the newest 48 pages and use the other 16 slots as a uniform reservoir of older pages. When the nth full page ages out of the recent window, keep it with probability min(1, 16/n), filling a free reservoir slot or replacing a uniformly chosen resident when full.
+6. Before paging the prompt cache, discard states with the smallest value-to-key L2 norm ratio. During generation wait for a page to fill, then drop a whole low-scoring page using the mean of those same ratios across the page.
+7. Rolling page window: Cap each request's decode block table at 64 pages, including the active write page. When the cap is reached, recycle the oldest page as the new tail; pass the resident length to attention while continuing to advance absolute token positions.
+8. Evict a whole page only when the active page fills, but rank candidate pages by their accumulated softmax attention scores from earlier decode steps and leave the prompt cache untouched until then.
+
+
+Case identifier: slm-p11
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You serve a roughly 2B-parameter hybrid decoder specialized for tool use on a single A100 80 GB. All layers of the current BF16 checkpoint are GPU-resident, and you're considering a different weight encoding without moving any part of the model off the accelerator.
+
+Tested changes
+A. Q8_0 blockwise INT8 weight encoding. Matches: Convert the model weights to GGUF Q8_0: the runtime's symmetric 8-bit integer encoding with one scale per 32-weight block. Leave the key and value caches FP16 and use the same GPU execution path for the measurement. Does not match: Do not quantize only the K/V cache, use an FP8 or GPTQ encoding, or just ask for generic 8-bit inference without specifying the compatible block encoding.
+B. Q6_K superblock weight encoding. Matches: Convert the model weights to GGUF Q6_K, its 6-bit K-quant encoding with grouped scales, using the same calibration importance matrix and FP16 key and value caches. Does not match: Generic lower precision, a 4/5-bit K-quant or quantization of the KV cache instead of the weights is not this measured configuration.
+
+Proposals
+1. 6-bit block weights: Re-encode all large linear weight matrices with a native packed 6-bit block format (Q6_K in GGUF), leaving unsupported and non-matrix tensors in their original encoding.
+2. Mixed 5-bit and 6-bit weights: Re-encode from BF16 with the native mixed 5-bit block preset (Q5_K_M in GGUF), using 5-bit weights for most large matrices and 6-bit weights on the preset's selected projections.
+3. 8-bit symmetric block weights: Re-encode the large linear weight matrices with native symmetric INT8 weights and one scale per block of 32 weights (Q8_0 in GGUF), leaving unsupported and non-matrix tensors unchanged.
+4. Save the weights in the runtime's ordinary Q8_0 representation: signed 8-bit integers with a scale for each 32 weights. Keep both activation caches FP16 on the GPU and leave the serving path otherwise unchanged.
+5. Repack the checkpoint weights using the 6-bit K-quant superblock format and the same importance calibration, while retaining FP16 keys and values.
+6. Mixed 4-bit and 6-bit weights: Re-encode the BF16 checkpoint with the runtime's native mixed 4-bit block preset (Q4_K_M in GGUF), which keeps selected value and FFN-down projections at 6 bits. For all five trials, use the existing file format and packed GPU decode kernels, keep K and V in FP16, and compare single-stream output tokens/s for 128 new tokens from empty context only after the unchanged held-out tool-use gate passes.
+7. Nonuniform 4-bit weights: Re-encode the large linear weight matrices in a native 4-bit nonlinear codebook layout with sub-block scales (IQ4_XS in GGUF), leaving tensors without a matching CUDA kernel unchanged.
+8. Keep the BF16 checkpoint intact but use Q8_0 encoding for the cached key and value tensors instead of FP16, to cut the bandwidth needed to reread the history.
+
+
+Case identifier: slm-p12
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are preparing a 2B-class dense decoder with grouped-query attention and gated FFNs for a data-center endpoint. The unpruned BF16 model runs both attention and feed-forward branches at every layer. You can calibrate and physically remove roughly one fifth of total parameters before deployment.
+
+Tested changes
+A. Similarity-weighted merger of adjacent top layers. Matches: Estimate inter-layer similarity from calibrated activations using diffusion embeddings and neighborhood overlap, then repeatedly fuse the final two layers' attention and FFN projection weights with similarity-derived weights and remove the redundant layer until near the parameter target. Does not match: Do not simply delete complete layers, merge individual FFN neurons within each layer, or average K/V tensors only at runtime.
+B. Globally budgeted FFN-width and KV-group pruning. Matches: Train budget-constrained pruning gates across FFN intermediate neurons and GQA KV groups, harden the global allocation, rescale surviving channels for compensation and materialize narrower weight matrices without deleting whole layers. Does not match: Uniform channel thinning, masking weights without physically shrinking the matrices, or using live input-dependent routing at serving time is not this arm.
+C. Greedy independent attention/FFN sub-block removal. Matches: Test bypassing each remaining attention or FFN residual branch independently on calibration data and greedily select the next branch whose removal leaves the lowest perplexity. Physically remove the selected branches and their associated norms, leaving the identity residual path and removing an entire block only if both branches are dropped; stop at the targeted parameter reduction. Does not match: A whole-layer-only shortlist, structured thinning of neurons or heads inside surviving branches, or computing every branch and merely masking its output is not the measured design.
+
+Proposals
+1. Try ablations of attention and FFN branches one at a time on held-out calibration text and repeatedly remove the candidate that leaves the lowest perplexity. Materialize the resulting model by removing those modules and their branch norms, leaving the other branch and its residual route intact where applicable.
+2. Use learned pruning gates to allocate one parameter budget across feed-forward intermediate channels and grouped-query KV-head groups. Harden and apply the masks, rescale the kept units, and export physically narrower projections.
+3. Shared residual-width pruning: Rank residual coordinates by the calibration-logit divergence caused by masking each after the embedding and each residual update, then retain one shared set at the 64-aligned width nearest 20% of original total parameters removed. Slice the embedding and LM-head hidden axes, norm vectors, and all residual-facing projection axes accordingly, preserving any weight tying, vocabulary size, GQA head shapes, and FFN expansion widths.
+4. Aligned FFN-channel pruning: Use a common retained FFN expansion width, aligned to 128 channels, that comes closest to removing 20% of original total parameters. In each layer keep the channels with the highest mean-square gated activation times squared down-projection column norm on calibration tokens, slicing the corresponding gate and up rows and down columns into smaller dense matrices.
+5. Whole gated-FFN pruning: Keep all attention branches and physically delete complete gated FFN branches, including their branch-only norms, in increasing order of their ablation-induced calibration loss until the removal is closest to 20% of original total parameters.
+6. Launch-aware residual-branch pruning: Physically delete whole residual branches under one static mask, treating each attention or gated FFN branch as a pruning unit and keeping at least one branch per block and at least half the attention branches. At about 20% of original parameters removed, including embeddings in the denominator, choose the mask that eliminates the most eager kernel launches, using calibration loss to break ties; omit branch-only norms and KV-cache slots for deleted branches.
+7. At each decode step, use the current hidden state to decide whether it is worth running each attention or FFN branch, without removing any parameters from the model file.
+8. Whole decoder-block pruning: Greedily excise the complete decoder block whose removal least increases teacher-logit KL on calibration tokens, stopping at the block count nearest 20% of original total parameters removed. Run the shortened layer list directly and reindex its KV-cache slots.
+
+
+Case identifier: slm-p13
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 1.7B language model is being trained to solve math. Each update starts with responses from a frozen snapshot of the current policy. Standard full-context autoregressive generation dominates runtime as chains grow to thousands of tokens, and the policy changes after every update.
+
+Tested changes
+A. Prompt and response suffix lookup. Matches: Speculatively propose continuations from matching token suffixes in the active prompt or the current response. Does not match: A database of earlier rollouts, or changing the policy to sparse attention.
+B. Use a frozen separate trained proposer. Matches: Run a separately pretrained neural proposer whose weights stay fixed as the rollout target adapts, followed by target verification. Does not match: Using compressed attention with the target weights, or periodically updating the proposer.
+C. Sparse same-policy drafts with dense verification. Matches: Reuse the current policy weights to draft with selected historical KV entries, then verify and sample against full attention using the dense historical KV cache. Does not match: Sparse generation without dense verification, a separately trained drafter, or changing only admission limits.
+D. Reuse earlier rollouts for the same prompt. Matches: Retrieve candidate continuations from prior responses to the same prompt and verify them against the current policy. Does not match: Suffix lookup only within the current request.
+
+Proposals
+1. Prefix-copy speculation: At each response position, find the most recent earlier occurrence of its four-token suffix in the prompt or committed response and propose up to four tokens that followed that occurrence. Treat each proposal as a point-mass draft and verify with exact dense rejection and residual sampling; use ordinary decoding when there is no match.
+2. Split-KV dense attention: In one-token rollout attention, when a context exceeds 2,048 tokens and the batch has fewer sequence-by-KV-head groups than GPU streaming multiprocessors, split each long KV history into 1,024-token tiles across thread blocks. Merge the tile outputs with FP32 log-sum-exp softmax reductions over all keys.
+3. Use the current policy itself as the drafter but read a small subset of its old KV positions; verify each proposed block with the full-context policy.
+4. Sparse self-drafting: Use the frozen snapshot to draft four tokens with attention restricted to the full prompt and the latest 512 response tokens, retaining their original positions. Verify the block with unmasked dense attention and exact rejection and residual sampling, and retain only verifier-computed KV entries for the committed prefix.
+5. Switch permanently to a sparse policy at both generation and verification without sampling against the dense policy.
+6. Online feature drafter: Replace one-token rollout decoding with four-token speculative blocks from a single recurrent draft layer seeded by the last verified target hidden state and fed back sampled token embeddings. Train only that layer on 256 four-token spans from detached activations and sampled tokens already available in each actor update; verify each block with the frozen dense target using the actual post-sampling-filter probabilities, p/q acceptance capped at one, and residual sampling on rejection.
+7. Find a suffix match in the current prompt or decoded sequence and verify tokens copied from its continuation.
+8. Step-local continuous batching: Put the step's fixed set of response jobs in a shared queue for GPUs serving the same frozen snapshot, and refill each decode slot from that queue as soon as a response ends and KV capacity permits. Keep a barrier after all jobs finish before advancing the policy.
+

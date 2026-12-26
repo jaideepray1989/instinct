@@ -1,0 +1,35 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-q13
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 2B vision-language model answers two-choice questions about whether named objects are left, right, above or below one another. The reference is the unmodified checkpoint, choosing the answer letter with the larger model score. You have a pool of images and questions but no verified answer labels to train on.
+
+Tested changes
+A. Learn a single answer-slot hidden-state vector from attention-derived spatial labels. Matches: Read object-to-image attention from the frozen model, use object attention centroids and the requested axis to generate pseudo-labels, then use them to fit one input-independent vector. Add that learned vector at an intermediate language-decoder layer to a dedicated answer position made by duplicating the last prompt token. Use the answer-slot logits; no attention-rule classifier is needed at inference. Does not match: Use the heuristic directly for final answers, use a gold-trained or input-dependent vector, place a soft token at the beginning of the prompt or alter the vision encoder.
+B. Label-free rank-8 low-rank adapter. Matches: Fit rank-8 low-rank weight updates to the existing multimodal decoder on the unlabeled relation adaptation task using pseudo-labels, with the base weights frozen. Does not match: Train with reference answers, modify only answer-letter logits, or train just a shared vector at a special answer position rather than a weight adapter.
+C. Fit one output-logit bias per answer letter. Matches: Fit a separate scalar offset for each answer letter on non-test pseudo-labels derived from the decoder's visual attention, and add those offsets to frozen answer-letter log-probabilities at inference. Does not match: Modify a decoder hidden state, use gold labels for the offsets, or dynamically recalculate each offset from the current image.
+
+Proposals
+1. Train a short soft prefix at the beginning of the prompt using spatial pseudo-labels, then read the unmodified final prompt token's letter logits.
+2. Calibrate letters with an image-free pass: At scoring time, run the same prompt with the image and again with the image tokens removed, then choose the letter from the A-minus-B log-odds with the image minus 0.5 times the log-odds without it. Fix the 0.5 in advance, since labels cannot be used to tune it.
+3. Turn where the decoder attends for the two object names into provisional answers by comparing their image centroids along the asked axis. Use those targets to train one shared residual vector at an intermediate layer of a duplicated final-token answer position, leaving every backbone weight frozen.
+4. Text-derived spatial steering vector: During scoring, add one fixed vector to the residual stream of a middle language layer at the image and question tokens: the mean hidden state of short text-only sentences stating left/right/above/below relations, minus the mean for matched sentences with no spatial relation. Choose the layer and strength without labels, by how often pool answers hold under option swap and reverse under image mirroring.
+5. Use pseudo-labels from the decoder's object attention to calibrate a constant offset for each answer option letter. Add the offsets to the unmodified decoder's letter scores.
+6. Average letter scores over both option orders: At scoring time, run each item twice, once with the options in the given order and once with them swapped, add each option's letter log-probability across the two passes, and pick the option with the higher total. Nothing is trained.
+7. LoRA taught by the model's own object boxes: Prompt the frozen checkpoint to output a bounding box for each of the two named objects in every pool image, turn the offset between box centres on the asked axis into an answer letter, and train a rank-16 LoRA on the language model's q_proj and v_proj with cross-entropy on those letters. Skip items with a missing box or an offset under 5% of the image width or height.
+8. Label-free LoRA from swap and mirror consistency: Freeze the checkpoint and train a rank-16 LoRA on the language model's q_proj and v_proj with cross-entropy on the answer letter, taking targets from the checkpoint's own scores: average each pool item's relation log-odds over both option orders and over the image and its mirrored copy (left-right flip for left/right, top-bottom flip for above/below; negate its log-odds, since the true relation reverses). Drop the 30% of items with the smallest average margin, train on all four views, and score held-out items once on the original image and prompt.
+

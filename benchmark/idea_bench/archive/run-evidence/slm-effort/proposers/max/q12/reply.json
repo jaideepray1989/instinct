@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Verbatim token log with exact lexical recall and replay",
+      "change": "Add a lexical recall-and-replay path beside the recurrent state: during the question-free pass, append every token id to a log with an inverted index over token n-grams (n = 1 to 8). When the question arrives, rank log positions by IDF-weighted exact n-gram overlap with it (BM25 style, no neural retriever), cut about 192 tokens around each of the top 8 hits, and feed those spans in stream order, then the question, through the same frozen backbone from a fresh recurrent state before greedy decoding.",
+      "why": "A fixed-size state must overwrite almost everything in 1M tokens, but the questions are literal, so exact matching can recover every needle, including several keys or values, and leaves the 1.3B model a read of about 1.5K tokens that it can handle."
+    },
+    {
+      "rank": 2,
+      "title": "Bank of chunk-level state snapshots, selected by the question",
+      "change": "Replace the single carried state with a bank of snapshots: ingest the stream in 2K-token chunks with 256 tokens of overlap, start each chunk from the initial state, and save its final recurrent state for all layers (about 560 snapshots). At question time, run the question from every snapshot in batches, keep the 8 that raise the likelihood of the question most over an empty state, and decode greedily from their relevance-weighted average next-token distribution.",
+      "why": "Each state then has to hold only 2K tokens instead of 1M, so a needle is not overwritten by later text, and a snapshot that saw the asked key reveals itself by finding the question less surprising."
+    },
+    {
+      "rank": 3,
+      "title": "Exact-match copy head at decoding",
+      "change": "Add a copy head to the output softmax, backed by a suffix automaton built over the stream token ids during ingestion. At each answer step, search only the 64-token spans after exact hits of the rarest question n-grams, match the longest suffix of the text decoded so far, and mix the distribution of the tokens that follow into the frozen model prediction (start with weight 0.7), still decoding greedily.",
+      "why": "The answers are verbatim strings placed next to a literal key, so copying from the exact position avoids both state overwriting and token-by-token recall errors in long numbers or identifiers."
+    },
+    {
+      "rank": 4,
+      "title": "Exact key-value side memory read by the backbone queries",
+      "change": "Add an exact key-value side memory to 3 or 4 upper-middle layers: during ingestion, append the key and value the mixer already computes for each token to a nearest-neighbour store. While processing the question and answer, add a top-32 softmax read of that store, addressed with the existing mixer query, to the layer output through a zero-initialised low-rank gate, which is the only trained part and is trained on the small general QA corpus.",
+      "why": "The delta update erases old associations when similar keys arrive, so keeping the original pairs outside the state lets the model address any of the 1M positions with its own matching features while the mixer stays untouched."
+    },
+    {
+      "rank": 5,
+      "title": "Small adapter for reading recalled spans",
+      "change": "Using the recalled-span prompt of idea 1, train a rank-16 LoRA on the MLP layers only (mixer weights stay frozen) with about 10K examples from a small general extractive QA corpus. Format each example as 4 to 8 short passages, some of them distractors, followed by one to four questions, with every matching span copied verbatim as the target.",
+      "why": "Once the right text is in front of the model, the remaining errors are likely to be a 1.3B model choosing the wrong key or listing only some of the requested values, which light adaptation on non-test data can reduce."
+    }
+  ]
+}

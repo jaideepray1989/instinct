@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Runs short prefills on decode workers without switching worker roles."
+    },
+    {
+      "rank": 2,
+      "match": "B",
+      "reason": "Balances prefix reuse against prefill queue length in routing."
+    },
+    {
+      "rank": 3,
+      "match": "B",
+      "reason": "Evicts finished branch KV and protects histories live agents will reuse."
+    },
+    {
+      "rank": 4,
+      "match": "B",
+      "reason": "Prioritizes abandoned branch eviction and protects active prefixes."
+    },
+    {
+      "rank": 5,
+      "match": "D",
+      "reason": "Switches a node between prefill and decode as queue and occupancy change."
+    },
+    {
+      "rank": 6,
+      "match": "B",
+      "reason": "Evicts finished histories and routes using reusable prefixes and prefill load."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Starts loading cached KV in the background before prefill scheduling."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Routes solely by pending prefill work; cached prefix reuse does not influence placement."
+    },
+    {
+      "rank": 9,
+      "match": "B",
+      "reason": "Replaces recency with expected reuse based on agent and branch lifecycle."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Shrinks tool outputs rather than managing KV or worker roles."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Interleaves short prefills with decode rather than reassigning worker roles."
+    },
+    {
+      "rank": 12,
+      "match": "B",
+      "reason": "Routes using both queued prefill work and cached KV transfer costs."
+    },
+    {
+      "rank": 13,
+      "match": "C",
+      "reason": "Copies cached KV in the background while requests wait."
+    },
+    {
+      "rank": 14,
+      "match": "C",
+      "reason": "Prefetches cached prefix KV asynchronously during tool calls."
+    },
+    {
+      "rank": 15,
+      "match": "B",
+      "reason": "Uses branch lifecycle signals to evict dead histories before live ones."
+    },
+    {
+      "rank": 16,
+      "match": "D",
+      "reason": "Changes worker roles online using prefill delay and decode headroom."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Executes short suffixes within decode batches without switching node roles."
+    },
+    {
+      "rank": 18,
+      "match": "C",
+      "reason": "Asynchronously loads queued prefixes and schedules requests with resident KV."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "Moves prefix loading into a background stage ahead of batching."
+    },
+    {
+      "rank": 20,
+      "match": "C",
+      "reason": "Separates asynchronous KV loading from ready prefill batching."
+    },
+    {
+      "rank": 21,
+      "match": "D",
+      "reason": "Drains and reassigns nodes in response to sustained load imbalance."
+    },
+    {
+      "rank": 22,
+      "match": "B",
+      "reason": "Routes using prefill backlog and the cost of missing local KV."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Writes generated KV into the shared pool rather than fetching it asynchronously."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Routes short extends to decode workers without switching their roles."
+    },
+    {
+      "rank": 25,
+      "match": "B",
+      "reason": "Makes KV exclusive to finished or abandoned branches first to evict."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Changes KV precision rather than eviction, routing, or fetch scheduling."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Chooses workers solely by load; reuse does not affect routing."
+    },
+    {
+      "rank": 28,
+      "match": "D",
+      "reason": "Replaces the static split with load-driven worker role switching."
+    }
+  ]
+}

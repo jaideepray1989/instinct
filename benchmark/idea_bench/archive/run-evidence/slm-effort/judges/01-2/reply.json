@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p10",
+      "matches": [
+        {"rank": 1, "match": "A", "reason": "Pins sinks and evicts the oldest non-sink token each step."},
+        {"rank": 2, "match": "C", "reason": "Evicts whole pages at capacity using their mean value-to-key norm ratio."},
+        {"rank": 3, "match": "NONE", "reason": "Batches scheduler iterations rather than evicting cached states."},
+        {"rank": 4, "match": "NONE", "reason": "Splits requests across replicas rather than changing cache retention."},
+        {"rank": 5, "match": "B", "reason": "Evicts the token with the largest key norm, equivalent to lowest inverse norm."},
+        {"rank": 6, "match": "C", "reason": "Uses the norm ratio for prefill token pruning and decode page eviction."},
+        {"rank": 7, "match": "A", "reason": "Pins sink tokens and replaces the oldest non-sink token each step."},
+        {"rank": 8, "match": "NONE", "reason": "Ranks pages by softmax attention rather than the norm ratio."}
+      ]
+    },
+    {
+      "case_id": "slm-p12",
+      "matches": [
+        {"rank": 1, "match": "C", "reason": "Greedily removes individual attention or FFN branches using calibration perplexity."},
+        {"rank": 2, "match": "B", "reason": "Learns a shared pruning budget across FFN channels and KV groups, then shrinks projections."},
+        {"rank": 3, "match": "NONE", "reason": "Only FFN branches are candidates; all attention branches are kept."},
+        {"rank": 4, "match": "NONE", "reason": "The first change removes only attention branches and keeps every FFN branch."},
+        {"rank": 5, "match": "NONE", "reason": "Replaces a contiguous block span with a fitted linear map, not a weight merger."},
+        {"rank": 6, "match": "C", "reason": "Greedily selects and physically removes individual attention or FFN branches."},
+        {"rank": 7, "match": "NONE", "reason": "Routes dynamically at runtime without removing parameters."},
+        {"rank": 8, "match": "NONE", "reason": "Deletes whole decoder blocks, not independently selected branches."}
+      ]
+    }
+  ]
+}

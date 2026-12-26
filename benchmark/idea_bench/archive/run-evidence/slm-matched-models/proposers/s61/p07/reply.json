@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Feature-space speculative draft",
+      "change": "Attach a one-layer causal draft module that predicts the next final-layer hidden state from target hidden states and next-token embeddings, projects through the frozen target output head, and is trained on target-generated traces covering the stated prompt mix while all target weights remain frozen. Replace single-token decoding with four-token proposals verified together by the unchanged target under causal attention; commit only the prefix matching its greedy argmax, then emit its correction or bonus token and discard rejected cache entries.",
+      "why": "An inexpensive autoregressive feature draft can preserve conditional accuracy across the diverse tasks while amortizing the target's 24-layer weight reads over several exact output tokens."
+    },
+    {
+      "rank": 2,
+      "title": "Parallel multi-token heads",
+      "change": "Attach four shallow residual MLP prediction heads to the target's final hidden state, trained with the target frozen to predict token offsets +2 through +5 from target-generated continuations. Use the ordinary +1 greedy token as the root and the heads' top-two predictions to construct a tree capped at 12 additional nodes, verify it in one target pass with prefix-and-ancestor-only attention, and commit only the target-greedy path with its correction or bonus token.",
+      "why": "Parallel heads eliminate sequential draft-model calls, offering particularly low proposal overhead for this relatively small target, although independent horizon predictions may accept less reliably on math and translation."
+    },
+    {
+      "rank": 3,
+      "title": "Distilled early-exit speculation",
+      "change": "Train a residual MLP after transformer block 8, counting from 1, to predict the target's next-token distribution through its frozen output projection, without updating the original checkpoint. Generate four-token drafts using only blocks 1 through 8 and this head, then run blocks 9 through 24 over their saved lower-layer activations to verify and commit only the exact target-greedy prefix plus its correction or bonus token, retaining caches only for committed tokens.",
+      "why": "Reusing the target's lower-layer computation avoids a second full model and redundant verification work, but eight-layer drafting is costlier than a small head and may have lower acceptance on reasoning-heavy requests."
+    },
+    {
+      "rank": 4,
+      "title": "Request-local prompt lookup",
+      "change": "Replace the single-token loop with prompt-lookup speculation: find an earlier occurrence of the longest matching two-to-five-token suffix in the current prompt or already committed output and propose up to four tokens following that occurrence. Verify proposals together with the unchanged target, commit only its greedy-matching prefix plus its correction or bonus token, and use ordinary decoding when no continuation is available.",
+      "why": "Near-zero-cost copying should accelerate summarization and retrieval-grounded answers without any external inference corpus, though less extractive tasks limit its mean benefit."
+    },
+    {
+      "rank": 5,
+      "title": "Model-only Jacobi lookahead",
+      "change": "Replace the scalar decode loop with a five-position Jacobi lookahead window that builds four-token n-grams solely from the target's computations during the current request. In each target pass, update the lookahead window and verify up to four matching cached continuations using branch-isolated causal attention, committing only a target-greedy prefix and its correction or bonus token.",
+      "why": "Lookahead exposes parallel work without a separate language model or training, but additional target-token computation and attention overhead make its net speedup less certain for a 1.7B decoder."
+    }
+  ]
+}

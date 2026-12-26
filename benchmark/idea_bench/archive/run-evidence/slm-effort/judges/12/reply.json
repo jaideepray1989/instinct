@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p06",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Batches NPU commands, not cache writes or weight preparation."},
+        {"rank": 2, "match": "NONE", "reason": "Fuses attention operations without changing the cache write layout."},
+        {"rank": 3, "match": "B", "reason": "Writes native tiles per round and leaves projections unchanged."},
+        {"rank": 4, "match": "A", "reason": "Combines native per-round cache writes with pipelined weight loading and unpacking."},
+        {"rank": 5, "match": "NONE", "reason": "Uses head-contiguous rows rather than the kernel's native tiled layout."},
+        {"rank": 6, "match": "NONE", "reason": "Overlaps weight DMA but does not change the KV layout."},
+        {"rank": 7, "match": "NONE", "reason": "Shares weight unpacking across rows without pipelining it or changing KV layout."},
+        {"rank": 8, "match": "NONE", "reason": "Repacks at read time rather than writing native tiles."}
+      ]
+    },
+    {
+      "case_id": "slm-p07",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Uses a shallow target prefix, trained adapter, confidence stop and full verification."},
+        {"rank": 2, "match": "D", "reason": "Copies one continuation from matching text in the active context."},
+        {"rank": 3, "match": "C", "reason": "Autoregresses on target features with one layer and verifies a confidence-ranked tree."},
+        {"rank": 4, "match": "NONE", "reason": "Independent future-position heads predict tokens directly."},
+        {"rank": 5, "match": "NONE", "reason": "Uses fused multilayer features to draft one unbranched continuation."},
+        {"rank": 6, "match": "NONE", "reason": "Separate heads directly predict different future positions."},
+        {"rank": 7, "match": "NONE", "reason": "Fills a masked block non-autoregressively with a separate drafter."},
+        {"rank": 8, "match": "NONE", "reason": "Specifies confidence-ranked branching but not single-layer feature autoregression."}
+      ]
+    },
+    {
+      "case_id": "slm-p08",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Reruns the drafter at forks rather than applying a count-based correction."},
+        {"rank": 2, "match": "NONE", "reason": "Replaces probabilities with empirical acceptance rates, not n-gram scores."},
+        {"rank": 3, "match": "B", "reason": "Uses immediate-parent bigram PMI with one common weight."},
+        {"rank": 4, "match": "D", "reason": "Applies two-token-context PMI with one tree-wide weight."},
+        {"rank": 5, "match": "NONE", "reason": "Calibrates logits by position without scoring branch token context."},
+        {"rank": 6, "match": "NONE", "reason": "Scales draft probabilities using recent acceptance, not branch n-grams."},
+        {"rank": 7, "match": "NONE", "reason": "Mixes cached target probabilities rather than adding a log count-based correction."},
+        {"rank": 8, "match": "C", "reason": "Uses two-token-context PMI with a larger weight after divergence."}
+      ]
+    },
+    {
+      "case_id": "slm-p09",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Uses fresh 2,048-token semantic clusters and selects them per query position."},
+        {"rank": 2, "match": "NONE", "reason": "Uses preset strided history blocks without scoring their keys."},
+        {"rank": 3, "match": "NONE", "reason": "Uses 128-token blocks and 4K-query sharing, not 16 and 32."},
+        {"rank": 4, "match": "NONE", "reason": "Uses fixed corpus centroids rather than clustering each prompt."},
+        {"rank": 5, "match": "NONE", "reason": "Uses a fixed recent-history window without scoring or selection."},
+        {"rank": 6, "match": "C", "reason": "Shares one selection of 16-token blocks across 32 neighboring queries."},
+        {"rank": 7, "match": "NONE", "reason": "Uses 128-token blocks shared over 1K query positions."},
+        {"rank": 8, "match": "NONE", "reason": "Reuses 128-token block selections across layers and 4K-query chunks."}
+      ]
+    }
+  ]
+}

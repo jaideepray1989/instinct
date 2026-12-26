@@ -1,0 +1,35 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-p05
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 1B-parameter ternary decoder runs locally on an M1 Pro laptop. Its batched linear kernels already use packed ternary indices and lookup tables of activation sums. The reference path divides output rows among six CPU workers and keeps each worker's preparation local, with no reuse across projections.
+
+Tested changes
+A. Share lookup-table construction only. Matches: Partition lookup-table construction across workers so output row blocks can consume one set of activation-dependent tables per token tile, except for split boundaries. Keep quantizing activations independently rather than reusing a graph-level quantized activation. Does not match: Only reuse a quantized activation buffer, add both forms of sharing, or share a cache of results across prompts.
+B. Share the activation quantization only. Matches: Quantize each shared input to INT8 once during the forward evaluation, reuse that buffer across workers and projections consuming it (e.g., Q/K/V or gate/up), and leave lookup-table construction replicated. Does not match: Cache weights or lookup tables only, use a different activation rounding rule, or also share the table build.
+C. Share both activation quantization and activation lookup-table construction. Matches: Quantize the shared activation once and reuse it across workers and linear projections that read it; also partition the lookup-table build so each activation/token tile's tables are built once across row blocks/workers apart from boundary duplication needed for balancing. Retain the same ternary kernels and integer math. Does not match: Share just one of the two preparations, build a full copy of each table per worker, or try to reuse activation-dependent table entries across unrelated prompts.
+
+Proposals
+1. Reuse tables across projections with the same input: Run projections that read the same input as one fused lookup operator: Q/K/V together, and feed-forward gate/up together. For each block of inputs, build the tables once and apply them to the rows of every matrix in the group before overwriting them.
+2. One shared table set built by all six workers: Keep the output-row split, but replace the six private table buffers with one shared buffer: for each batch of tokens, every worker builds the tables for a different sixth of the input columns, then after a barrier all six read the full set for their own rows.
+3. Use one INT8 activation buffer for Q, K, and V and one for the MLP gate and up paths; continue letting each worker generate its own lookup tables.
+4. Match index width to each projection's output size: At load time, repack the same ternary weights so the feed-forward gate and up projections use five-weight indices (243-entry tables), while projections with fewer output rows use four-weight indices (81-entry tables).
+5. Build each table once: split tokens, not rows: In the batched ternary linear kernel, divide the 512 prompt tokens among the six workers instead of the output rows, in multiples of 8 tokens (four workers take 88, two take 80). Each worker builds lookup tables only for its own tokens and computes every output row for them.
+6. Stream tables through L1-sized blocks: Inside each worker, build tables for only as many input groups as fit in L1 (for example 16 four-weight groups x 81 patterns x 32 tokens x 2 bytes = about 83 KB), add them into all of that worker's output rows, then reuse the same buffer for the next block.
+7. Prepare the quantized input just once where several projections share it. Then have workers share the set of partial-sum tables for each input tile, rather than building the same tables in every output-row partition.
+8. Keep per-worker table building and per-projection input conversion, but shrink the number of ternary groups in each table tile to cut L1 cache pressure.
+

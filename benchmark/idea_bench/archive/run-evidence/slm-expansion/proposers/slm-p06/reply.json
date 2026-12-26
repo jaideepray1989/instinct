@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Reuse packed weight tiles",
+      "change": "Replace the recurrent stack's stock projection kernel with a multi-row INT4 GEMM on the same accelerator backend. Load each packed weight tile once and use it for all ready rows in the tile, unpacking on chip with the existing quantization metadata and preserving accumulation and output rounding.",
+      "why": "This reduces weight traffic per verified position in the large projections that run on all four passes."
+    },
+    {
+      "rank": 2,
+      "title": "Store KV in attention order",
+      "change": "Allocate persistent K/V buffers per round, layer and KV head in the shared attention kernel's operand layout: channel-by-token tiles for K and token-by-channel tiles for V. Write new entries directly into their final slots and read them in place without changing cache precision, causal masks or commit rules.",
+      "why": "The shared attention operation can consume cached tiles without repeatedly transposing or repacking the growing prefix."
+    },
+    {
+      "rank": 3,
+      "title": "Merge QKV projections",
+      "change": "Replace the separate Q, K and V projections in each attention layer with one INT4 matrix multiply by concatenating their packed output columns. Keep each slice's original quantization parameters and output rounding, and pass the three slices to their existing consumers.",
+      "why": "One projection invocation reads the shared hidden state once instead of launching three projections on every pass."
+    },
+    {
+      "rank": 4,
+      "title": "Replay verification on device",
+      "change": "Capture the existing four-round verification schedule as one reusable accelerator graph per supported verifier shape. Submit it once per verification block, passing hidden states between rounds in device buffers and retaining the existing full-depth decision point.",
+      "why": "Replaying the entire schedule removes host dispatch and synchronization between rounds without skipping any work."
+    },
+    {
+      "rank": 5,
+      "title": "Reduce logits at the head",
+      "change": "Fuse greedy top-1 into the full-depth vocabulary projection's epilogue. Compute every score with the existing numerical rules, reduce tile winners on the accelerator with the verifier's tie-break, and return only the winning IDs rather than materializing the full logit tensor.",
+      "why": "This avoids writing and rereading a vocabulary-sized score vector for each verified position while preserving the greedy result."
+    }
+  ]
+}

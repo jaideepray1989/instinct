@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Launch-aware residual-branch pruning",
+      "change": "Physically delete whole residual branches under one static mask, treating each attention or gated FFN branch as a pruning unit and keeping at least one branch per block and at least half the attention branches. At about 20% of original parameters removed, including embeddings in the denominator, choose the mask that eliminates the most eager kernel launches, using calibration loss to break ties; omit branch-only norms and KV-cache slots for deleted branches.",
+      "why": "An attention branch can cost many eager launches and a KV-cache update despite accounting for relatively few weights, so targeting launches can save more decode time per parameter removed."
+    },
+    {
+      "rank": 2,
+      "title": "Whole decoder-block pruning",
+      "change": "Greedily excise the complete decoder block whose removal least increases teacher-logit KL on calibration tokens, stopping at the block count nearest 20% of original total parameters removed. Run the shortened layer list directly and reindex its KV-cache slots.",
+      "why": "Deleting a block eliminates its entire eager dispatch path, including both branches and their per-token normalization and cache work."
+    },
+    {
+      "rank": 3,
+      "title": "Whole gated-FFN pruning",
+      "change": "Keep all attention branches and physically delete complete gated FFN branches, including their branch-only norms, in increasing order of their ablation-induced calibration loss until the removal is closest to 20% of original total parameters.",
+      "why": "Dropping whole FFNs saves the launches for their gate, up, and down projections and gating operations, rather than merely shrinking those kernels."
+    },
+    {
+      "rank": 4,
+      "title": "Aligned FFN-channel pruning",
+      "change": "Use a common retained FFN expansion width, aligned to 128 channels, that comes closest to removing 20% of original total parameters. In each layer keep the channels with the highest mean-square gated activation times squared down-projection column norm on calibration tokens, slicing the corresponding gate and up rows and down columns into smaller dense matrices.",
+      "why": "The large gated FFN matrices are read on every single-sequence decode step, so shrinking them saves BF16 weight traffic even though the eager launch count stays essentially unchanged."
+    },
+    {
+      "rank": 5,
+      "title": "Shared residual-width pruning",
+      "change": "Rank residual coordinates by the calibration-logit divergence caused by masking each after the embedding and each residual update, then retain one shared set at the 64-aligned width nearest 20% of original total parameters removed. Slice the embedding and LM-head hidden axes, norm vectors, and all residual-facing projection axes accordingly, preserving any weight tying, vocabulary size, GQA head shapes, and FFN expansion widths.",
+      "why": "A narrower residual stream reduces matrix traffic across the decoder and LM head but leaves the eager call graph intact, and savings from untied input embeddings contribute little to decode speed."
+    }
+  ]
+}

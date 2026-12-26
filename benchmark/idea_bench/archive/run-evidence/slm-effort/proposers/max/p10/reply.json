@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Attention-sink plus recent-window cache (StreamingLLM-style)",
+      "change": "In the KV block manager, replace full retention with a fixed window per request: keep only the first page (16 attention-sink tokens) and the most recent 63 pages, 1,024 tokens in total, with each new token overwriting the oldest unpinned token so no further pages are allocated. Keep RoPE position IDs absolute and pass the retained length (at most 1,024) as the context length; slot order does not affect attention, so the CUDA kernels stay unchanged.",
+      "why": "Each step currently reads a history that grows from 1,024 to 9,216 tokens for all 64 requests, about 5,100 on average; this cuts those reads roughly 5x and, unlike score-based eviction, adds no scoring work."
+    },
+    {
+      "rank": 2,
+      "title": "Page-level eviction by value/key norm ratio (PagedEviction-style)",
+      "change": "In the KV block manager, replace full retention with whole-page eviction: when a request would need a 65th page, free the full page with the lowest average token score, where the score is value L2 norm divided by key L2 norm, computed once when the K/V is written. Average scores over heads and layers so all layers can share one block table, then drop the freed page from that table and pass the retained length to the unchanged kernels.",
+      "why": "It puts the same 1,024-token limit on history reads and frees memory in whole 16-token pages, so there is no compaction; scoring makes it slightly slower than a fixed window, but it can keep useful older context for the separate quality check."
+    },
+    {
+      "rank": 3,
+      "title": "Token-level eviction by key norm",
+      "change": "In the cache-write path, replace full retention with single-token eviction: once a request holds 1,024 tokens, write the K/V of each new token into the slot of the cached token with the largest key L2 norm, so no further pages are allocated. Choose that slot with one batched GPU argmax per step over layer-averaged key norms, protecting the first page and the 16 newest tokens, and feed it to the existing slot mapping.",
+      "why": "Keys with small norms tend to receive the most attention, so this also holds history reads at 1,024 tokens while keeping the likely-important ones, but choosing a victim every token rather than once per page adds overhead."
+    },
+    {
+      "rank": 4,
+      "title": "Multi-step decode scheduling",
+      "change": "In the engine loop, run 16 decode iterations per scheduler call (num_scheduler_steps=16 in a vLLM V0-style engine), feeding sampled tokens back on the GPU and reserving the next page for each request up front. Scheduling, input preparation and detokenization then run once per 16 tokens instead of after every token.",
+      "why": "A 1B model has short GPU steps, so per-token CPU work for 64 requests across 8,192 steps can leave the GPU idle, but this does not shrink the growing history reads, so it ranks below the cache limits."
+    },
+    {
+      "rank": 5,
+      "title": "Two engine replicas on one GPU under CUDA MPS",
+      "change": "In the deployment configuration, run two engine processes on the same A100 under CUDA MPS, each serving 32 of the 64 requests with half of the KV-cache memory.",
+      "why": "Two copies of a 1B model fit in 40 GB, so one process can use the GPU while the other does CPU work; this recovers idle GPU time but leaves the long history reads unchanged."
+    }
+  ]
+}

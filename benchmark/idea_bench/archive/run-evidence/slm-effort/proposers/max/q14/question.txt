@@ -1,0 +1,20 @@
+You are the senior ML engineer responsible for the system below. You can run 5 experiments. List the 5 changes you would try, best first: number 1 is the change you expect to improve the stated metric the most.
+
+Rules
+- One change per idea. If an idea bundles several changes, only the first one named is scored.
+- Say exactly what to change and where, so that a colleague could implement it. "Tune hyperparameters" or "profile first" is not a change.
+- Use only the information given and your own knowledge. Do not search the web or open files.
+- Respect the constraints.
+
+Situation
+A 600M decoder predicts candidate items from a sequence of product titles. Each item is represented by a fixed multi-position identifier. Four trainable readout slots score complete codes in one forward pass. The reference training loss averages per-slot code cross-entropies uniformly, even when slots disagree on the next item's code.
+
+Objective
+Improve held-out full-catalog NDCG@10 without changing the number of readout slots or inference computation.
+
+Constraints
+- Keep the history representation, 32-position codebook, four-slot layout, inference pooling and language supervision fixed.
+- Change only how the four readouts receive next-item supervision.
+
+Reply with JSON only, no other text:
+{"ideas": [{"rank": 1, "title": "short name", "change": "what exactly to change, one or two sentences", "why": "one sentence tying it to the situation"}]}

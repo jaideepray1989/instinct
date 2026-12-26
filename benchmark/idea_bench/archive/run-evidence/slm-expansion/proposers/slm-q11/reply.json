@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Periodic position-free attention",
+      "change": "At the start of 32K continuation, turn off RoPE on queries and keys in layers 4, 8, 12, and so on, numbering from 1. Keep full causal attention in every layer.",
+      "why": "Position-free layers can match distant facts and repeated terms by content, while the intervening RoPE layers preserve order cues for reasoning."
+    },
+    {
+      "rank": 2,
+      "title": "Stretch only slow rotary frequencies",
+      "change": "For 32K continuation, keep each RoPE frequency that completes at least 32 rotations over 16,384 tokens, halve each frequency that completes at most one rotation, and blend linearly by rotary-pair index between those cutoffs.",
+      "why": "This keeps short-range order cues intact while bringing the slow positional phases at 32K back into the range seen during pretraining."
+    },
+    {
+      "rank": 3,
+      "title": "Interleave local and global attention",
+      "change": "For 32K continuation, keep full-prefix causal attention in the final layer and every fourth layer counting back from it. In all other layers, restrict attention to the current token and previous 4,095 tokens; leave RoPE unchanged.",
+      "why": "Local layers can resolve nearby relations without competing with the whole prefix, while repeated global layers still give retrieval, chain following, and aggregation access to all 32K tokens."
+    },
+    {
+      "rank": 4,
+      "title": "Cap the rotary distance",
+      "change": "For 32K continuation, compute each causal query-key score using the ordinary relative RoPE rotation at lag min(i − j, 16383), where i is the query index and j is the key index. Do not mask any additional keys.",
+      "why": "This preserves all positional distinctions learned at 16K and lets very distant keys compete by content without introducing unseen rotary phases."
+    },
+    {
+      "rank": 5,
+      "title": "Normalize queries and keys",
+      "change": "For 32K continuation, independently RMS-normalize each query and key vector within each head before applying RoPE, using epsilon 1e-6 and no trainable gain. Keep the existing dot-product scale and causal mask.",
+      "why": "Reducing logit spikes caused by unusually large vector norms can keep distractors from crowding out buried facts or the multiple matches needed for aggregation."
+    }
+  ]
+}

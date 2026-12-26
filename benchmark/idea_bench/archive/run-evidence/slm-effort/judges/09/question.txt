@@ -1,0 +1,96 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-p06
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You run a 1.4B language model on a Snapdragon phone. Each token traverses the same stack four times. The current decoder copies candidate continuations from matching context, advances ready positions together, and verifies at full depth. Queries in the same round already share an attention operation, but the runtime uses the ordinary cache layout and upstream projection kernels.
+
+Tested changes
+A. Native-layout per-round cache plus pipelined preparation of shared projection weights. Matches: Write per-round keys and values in the accelerator's native attention format. With the ready rows advancing together across recurrent depths, pipeline eligible shared projection blocks: transfer the next quantized block and unpack/prepare it on the vector unit while the matrix unit multiplies the current block. Keep the original readout schedule. Does not match: Only change the cache layout; overlap whole layers on separate devices; run a separate weight fetch for each round group; or also add early intermediate-token checks.
+B. Native-layout per-round cache with original projection schedule. Matches: Keep the existing joint attention within each round, but write each token's key and value directly into the accelerator attention kernel's native tiled layout in its own round-specific cache bank. Read those tiles directly later; leave projection scheduling unchanged. Does not match: Only group same-round queries, pack cached keys or values just before each read, change precision, or also pipeline weight preparation with projection.
+
+Proposals
+1. One attention operation across rounds: Merge the per-round attention calls in each layer into one operator that takes a round index for each query, selects that round's cache region, and spreads all (round, head) work items over the vector threads in one launch.
+2. Prefetch weights across operators: In the accelerator's weight loader, use double-buffered background DMA to copy the next projection's 4-bit weight tiles from DRAM into on-chip memory while the current projection, attention or normalization step is still computing.
+3. Write each round's attention state in the read kernel's tile order so the existing joint attention can fetch it directly. Do not change how projection weights are loaded and prepared.
+4. Have each round write keys and values in the layout the matrix kernel reads. Run ready rows together through the shared projections, fetching and unpacking the next weight panel while multiplying the current panel. Leave the prediction and verification schedule alone.
+5. Vector-native key/value cache layout: Replace the ordinary cache layout with one the vector unit (HVX) can read directly: for each layer and round, store 16-bit keys in aligned blocks of 64 positions, transposed so one 128-byte vector holds a single key dimension for all 64 positions. New keys are written straight into this layout, so the shared attention kernel scores every grouped query by vertical multiply-accumulate with no transpose, repack or horizontal sum at read time.
+6. One fused operator per layer: Replace the separate accelerator launches for normalization, projections, rotary embedding, attention and feed-forward with a single fused operator per decoder layer. It runs the same math in the same order but keeps intermediates in on-chip memory and worker threads awake between steps.
+7. Multi-row 4-bit projection kernel: Replace the upstream 4-bit matrix-multiply kernel used by the Q, K, V, output and feed-forward projections with a multi-row version. It unpacks each weight tile once in on-chip memory (VTCM) and multiplies it against all ready positions, four rows per inner loop with 2- and 1-row variants for leftovers, before moving to the next tile.
+8. Keep each round's cache in the original order and overlap repacking on read with DMA of the next history tile, without changing the projection kernels.
+
+
+Case identifier: slm-p07
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+An interactive assistant runs a 1.7B, 24-layer instruction-tuned decoder on one 24 GB GPU. The current path produces one token per full forward pass. You can train a small add-on for this checkpoint, but do not want to serve a second full language model or depend on an external text corpus at inference.
+
+Tested changes
+A. Jacobi guesses within the target plus a continuation cache. Matches: Generate tentative future tokens in parallel by iterating a window of guesses within the target, collect n-grams from those Jacobi iterations, and verify candidate continuations. Does not match: Only copy an existing prompt continuation or train a feature-level draft head.
+B. Shallow target prefix with a learned adapter and confidence stop. Matches: Draft by running the first few blocks of the target into a trained adapter and the shared vocabulary head. Stop extending the draft when token confidence drops, and verify the tentative tokens at full depth. Does not match: Use a separate feature-space Transformer fed by late target features, or commit early-exit tokens without target verification.
+C. Single-layer feature autoregression with a confidence-ranked draft tree. Matches: Train a lightweight single Transformer layer to autoregress on the target's hidden features, reusing its vocabulary projection. Use draft confidence to expand or prune alternative token paths, and verify a branching tree in parallel with the unchanged target. Does not match: Run a shallow prefix of the target plus an adapter, use a single unbranched continuation, attach independent next-position logit heads, or replace feature autoregression with direct token prediction from fused multilayer features.
+D. Single continuation from the current context. Matches: Look up a suffix of the active token context elsewhere in that same context, copy a following span as the single proposed continuation and ask the target to verify it. Does not match: Retrieve from an outside datastore, build a tree from multiple matches, or populate a cache from Jacobi iterations.
+
+Proposals
+1. Generate tentative tokens through the first two blocks, an adapter trained for that exit and the existing output head. Stop the current draft at low confidence and let the full decoder check the tentative prefix.
+2. Medusa-style multi-token heads on the last hidden state: Add 4 small residual-MLP heads on the final hidden state that predict the tokens at positions +2 to +5, each head also taking the embeddings of the tokens drafted before it (the Hydra variant), trained on this checkpoint with the backbone frozen. Arrange the top candidates in a fixed tree of about 30 nodes and check it in the next target pass with a tree attention mask, keeping only argmax matches.
+3. Learn a one-block Transformer to roll the target’s intermediate decoding representation forward in feature space. Reuse the target’s logit projection, prioritize promising branches by draft confidence and check the resulting token tree in a target pass.
+4. Attach independent heads to the final hidden state, one per future position, and verify a candidate tree from their direct token predictions without rolling forward any hidden features.
+5. EAGLE-style one-layer draft head on target hidden states: Replace the one-token loop with speculative decoding from a trained one-layer autoregressive Transformer draft head (EAGLE-3 style) that reads the frozen target hidden states after layers 2, 12 and 21, concatenated and projected to model width, plus the embedding of the newest token. Train it on greedy outputs generated by this checkpoint using multi-step rollouts, then each cycle let it draft a token tree (about 5 levels, about 30 nodes), score the tree with the 24-layer target in one tree-masked KV-cached pass, and accept the longest path that equals the target argmax plus the next target token.
+6. Early-exit self-drafting with a trained adapter: Draft from the first 3 layers of the target followed by a trained one-attention-layer adapter and the shared LM head (Kangaroo-style), stopping the draft when top-1 probability falls below about 0.6 or after 6 tokens. Then run layers 4 to 24 once over the drafted tokens, reusing the shallow hidden states and KV cache, and keep the argmax-matching prefix.
+7. Block-parallel drafter that fills several tokens in one pass: Train a 2-layer drafter, conditioned on the target hidden states, that takes the newest token followed by 8 mask tokens and predicts all 8 future tokens in a single forward pass (DFlash-style block drafting) instead of one at a time. Verify the block in one target pass and keep the prefix that equals the target argmax.
+8. Copy drafts from the prompt and earlier output by suffix match: Before each target pass, use an incrementally updated suffix automaton over the current prompt plus generated tokens to find the longest earlier match of the current suffix (at least 3 tokens), and submit up to 16 tokens that followed it as the draft for one verification pass, keeping only argmax matches. When there is no match, fall back to the ordinary step, or to the trained drafter if one is in place.
+
+
+Case identifier: slm-p08
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 4B hybrid attention and recurrent decoder checks a tree of possible continuations from a fixed one-pass drafter. The tree builder ranks prefixes by multiplying the drafter’s independent per-position token probabilities. The server has room to verify only a fixed number of nodes each round.
+
+Tested changes
+A. Raw conditional count probability with a single weight. Matches: Add the log conditional n-gram probability from local branch tokens to the drafter’s node score at one common weight; do not divide by the unigram probability of the proposed token. Does not match: Apply a conditional-to-unigram ratio (PMI), or use the count table to propose a replacement chain instead of scoring the given tree candidates.
+B. Immediate-parent PMI with a single weight. Matches: Reweight candidate nodes by the log ratio of the bigram probability given the previous branch token to the unigram probability, using one common weight in the tree. Does not match: Condition on the two previous branch tokens, use uncorrected bigram probability, or rescore only the final selected output.
+C. Two-token-context PMI weighted more after a fork. Matches: Count sequences on target-generated text offline. In tree construction, adjust the drafter's scores using trigram PMI from each candidate's own preceding two tokens, dividing the conditional probability by its unigram prior. Use a larger correction once the branch leaves the drafter's greedy path than while it still matches that path. Does not match: Use a uniform weight, use only bigram PMI, use raw trigram likelihood without the unigram correction, train an extra prediction head or rerun the drafter from each fork.
+D. Two-token-context PMI with a single weight. Matches: Reweight candidate nodes by the log ratio of the trigram conditional probability from the preceding two tokens on that branch to the candidate's unigram probability. Use the same weight before and after the branch diverges from the draft's greedy path. Does not match: Use only the immediate parent, skip the unigram correction or raise the weight after the branch takes a non-top-1 token.
+
+Proposals
+1. On every branch that diverges from the top-1 draft, run the draft network again starting from the fork token and use the new logits to score the rest of that branch.
+2. Charge new branches for their checking time: Measure offline how many seconds the existing verifier adds per extra leaf at 64 nodes (t), then subtract r*t from the path probability of every second or later child of a node before ranking, where r is the current output tokens per second.
+3. Parent-aware scores from an offline bigram table: Make each child's score depend on its parent token: replace log q_i(c) with log q_i(c) + w*log[(n(p,c)+k) / (n(p)*n(c)/N + k)], renormalised over the candidates at position i, where q_i is the drafter's probability, p is the parent token (the last accepted token at the root), n are token and token-pair counts over N tokens, and w=0.5, k=5 are starting values to set on held-out prompts. Build the counts offline from the target's own greedy outputs on separate math, code and chat prompts, and keep them in memory so each expansion needs only lookups.
+4. Use the same target-output trigram table to correct each node with the log ratio of its two-token conditional probability to its unigram probability, but apply one coefficient across the whole tree.
+5. Measured acceptance rates instead of raw probabilities: Replace each drafter probability in the product with a measured acceptance rate, looked up by draft position, probability bin and whether every earlier token on the path was the drafter's first choice. Fill the table offline by replaying separate prompts and, wherever the parent was accepted, recording how often a candidate in each bin equals the target's greedy token.
+6. Per-request drafter temperature: Divide the drafter's logits by a per-request temperature before the tree is scored, and adjust it after each round: lower it when the accepted length beats the length the tree predicted (the sum of its path probabilities), and raise it when it falls short.
+7. Follower counts from the current request: Keep a per-request map from each two-token context to the tokens that followed it, filled from the prompt and from the target's greedy prediction at every verified node, including rejected ones. When a path's last two tokens are in the map, score each child as (1-b)*q_i(c) + b*f(c), where f(c) is the share of recorded followers equal to c and b is set on held-out prompts.
+8. From offline generations by the target, estimate how much more likely a candidate is after the previous two tokens of its own branch than in isolation. Blend that log ratio into the node score, leaning on it more once the branch contains a non-top-1 choice.
+

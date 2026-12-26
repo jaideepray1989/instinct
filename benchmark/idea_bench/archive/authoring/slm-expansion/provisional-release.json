@@ -1,0 +1,56 @@
+{
+  "edition": "SLM architecture expansion",
+  "case_count": 27,
+  "distinct_sources": 27,
+  "new_count": 24,
+  "tracks": {
+    "quality": 14,
+    "performance": 13
+  },
+  "added_tracks": {
+    "quality": 12,
+    "performance": 12
+  },
+  "cohorts": {
+    "Published after October 2026": 14,
+    "July–October 2026": 10,
+    "Retrospective (before July 2026)": 3
+  },
+  "added_cohorts": {
+    "Published after October 2026": 11,
+    "July–October 2026": 10,
+    "Retrospective (before July 2026)": 3
+  },
+  "added_cases": [
+    "slm-q03",
+    "slm-q04",
+    "slm-q05",
+    "slm-q06",
+    "slm-q07",
+    "slm-q08",
+    "slm-q09",
+    "slm-q10",
+    "slm-q11",
+    "slm-q12",
+    "slm-q13",
+    "slm-q14",
+    "slm-p02",
+    "slm-p03",
+    "slm-p04",
+    "slm-p05",
+    "slm-p06",
+    "slm-p07",
+    "slm-p08",
+    "slm-p09",
+    "slm-p10",
+    "slm-p11",
+    "slm-p12",
+    "slm-p13"
+  ],
+  "recorded_pilot_cases": [
+    "slm-q01",
+    "slm-q02",
+    "slm-p01"
+  ],
+  "scored_expansion_cases": []
+}

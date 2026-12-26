@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-q12",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Native features select and route original snippets for frozen decoder replay."},
+        {"rank": 2, "match": "NONE", "reason": "BM25 retrieves from a full archive instead of routing sparse spans with native features."},
+        {"rank": 3, "match": "A", "reason": "Native span retrieval stays frozen while rank-8 adapters activate only for replay and answering."},
+        {"rank": 4, "match": "NONE", "reason": "It swaps in a state snapshot rather than replaying original text."},
+        {"rank": 5, "match": "NONE", "reason": "It rereads every archived block after seeing the question rather than using a sparse native archive."},
+        {"rank": 6, "match": "NONE", "reason": "It adds a key-value memory residual, not text replay or rank-8 recurrent readout adaptation."},
+        {"rank": 7, "match": "NONE", "reason": "It retrieves records by exact identifier matches rather than native decoder features."},
+        {"rank": 8, "match": "NONE", "reason": "It retrieves full-archive neighborhoods by substring search rather than native span routing."}
+      ]
+    },
+    {
+      "case_id": "slm-q13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "It trains a prompt prefix rather than an intermediate residual at a duplicated answer slot."},
+        {"rank": 2, "match": "NONE", "reason": "It averages frozen layer readouts without fitting a vector, adapter, or bias."},
+        {"rank": 3, "match": "A", "reason": "Attention centroids supply targets for one shared intermediate residual at the duplicated answer slot."},
+        {"rank": 4, "match": "NONE", "reason": "The fixed bias changes visual attention logits, not calibrated answer-letter scores."},
+        {"rank": 5, "match": "C", "reason": "Attention pseudo-labels fit a constant offset for each answer letter."},
+        {"rank": 6, "match": "NONE", "reason": "The score correction comes from a separate image-blind pass, not fitted letter offsets."},
+        {"rank": 7, "match": "NONE", "reason": "It averages predictions across swapped option orders without fitting any parameters."},
+        {"rank": 8, "match": "NONE", "reason": "It blends input-specific centroid scores at inference rather than learning a fixed readout change."}
+      ]
+    },
+    {
+      "case_id": "slm-q14",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "It smooths code-position targets while leaving slot credit uniform."},
+        {"rank": 2, "match": "B", "reason": "Log-sum-exp over complete target-code likelihoods gives better slots more gradient."},
+        {"rank": 3, "match": "NONE", "reason": "It uses a hard top-two assignment instead of a soft whole-code mixture."},
+        {"rank": 4, "match": "A", "reason": "Only slot four receives next-item cross-entropy; the four-slot layout stays intact."},
+        {"rank": 5, "match": "NONE", "reason": "It gives all credit to a per-example hard winner, not a fixed final slot or a soft mixture."},
+        {"rank": 6, "match": "NONE", "reason": "Its log-sum-exp runs across catalog codes, not across slots for the target code."},
+        {"rank": 7, "match": "NONE", "reason": "It changes how catalog codes are assigned, not how slots receive training credit."},
+        {"rank": 8, "match": "B", "reason": "A tempered log-sum-exp mixes the four complete target-code likelihoods during training."}
+      ]
+    },
+    {
+      "case_id": "slm-p05",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "It caches lookup preparation across projections but does not specify partitioning the build across workers or sharing only INT8 inputs."},
+        {"rank": 2, "match": "NONE", "reason": "It changes lookup traversal within each worker, not how preparation is shared."},
+        {"rank": 3, "match": "B", "reason": "Sibling projections reuse INT8 inputs while workers still build separate lookup tables."},
+        {"rank": 4, "match": "NONE", "reason": "It reuses storage capacity, not prepared activations or lookup tables."},
+        {"rank": 5, "match": "A", "reason": "Workers partition a shared lookup-table build without introducing cross-projection INT8 reuse."},
+        {"rank": 6, "match": "NONE", "reason": "It vectorizes lookup consumption while leaving preparation sharing unchanged."},
+        {"rank": 7, "match": "C", "reason": "It reuses quantized inputs across projections and shares lookup tables across workers."},
+        {"rank": 8, "match": "NONE", "reason": "It shrinks table tiles while preserving separate quantization and table builds."}
+      ]
+    }
+  ]
+}

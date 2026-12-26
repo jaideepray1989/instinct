@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "B",
+      "reason": "Scores sampled IDs by their longest matching positive prefix."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Injects a positive rollout only into groups with no hits."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Adds supervised positive-ID cross-entropy to each GRPO batch."
+    },
+    {
+      "rank": 4,
+      "match": "A",
+      "reason": "Combines supervised next-token loss on positives with GRPO."
+    },
+    {
+      "rank": 5,
+      "match": "B",
+      "reason": "Starts with partial prefix credit, then requires the full ID."
+    },
+    {
+      "rank": 6,
+      "match": "B",
+      "reason": "Grades rollout rewards by how many leading tokens match."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Changes rollout generation to trie-constrained beam search."
+    },
+    {
+      "rank": 8,
+      "match": "A",
+      "reason": "Jointly optimizes GRPO and supervised cross-entropy on logged positives."
+    },
+    {
+      "rank": 9,
+      "match": "A",
+      "reason": "Adds cross-entropy on logged positives to every RL step."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Changes rollout generation to constrained beams rather than independent samples."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Expands the exact-match positive set across users and sessions."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Masks invalid continuations during rollout decoding rather than shaping reward."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Mixes logged positives into rollout groups, not into a supervised loss."
+    },
+    {
+      "rank": 14,
+      "match": "B",
+      "reason": "Gives partial credit for shared prefixes and larger reward for exact matches."
+    },
+    {
+      "rank": 15,
+      "match": "B",
+      "reason": "First introduces token-position credit for matching logged-positive prefixes."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Filters and resamples groups with no reward variance."
+    },
+    {
+      "rank": 17,
+      "match": "A",
+      "reason": "Keeps supervised cross-entropy over logged positives in every RL update."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Replaces GRPO with listwise softmax rather than retaining a joint objective."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Anchors to the SFT policy with KL, not supervised positive-item loss."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Uses constrained beam outputs as the GRPO rollout group."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Changes only the inference beam width."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Uses trie-constrained beam search to construct rollout groups."
+    },
+    {
+      "rank": 23,
+      "match": "B",
+      "reason": "Rewards longest matching prefixes with graded partial credit."
+    },
+    {
+      "rank": 24,
+      "match": "A",
+      "reason": "Adds supervised positive-pair cross-entropy alongside the GRPO loss."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Replaces GRPO with a listwise DPO objective."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Uses beam search rather than sampling to generate rollouts."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Injects logged positives into rollout groups without adding supervised loss."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Adds logged positive completions to rollout groups for advantage computation."
+    }
+  ]
+}

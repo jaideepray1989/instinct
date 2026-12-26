@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Page-aligned sliding window",
+      "change": "Replace full-history retention in the paged-cache allocator with a per-request FIFO of 64 pages: before allocating a new 16-token page, evict the oldest page when the FIFO is full. Pass only retained pages to the existing attention kernels, preserving each token's original positional encoding and generating all 8,192 requested output tokens.",
+      "why": "A 1,024-token window bounds KV reads and memory per request instead of letting them grow toward 9,216 tokens, with almost no selection overhead."
+    },
+    {
+      "rank": 2,
+      "title": "Sink-plus-window cache",
+      "change": "Implement a 64-page retention policy in the cache manager that permanently pins the first prompt page and maintains the newest 63 pages as a FIFO, evicting only from that FIFO. Keep original token positions and supply the resulting block table to the unchanged attention kernels.",
+      "why": "Keeping 16 attention-sink tokens plus 1,008 recent tokens provides the same bounded history traffic with only a small bookkeeping cost."
+    },
+    {
+      "rank": 3,
+      "title": "Fixed prompt anchors",
+      "change": "Change the per-request cache policy to pin the first 16 prompt pages and retain the latest 48 additional pages in a FIFO, for a maximum of 64 pages or 1,024 tokens. Evict the oldest unpinned page whenever another page is needed, without rescoring or copying retained KV states.",
+      "why": "Static prompt anchors keep part of the instruction context available while removing growing history reads without recurring importance-selection work."
+    },
+    {
+      "rank": 4,
+      "title": "Reservoir-plus-recent cache",
+      "change": "Implement a 64-page cache with 32 FIFO recent pages and a 32-page reservoir sampled uniformly from pages that have aged out of the FIFO, including prompt pages. On each page rollover, use standard reservoir replacement to admit or discard the aged page, recycling the discarded physical page for new tokens and presenting retained pages in chronological order.",
+      "why": "This retains some distant history while capping attention at 1,024 tokens and requiring only constant-time sampling per 16 generated tokens."
+    },
+    {
+      "rank": 5,
+      "title": "Page-level heavy hitters",
+      "change": "Replace FIFO eviction with a 64-page importance policy that protects the newest 16 pages and evicts the lowest-scoring unprotected page before allocating another page. Once per 16 decode steps, compute current-query attention probabilities over retained keys with a separate scoring operation, aggregate their mass across heads and layers into cumulative page scores, and leave the existing attention kernels unchanged.",
+      "why": "A 1,024-token recent-plus-important cache reduces long-history KV traffic, although recurring score computation makes its throughput gain less certain than the simpler policies."
+    }
+  ]
+}

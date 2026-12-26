@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "E",
+      "reason": "Masks species using regional training observations and altitude bands."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Fine-tunes on confident pseudo-labels from previously unlabelled plot tiles."
+    },
+    {
+      "rank": 3,
+      "match": "F",
+      "reason": "Blends each photo\u2019s scores with scores averaged across visits to that plot."
+    },
+    {
+      "rank": 4,
+      "match": "D",
+      "reason": "Combines ViT predictions from several grid sizes."
+    },
+    {
+      "rank": 5,
+      "match": "D",
+      "reason": "Replaces the single grid with several scales and combines species scores."
+    },
+    {
+      "rank": 6,
+      "match": "D",
+      "reason": "Pools predictions across different grid sizes, with overlap as a tiling detail."
+    },
+    {
+      "rank": 7,
+      "match": "A",
+      "reason": "Trains the head on pseudo-labels from unlabelled plots."
+    },
+    {
+      "rank": 8,
+      "match": "E",
+      "reason": "Uses location and altitude to restrict the set of plausible species."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Changes final species selection using expected F1, not scoring or training."
+    },
+    {
+      "rank": 10,
+      "match": "F",
+      "reason": "Averages species scores across dates of the same plot."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Filters low-vegetation tiles without segmenting instances or classifying single-plant crops."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Smooths training labels without adapting the model to plot images."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Changes thresholds and top-K selection, not the tested mechanisms."
+    },
+    {
+      "rank": 14,
+      "match": "E",
+      "reason": "Demotes species using their locations and altitudes in the training data."
+    },
+    {
+      "rank": 15,
+      "match": "F",
+      "reason": "Blends each image\u2019s scores with the mean across dates of its plot."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Augments tiles with flips and shifts but does not combine different grid sizes."
+    },
+    {
+      "rank": 17,
+      "match": "E",
+      "reason": "Masks species outside the region\u2019s geographic and altitude limits."
+    },
+    {
+      "rank": 18,
+      "match": "F",
+      "reason": "Pools scores over repeated photos of the same plot."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Uses a per-photo threshold rather than any tested scoring change."
+    },
+    {
+      "rank": 20,
+      "match": "E",
+      "reason": "Weights tile scores by a geographic and altitude-based species prior."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Averages flipped copies of the same tiles without varying the grid scale."
+    },
+    {
+      "rank": 22,
+      "match": "D",
+      "reason": "Averages predictions from four distinct grid sizes."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Fine-tunes on test plot tiles labelled by the model itself."
+    },
+    {
+      "rank": 24,
+      "match": "D",
+      "reason": "Averages species predictions across four tiling scales."
+    },
+    {
+      "rank": 25,
+      "match": "E",
+      "reason": "Builds a location-and-altitude species prior and uses it to reweight scores."
+    },
+    {
+      "rank": 26,
+      "match": "F",
+      "reason": "Blends each image\u2019s scores with scores pooled across visits to its plot."
+    },
+    {
+      "rank": 27,
+      "match": "D",
+      "reason": "Adds two other grid sizes and averages their scores with the original."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Caps the species list after scoring, without changing the tested mechanisms."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Reranks one result list using a separate next-item model."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Changes generated query style to resemble catalogue entries."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Retrieves eight query result lists and fuses them by rank."
+    },
+    {
+      "rank": 4,
+      "match": "C",
+      "reason": "First trains with a retrieved-rank reward; the KL anchor is secondary."
+    },
+    {
+      "rank": 5,
+      "match": "B",
+      "reason": "Chooses SFT targets by verified retrieval of the next item."
+    },
+    {
+      "rank": 6,
+      "match": "C",
+      "reason": "Proposes graded retrieval reward for RL, explicitly including rank-based NDCG."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Changes the query writer model size only."
+    },
+    {
+      "rank": 8,
+      "match": "D",
+      "reason": "Adds a KL penalty toward the supervised checkpoint."
+    },
+    {
+      "rank": 9,
+      "match": "B",
+      "reason": "Fine-tunes only on drafted queries that retrieve the target item."
+    },
+    {
+      "rank": 10,
+      "match": "C",
+      "reason": "Rewards GRPO by the target item rank in retrieved results."
+    },
+    {
+      "rank": 11,
+      "match": "B",
+      "reason": "Retains only the retriever-confirmed best query for supervised training."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Changes how watched items are presented in the history prompt."
+    },
+    {
+      "rank": 13,
+      "match": "B",
+      "reason": "Verifies and selects synthetic SFT queries by target-item retrieval rank."
+    },
+    {
+      "rank": 14,
+      "match": "C",
+      "reason": "Uses observed-item retrieval rank as the RL reward."
+    },
+    {
+      "rank": 15,
+      "match": "A",
+      "reason": "Generates distinct intent queries and fuses their ranked results."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Drops equal-reward groups rather than changing the RL reward."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Conditions teacher queries on history without checking retrieval results."
+    },
+    {
+      "rank": 18,
+      "match": "A",
+      "reason": "Fuses retrieved lists from three diverse inference queries."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Fuses ranked results from four sampled queries at inference."
+    },
+    {
+      "rank": 20,
+      "match": "C",
+      "reason": "Rewards RL according to the retrieved rank of the chosen item."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Adds supervised reasoning traces before the final query."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Uses hypothetical catalogue entries as queries, without query fusion or verification."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Filters RL histories by difficulty rather than changing the reward or SFT targets."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Filters watched items from retrieval results before taking the top ten."
+    },
+    {
+      "rank": 25,
+      "match": "C",
+      "reason": "Trains with GRPO rewarded by the target item\u2019s retrieved rank."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Restricts teacher query content to traits supported by viewing history."
+    },
+    {
+      "rank": 27,
+      "match": "B",
+      "reason": "Uses retrieval to verify and select one supervised target query."
+    },
+    {
+      "rank": 28,
+      "match": "B",
+      "reason": "Lets retrieval results determine which query becomes the SFT target."
+    }
+  ]
+}

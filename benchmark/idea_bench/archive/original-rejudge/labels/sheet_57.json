@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "C",
+      "reason": "Generates multiple intent vectors, searches with each, and merges the retrieved candidates."
+    },
+    {
+      "rank": 2,
+      "match": "D",
+      "reason": "Trains the serving model on written explanations from the larger model."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Uses policy gradients on retrieved lists, not multi-intent retrieval or rationale supervision."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Mines negatives from ANN results rather than logged unclicked impressions."
+    },
+    {
+      "rank": 5,
+      "match": "D",
+      "reason": "Distills a teacher representation conditioned on the larger model’s written reasoning."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "The teacher sees only a product prediction, not a written rationale."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Produces complementary intent vectors and merges their separate searches."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Uses predicted relevance as extra positive labels rather than teaching from written reasoning."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Mines missed clicks from index ranks rather than deliberately using exposed non-clicked products."
+    },
+    {
+      "rank": 10,
+      "match": "A",
+      "reason": "Adds a ranking term that places clicked products above logged unclicked impressions."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Mines and filters retrieval candidates rather than using logged unclicked impressions."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Distills scores from the existing MLP rather than written reasoning."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Fine-tunes one vector policy on click recall instead of serving complementary intent vectors."
+    },
+    {
+      "rank": 14,
+      "match": "C",
+      "reason": "Searches with four intent vectors and merges products by maximum similarity."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Adds cached negatives from other batches without targeting shown-but-unclicked products."
+    },
+    {
+      "rank": 16,
+      "match": "C",
+      "reason": "Retrieves separately with four intent vectors and merges their candidate sets."
+    },
+    {
+      "rank": 17,
+      "match": "C",
+      "reason": "Searches and merges results from several learned intent vectors."
+    },
+    {
+      "rank": 18,
+      "match": "A",
+      "reason": "Explicitly ranks clicked products above shown-but-unclicked products in a graded contrastive loss."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Adds a price feature to similarity search, unrelated to the tested mechanisms."
+    },
+    {
+      "rank": 20,
+      "match": "D",
+      "reason": "Distills the larger model’s written intent elaboration through its embedding."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Uses relevance judgments as extra positive examples, not written rationales."
+    },
+    {
+      "rank": 22,
+      "match": "C",
+      "reason": "Searches separately with four intent embeddings and merges the results."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Adds logged shown-but-unclicked products as hard negatives alongside in-batch negatives."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Mines negatives from retrieval results and explicitly excludes shown products."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Adds generated user profiles as serving inputs rather than distilling written rationales."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Uses ranking margins to score clicked products above shown-but-unclicked products."
+    },
+    {
+      "rank": 27,
+      "match": "D",
+      "reason": "Transfers written step-by-step reasoning through a teacher’s similarity distribution."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Enlarges the generic negative pool and corrects sampling bias without using unclicked impressions."
+    }
+  ]
+}

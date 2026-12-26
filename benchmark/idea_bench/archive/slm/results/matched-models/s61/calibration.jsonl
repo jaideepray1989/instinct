@@ -1,0 +1,36 @@
+{"case_id": "slm-q12", "item": 1, "expected": "A", "observed": "A", "correct": true, "reason": "Native features select and route original snippets for frozen decoder replay."}
+{"case_id": "slm-q12", "item": 2, "expected": "C", "observed": "C", "correct": true, "reason": "Native span retrieval stays frozen while rank-8 adapters activate only for replay and answering."}
+{"case_id": "slm-q12", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "It swaps in a state snapshot rather than replaying original text."}
+{"case_id": "slm-q13", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Attention centroids supply targets for one shared intermediate residual at the duplicated answer slot."}
+{"case_id": "slm-q13", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Attention pseudo-labels fit a constant offset for each answer letter."}
+{"case_id": "slm-q13", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "It trains a prompt prefix rather than an intermediate residual at a duplicated answer slot."}
+{"case_id": "slm-q14", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "A tempered log-sum-exp mixes the four complete target-code likelihoods during training."}
+{"case_id": "slm-q14", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Only slot four receives next-item cross-entropy; the four-slot layout stays intact."}
+{"case_id": "slm-q14", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "It changes how catalog codes are assigned, not how slots receive training credit."}
+{"case_id": "slm-p05", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "It reuses quantized inputs across projections and shares lookup tables across workers."}
+{"case_id": "slm-p05", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Sibling projections reuse INT8 inputs while workers still build separate lookup tables."}
+{"case_id": "slm-p05", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "It shrinks table tiles while preserving separate quantization and table builds."}
+{"case_id": "slm-p06", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "Combines native per-round KV storage with fetching and unpacking the next weight panel during the current multiply."}
+{"case_id": "slm-p06", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Writes each round's KV in native tile order and leaves projection scheduling unchanged."}
+{"case_id": "slm-p06", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Repacks KV at read time while keeping the original stored layout."}
+{"case_id": "slm-p07", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Autoregresses on target features with one Transformer block and verifies a confidence-ranked tree."}
+{"case_id": "slm-p07", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Drafts through a shallow target prefix and trained adapter, stops at low confidence, and verifies at full depth."}
+{"case_id": "slm-p07", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Independent offset heads predict tokens directly rather than autoregressing on target features."}
+{"case_id": "slm-p08", "item": 1, "expected": "D", "observed": "D", "correct": true, "reason": "Uses two-token-context PMI and increases its weight after a branch leaves the top-1 path."}
+{"case_id": "slm-p08", "item": 2, "expected": "C", "observed": "C", "correct": true, "reason": "Uses two-token-context PMI with one coefficient throughout the tree."}
+{"case_id": "slm-p08", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Reruns the drafter at forks rather than correcting candidate scores with n-gram counts."}
+{"case_id": "slm-p09", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Builds per-prompt semantic clusters averaging 2,048 keys and selects them per query position."}
+{"case_id": "slm-p09", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Scores mean unrotated keys for 16-token blocks and shares the selection across 32 queries."}
+{"case_id": "slm-p09", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Uses fixed corpus centroids rather than fitting clusters for each prompt."}
+{"case_id": "slm-p10", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "Prunes prefill tokens by value-to-key norm ratio and evicts whole pages by mean ratio at rollover."}
+{"case_id": "slm-p10", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Pins sinks and evicts one old non-sink token per step, reclaiming depleted pages."}
+{"case_id": "slm-p10", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Uses accumulated attention scores instead of KV-norm ratios and skips prefill pruning."}
+{"case_id": "slm-p11", "item": 1, "expected": "A", "observed": "A", "correct": true, "reason": "Uses Q8_0 weights with a scale per 32 weights and keeps both caches FP16."}
+{"case_id": "slm-p11", "item": 2, "expected": "B", "observed": "B", "correct": true, "reason": "Uses the calibrated 6-bit K-quant weight superblock format and retains FP16 KV."}
+{"case_id": "slm-p11", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Applies Q8_0 to the KV cache instead of the weights."}
+{"case_id": "slm-p12", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Greedily ablates individual attention or FFN branches by perplexity and removes their modules and norms."}
+{"case_id": "slm-p12", "item": 2, "expected": "B", "observed": "B", "correct": true, "reason": "Learns a shared FFN-channel and KV-group budget, then hardens, rescales, and exports narrower weights."}
+{"case_id": "slm-p12", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Routes branches dynamically at decode time without physically removing any parameters."}
+{"case_id": "slm-p13", "item": 1, "expected": "D", "observed": "D", "correct": true, "reason": "Drafts with the current policy over sparse historical KV and verifies with full context."}
+{"case_id": "slm-p13", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Looks up a suffix in the active prompt or response and verifies its continuation."}
+{"case_id": "slm-p13", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Uses sparse attention for generation and verification without a dense target."}

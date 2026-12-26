@@ -1,0 +1,50 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A generative retrieval model for a visual discovery feed predicts the next item's five-token semantic id from a long engagement history. The ids come from quantising a multimodal content embedding. To keep long histories cheap, later positions can read each past item only through one dense token, and that token is a projection of two pretrained embeddings: the content embedding and an engagement-graph embedding. The type of action the user took is logged for every event. With 6,144 context tokens and a beam of 100, Recall@100 is about 2.9%.
+
+Tested changes
+A. Add an engagement-graph embedding to the item token. Matches: Include a collaborative or graph embedding learned from engagement in the item representation.
+B. Condition generation on the desired outcome. Matches: Condition the decoder on the target action or goal (e.g. save, click, long view).
+C. Fold the item's semantic-id embeddings into its history token. Matches: Feed the discrete semantic-id (codebook token) embeddings of each past item into its dense representation, by a small attention layer, sum or concatenation. Does not match: Adding the id tokens as extra positions.
+D. Add a multimodal content embedding to the item token. Matches: Include a pretrained content or image-text embedding in the item representation.
+
+Proposals
+1. Semantic id codes in the dense token: Embed each past item's own five semantic id codes with the decoder's id-token embedding tables, sum the five vectors, and add the result to that item's dense token through a learned linear layer.
+2. Add action-type embedding to each history token: Create a learned embedding table over the logged action types (e.g. click, save, closeup, hide, long view) and add the event's action embedding to the projected content+graph vector, so it becomes part of that item's single dense history token.
+3. Quantise a fused content+engagement embedding for IDs: Retrain the residual quantiser that produces the five-token semantic IDs on a fused input, the concatenation of the multimodal content embedding and the engagement-graph embedding, instead of the content embedding alone, then retrain the generator on the new IDs.
+4. Engagement-aware semantic ids: Regenerate the five-token ids by running the residual quantiser on the concatenation of each item's L2-normalised content and engagement-graph embeddings instead of the content embedding alone, then retrain the model on the new ids.
+5. Trie-constrained beam search: Build a prefix trie (or per-level hash sets of valid prefixes) from the semantic ids of all retrievable items and, at each of the five decoding steps, set to -inf the logits of codes that would form a prefix absent from it, keeping the beam at 100.
+6. Multi-target training loss over future items: Change the training objective from predicting only the immediate next item's semantic id to also predicting the ids of the next K (e.g. 5) positive engagements from each position, averaging their losses.
+7. Quantise content plus graph into the ids: Refit the five-level quantiser on the concatenation of the normalised content embedding and the normalised engagement-graph embedding instead of the content embedding alone, then re-tokenise the catalogue and retrain with the same five tokens and codebook sizes.
+8. Condition decoding on the target action: In training, add an embedding of the next event's logged action type at the position that predicts the first id token. In serving, split the same 100 beams across action types in proportion to the user's recent action mix, setting that embedding for each group.
+9. Time-since-event embedding in history token: Add to each past item's dense token a learned embedding of the bucketised log of the time elapsed between that event and the prediction (request) time.
+10. Add summed semantic-id code embeddings to the dense token: In the history-token projection, add the sum of learned embeddings for the item's five semantic-id codes (shared with the decoder's output vocabulary) to the content+graph projection.
+11. Constrain beam search to valid semantic ids: During decoding, mask each step's logits with a prefix trie of semantic ids that exist in the live corpus, so all 100 beams end on real items.
+12. Tell the decoder which action we want next, for example a save, by adding a goal embedding at each output level.
+13. Action type in the dense token: Learn one embedding per logged action type (save, click, close-up, hide and so on) and fuse it into each past item's dense token, by concatenating it with the content and engagement-graph embeddings at the input of the projection. The history still uses one dense token per item.
+14. Prefix-trie constrained beam search: During decoding, build a trie of all valid five-token semantic IDs in the corpus and mask the logits at each of the five steps to the children of the current prefix, so all 100 beams end in real, distinct items.
+15. Trainable item-id embedding in the dense token: Add an embedding looked up by raw item id to each past item's dense token, stored in a hashed table (for example two hash functions into 10 million or more rows, projected to model width) and trained end to end with the next-id loss.
+16. Outcome-conditioned decoding: At the generation position, add a learned target-action embedding (the next item's action type during training; set to positive actions such as save or click at inference) to the query token before decoding the semantic ID.
+17. Add a trainable hashed item-id embedding to the dense token: Add a learned item embedding to each dense token, looked up from the raw item id with two hash functions into a table of several million rows and summed, trained end to end with the next-item loss and with about 10% id dropout so that new items still work.
+18. Train on twice as many users.
+19. Action-conditioned target generation: Prepend a learned target-action token (e.g. 'save') to the decoder input during training using the next event's logged action, and at inference fix it to the highest-value action.
+20. Add a time-gap embedding to the dense token: Bucket the log-scaled time between each past event and the prediction request, or the following event during sequence training, into about 32 bins, and add a learned embedding of the bin to that item's dense token.
+21. Look up the codebook embeddings for each past item's semantic id and merge them into that item's single dense token with a tiny attention pooler.
+22. Semantic-id prefix embeddings in history token: Add to each past item's dense token the sum of trainable embeddings of its semantic-id prefixes (c1, c1c2, ..., c1..c5, each prefix hashed into its own per-level table), still one token per item.
+23. Quantise a content-plus-engagement embedding into the semantic ids: Retrain the quantiser that produces the five-token ids on a fused embedding of the multimodal content embedding and the engagement-graph embedding, trained with a contrastive loss on co-engaged item pairs, instead of on the content embedding alone. Then re-tokenise the corpus and retrain the model with the same id length and codebook sizes.
+24. Fuse action-type embedding into each history token: Add a learned action-type embedding (one vector per logged action, e.g. save/click/closeup/hide) to the projected dense token of every history item before it enters the transformer, keeping one token per item.
+25. Action-type embedding in each history token: In the layer that builds each past item's dense token, add a learned embedding of that event's logged action type (one trainable vector per action, e.g. save, click, close-up, hide) to the projection of the content and engagement-graph embeddings, i.e. token_i = W[content_i; graph_i] + E_action[action_i].
+26. Fuse the item's semantic-id embeddings into its dense token: When building each history item's dense token, look up trainable, level-specific embeddings for its five semantic-id codes (shared with the decoder's token embedding table), concatenate them, project them with a small MLP to model width, and add the result to the existing projection of the content and graph embeddings. The token count and attention mask stay the same.
+27. Add learned semantic-ID code embeddings to history tokens: For each history item, look up its five semantic-ID codes in learned per-level code embedding tables (tied to the decoder's output token embeddings) and add their sum to the item's dense history token.
+28. Add an action-type embedding to the dense token: Create a learned embedding table over the logged action types (save, click, long view, hide and so on) and add the embedding of each past event's action to that item's dense token before the first transformer layer. Do this for history events only, never for the item being predicted.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

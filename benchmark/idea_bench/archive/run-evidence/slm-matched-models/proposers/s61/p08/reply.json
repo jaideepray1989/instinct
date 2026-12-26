@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Calibrate greedy-token confidence",
+      "change": "Offline, collect draft probabilities and the target's greedy 23-token continuations on representative math, code and chat prefixes, and tabulate draft top-token correctness by position and ten equal-width confidence bins, using Laplace smoothing. Immediately before the unchanged tree builder, replace each position's top-token probability with its table value and redistribute the remaining probability proportionally among the other tokens.",
+      "why": "The tree needs probabilities of matching the target's greedy continuation, not merely the drafter's confidence, so correcting depth-dependent miscalibration should allocate its 64 nodes to more useful paths."
+    },
+    {
+      "rank": 2,
+      "title": "Position-specific temperatures",
+      "change": "As a separate experiment, calculate a 23-entry temperature table offline by minimizing target-greedy-token negative log likelihood independently at each draft position. Before passing probabilities to the existing builder, apply q_i(v) = p_i(v)^(1/T_i) / sum_u p_i(u)^(1/T_i), leaving checkpoint weights unchanged.",
+      "why": "Different prediction distances can have different confidence errors, and calibrating the entire distribution changes the builder's balance between deeper prefixes and alternative branches."
+    },
+    {
+      "rank": 3,
+      "title": "Sharpen toward deeper paths",
+      "change": "Set a single probability-adapter temperature of 0.5 at all 23 positions, supplying q_i(v) = p_i(v)^2 / sum_u p_i(u)^2 to the unchanged tree builder.",
+      "why": "Sharpening reduces the score decay of high-confidence prefixes, encouraging longer likely continuations instead of spending the fixed verification budget on shallow alternatives."
+    },
+    {
+      "rank": 4,
+      "title": "Limit low-value token alternatives",
+      "change": "Before tree construction, retain only the four highest-probability tokens at each of the 23 positions, zero the rest and renormalize the retained probabilities; leave the builder and its 64-node limit unchanged.",
+      "why": "Suppressing low-probability alternatives can redirect nodes toward deeper plausible paths while also reducing candidate-processing work, although target tokens outside the retained ranks will reduce acceptance."
+    },
+    {
+      "rank": 5,
+      "title": "Correct target-token frequency bias",
+      "change": "From the same representative offline prefixes, count target-greedy tokens and draft-argmax tokens and compute b_v = log((c_target(v) + 1) / (c_draft(v) + 1)). Add 0.5 b_v to each position's draft logits before softmax and supply the resulting probabilities to the unchanged builder.",
+      "why": "A lightweight fixed token-prior correction can reduce systematic draft-versus-target preferences that waste nodes on alternatives the greedy target seldom chooses, without another model pass."
+    }
+  ]
+}

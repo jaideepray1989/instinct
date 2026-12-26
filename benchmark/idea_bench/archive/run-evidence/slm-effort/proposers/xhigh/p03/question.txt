@@ -1,0 +1,21 @@
+You are the senior ML engineer responsible for the system below. You can run 5 experiments. List the 5 changes you would try, best first: number 1 is the change you expect to improve the stated metric the most.
+
+Rules
+- One change per idea. If an idea bundles several changes, only the first one named is scored.
+- Say exactly what to change and where, so that a colleague could implement it. "Tune hyperparameters" or "profile first" is not a change.
+- Use only the information given and your own knowledge. Do not search the web or open files.
+- Respect the constraints.
+
+Situation
+You are pretraining a decoder in the 350M-parameter class using causal softmax attention in every block. You can replace the sequence mixer and adjust layer count within the same parameter envelope, but you want a single mixer design throughout the stack.
+
+Objective
+Increase measured training throughput on the existing single-node setup. Treat quality as a separate measurement, not as a matched target for the throughput comparison.
+
+Constraints
+- Keep the same web-text corpus, tokenizer, 15B training-token budget, BF16, and AdamW optimizer family.
+- Use 4,096-token sequences, a global batch of 128 sequences, 16 examples per GPU per microbatch, and the same four GH200 GPUs.
+- Do not interleave two different mixer families, change the context length, or reduce the number of token positions trained.
+
+Reply with JSON only, no other text:
+{"ideas": [{"rank": 1, "title": "short name", "change": "what exactly to change, one or two sentences", "why": "one sentence tying it to the situation"}]}

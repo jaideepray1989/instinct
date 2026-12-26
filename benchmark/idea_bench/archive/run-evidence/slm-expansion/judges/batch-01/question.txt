@@ -1,0 +1,130 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-q03
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are training a narrow 48-block decoder with hidden width 512, rotary causal attention and a gated feed-forward sublayer in each block. The reference uses LayerNorm before each sublayer and scales the output projections at initialization by a depth-dependent factor. You want to change how the residual stream is normalized without changing the model's capacity tier.
+
+Tested changes
+A. Plain post-LayerNorm. Matches: Move standard LayerNorm to just after the skip-plus-transformation sum in every attention and feed-forward sublayer. Use no inner norm and no additional residual scaling or variance penalty. Does not match: Keep a second norm on the branch input, penalize activation variance, or normalize only the transformed update before addition.
+B. Normalize only on both sides of each residual transform. Matches: Keep the outer skip path as an unnormalized identity. Within the attention and feed-forward branches, apply standard LayerNorm both before and after the transformation, before merging with the skip. Does not match: Apply the second normalization to the sum after the skip addition or omit the first normalization.
+C. Post-norm prefix and pre-norm suffix. Matches: Use post-addition LayerNorm in the first quarter of blocks and pre-sublayer LayerNorm in the remaining three quarters; use depth-scaled output initialization only in that suffix and a final norm. Does not match: Alternate the two layouts layer by layer, reverse their order, or put both norms in every sublayer.
+D. Skip-amplified double LayerNorm with first-layer exceptions. Matches: Normalize before each transformation and after each skip addition using standard vector LayerNorm gains without shifts, except omit the outer norm after the first attention sublayer. Upweight the identity skip in blocks after the first; do not add a variance regularizer. Does not match: Scalar gains and shifts with a pre-outer-norm variance penalty, or running a single plain post-norm after each addition.
+E. Depth-scaled pre-LayerNorm. Matches: Keep the identity skip and pre-normalization before both attention and feed-forward transformations, but multiply each normalized input by 1/sqrt(k) at block index k; use ordinary final LayerNorm and no residual-output initialization scaling. Does not match: Scale the transformed update after the sublayer, change only initialization, or apply a constant independent of layer index.
+F. Scalar double LayerNorm with scaled residual writes and a variance penalty. Matches: For every attention and feed-forward sublayer, apply distinct scalar-affine LayerNorms before the transformation and after adding the update to the skip connection. At runtime downscale the update by 1/(2L) for L blocks. During training penalize only the variance above 1 of the sum entering the outer norm, using unit loss weight. Does not match: Double-normalization alone, channel-wise affine norms or RMS-only scaling in place of centered scalar-affine LayerNorm, a penalty on weights or logits, or scaling only at initialization.
+
+Proposals
+1. Periodic residual RMS resets: Insert an affine-free RMSNorm on the residual stream after blocks 8, 16, 24, 32, and 40, just before the next block receives it. Keep all existing pre-LayerNorms and use their numerical epsilon for the new norms.
+2. Dual residual stream: Replace the residual layout with a backbone x initialized to the embeddings and an accumulator a initialized to zero: at every sublayer compute its projected update u from x without an input norm, then set x = LayerNorm(x + u) and a = a + u. Pass x + LayerNorm(a), with the accumulator norm affine-free, into the reference model's unchanged final normalization and prediction path.
+3. Put separate centered layer norms before each attention or MLP operation and after its residual sum. Each norm learns one gain and one bias shared across channels. Multiply every branch update by 1 over twice the block count on each forward pass. Add a unit-weight training penalty for any channel variance above one in the sum just before the outer norm.
+4. Keep the original pre-norm and leave its residual scaling alone. Stabilize outliers by adding RMS normalization to the projected keys and queries just before the attention dot product.
+5. Post-LN in the bottom quarter: In blocks 1–12, move each existing LayerNorm from the sublayer input to immediately after that sublayer's residual addition. Leave blocks 13–48 in their original pre-LN layout.
+6. Scale-matched Peri-LN: Keep both pre-LayerNorms in each block and add a separate LayerNorm to each attention and feed-forward output immediately before its residual addition. Initialize each new norm's gain to the reference depth multiplier for that branch's output projection and its bias to zero.
+7. Pre-RMSNorm: Replace the 96 pre-sublayer LayerNorms with RMSNorm, dividing each token vector by the square root of its mean squared activation plus the reference epsilon and applying a learned per-channel gain initialized to one. Leave the residual additions and any final normalization unchanged.
+8. Keep conventional pre-LayerNorm, but scale the normalized input of both residual branches by the reciprocal square root of the block index and drop the reference's depth scaling at initialization. Leave the final LayerNorm unchanged.
+
+
+Case identifier: slm-q04
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 142M-parameter dense decoder reads token vectors from a vocabulary table and reuses that table to score the vocabulary with a single softmax. The decoder stack is fixed, but the embedding lookup and language-model head can be redesigned before pretraining.
+
+Tested changes
+A. Independent embedding and scoring tables. Matches: Replace the shared weight with separate, independently learned input-lookup and output-scoring matrices while retaining one ordinary softmax. Does not match: Reuse either scoring matrix in an averaged input embedding or use a two-component output mixture.
+B. Two sigmoid-weighted softmax contexts. Matches: Use two tanh-transformed contextual hidden states and one shared tied vocabulary matrix; normalize each branch using exp(logit) times sigmoid(logit), then mix the two distributions using a hidden-state-dependent prior. Does not match: Use plain softmax for each context, a single sigmoid-weighted softmax, or two separate scoring tables.
+C. Two softmax contexts with one tied vocabulary table. Matches: Learn two separate tanh transforms of the current contextual hidden state, score both contexts with the original tied vocabulary matrix and mix the two softmax distributions with a prior computed from that contextual state. Does not match: Use two distinct vocabulary tables, use a token-identity-only prior, or normalize both branches with sigmoid-weighted softmax.
+D. Two input-tied vocabulary tables with a token-conditioned output mixture. Matches: Average the two learned rows for each input token, and use both of those same tables separately to score the same final hidden state. Softmax each logit vector independently before mixing the probabilities with a learned scalar gate that depends only on the current input token, not on its contextual state. Does not match: Average or gate logits before one softmax, use two hidden-state transforms on one shared matrix, or add a second table only at the input or only at the output.
+E. Single tied sigmoid-weighted softmax. Matches: Keep one tied vocabulary matrix and one logit vector; form each unnormalized probability weight as exp(logit) times sigmoid(logit), then normalize across the vocabulary. Does not match: Use independent sigmoids without normalization, gate two output distributions, or use ordinary softmax with temperature only.
+
+Proposals
+1. Prefix copy head: Use learned 64-dimensional query and key projections of final decoder states to compute scaled dot-product attention from the current state to the last 128 visible token positions, and sum the attention weights by token ID. Mix that copy distribution with the unchanged tied softmax using a learned scalar sigmoid gate from the current state.
+2. Stick to the one shared embedding matrix and its one score per vocabulary item. Multiply each exponentiated score by the sigmoid of that score and normalize all the resulting weights to sum to one.
+3. Two-component softmax mixture: Keep the original tied logits E h and add a second set of logits U h from one independently learned vocabulary table U. Softmax the two sets separately and mix their probabilities with a scalar sigmoid gate learned from h; train on the negative log of the resulting target probability.
+4. Learn two vocabulary matrices and average their lookup vectors before the decoder. At prediction time score the same contextual vector with each matrix, normalize each set of scores separately, and use a learned weight determined by the current input token to blend the resulting probabilities.
+5. Average two trainable vocabulary tables on input. Score the final state with both, blend their raw logits using a weight based on the current input token, and run a single softmax on the blended logits.
+6. Residual gated readout: Inside the head, replace h with h + W_down(SiLU(W_gate h) * W_up h) before the unchanged tied vocabulary projection. Use bias-free maps and an intermediate width of min(d, floor(V/3)), where d is residual width and V is vocabulary size.
+7. Untied vocabulary readout: Give the single-softmax head its own trainable vocabulary matrix, initialized as a copy of the input table but updated independently, while leaving the input lookup unchanged.
+8. Causal bigram embeddings: Count within-sequence adjacent pairs in the fixed tokenized training corpus and give the V most frequent pairs a trainable embedding of residual width, where V is the vocabulary size. Add the vector for (previous token, current token) to the ordinary input embedding, using zero at sequence starts and for unlisted pairs.
+
+
+Case identifier: slm-q05
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are training a roughly 1.7B dense decoder that uses grouped-query causal attention with eight independently projected query heads and two key/value heads. The KV cache is already capped at two heads per layer. You can change how attention queries or outputs are parameterized but must preserve the compressed head budget.
+
+Tested changes
+A. Group-specific linear query expansion alone. Matches: Reuse all eight base query projections across the two KV groups and apply a distinct learned near-identity linear transform for each group to generate its virtual queries before rotary encoding. Leave outputs to the ordinary head concatenation and output projection. Does not match: Add cross-head output mixing, apply the reparameterization to keys or values, or learn sixteen independent query projections directly.
+B. Low-rank linear output mixing alone. Matches: Apply only an identity-plus-low-rank linear transform across the attention output heads before concatenation and output projection; use no learned per-KV-group query transform before attention. Does not match: Mix query heads before scoring, mix softmax probabilities rather than attention outputs, or combine output mixing with group-specific query transforms.
+C. Group-specific query expansion and low-rank linear output mixing. Matches: Reuse the eight base query projections in each of the two KV groups with a learned, near-identity linear transform specific to the group, before RoPE. After attention and before the output projection, add a low-rank linear residual that mixes the resulting heads along the head axis (rank four in the tested model). Does not match: Implement only one of the two mixing sites, mix attention probabilities instead of head outputs, add SiLU or another nonlinear gate to either mix, or increase the number of cached KV heads.
+
+Proposals
+1. Token-dependent differential readout: Pair adjacent query heads within each KV group and, before concatenation, replace each head output o_h with o_h - sigmoid(u_h^T x_t + b_h) o_partner, using both original outputs for the two replacements. Here x_t is the input to the query projections, and each head's u_h and b_h are learned, initialized to zero and -3 respectively.
+2. Query-only RMS normalization: Before RoPE, replace each projected query q_h with s_h q_h / sqrt(mean(q_h^2) + 1e-6), using one positive learned scalar s_h per layer and head initialized to that head's query RMS on the first training batch. Keep the usual dot-product scale and leave keys and values unchanged.
+3. Token-conditioned channel gates: In every attention layer, project the same token vector x_t used by the query projections to one gate logit per attention output channel. Multiply each head's softmax-weighted value output elementwise by the sigmoid of its gate logits before concatenation and the existing output projection.
+4. Joint attention over both KV banks: Use each of the eight base queries to score both KV banks at every causally visible position with the usual scaled dot product. Normalize with one softmax over the visible (position, bank) pairs and aggregate the corresponding values into one output vector per query head.
+5. Reuse the same eight projected queries in each KV group, transforming them through separate learned near-identity matrices before RoPE, but do not add any separate mixer to the concatenated attention outputs.
+6. Keep the two KV groups and the compressed query count, but add a learned linear mixer across their attention-score matrices before softmax. Combine the head outputs in the ordinary way.
+7. Send the same eight base query projections into both KV groups, giving each group its own near-identity linear map before RoPE. Then mix the resulting attention head outputs with a rank-four linear residual across heads before the usual output projection.
+8. Two reads from one query projection: Pair adjacent query heads within each four-head KV group, and form a derived query (q_h + a_h q_partner) / sqrt(1 + a_h^2) before RoPE, with one learned scalar a_h per head initialized to 0.5. For each head, average the original and derived queries' separately normalized causal attention outputs against that same KV group, then use the existing output projection.
+
+
+Case identifier: slm-q06
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are training a compact eight-layer decoder to model web text and Python. Each group of four layers ends with full causal attention; the preceding three layers use fixed-size recurrent memory with four equal-width heads. The reference recurrent mixer uses a scalar forget gate and a shared scalar for erasing the old association and writing the new one. Its query, key and value projections each use a four-tap causal convolution.
+
+Tested changes
+A. Scalar recurrence with a two-tap shift on half the query heads. Matches: Retain the original scalar forget and delta-update gates. In each recurrent mixer use a two-tap causal query filter (current token plus one predecessor) on half the query heads; keep the other queries, keys and values current-token-only at this convolution site. Does not match: Shorten the filter symmetrically on all Q/K/V streams, put the shift on keys, values or full-attention heads, merely say to shrink the convolution, or add channel-wise gates.
+B. Channel-wise state decay with a tied scalar edit. Matches: Change recurrent forgetting to a separate input-dependent decay per key channel, while retaining one shared scalar for the erase and write terms and the original four-tap Q/K/V convolutions. Does not match: Use separate channel-wise erase and write gates, retain scalar forgetting, or separately redesign the convolution.
+C. Independent channel-wise decay, erase and write. Matches: Use channel-wise decay with distinct channel-wise erase on the key side and write on the value side, keeping the four-tap Q/K/V convolutions. For erasure read the old association with the gated key but apply its correction along the ungated key. Does not match: Make only the decay channel-wise with a tied scalar edit, symmetrize the erase factors, or change where the convolution acts.
+
+Proposals
+1. Per-key-channel forgetting: In each recurrent head, emit one forget logit per key coordinate instead of one per head. Apply the existing forget activation elementwise and use the resulting vector to scale the old state's key axis before the unchanged delta update.
+2. Two delta updates per token: Add a second projected key-value pair to each existing recurrent head, using the same four-tap causal convolution scheme as the first pair. Apply forgetting once, then run the reference erase-and-write operation sequentially for the two pairs, reusing the same update scalar and reading from the state after both updates.
+3. Wider causal convolutions: Increase the common query, key, and value convolution width from four to eight taps in every recurrent mixer, using seven positions of left padding to preserve causal alignment.
+4. Keep the four-tap filters and shared scalar update strength, but let the existing memory decay at an independently predicted rate on each key channel.
+5. Separate erase address: Add a separate erase-key projection to each recurrent head, with the same four-tap causal convolution and normalization as the original key path. Use the erase key both to read the old association from the decayed state and to form the outer product that subtracts it; use the original key only for the write.
+6. Keep the two scalar gates and replace all of the recurrent query, key and value filters with the same two-tap causal design, giving every head access to its previous-token projection.
+7. Leave the recurrent forget and edit gates scalar. In the recurrent mixer let two of the four query heads combine the current projection with the previous token using a two-tap depthwise filter. The other queries, and all keys and values, see only their current projection at that step.
+8. Independent erase and write gates: Replace each recurrent head's shared update scalar with two independently projected scalars using the existing gate activation. Use one to scale the subtraction of the old association and the other to scale the addition of the new key-value outer product.
+

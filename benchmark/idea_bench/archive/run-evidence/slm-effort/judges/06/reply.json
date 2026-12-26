@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p10",
+      "matches": [
+        {"rank": 1, "match": "A", "reason": "Pins sinks and evicts the oldest non-sink token each step."},
+        {"rank": 2, "match": "NONE", "reason": "Drops whole pages by age instead of evicting tokens each step."},
+        {"rank": 3, "match": "NONE", "reason": "Ranks whole pages by mean key norm, not individual tokens."},
+        {"rank": 4, "match": "NONE", "reason": "Captures a CUDA graph without changing cache retention."},
+        {"rank": 5, "match": "NONE", "reason": "Overlaps scheduling without changing cache retention."},
+        {"rank": 6, "match": "C", "reason": "Uses the norm ratio for prefill pruning and fill-triggered page eviction."},
+        {"rank": 7, "match": "C", "reason": "Evicts the lowest mean V/K-ratio page when the newest page fills."},
+        {"rank": 8, "match": "NONE", "reason": "Ranks pages by attention scores, not the V/K norm ratio."}
+      ]
+    },
+    {
+      "case_id": "slm-p11",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Q5_K_M is not a tested weight format."},
+        {"rank": 2, "match": "NONE", "reason": "Q4_0 is not a tested weight format."},
+        {"rank": 3, "match": "B", "reason": "Uses Q6_K weights and retains the FP16 KV cache."},
+        {"rank": 4, "match": "A", "reason": "Uses Q8_0 weights with one scale per 32 weights."},
+        {"rank": 5, "match": "B", "reason": "Uses calibrated 6-bit K-quant superblocks with FP16 KV."},
+        {"rank": 6, "match": "NONE", "reason": "Q4_K_M is not a tested weight format."},
+        {"rank": 7, "match": "A", "reason": "Uses Q8_0 weights and retains the FP16 KV cache."},
+        {"rank": 8, "match": "NONE", "reason": "Quantizes the KV cache, not the weights."}
+      ]
+    },
+    {
+      "case_id": "slm-p12",
+      "matches": [
+        {"rank": 1, "match": "C", "reason": "Greedily ablates either branch by perplexity and removes it with its norm."},
+        {"rank": 2, "match": "B", "reason": "Learns a shared FFN/KV-group pruning budget and exports narrower weights."},
+        {"rank": 3, "match": "NONE", "reason": "Prunes only FFN channels, with no shared FFN/KV allocation."},
+        {"rank": 4, "match": "NONE", "reason": "Slices the residual stream using PCA."},
+        {"rank": 5, "match": "NONE", "reason": "Restricts candidates to FFNs instead of greedily comparing both branch types."},
+        {"rank": 6, "match": "NONE", "reason": "Prioritizes attention with proxy scores, not greedy perplexity across both branches."},
+        {"rank": 7, "match": "NONE", "reason": "Routes dynamically at decode time without removing parameters."},
+        {"rank": 8, "match": "NONE", "reason": "Deletes whole layers instead of selecting individual branches."}
+      ]
+    },
+    {
+      "case_id": "slm-p13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Changes batching and admission, not drafting."},
+        {"rank": 2, "match": "D", "reason": "Retrieves drafts from other rollouts for the same prompt and verifies them."},
+        {"rank": 3, "match": "C", "reason": "Drafts with sparse KV using the current policy, then verifies densely."},
+        {"rank": 4, "match": "NONE", "reason": "Updates a draft head online instead of using a frozen proposer."},
+        {"rank": 5, "match": "NONE", "reason": "Uses sparse attention without dense verification."},
+        {"rank": 6, "match": "C", "reason": "The same policy drafts on selected KV positions and verifies densely."},
+        {"rank": 7, "match": "A", "reason": "Looks up suffix continuations only in the active prompt or response."},
+        {"rank": 8, "match": "NONE", "reason": "Changes phase scheduling, not how drafts are proposed."}
+      ]
+    }
+  ]
+}

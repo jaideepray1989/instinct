@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Unit-energy mixture weights",
+      "change": "In each routed block, normalize the four selected, uncorrected sigmoid scores by sqrt(sum(s_i^2)) instead of sum(s_i) when weighting expert outputs. Leave expert selection unchanged.",
+      "why": "Four nearly equal gates then have weights near 0.5 instead of 0.25, preserving the variance of the initially independent expert outputs and giving the routed feed-forward branch a stronger learning signal without a shared expert."
+    },
+    {
+      "rank": 2,
+      "title": "Softmax the selected logits",
+      "change": "Keep the corrected sigmoid top-four selection, but use a temperature-1 softmax over the four selected raw router logits, excluding the load correction, as the mixture weights.",
+      "why": "Softmax lets useful experts earn much larger relative weights and avoids the extra sigmoid saturation that weakens the mixture-weight gradients during a short run."
+    },
+    {
+      "rank": 3,
+      "title": "Proportional load correction",
+      "change": "In each routed block, replace the load-bias update with b_e <- b_e + 0.001 * (1 - 32 * c_e / (4 * N)) after each optimizer step, where c_e counts assignments to expert e across all replicas and microbatches in that step and N counts their tokens. Keep b_e out of the mixture weights.",
+      "why": "Making the correction proportional to the load error helps persistently underused experts get training tokens without overreacting to small count differences."
+    },
+    {
+      "rank": 4,
+      "title": "Annealed routing exploration",
+      "change": "During training, add independent Gaussian noise to each token's 32 corrected ranking scores before top-four selection, with an initial standard deviation equal to 0.25 times that token's standard deviation across its uncorrected sigmoid scores. Linearly anneal the multiplier to zero over the first quarter of optimizer steps and keep the noise out of the mixture weights and evaluation.",
+      "why": "Occasionally swapping near-tied experts early gives them more chances to learn before initially arbitrary routing preferences become self-reinforcing."
+    },
+    {
+      "rank": 5,
+      "title": "Apply load bias in logit space",
+      "change": "Replace top-four ranking by sigmoid(z_e) + b_e with ranking by z_e + 4 * b_e, where z_e is the raw router logit and the factor of four matches the old correction near z_e = 0. Keep the existing bias update and the normalized, uncorrected sigmoid mixture weights.",
+      "why": "A load correction no longer overwhelms meaningful affinity differences just because sigmoid has compressed the scores into a narrow range."
+    }
+  ]
+}

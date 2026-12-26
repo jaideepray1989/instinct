@@ -1,0 +1,21 @@
+You are the senior ML engineer responsible for the system below. You can run 5 experiments. List the 5 changes you would try, best first: number 1 is the change you expect to improve the stated metric the most.
+
+Rules
+- One change per idea. If an idea bundles several changes, only the first one named is scored.
+- Say exactly what to change and where, so that a colleague could implement it. "Tune hyperparameters" or "profile first" is not a change.
+- Use only the information given and your own knowledge. Do not search the web or open files.
+- Respect the constraints.
+
+Situation
+You are training a decoder-only language model with about half a billion non-embedding parameters and ordinary causal multi-head attention. The training workload uses 64K original tokens per sequence on eight 80 GB H100s. At that length, attention accounts for a much larger share of step time than on short sequences.
+
+Objective
+Maximize measured end-to-end training throughput in original input tokens per second.
+
+Constraints
+- Keep hardware, backbone dimensions, causal multi-head attention, tokenizer, data stream and global batch of 524,288 original tokens fixed.
+- Keep the original 64K-token workload and all original next-token prediction targets; retraining or changing training computation is allowed.
+- Choose a single concrete setting for any size or ratio that defines a proposed change. Optimize timed training throughput, not inferred FLOPs or serving speed.
+
+Reply with JSON only, no other text:
+{"ideas": [{"rank": 1, "title": "short name", "change": "what exactly to change, one or two sentences", "why": "one sentence tying it to the situation"}]}

@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Whole residual-branch pruning",
+      "change": "Physically remove individual attention or gated-FFN residual branches, including their exclusively used normalization parameters, and make each removed branch an identity path with no kernels or attention-cache allocation. Greedily select branches using calibration loss increase per baseline eager-decode branch time saved until their removed parameters total approximately 20% of the original model, counting embeddings in that original total.",
+      "why": "Branch-level selection can eliminate disproportionately launch- and cache-intensive GQA attention branches while using FFN branches to meet the parameter budget, directly reducing eager single-sequence decode overhead."
+    },
+    {
+      "rank": 2,
+      "title": "Whole decoder-block pruning",
+      "change": "Delete complete decoder blocks, selecting low-impact blocks by calibrated residual input/output similarity and recomputing that importance after each deletion until approximately 20% of original total parameters, including embeddings in the denominator, are removed. Reindex retained blocks and their KV-cache slots so deleted blocks execute neither attention nor FFN operations.",
+      "why": "Removing complete blocks reduces sequential depth, kernel launches, weight reads and KV-cache work rather than merely shrinking already-small batch-one matrix multiplications."
+    },
+    {
+      "rank": 3,
+      "title": "FFN branch deletion",
+      "change": "Physically delete entire gated-FFN residual branches and their exclusively used norms, leaving every attention branch intact and replacing each deleted FFN branch with the identity residual path. Rank FFN branches by calibrated leave-one-branch-out loss increase and remove the least sensitive set whose weights approximate 20% of the original total parameter count, with embeddings included in that total.",
+      "why": "Deleting whole parameter-heavy FFNs removes both their BF16 weight traffic and their projection, gating and normalization launches, although all attention and KV-cache overhead remains."
+    },
+    {
+      "rank": 4,
+      "title": "Gated FFN channel pruning",
+      "change": "Prune complete FFN intermediate channels using calibration scores based on each channel's gated activation and corresponding down-projection column, allocating removals across layers until approximately 20% of original total parameters, including embeddings in the denominator, are gone. For each removed channel, delete the same row from both gate and up projections and its column from the down projection, physically rebuilding the three BF16 matrices with hardware-aligned retained widths.",
+      "why": "This targets decode-active FFN weights and reduces their memory traffic, but retains every branch and kernel launch, making it less promising than depth or branch deletion in eager batch-one execution."
+    },
+    {
+      "rank": 5,
+      "title": "Shared residual-width slicing",
+      "change": "Physically retain a calibration-selected common subset of residual coordinates across all layers, slicing embedding and vocabulary-output hidden dimensions, normalization vectors, attention Q/K/V input and output-projection output dimensions, and FFN gate/up input and down-projection output dimensions. Keep GQA head counts, head dimensions and FFN intermediate widths unchanged, and choose an aligned retained residual width giving approximately 20% removal of original total parameters, counting tied embeddings only once.",
+      "why": "Narrower residual-facing projections reduce BF16 weight traffic throughout decoding, but preserve launch count and attention-cache width and spend some of the removal budget on embeddings that may not be fully read during each decode step."
+    }
+  ]
+}

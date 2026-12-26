@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Uses co-occurrence counts rather than predictions from the ID-based model."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Adds SASRec\u2019s single highest-scoring item as an extra label."
+    },
+    {
+      "rank": 3,
+      "match": "C",
+      "reason": "Distils a weighted SASRec item distribution into per-part code marginals."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Builds soft targets from later observed items rather than SASRec predictions."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Averages codes of subsequent logged interactions as targets."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Adds dropout to the code heads without changing targets or decoding."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Marginalizes the full SASRec softmax across each code position."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Smooths labels using semantic neighbors rather than SASRec predictions."
+    },
+    {
+      "rank": 9,
+      "match": "C",
+      "reason": "Distils renormalized SASRec item probabilities into soft code-position targets."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Reweights per-part losses by validation accuracy without changing supervision."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Fuses SASRec scores only at inference, without training on teacher probabilities."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Blends targets from future observed interactions, not from an ID-based teacher."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Adds an item softmax trained only against the true next item."
+    },
+    {
+      "rank": 14,
+      "match": "C",
+      "reason": "Maps a weighted SASRec distribution over many items to code-position targets."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Uses whole-item cross-entropy against the observed item, not teacher probabilities."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Uses later logged items as extra positives instead of SASRec predictions."
+    },
+    {
+      "rank": 17,
+      "match": "C",
+      "reason": "Distils the full SASRec item distribution through an item-level KL loss."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Reranks candidates with SASRec during inference instead of distilling it."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Distils the generative model\u2019s own outputs, not the ID-based model."
+    },
+    {
+      "rank": 20,
+      "match": "C",
+      "reason": "Collapses a renormalized SASRec item softmax into per-position soft targets."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Allocates soft target mass using item co-occurrence counts."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Adds SASRec embeddings to the inputs rather than to training targets."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Combines model scores at inference without changing training targets."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Blends SASRec and generative scores in the final ranking only."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Uses future items from the user\u2019s sequence as soft targets."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Smooths over nearby codebook centroids without a teacher model."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Fuses normalized SASRec and code scores only at inference."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Uses co-occurrence neighbor codes for soft targets rather than teacher probabilities."
+    }
+  ]
+}

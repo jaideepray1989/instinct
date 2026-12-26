@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Combines patch scores with a fixed sum, not learned attention."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Cuts windows covering more bark before resizing them for the network."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Downsampling before tiling increases the original bark area each patch covers."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Changes image colour preprocessing, not the patch scale, model, or aggregation."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Uses an unweighted mean of log-probabilities rather than learned attention."
+    },
+    {
+      "rank": 6,
+      "match": "D",
+      "reason": "Replaces majority voting with gated attention over patch features."
+    },
+    {
+      "rank": 7,
+      "match": "D",
+      "reason": "Learns attention weights on patch embeddings to replace majority voting."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Switches from ConvNeXt to a different backbone family, ViT."
+    },
+    {
+      "rank": 9,
+      "match": "A",
+      "reason": "Cuts spatially larger windows even though their network input size stays unchanged."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Averages softmax outputs uniformly without a learned pooling mechanism."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Adds training-only lighting augmentation, not a tested patch or model change."
+    },
+    {
+      "rank": 12,
+      "match": "D",
+      "reason": "First replaces voting with learned attention; end-to-end training is secondary."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Uses a uniform average of patch probabilities rather than attention weighting."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Augments whole photos before tiling; classification still uses patches at inference."
+    },
+    {
+      "rank": 15,
+      "match": "C",
+      "reason": "Replaces the small ConvNeXt with a larger ConvNeXt-Base backbone."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Varies crop scale during training rather than consistently increasing patch field of view."
+    },
+    {
+      "rank": 17,
+      "match": "A",
+      "reason": "Crops larger regions while preserving network input size and approximately the patch count."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Adds transformed views of existing patches, not additional spatial patches."
+    },
+    {
+      "rank": 19,
+      "match": "D",
+      "reason": "The first change replaces voting with learned attention over patch embeddings."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Substitutes a fixed log-probability sum for voting, without learned attention."
+    },
+    {
+      "rank": 21,
+      "match": "C",
+      "reason": "Scales up to ConvNeXt-Base within the existing backbone family."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Adds photometric augmentation during patch training only."
+    },
+    {
+      "rank": 23,
+      "match": "D",
+      "reason": "Trains an attention-based pooling head on patch embeddings and photo labels."
+    },
+    {
+      "rank": 24,
+      "match": "D",
+      "reason": "First adds gated attention pooling to replace majority voting."
+    },
+    {
+      "rank": 25,
+      "match": "A",
+      "reason": "Samples larger source-image patches than the original 224-pixel crops."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Randomly augments training patches without changing inference sampling, model, or pooling."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Replaces ConvNeXt with DINOv2 ViT rather than scaling the same backbone family."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Crops larger source-image regions before resizing, giving each patch more bark context."
+    }
+  ]
+}

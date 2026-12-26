@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Caches search results without changing model training incentives or behavior."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Changes entity reward granularity, not whether RL optimizes the whole task."
+    },
+    {
+      "rank": 3,
+      "match": "C",
+      "reason": "Supervises query writing and result-based tagging through gold-filtered trajectories before RL."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Awards partial credit for entity matches, not for the usefulness of search."
+    },
+    {
+      "rank": 5,
+      "match": "B",
+      "reason": "Rewards entity F1 improvement relative to answering without search."
+    },
+    {
+      "rank": 6,
+      "match": "C",
+      "reason": "Supervises lookup decisions, query writing, result use, and text-only tagging before RL."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Aggregates multiple inference runs by voting on entity predictions."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Oversamples difficult examples in the existing RL training set."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Masks retrieved tokens in the policy loss rather than changing RL scope or reward."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Oversamples difficult no-search prompts without adding a search utility reward."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Masks externally supplied tokens rather than introducing a tested training change."
+    },
+    {
+      "rank": 12,
+      "match": "C",
+      "reason": "Uses supervised search-and-tag demonstrations to warm-start RL."
+    },
+    {
+      "rank": 13,
+      "match": "C",
+      "reason": "Uses supervised optional-search trajectories before starting RL."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Summarizes search results as evidence rather than eliciting reasoning before the answer."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Refines the entity correctness reward without rewarding search benefit."
+    },
+    {
+      "rank": 16,
+      "match": "C",
+      "reason": "Fine-tunes on supervised search decisions, queries, and result-based tagging before RL."
+    },
+    {
+      "rank": 17,
+      "match": "C",
+      "reason": "Supervises all three named subtasks before reinforcement learning."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Adds RL on pre-fetched results, neither supervised warm-up nor whole-task RL."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "Uses supervised search trajectories and gold tagging to warm-start RL."
+    },
+    {
+      "rank": 20,
+      "match": "B",
+      "reason": "Rewards positive F1 improvement over a counterfactual search-free completion."
+    },
+    {
+      "rank": 21,
+      "match": "B",
+      "reason": "Adds a reward for returning evidence of the correct entity type."
+    },
+    {
+      "rank": 22,
+      "match": "B",
+      "reason": "Adds bonuses for useful results and penalties for irrelevant queries."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Rebalances RL prompts by no-search failures without changing the reward or training scope."
+    },
+    {
+      "rank": 24,
+      "match": "B",
+      "reason": "Rewards searches that let a frozen model correctly tag an otherwise missed entity."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Uses search gains to sample examples, not to reward the model."
+    },
+    {
+      "rank": 26,
+      "match": "B",
+      "reason": "Rewards answers improved by search compared to answers produced without it."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Adds retrieved labeled examples to the prompt rather than supervising subtasks before RL."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Filters the RL training set by prompted-model errors."
+    }
+  ]
+}

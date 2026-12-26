@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p06",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Fuses the QKV projections without changing the cache layout or pipelining weight preparation."},
+        {"rank": 2, "match": "NONE", "reason": "Streams attention and softmax in a fused kernel rather than changing how KV is stored."},
+        {"rank": 3, "match": "B", "reason": "Writes each round's KV in native tile order and leaves projection scheduling unchanged."},
+        {"rank": 4, "match": "A", "reason": "Combines native per-round KV storage with fetching and unpacking the next weight panel during the current multiply."},
+        {"rank": 5, "match": "B", "reason": "Writes and reads round-specific KV directly in the attention-native layout without rescheduling projections."},
+        {"rank": 6, "match": "NONE", "reason": "Replays compiled projection and FFN subgraphs rather than changing KV storage or weight preparation."},
+        {"rank": 7, "match": "NONE", "reason": "Reuses GEMM weight tiles across ready rows but does not pipeline their preparation or change KV storage."},
+        {"rank": 8, "match": "NONE", "reason": "Repacks KV at read time while keeping the original stored layout."}
+      ]
+    },
+    {
+      "case_id": "slm-p07",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Drafts through a shallow target prefix and trained adapter, stops at low confidence, and verifies at full depth."},
+        {"rank": 2, "match": "D", "reason": "Copies one continuation after a suffix match in the active context and verifies it with the target."},
+        {"rank": 3, "match": "C", "reason": "Autoregresses on target features with one Transformer block and verifies a confidence-ranked tree."},
+        {"rank": 4, "match": "NONE", "reason": "Independent offset heads predict tokens directly rather than autoregressing on target features."},
+        {"rank": 5, "match": "NONE", "reason": "Predicts target features but uses a single four-token continuation rather than a confidence-ranked tree."},
+        {"rank": 6, "match": "A", "reason": "Builds a continuation cache from the target's Jacobi guesses and verifies cached candidates."},
+        {"rank": 7, "match": "NONE", "reason": "Builds its tree from independent offset token heads, not feature autoregression."},
+        {"rank": 8, "match": "NONE", "reason": "Uses a shallow target exit but drafts a fixed four tokens instead of stopping at low confidence."}
+      ]
+    },
+    {
+      "case_id": "slm-p08",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Reruns the drafter at forks rather than correcting candidate scores with n-gram counts."},
+        {"rank": 2, "match": "NONE", "reason": "Prunes each position to its top four tokens without using branch-conditioned counts."},
+        {"rank": 3, "match": "NONE", "reason": "Calibrates top-token correctness by position and confidence, not by branch token context."},
+        {"rank": 4, "match": "D", "reason": "Uses two-token-context PMI with one coefficient throughout the tree."},
+        {"rank": 5, "match": "NONE", "reason": "Fits a temperature per position instead of applying a branch-conditioned count correction."},
+        {"rank": 6, "match": "NONE", "reason": "Uses a context-free target-to-draft unigram ratio rather than a branch-conditioned probability."},
+        {"rank": 7, "match": "NONE", "reason": "Applies uniform temperature sharpening without an n-gram correction."},
+        {"rank": 8, "match": "C", "reason": "Uses two-token-context PMI and increases its weight after a branch leaves the top-1 path."}
+      ]
+    },
+    {
+      "case_id": "slm-p09",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Builds per-prompt semantic clusters averaging 2,048 keys and selects them per query position."},
+        {"rank": 2, "match": "NONE", "reason": "Samples evenly spaced individual tokens instead of scoring clusters or pooled blocks."},
+        {"rank": 3, "match": "NONE", "reason": "Samples historical blocks by position rather than scoring their mean keys."},
+        {"rank": 4, "match": "NONE", "reason": "Uses fixed corpus centroids rather than fitting clusters for each prompt."},
+        {"rank": 5, "match": "NONE", "reason": "Uses a fixed recency window instead of selecting history blocks by key scores."},
+        {"rank": 6, "match": "C", "reason": "Scores mean unrotated keys for 16-token blocks and shares the selection across 32 queries."},
+        {"rank": 7, "match": "NONE", "reason": "Ranks individual keys using one query per 512-token chunk rather than scoring clustered or pooled keys."},
+        {"rank": 8, "match": "NONE", "reason": "Uses 512-token blocks and 512-query sharing, not the tested 16-token blocks and 32-query sharing."}
+      ]
+    }
+  ]
+}

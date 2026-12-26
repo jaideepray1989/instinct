@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "C",
+      "reason": "The LLM rewrites existing comments to express rare emotions."
+    },
+    {
+      "rank": 2,
+      "match": "C",
+      "reason": "The LLM writes fresh class-conditioned comments from demonstrations and topic seeds."
+    },
+    {
+      "rank": 3,
+      "match": "D",
+      "reason": "Embedding-space neighbors of rare comments are added as additional training examples."
+    },
+    {
+      "rank": 4,
+      "match": "C",
+      "reason": "Varied prompt attributes diversify class-conditioned LLM generation."
+    },
+    {
+      "rank": 5,
+      "match": "C",
+      "reason": "The LLM produces rewrites; embeddings only select and check the outputs."
+    },
+    {
+      "rank": 6,
+      "match": "C",
+      "reason": "The LLM generates comments; embeddings only rank generated outputs."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "The LLM writes new comments for each rare emotion."
+    },
+    {
+      "rank": 8,
+      "match": "B",
+      "reason": "Round-trip translation generates minority-class paraphrases."
+    },
+    {
+      "rank": 9,
+      "match": "C",
+      "reason": "An embedding-selected contrast class conditions the LLM’s generation of new comments."
+    },
+    {
+      "rank": 10,
+      "match": "C",
+      "reason": "The LLM rewrites real comments into examples of confusable partner emotions."
+    },
+    {
+      "rank": 11,
+      "match": "C",
+      "reason": "The LLM generates target-emotion comments using contrastive prompts."
+    },
+    {
+      "rank": 12,
+      "match": "B",
+      "reason": "Minority-class comments are translated through a pivot language and back."
+    },
+    {
+      "rank": 13,
+      "match": "C",
+      "reason": "The LLM rewrites existing comments; embeddings select which labels to contrast."
+    },
+    {
+      "rank": 14,
+      "match": "B",
+      "reason": "Rare comments are round-trip translated while retaining their labels."
+    },
+    {
+      "rank": 15,
+      "match": "C",
+      "reason": "The LLM generates candidates; embedding neighbors verify labels rather than supply examples."
+    },
+    {
+      "rank": 16,
+      "match": "C",
+      "reason": "Few-shot LLM prompts generate quota-controlled examples for rare emotions."
+    },
+    {
+      "rank": 17,
+      "match": "B",
+      "reason": "Minority comments get one round-trip translation each."
+    },
+    {
+      "rank": 18,
+      "match": "C",
+      "reason": "Sampled prompt attributes diversify LLM-written synthetic examples."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "The LLM first writes candidate examples before a separate verification step."
+    },
+    {
+      "rank": 20,
+      "match": "C",
+      "reason": "The LLM writes synthetic comments conditioned on the target and its confusable neighbor."
+    },
+    {
+      "rank": 21,
+      "match": "C",
+      "reason": "Few-shot LLM prompts fill class quotas with new comments."
+    },
+    {
+      "rank": 22,
+      "match": "C",
+      "reason": "The LLM rewrites real comments to express newly assigned emotions."
+    },
+    {
+      "rank": 23,
+      "match": "C",
+      "reason": "The LLM converts frequent-class comments into rare-emotion examples."
+    },
+    {
+      "rank": 24,
+      "match": "C",
+      "reason": "The LLM generates candidate examples before embedding-based filtering."
+    },
+    {
+      "rank": 25,
+      "match": "C",
+      "reason": "The LLM writes new rare-emotion examples using real demonstrations."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Merging labels changes the classification task rather than augmenting examples."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "The first change deduplicates synthetic examples in embedding space rather than creating them."
+    },
+    {
+      "rank": 28,
+      "match": "C",
+      "reason": "The LLM writes new comments for the rarest classes."
+    }
+  ]
+}

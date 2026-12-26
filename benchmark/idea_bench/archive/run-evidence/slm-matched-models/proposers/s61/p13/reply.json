@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Sparse self-draft, dense verification",
+      "change": "Replace the rollout decoder with exact speculative decoding: use the same frozen policy weights to draft four tokens at a time with attention restricted to the first 128 and most recent 512 tokens, then verify the block with the unchanged full-context policy. Apply acceptance min(1, p(token)/q(token)) and sample from the normalized positive part of p-q on rejection, with p and q defined after their sampling transformations; only the draft path has restricted attention.",
+      "why": "This amortizes expensive dense-context passes over accepted tokens while automatically tracking every policy snapshot and avoiding separate drafter-training overhead."
+    },
+    {
+      "rank": 2,
+      "title": "Small snapshot-adapted speculative drafter",
+      "change": "Replace tokenwise rollout decoding with exact speculative decoding using a separate roughly 100M-parameter draft LM that proposes four tokens per dense target verification. Refresh only the draft model for one teacher-forced pass over the preceding update's responses against the new frozen policy snapshot, use exact acceptance and residual sampling, and include this refresh cost in the measured update time.",
+      "why": "A substantially cheaper drafter can remove more target decode passes than self-drafting, provided snapshot adaptation improves acceptance enough to repay its training cost."
+    },
+    {
+      "rank": 3,
+      "title": "Split-KV dense decode attention",
+      "change": "Replace the rollout policy's single-query attention kernel with a Flash-Decoding-style kernel that partitions the entire KV sequence into 256-token tiles and merges tile outputs using their log-sum-exp statistics. Keep every context token and the same dense softmax attention, without KV quantization or attention sparsification.",
+      "why": "Splitting long KV sequences exposes additional H100 parallelism for this small model's dense autoregressive passes without introducing drafter overhead."
+    },
+    {
+      "rank": 4,
+      "title": "Graph-captured rollout decoding",
+      "change": "CUDA-graph capture the rollout's one-token forward, sampling, and KV-cache update using preallocated buffers, with separate captures for active-batch and context-length buckets and masks for padding. Replay the matching graph while retaining the existing sampling transformations and a correctly advancing GPU random-number generator.",
+      "why": "Removing repeated host dispatch and launch overhead can raise end-to-end throughput for a 1.7B policy without changing its workload or adding training work."
+    },
+    {
+      "rank": 5,
+      "title": "Exact n-gram speculative reuse",
+      "change": "Add a training-free speculative rollout decoder that matches the last four generated tokens against earlier occurrences in the same response and proposes up to four following tokens from the most recent match, falling back to ordinary decoding when no match exists. Treat each proposal as a point-mass draft distribution and use full-context target verification with exact speculative acceptance and residual sampling.",
+      "why": "Repeated mathematical expressions can provide cheap multi-token proposals that remain usable after policy updates, although limited matches likely make the overall gain smaller."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-q07
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are pretraining a roughly 1.55B decoder with three recurrent linear-attention layers before every full-attention layer. The reference mixer uses input-dependent channel-wise decay and independent channel-wise erase and write gates. The erase operation reads along a gated key direction but applies the correction along the ungated key. The team wants to modify the update rule to control amplification of the recurrent state during training.
+
+Tested changes
+A. Shrink erase-gate channel deviations as needed. Matches: Keep the original decay and write term. When the erasure would violate the sufficient propagation bound, shrink the erase-gate's channel deviations toward its key-weighted mean while preserving that mean. Does not match: Replace the erase gate with a fixed scalar, cap the decay rather than altering erase deviations, or change both erasure factors and add a residual write.
+B. Symmetric channel-wise erasure with decay-regulated residual writing. Matches: Make both factors of the rank-one erase operator the same key weighted by the square root of the channel-wise erase gate. Keep a separate channel-wise value-write gate and supplement the symmetric gated-key write with a residual along the difference between the raw and gated keys, scaled by the square root of one minus squared retention for each channel (or an equivalent decay-complement formulation). Does not match: Only make the erase operator symmetric, retain a completely unregulated original write term, tie erase and write to a single scalar, or address state growth only by clipping decay.
+C. Cap the internal decay factors by erase-operator gain. Matches: Keep the asymmetric erase operator and original write term. Cap each state-decay factor at the reciprocal of the erase operator's spectral norm so that the composed propagation is non-expansive. Does not match: Clip hidden activations after the update, clip optimizer gradients, shrink erase-gate channel deviations, or make the two erase directions identical.
+
+Proposals
+1. Dissipative Cayley erase: For each token and head, let g = e ⊙ k, u = sqrt(e) ⊙ k, and H = (kgᵀ − gkᵀ)/2 − uuᵀ. With the state multiplied on the right, replace its old-state multiplier with D(I − H/2)⁻¹(I + H/2) using a rank-at-most-three Woodbury solve, leaving the additive write unchanged.
+2. Keep the existing erase and write operations but limit each retention factor to at most one divided by the current erase matrix's spectral norm, so the composition of erasure and decay cannot amplify the state.
+3. Square-root-gated symmetric erase: In every recurrent head, form u = sqrt(e) ⊙ k from the erase gate e and key k, and replace the existing erase outer product with uuᵀ / max(1, ||u||₂²). Apply it at the existing erase site and leave the decay and independent write term unchanged.
+4. Channelwise transition balancing: Replace the existing old-state multiplier A = D − abᵀ with R⁻¹ᐟ² A C⁻¹ᐟ², where R and C are diagonal and their entries are A's absolute row and column sums, respectively, floored at 1; leave the write term unchanged. Compute the sums from the rank-one factors off the diagonal and |Dᵢᵢ − aᵢbᵢ| on the diagonal, without building a dense matrix.
+5. Split the erase gate evenly across both key factors with a square root, so the read and the correction use the same direction. Write independently gated values along that direction, plus the leftover raw-key direction with strength controlled by the square root of the channel's discarded retention energy.
+6. Clip expansive singular modes: Write the existing per-head old-state multiplier as A = D − abᵀ, folding any decay inside the erase into its factors, and form B = I − (D⁻¹ᐟ²a)(D⁻¹ᐟ²b)ᵀ using the positive decay values. Cap B's singular values at 1 using an at-most-2×2 SVD in the span of the rescaled factors, then use D¹ᐟ² B_clipped D¹ᐟ² as the old-state multiplier and keep the write term unchanged.
+7. Use the same square-root-gated key for both erase factors and write the gated value along that key only. Leave out any residual write in the raw-key direction.
+8. Decay-aware erase strength cap: For the existing old-state multiplier D − abᵀ, replace only abᵀ with λabᵀ, where λ is the largest value in [0,1] that keeps its operator norm at most 1. Compute it with per-head reductions: set x = Da / sqrt(1−d²), y = b / sqrt(1−d²) elementwise for d = diag(D), p = xᵀy and q = (||a||₂² + ||x||₂²)||y||₂² − p², then take λ = 1 if q ≤ 1 + 2p and 1 / (sqrt(p² + q) − p) otherwise, using the limiting cap for unit decay.
+
+
+Case identifier: slm-q08
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are training a roughly 140M-weight decoder with one dense opening block and 32 small feed-forward experts in each later block. Each token selects four experts. The current router ranks sigmoid scores with a per-expert load correction, then normalizes the four selected scores before combining their outputs.
+
+Tested changes
+A. Softmax instead of sigmoid expert scores. Matches: Change the MoE gate that produces expert scores from sigmoid to softmax, retaining the four-of-32 selection budget and otherwise the baseline routing setup. Does not match: Apply softmax to the language-model output or attention scores, or merely stop renormalizing the retained sigmoid scores.
+B. Keep the raw selected sigmoid weights. Matches: Retain sigmoid top-4 selection with its load bias, but weight the four chosen expert outputs with their raw unbiased sigmoid scores rather than dividing by their sum. Does not match: Switch the gate nonlinearity, remove the load-driven selection bias, apply bias to the output weights, or increase the number of experts invoked.
+C. Replace the selection-bias balancing mechanism with classic auxiliary balancing. Matches: Remove the load-driven per-expert bias from top-4 selection and use a conventional differentiable MoE load-balancing loss in its place. Does not match: Retain the selection bias and merely add or retune a loss, or remove only the router z-loss.
+
+Proposals
+1. Replace the expert scoring sigmoid with a softmax over the bank and continue choosing four experts per token, with the other routing settings unchanged.
+2. Annealed routing exploration: During training, add independent Gaussian noise to each token's 32 corrected ranking scores before top-four selection, with an initial standard deviation equal to 0.25 times that token's standard deviation across its uncorrected sigmoid scores. Linearly anneal the multiplier to zero over the first quarter of optimizer steps and keep the noise out of the mixture weights and evaluation.
+3. Proportional load correction: In each routed block, replace the load-bias update with b_e <- b_e + 0.001 * (1 - 32 * c_e / (4 * N)) after each optimizer step, where c_e counts assignments to expert e across all replicas and microbatches in that step and N counts their tokens. Keep b_e out of the mixture weights.
+4. Apply load bias in logit space: Replace top-four ranking by sigmoid(z_e) + b_e with ranking by z_e + 4 * b_e, where z_e is the raw router logit and the factor of four matches the old correction near z_e = 0. Keep the existing bias update and the normalized, uncorrected sigmoid mixture weights.
+5. Keep sigmoid top-four routing, but weight the expert outputs with the load-adjusted scores after renormalizing those scores to sum to one.
+6. Softmax the selected logits: Keep the corrected sigmoid top-four selection, but use a temperature-1 softmax over the four selected raw router logits, excluding the load correction, as the mixture weights.
+7. Unit-energy mixture weights: In each routed block, normalize the four selected, uncorrected sigmoid scores by sqrt(sum(s_i^2)) instead of sum(s_i) when weighting expert outputs. Leave expert selection unchanged.
+8. Keep the balancing adjustment in the top-four ranking, but multiply each selected expert output by its original sigmoid score. Do not normalize the selected weights to sum to one.
+
+
+Case identifier: slm-q09
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are choosing the architecture for a decoder trained on 32K-token web-text sequences. The current model interleaves full-sequence blocks with blocks that update only selected tokens; other tokens bypass those blocks. You have room for more stored weights, but want to stay in the same roughly 550M active-capacity class.
+
+Tested changes
+A. Dense attention and top-k feed-forward experts. Matches: Use full sequence attention in the normal-depth stack and route the feed-forward computation across a fine-grained expert bank. Combine always-on shared FFNs with conditionally selected routed FFNs, rather than routing tokens around entire layers. The measured design uses six routed selections out of 64 plus two always-on experts per layer. Does not match: Skip entire blocks, use only dense FFNs, tie expert weights across depth, or use a separate larger expert-bank budget.
+B. Use an ordinary dense decoder. Matches: Replace the alternating sparse-depth stack with the matched active-scale dense reference: every token goes through full attention and the normal FFN at every block, with no conditional routing. Does not match: Route to different experts at the same layer or keep any token-dependent block bypass.
+C. Stack token-routed Transformer blocks between periodic dense layers. Matches: After a dense prefix, put many token-routed blocks between periodic full-sequence anchor blocks. In the sparse blocks restrict both attention (including keys/values) and the FFN to selected tokens, gate the whole residual, and discourage repeatedly selecting a token before the next anchor. The tested A4K8 design selects one eighth of tokens per sparse block during training. Does not match: Alternate one sparse block with one dense block, route only FFNs or queries with full-sequence keys and values, or make a fixed pruning decision that removes the same blocks for every token.
+
+Proposals
+1. Split routed depth at fixed quota: Replace each routed block with two successive, independently parameterized blocks of the same width, each with its own causal router and half the original token quota (round the pair to the original total). Split the deepest blocks first and stop before stored weights would reach 3B.
+2. Start with full-sequence layers, then insert long stretches where only selected tokens do attention with each other and run the feed-forward sublayer. Train with one eighth selected per sparse block and use causal thresholds at evaluation. Scale the whole selected residual by the gate, penalize repeatedly choosing the same tokens, and reset selection history at each full-sequence layer.
+3. Top-1 expert FFNs: Replace each full-sequence block’s FFN with four independent, same-width FFN experts and a load-balanced Switch router that selects exactly one expert from the current token state, with no token dropping. Convert blocks from deepest to shallowest, stopping before the next replacement would bring stored weights to 3B.
+4. Use long runs of routed blocks between full-sequence anchors, but let every position produce keys and values in each routed attention layer even when its query and feed-forward update are skipped.
+5. Compressed memory for routed queries: In every routed block, let selected queries attend to raw KVs from causal selected positions plus one summary KV per completed 64-token chunk. Average the chunk’s pre-block states before applying the existing K/V projections, position the summary at the chunk’s last token, and expose it only to queries strictly after that position.
+6. Periodic global attention: Keep global causal attention in full-sequence blocks numbered 1, 5, 9, and so on; in the other full-sequence blocks, use a windowed kernel that attends to the current position and at most the preceding 4,095 positions. Leave the routed blocks unchanged.
+7. Let every position participate in causal attention at every layer, and put the sparse computation in the MLP: run two common feed-forward experts plus six token-selected ones drawn from a bank of 64.
+8. A small FFN for bypassed tokens: In each routed block with selected fraction r and FFN width m, replace the FFN with a floor(r × m / 4)-wide branch evaluated for all tokens and a (m − floor(m / 4))-wide branch evaluated only for selected tokens. Feed both branches the post-attention residual and sum their outputs where both run; keep attention routing unchanged.
+
+
+Case identifier: slm-q10
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You have a 12-block sparse decoder with about 3.4B stored and 250M active weights. After a dense first block, every routed block uses the same feed-forward recipe: project the token into a latent space, run selected experts, then map the result back. The routed blocks currently repeat the more spacious of two hardware-feasible expert configurations with nearly identical aggregate cost.
+
+Tested changes
+A. Use narrower latent experts in early blocks and raise per-expert capacity deeper. Matches: Use two contiguous routed regimes: lower per-expert latent capacity with more candidate and active experts early, then wider expert input latents with fewer candidate and active experts for the middle and deeper blocks. Keep the expert shapes near square and compensate both routed/active budgets; the measured split is four narrow blocks then seven wide. The published split follows intrinsic dimension measured from block inputs. Does not match: Apply the same compression everywhere, put the larger experts first, alternate regimes across depth, vary only expert count or k without changing shape, or call for profiling without committing to a placement.
+B. Use the narrow near-square configuration throughout. Matches: Repeat the lower-capacity latent configuration in all 11 routed blocks, with narrower expert input latents and compensating larger candidate and top-k counts at about the same cost. The measured layout uses a 352-wide latent, 448 intermediate channels, and top-20 of 640. Does not match: Narrow only the early or late blocks, leave wide experts everywhere, or reduce expert input width without compensating the aggregate expert compute.
+C. Place higher-capacity experts first, narrower experts at the end. Matches: Take the exact same multiset of wide and narrow routed blocks and reverse their order: seven wider-latent, fewer-expert blocks followed by four narrower-latent, more-expert blocks, after the dense opener. Does not match: Keep the narrow regime first, make all blocks identical, or swap only the regime assignment across the original 4/7 boundary (that would change the counts).
+
+Proposals
+1. Use compact experts throughout: Replace the spacious expert configuration with the existing compact configuration in every routed block, blocks 2–12.
+2. Alternate expert configurations: Use the existing compact expert configuration in blocks 3, 5, 7, 9, and 11, and keep the spacious configuration in blocks 2, 4, 6, 8, 10, and 12.
+3. Reserve spacious experts for late blocks: Use the compact expert configuration in blocks 2–6 and keep the spacious configuration in blocks 7–12.
+4. Use the same narrow latent recipe in all eleven routed blocks: 352 input channels, 448 intermediate channels, and twenty selected experts out of 640.
+5. Keep both ends spacious: Use the compact expert configuration in blocks 5–9 and keep the spacious configuration in blocks 2–4 and 10–12.
+6. Use spacious experts early: Keep the spacious expert configuration in blocks 2–7 and use the compact configuration in blocks 8–12.
+7. After the dense opener, use smaller latent inputs and a larger top-k and pool for the first four expert blocks. In the seven later blocks use wider per-expert latents and reduce both counts proportionally so that layer compute and dispatch barely change.
+8. Give each routed block both narrow-latent and wide-latent experts and let its router choose between the two widths per token. Repeat the same mix at every depth under a fixed average compute budget.
+

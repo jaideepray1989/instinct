@@ -1,0 +1,119 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "J",
+      "reason": "Accumulates gradients on GPU across micro-steps and offloads only at the end."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Changes micro-step size and count rather than what stays resident across micro-steps."
+    },
+    {
+      "rank": 3,
+      "match": "J",
+      "reason": "Keeps MoE gradients on GPU until all micro-steps finish."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Runs chunked optimizer updates on the GPU; pinned memory is incidental."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Changes per-rank CPU thread counts, not the offload mechanism."
+    },
+    {
+      "rank": 6,
+      "match": "H",
+      "reason": "Keeps parameter shards on GPU across micro-steps instead of offloading them."
+    },
+    {
+      "rank": 7,
+      "match": "A",
+      "reason": "First enables page-locked buffers for offload transfers; prefetch follows."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Reuses gathered non-expert weights for backward only, not across micro-steps."
+    },
+    {
+      "rank": 9,
+      "match": "J",
+      "reason": "Defers gradient synchronization and host copies until the final micro-step."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Increases CPU thread allocation per rank, an unlisted change."
+    },
+    {
+      "rank": 11,
+      "match": "E",
+      "reason": "Compiles decoder layers with torch.compile."
+    },
+    {
+      "rank": 12,
+      "match": "F",
+      "reason": "Streams upcoming layers’ weights ahead of use; pinned buffers support the prefetch."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Binds ranks to local NUMA nodes; it does not introduce host buffer pinning."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Fuses and parallelizes CPU optimizer math, not decoder operations."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Changes the NUMA placement of existing pinned buffers, not whether they are pinned."
+    },
+    {
+      "rank": 16,
+      "match": "E",
+      "reason": "Uses torch.compile on repeated decoder blocks while leaving custom kernels opaque."
+    },
+    {
+      "rank": 17,
+      "match": "H",
+      "reason": "Removes parameter offload so parameter shards remain GPU-resident across the optimizer step."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Enables fused CPU optimizer updates, not a listed model or offload change."
+    },
+    {
+      "rank": 19,
+      "match": "H",
+      "reason": "The first retention change keeps parameter shards on GPU across all micro-steps."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "First adds selective activation checkpointing to free memory for parameter residency."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Shortens input trajectories without changing kernels or offload."
+    },
+    {
+      "rank": 22,
+      "match": "F",
+      "reason": "Starts upcoming decoder blocks’ weight transfers before their computation."
+    },
+    {
+      "rank": 23,
+      "match": "H",
+      "reason": "Drops parameter offload to keep the parameter shards on GPU across micro-steps."
+    }
+  ]
+}

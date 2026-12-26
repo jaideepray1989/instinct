@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-q01",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Adds hashed trigrams only to the input embedding."},
+        {"rank": 2, "match": "NONE", "reason": "Routes chunks to adapter groups rather than reading token-keyed memory."},
+        {"rank": 3, "match": "NONE", "reason": "Corrects selected output logits rather than injecting memory into layer residuals."},
+        {"rank": 4, "match": "A", "reason": "Reads current-token embeddings separately at multiple depths and projects them into the residual stream."},
+        {"rank": 5, "match": "NONE", "reason": "Adds hashed bigram and trigram vectors only to the input embedding."},
+        {"rank": 6, "match": "NONE", "reason": "Addresses memory with a hidden-state product-key query rather than hashed local token spans."},
+        {"rank": 7, "match": "NONE", "reason": "Routes tokens to FFN experts rather than retrieving learned token-keyed rows."},
+        {"rank": 8, "match": "B", "reason": "Uses per-layer memory slices with token and n-gram keys and channel-wise residual gates."}
+      ]
+    },
+    {
+      "case_id": "slm-q02",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Grows depth by inserting blocks rather than pruning existing blocks or sublayers."},
+        {"rank": 2, "match": "A", "reason": "Prunes late-parent blocks ranked by residual change and continues training."},
+        {"rank": 3, "match": "NONE", "reason": "Routes per token and retains the branches in the deployed graph."},
+        {"rank": 4, "match": "NONE", "reason": "Designs a deeper, narrower stack rather than pruning a trained parent."},
+        {"rank": 5, "match": "NONE", "reason": "Chooses FFN repetitions per token rather than permanently removing sublayers."},
+        {"rank": 6, "match": "NONE", "reason": "Limits the attention window in alternating blocks rather than pruning them."},
+        {"rank": 7, "match": "NONE", "reason": "Prunes channels, heads, and FFN units early by loss sensitivity and resumes without teacher targets."},
+        {"rank": 8, "match": "D", "reason": "Learns compute-priced attention and FFN branch gates during the original run and removes closed branches."}
+      ]
+    },
+    {
+      "case_id": "slm-p01",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Uses 16 tokens per trunk position, not one of the tested factors."},
+        {"rank": 2, "match": "NONE", "reason": "Replaces attention kernels without compressing input positions."},
+        {"rank": 3, "match": "NONE", "reason": "Changes GEMM precision without compressing input positions."},
+        {"rank": 4, "match": "A", "reason": "Projects eight input embeddings to one trunk position and supervises complete and partial groups."},
+        {"rank": 5, "match": "C", "reason": "Projects input blocks to one quarter of the original positions and preserves targets for complete and partial blocks."},
+        {"rank": 6, "match": "NONE", "reason": "Does not specify the block size required to distinguish the tested factors."},
+        {"rank": 7, "match": "NONE", "reason": "Saves attention outputs during checkpointing rather than compressing input positions."},
+        {"rank": 8, "match": "NONE", "reason": "Fuses the vocabulary loss in output chunks without compressing trunk positions."}
+      ]
+    }
+  ]
+}

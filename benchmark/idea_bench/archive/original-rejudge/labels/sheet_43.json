@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Changes beam-search scores rather than modulating the decoder attention mechanism."
+    },
+    {
+      "rank": 2,
+      "match": "C",
+      "reason": "Adds InfoNCE between query and clicked-document ID embeddings."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Ranks generated sequences by output likelihood rather than aligning query and document representations."
+    },
+    {
+      "rank": 4,
+      "match": "B",
+      "reason": "Adds explicit query cross-attention in each decoder block."
+    },
+    {
+      "rank": 5,
+      "match": "A",
+      "reason": "Prepends all-user clicks for the same query."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Subtracts a query-free output prior, without changing decoder attention."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Contrastively aligns quantized query and clicked-document representations."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Changes beam width, not any tested training or conditioning mechanism."
+    },
+    {
+      "rank": 9,
+      "match": "A",
+      "reason": "Appends all-user clicks for exact and similar queries as input evidence."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Contrastive beam scoring does not change attention or add an alignment loss."
+    },
+    {
+      "rank": 11,
+      "match": "A",
+      "reason": "Adds documents clicked by other users for similar queries to the input."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Adjusts output logits using popularity rather than changing decoder attention."
+    },
+    {
+      "rank": 13,
+      "match": "A",
+      "reason": "Adds all-user click evidence retrieved from similar queries."
+    },
+    {
+      "rank": 14,
+      "match": "B",
+      "reason": "Adds gated query-only cross-attention during ID generation."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Enriches tokenizer document embeddings, not the generator input or alignment objective."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Targets rarely clicked documents, not rare queries, when synthesizing training pairs."
+    },
+    {
+      "rank": 17,
+      "match": "C",
+      "reason": "Adds an auxiliary contrastive loss aligning query and clicked-document code embeddings."
+    },
+    {
+      "rank": 18,
+      "match": "B",
+      "reason": "Adds a gated decoder attention layer attending only to query states."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "Contrastively aligns clicked-document ID vectors with their corresponding query embeddings."
+    },
+    {
+      "rank": 20,
+      "match": "A",
+      "reason": "Feeds other users\u2019 similar-query clicks into the generator input."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "The first change reweights generation loss rather than changing training examples."
+    },
+    {
+      "rank": 22,
+      "match": "A",
+      "reason": "Adds global click-log evidence for the same or similar queries."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Changes beam token scores, not decoder attention or representation alignment."
+    },
+    {
+      "rank": 24,
+      "match": "C",
+      "reason": "Adds InfoNCE between query and clicked-document vectors."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Generates examples for low-frequency documents, without targeting low-frequency queries."
+    },
+    {
+      "rank": 26,
+      "match": "C",
+      "reason": "Adds an auxiliary InfoNCE loss between queries and semantic ID embeddings."
+    },
+    {
+      "rank": 27,
+      "match": "B",
+      "reason": "Gates dedicated query cross-attention within each decoder block."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Drops personal history during training without targeting rare queries or changing attention."
+    }
+  ]
+}

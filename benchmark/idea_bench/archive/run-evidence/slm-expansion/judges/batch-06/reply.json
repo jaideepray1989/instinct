@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p10",
+      "matches": [
+        {"rank": 1, "match": "A", "reason": "Pins sinks and evicts one old non-sink token per step."},
+        {"rank": 2, "match": "NONE", "reason": "Recycles whole pages at rollover rather than evicting tokens each step."},
+        {"rank": 3, "match": "NONE", "reason": "Pins prompt pages by query-key score, not initial sink tokens."},
+        {"rank": 4, "match": "NONE", "reason": "Ranks pages by moving-average attention weights, not KV norm ratios."},
+        {"rank": 5, "match": "NONE", "reason": "Retains older pages by random reservoir sampling."},
+        {"rank": 6, "match": "C", "reason": "Uses the value-to-key norm ratio for prefill pruning and whole-page decode eviction."},
+        {"rank": 7, "match": "NONE", "reason": "Uses page-level recency alone, without sinks or salience scoring."},
+        {"rank": 8, "match": "NONE", "reason": "Ranks pages by accumulated attention rather than KV norm ratios."}
+      ]
+    },
+    {
+      "case_id": "slm-p11",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Re-encodes the large weight matrices in GGUF Q6_K."},
+        {"rank": 2, "match": "NONE", "reason": "Uses the mixed Q5_K_M weight preset, not Q6_K."},
+        {"rank": 3, "match": "A", "reason": "Uses symmetric Q8_0 weights with one scale per 32 weights."},
+        {"rank": 4, "match": "A", "reason": "Uses Q8_0 weight blocks with one scale per 32 weights."},
+        {"rank": 5, "match": "B", "reason": "Uses calibrated 6-bit K-quant superblocks for the weights."},
+        {"rank": 6, "match": "NONE", "reason": "Uses the mixed Q4_K_M weight preset, not Q6_K."},
+        {"rank": 7, "match": "NONE", "reason": "Uses an IQ4_XS nonlinear 4-bit weight codebook."},
+        {"rank": 8, "match": "NONE", "reason": "Quantizes the KV cache instead of the weights."}
+      ]
+    },
+    {
+      "case_id": "slm-p12",
+      "matches": [
+        {"rank": 1, "match": "C", "reason": "Greedily removes individual attention or FFN branches by calibration perplexity."},
+        {"rank": 2, "match": "B", "reason": "Learns a shared pruning budget across FFN channels and KV groups."},
+        {"rank": 3, "match": "NONE", "reason": "Prunes shared residual coordinates rather than FFN channels or KV groups."},
+        {"rank": 4, "match": "NONE", "reason": "Thins only FFNs to a uniform width without globally budgeted KV-group pruning."},
+        {"rank": 5, "match": "NONE", "reason": "Restricts the ablation candidates to FFNs, excluding attention branches."},
+        {"rank": 6, "match": "NONE", "reason": "Uses a launch-aware static mask rather than greedy perplexity-based ablation."},
+        {"rank": 7, "match": "NONE", "reason": "Routes branches dynamically without removing parameters."},
+        {"rank": 8, "match": "NONE", "reason": "Deletes whole decoder blocks rather than independently pruning branches."}
+      ]
+    },
+    {
+      "case_id": "slm-p13",
+      "matches": [
+        {"rank": 1, "match": "A", "reason": "Copies continuations from suffix matches within the active request."},
+        {"rank": 2, "match": "NONE", "reason": "Tiles dense attention without speculative drafting."},
+        {"rank": 3, "match": "C", "reason": "Drafts with the same policy on selected KV positions and verifies densely."},
+        {"rank": 4, "match": "C", "reason": "Drafts with the policy snapshot on a restricted history and verifies densely."},
+        {"rank": 5, "match": "NONE", "reason": "Uses sparse attention for verification as well as generation."},
+        {"rank": 6, "match": "NONE", "reason": "Uses an online-trained recurrent drafter, not a frozen proposer or sparse self-drafting."},
+        {"rank": 7, "match": "A", "reason": "Copies tokens after a suffix match in the current prompt or response."},
+        {"rank": 8, "match": "NONE", "reason": "Refills decode slots without changing how tokens are proposed."}
+      ]
+    }
+  ]
+}

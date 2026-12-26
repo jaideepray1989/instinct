@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "B",
+      "reason": "Fits the existing LightGBM on about ten million rather than one million rows."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Adds rotated trip-vector components, street-grid distance, and bearing."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Encodes endpoint zones rather than the pickup-to-dropoff vector."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Increases tree size, not the training data or features."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Adds a separate fallback model without explicitly retaining invalid rows in training."
+    },
+    {
+      "rank": 6,
+      "match": "B",
+      "reason": "Loads ten times more labelled rows for the same model."
+    },
+    {
+      "rank": 7,
+      "match": "B",
+      "reason": "Fits the same model directly on all ten million loaded rows."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Uses extra rows for a historical route feature, not direct model training."
+    },
+    {
+      "rank": 9,
+      "match": "C",
+      "reason": "Retains and flags invalid training rows and predicts corresponding test rows with the model."
+    },
+    {
+      "rank": 10,
+      "match": "B",
+      "reason": "Increases the number of rows used to fit LightGBM tenfold."
+    },
+    {
+      "rank": 11,
+      "match": "A",
+      "reason": "Adds rotated Manhattan distance and pickup-to-dropoff bearing."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Drops outliers before fitting instead of retaining and modelling odd rows."
+    },
+    {
+      "rank": 13,
+      "match": "A",
+      "reason": "Adds signed coordinate differences and bearing from the trip vector."
+    },
+    {
+      "rank": 14,
+      "match": "C",
+      "reason": "Keeps invalid training rows as missing values and predicts invalid test rows with LightGBM."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Changes LightGBM hyperparameters and stopping, not data handling or features."
+    },
+    {
+      "rank": 16,
+      "match": "C",
+      "reason": "Retains repaired or missing coordinates in training and predicts the matching test rows."
+    },
+    {
+      "rank": 17,
+      "match": "B",
+      "reason": "Trains the same LightGBM directly on twenty million sampled labelled rows."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Summarizes extra rows as a route feature instead of fitting LightGBM on them."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Adds date features rather than trip-vector features."
+    },
+    {
+      "rank": 20,
+      "match": "B",
+      "reason": "Trains the same LightGBM model on twenty million valid rows."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Builds historical route statistics without adding the source records to model training."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Adjusts tree capacity and training schedules rather than changing rows or features."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Adds rotated pickup-to-dropoff vector components and their Manhattan distance."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Ensembles additional model types using unchanged rows and features."
+    },
+    {
+      "rank": 25,
+      "match": "A",
+      "reason": "Adds rotated endpoint coordinates and street-grid Manhattan trip distance."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Transforms the training target, not the features or rows."
+    },
+    {
+      "rank": 27,
+      "match": "C",
+      "reason": "Keeps invalid rows with missing coordinates and replaces mean-fill with model predictions."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Adds the L1 distance of the rotated pickup-to-dropoff offset."
+    }
+  ]
+}

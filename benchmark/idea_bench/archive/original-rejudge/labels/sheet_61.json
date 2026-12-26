@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Matches foundation-model embeddings, not teacher-generated species labels."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Smooths predictions across windows without changing the model input length."
+    },
+    {
+      "rank": 3,
+      "match": "C",
+      "reason": "Retrains the detector using soft pseudo-labels from unlabelled soundscapes."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Adds already-labelled competition soundscapes, not external recordings or pseudo-labels."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Oversamples genuinely labelled soundscape windows rather than adding outside recordings or pseudo-labels."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Distils feature embeddings rather than species predictions."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Runs repeated teacher-student rounds using pseudo-labelled soundscapes."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Uses unlabelled windows as additive background, without assigning pseudo-labels."
+    },
+    {
+      "rank": 9,
+      "match": "B",
+      "reason": "Expands the input window for both training and inference."
+    },
+    {
+      "rank": 10,
+      "match": "C",
+      "reason": "Iteratively retrains a noisy student using teacher-labelled soundscape windows."
+    },
+    {
+      "rank": 11,
+      "match": "C",
+      "reason": "Retrains on soft pseudo-labels from unlabelled soundscapes."
+    },
+    {
+      "rank": 12,
+      "match": "D",
+      "reason": "Adds public recordings explicitly labelled for target non-bird species."
+    },
+    {
+      "rank": 13,
+      "match": "C",
+      "reason": "Pseudo-labels unlabelled soundscapes and retrains on the resulting windows."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Oversamples existing ground-truth soundscape windows, without obtaining outside audio."
+    },
+    {
+      "rank": 15,
+      "match": "B",
+      "reason": "Trains and infers on longer crops while retaining five-second scoring."
+    },
+    {
+      "rank": 16,
+      "match": "D",
+      "reason": "Adds labelled frog and insect recordings from outside archives."
+    },
+    {
+      "rank": 17,
+      "match": "C",
+      "reason": "Trains students in repeated rounds on ensemble-pseudo-labelled soundscapes."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Changes sampling of existing labelled soundscapes, not their labels or source."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Mixes unlabelled background into clips without using its predictions as training targets."
+    },
+    {
+      "rank": 20,
+      "match": "D",
+      "reason": "Adds species-matched recordings from public archives for rare non-birds."
+    },
+    {
+      "rank": 21,
+      "match": "D",
+      "reason": "Adds outside labelled recordings for non-birds, including rare target species."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Changes spectrogram masking, not any tested intervention."
+    },
+    {
+      "rank": 23,
+      "match": "D",
+      "reason": "Adds labelled non-bird recordings from outside archives."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Postprocesses each class over time instead of adding a network module."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Fine-tunes on existing ground-truth soundscapes rather than newly pseudo-labelled or outside audio."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Model scores select background audio, but are not used as labels."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Averages neighboring predictions without increasing the audio input window."
+    },
+    {
+      "rank": 28,
+      "match": "D",
+      "reason": "Adds taxonomy-mapped external recordings for rare non-bird classes."
+    }
+  ]
+}

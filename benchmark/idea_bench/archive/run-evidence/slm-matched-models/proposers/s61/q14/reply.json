@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Marginalize complete-code likelihoods",
+      "change": "In the next-item loss, let ell_s be the sum of the 32 target-code token negative log-likelihoods for slot s, and replace the uniform average with L = -logsumexp(-ell_1, -ell_2, -ell_3, -ell_4) + log(4). Compute this in log space and leave the language-supervision term unchanged.",
+      "why": "This rewards a readout that predicts the entire correct identifier without forcing three disagreeing readouts to make the same prediction."
+    },
+    {
+      "rank": 2,
+      "title": "Supervise the pooled catalog ranking",
+      "change": "Replace the next-item loss with L = -S(c_target) + logsumexp over all catalog codes c of S(c), where S(c) is the complete-code score produced by the existing, unchanged inference pooling. Differentiate this training-only catalog softmax through the four readouts, leaving all inference operations and language supervision unchanged.",
+      "why": "It trains the actual pooled scores used for full-catalog ranking rather than demanding that every individual slot independently recover the target."
+    },
+    {
+      "rank": 3,
+      "title": "Best-two readout supervision",
+      "change": "For each training example, compute the four complete-code negative log-likelihoods and replace their uniform average with the mean of the two smallest losses. Select the two slots using detached losses, and backpropagate next-item supervision only through those selected slots.",
+      "why": "It ignores strongly disagreeing readouts while retaining two supervised paths, offering a less brittle alternative to single-winner routing."
+    },
+    {
+      "rank": 4,
+      "title": "Winner-take-all code supervision",
+      "change": "Replace the next-item loss with the minimum complete-code negative log-likelihood across the four slots for each example. Choose the winning slot with a detached argmin, break ties by slot index, and apply that example's next-item gradient only to the winner.",
+      "why": "Hard routing allows readouts to specialize instead of spending supervision on slots that currently predict a different next-item code."
+    },
+    {
+      "rank": 5,
+      "title": "Smooth next-item code targets",
+      "change": "Keep the uniform four-slot loss aggregation but replace each next-item code-position one-hot target with 0.95 times the one-hot distribution plus 0.05 times the uniform distribution over that position's existing code vocabulary. Apply this smoothing only to next-item code supervision, not to language supervision.",
+      "why": "Reduced overconfidence at individual identifier positions can improve held-out candidate ordering when exact-code supervision otherwise overfits."
+    }
+  ]
+}

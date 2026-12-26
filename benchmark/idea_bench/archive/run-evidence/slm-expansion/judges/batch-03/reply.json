@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-q11",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Every fourth layer is global, not every other layer."},
+        {"rank": 2, "match": "A", "reason": "Alternates local RoPE with position-free global attention."},
+        {"rank": 3, "match": "NONE", "reason": "Caps rotary distance without introducing local layers."},
+        {"rank": 4, "match": "NONE", "reason": "Uses learned bias and keeps every layer global."},
+        {"rank": 5, "match": "NONE", "reason": "Normalizes queries and keys without changing attention scope."},
+        {"rank": 6, "match": "B", "reason": "Alternates local and global layers with RoPE in both."},
+        {"rank": 7, "match": "NONE", "reason": "Changes rotary frequencies without introducing local layers."},
+        {"rank": 8, "match": "NONE", "reason": "Removes RoPE periodically but keeps every layer global."}
+      ]
+    },
+    {
+      "case_id": "slm-q12",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Archives native-selected text and uses frozen native routing and replay."},
+        {"rank": 2, "match": "NONE", "reason": "Routes replay by lexical lookup rather than native features."},
+        {"rank": 3, "match": "A", "reason": "Uses native span replay with rank-8 adaptation only at readout."},
+        {"rank": 4, "match": "NONE", "reason": "Swaps recurrent snapshots instead of replaying original text."},
+        {"rank": 5, "match": "NONE", "reason": "Adds a decode-time copy prior rather than replaying spans."},
+        {"rank": 6, "match": "NONE", "reason": "Replays a fixed buffer without question-conditioned routing."},
+        {"rank": 7, "match": "NONE", "reason": "Caches keys and offsets, not preselected original-text spans."},
+        {"rank": 8, "match": "NONE", "reason": "Routes by question likelihood from block states, not native query features."}
+      ]
+    },
+    {
+      "case_id": "slm-q13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Trains a prompt prefix rather than an answer-slot vector."},
+        {"rank": 2, "match": "NONE", "reason": "Fits a dynamic MLP, not constant offsets or a decoder adapter."},
+        {"rank": 3, "match": "A", "reason": "Fits a shared duplicated-answer-slot vector from attention centroids."},
+        {"rank": 4, "match": "NONE", "reason": "Uses option-text likelihoods rather than learned calibration."},
+        {"rank": 5, "match": "C", "reason": "Fits constant letter offsets from object-attention pseudo-labels."},
+        {"rank": 6, "match": "NONE", "reason": "Subtracts input-dependent logits from a visual-masked pass."},
+        {"rank": 7, "match": "NONE", "reason": "Uses input-dependent gradient grounding to score relations directly."},
+        {"rank": 8, "match": "NONE", "reason": "Averages scores across reordered options without fitting parameters."}
+      ]
+    },
+    {
+      "case_id": "slm-q14",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Adds a worst-slot penalty on disagreement."},
+        {"rank": 2, "match": "NONE", "reason": "Detached loss weights include a uniform floor absent from the mixture."},
+        {"rank": 3, "match": "NONE", "reason": "Routes each example to one slot by hard assignment."},
+        {"rank": 4, "match": "A", "reason": "Supervises only the fourth slot while retaining all four."},
+        {"rank": 5, "match": "NONE", "reason": "Adds peer distillation to the unchanged uniform loss."},
+        {"rank": 6, "match": "NONE", "reason": "Changes catalog negatives while retaining uniform slot supervision."},
+        {"rank": 7, "match": "NONE", "reason": "Changes code construction rather than slot supervision."},
+        {"rank": 8, "match": "B", "reason": "Trains with tempered log-sum-exp over complete target-code scores."}
+      ]
+    }
+  ]
+}

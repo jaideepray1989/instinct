@@ -1,0 +1,51 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+MLE-bench task (Tabular Playground, May 2022): 900,000 rows of synthetic data with 28 anonymous numeric columns and one 10-letter string column, scored by ROC AUC. The current solution is LightGBM with 127 leaves and up to 3,000 trees; one 90/10 split controls early stopping. The string is split into ten columns, one per position, each holding the letter's number in the alphabet. There are no other engineered features. Test AUC is 0.977.
+
+Tested changes
+A. Replace the trees by a neural network. Matches: Train a fully connected network on the same, standardised inputs instead of LightGBM.
+B. Sums of specific columns. Matches: Add interaction features built from sums of two or three numeric columns, raw or thresholded.
+C. Describe the string as a whole. Matches: Add features of the entire string, such as the number of distinct letters, letter counts or repetitions.
+D. Blend with CatBoost. Matches: Average LightGBM with a second boosted-tree model that treats the letters as categories.
+E. Average models from cross-validation folds. Matches: Train 5 to 10 fold models and average their predictions instead of using one split.
+
+Proposals
+1. Unique-letter count of f_27: In feature engineering, add a column unique_characters = len(set(f_27)) (number of distinct letters in the 10-letter string) to train and test before fitting LightGBM.
+2. Distinct-letter count of the string: In the feature-building code for both train and test, add an integer column unique_chars = number of distinct letters in the 10-letter string f_27 (df['unique_chars'] = df['f_27'].apply(lambda s: len(set(s)))) and include it in the LightGBM feature list.
+3. Hidden sum-threshold interaction features: Add three ternary features: i_02_21 = (f_21+f_02 > 5.2) - (f_21+f_02 < -5.3), i_05_22 = (f_22+f_05 > 5.1) - (f_22+f_05 < -5.4), i_00_01_26 = (f_00+f_01+f_26 > 5.0) - (f_00+f_01+f_26 < -5.0).
+4. Add a column with the number of unique characters in the 10-letter string.
+5. f_27 frequency encoding: Add a column f_27_freq = number of times the exact f_27 string appears in the combined train+test data (value_counts mapped back to each row).
+6. Fit linear models in the leaves: Set linear_tree=true in the LightGBM parameters, so that each leaf predicts with a small linear regression on the numeric columns used to reach it instead of a constant. Standardise the numeric columns first, because this mode works best when columns have similar scales.
+7. Add sums of interacting numeric columns: In feature building, for train and test alike, add three columns to the LightGBM input, computed from the raw values: f_02 + f_21, f_05 + f_22, and f_00 + f_01 + f_26. Keep the original columns and every other setting.
+8. Lower learning rate with more trees within budget: Lower the LightGBM learning_rate to 0.05 (or the current value divided by 2) and raise the tree cap to 6,000, keeping early stopping on the 90/10 split. Check that training still finishes inside 15 minutes.
+9. Add sum-interaction features of the continuous columns: Before building the LightGBM datasets, add the row-wise sums f_02+f_21, f_05+f_22 and f_00+f_01+f_26 as three new numeric columns in both train and test (optionally also as ternary flags: +1 above about 5, -1 below about -5, else 0), keeping everything else unchanged.
+10. Frequency encoding of full f_27: Add f27_freq = the number of times each exact f_27 string appears in the combined train+test data.
+11. Grow larger trees: Raise num_leaves in the LightGBM parameters from 127 to 1,023, leaving the 3,000-tree cap and early stopping as they are. Add a callback that ends boosting at 12 minutes so that predictions are written before the 15-minute stop.
+12. Halve learning rate, allow more trees: In the LightGBM parameters, halve learning_rate (e.g. 0.1 -> 0.05) and raise the tree cap from 3,000 to 8,000, keeping early stopping (patience 200) on the same 10% validation split.
+13. Replace LightGBM with a neural network (MLP): Swap the LightGBM model for a multilayer perceptron (MLP): standardise the numeric columns, give each of the ten letter positions its own learned 8-dimensional embedding, concatenate them and feed four hidden layers (256, 256, 128 and 32 units, swish activation) with one sigmoid output. Train on binary cross-entropy with AdamW, batch size 2,048 and a cosine learning rate from 0.005 to 0.00005 for 20 epochs (about 8,000 steps, small enough for the 15-minute limit), and keep the epoch with the best AUC on the existing 10% split.
+14. Per-letter counts of the string: Add 20 integer columns cnt_A ... cnt_T to train and test, each the number of times that letter occurs in f_27 (df['cnt_' + c] = df['f_27'].str.count(c) for c in 'ABCDEFGHIJKLMNOPQRST').
+15. Diagonal interaction features: Add three ternary features: i_02_21 = (f_21+f_02 > 5.2) - (f_21+f_02 < -5.3); i_05_22 = (f_22+f_05 > 5.1) - (f_22+f_05 < -5.4); i_00_01_26 = (f_00+f_01+f_26 > 5.0) - (f_00+f_01+f_26 < -5.0).
+16. Add a count of distinct letters: Add one integer column with the number of distinct letters in the 10-letter string, len(set(s)), beside the ten position columns, for train and test alike.
+17. Let boosting converge with a much larger tree budget: Raise the LightGBM cap from 3,000 to about 10,000 trees with learning_rate around 0.1, keeping early stopping on the 10% holdout and adding a callback that stops training at about 11 minutes so that prediction finishes inside the limit.
+18. Diagonal interaction features: Add three integer columns to train and test: with s1 = f_02 + f_21, s2 = f_05 + f_22, s3 = f_00 + f_01 + f_26, set i_02_21 = (s1 > 5.2).astype(int) - (s1 < -5.3).astype(int), i_05_22 = (s2 > 5.1).astype(int) - (s2 < -5.4).astype(int), i_00_01_26 = (s3 > 5.0).astype(int) - (s3 < -5.0).astype(int).
+19. Replace LightGBM with an MLP: Swap the LightGBM model for a feed-forward network on the same standardized columns (StandardScaler fit on train; dense layers 64-64-64-16 with swish activation, light L2 of about 4e-5, sigmoid output), trained with binary cross-entropy, Adam, batch size 2048 and a learning rate decayed from 1e-2 to about 1e-4 over roughly 20 epochs, using the same 90/10 split for monitoring.
+20. Refit on all training rows: After the 90/10 early-stopping run, retrain LightGBM on 100% of the 900k rows with n_estimators set to the best iteration times 1.1, and predict test with this model.
+21. Per-letter count features from f_27: Add 20 columns count_A ... count_T, each holding how many times that letter appears in f_27.
+22. Refit on all training rows: After early stopping on the 90/10 split, retrain the same LightGBM configuration on 100% of the 900k training rows for round(1.1 * best_iteration) trees and use this refit model to predict the test set.
+23. Unique-letter count of f_27: Add a feature unique_chars = len(set(f_27)), the number of distinct letters in the 10-character string, to train and test before fitting LightGBM.
+24. Blend LightGBM with an MLP: Keep the current LightGBM, also train a small swish MLP on the standardized columns within the same run, and submit the average of the two models' rank-transformed test predictions, with the weight picked on the existing 10% holdout.
+25. Target-encode the first letter of the string.
+26. Add count of unique letters in the string: Add one integer column equal to the number of distinct characters in the 10-letter string, len(set(s)), for train and test, next to the ten existing positional letter columns.
+27. Per-letter counts in f_27: Add 20 columns count_A through count_T, each equal to f_27.count(letter), alongside the existing ten position columns.
+28. Fit CatBoost with the letters as categorical features and average the two predictions.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

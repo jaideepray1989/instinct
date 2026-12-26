@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Chunk-shared history blocks, packed for the dense kernel",
+      "change": "In all eight attention layers, process queries in 4,096-token chunks and let every query in a chunk share one selected history per KV head: the 128 blocks of 128 tokens (16,384 tokens) whose mean keys have the largest dot product with any of the chunk's 32 mean queries (one per 128 tokens). Copy those keys and values, with their original rotary positions, into one contiguous buffer followed by the current chunk, and run the stock dense causal FlashAttention kernel on it instead of on the full history.",
+      "why": "Dense attention at 512K evaluates about 137 billion query-key pairs per head in each layer; this cuts that about 14-fold, pays for scoring and copying only once per 4,096 queries, and keeps the GPU on a fast dense kernel."
+    },
+    {
+      "rank": 2,
+      "title": "Zero-copy window over recent history",
+      "change": "For each 4,096-query chunk in the eight attention layers, attend only to the 16,384 tokens immediately before the chunk plus the chunk itself, passing a plain slice of the contiguous KV cache to the dense kernel so that nothing is scored or copied.",
+      "why": "It does the same attention work as idea 1 with nothing to select or lay out, so latency should be within a few percent of it; it ranks second because anything older than the window would reach the output only through the 24 recurrent layers."
+    },
+    {
+      "rank": 3,
+      "title": "Two-stage token selection per chunk",
+      "change": "Replace dense attention with a coarse-to-fine search for each 4,096-query chunk: shortlist 512 history blocks of 128 tokens by mean-key score, then score only those 65,536 tokens against 32 evenly spaced queries from the chunk. Pack the keys and values of the best 16,384 tokens, followed by the current chunk, into one contiguous buffer for the dense kernel.",
+      "why": "It does the same attention work as idea 1 and spends the 1/32 budget on individually chosen tokens, but the second scoring pass, larger sort and scattered copies add overhead that counts in the measured latency."
+    },
+    {
+      "rank": 4,
+      "title": "In-place block-sparse kernel",
+      "change": "Give each run of 128 consecutive queries its own list of 128 history blocks (128 tokens each, chosen by mean-key score), and replace dense attention with one block-sparse call per layer that reads those blocks directly from the KV cache, for example PyTorch FlexAttention with a mask built by BlockMask.from_kv_blocks.",
+      "why": "It avoids copying keys and values and selects at a finer grain than a 4,096-query chunk, but it makes 32 times as many selections as idea 1, and generic block-sparse kernels usually run slower per query-key pair than the best dense kernel on an H200."
+    },
+    {
+      "rank": 5,
+      "title": "Per-query block routing",
+      "change": "Let each query choose its own 16 history blocks of 1,024 tokens by scoring their mean keys, then regroup the work so that each block's keys and values are read once and attended by every query that chose it. Merge the partial softmax results for each query to get the final attention output.",
+      "why": "Each query attends to about 16K history tokens instead of up to 512K, but more than half a million top-k selections per head in every layer, plus regrouping and merging, make this the costliest selection step of the five."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "B",
+      "reason": "Replaces pointwise BCE with within-query ranking cross-entropies anchored to a dummy entry."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Adds listwise and pairwise ranking terms to the existing binary loss."
+    },
+    {
+      "rank": 3,
+      "match": "C",
+      "reason": "Uses graded judge scores as targets in pointwise BCE."
+    },
+    {
+      "rank": 4,
+      "match": "C",
+      "reason": "Replaces hard labels with judge probabilities in the same binary loss."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Changes which negatives are sampled, not the training loss or labels."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Adds a pairwise margin-matching term while retaining hard-label BCE."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Replaces hard BCE labels with normalized teacher relevance scores."
+    },
+    {
+      "rank": 8,
+      "match": "B",
+      "reason": "First replaces BCE with pure listwise ranking; calibration comes afterward."
+    },
+    {
+      "rank": 9,
+      "match": "C",
+      "reason": "Uses judge-derived soft probabilities as pointwise BCE targets."
+    },
+    {
+      "rank": 10,
+      "match": "B",
+      "reason": "Uses an anchored listwise objective in place of pointwise BCE."
+    },
+    {
+      "rank": 11,
+      "match": "A",
+      "reason": "Keeps BCE and adds a within-query listwise KL loss."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Combines a listwise objective with the existing pointwise BCE anchor."
+    },
+    {
+      "rank": 13,
+      "match": "A",
+      "reason": "Adds an nDCG-weighted pairwise term to the current BCE."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Fits score calibration after training rather than changing the training objective."
+    },
+    {
+      "rank": 15,
+      "match": "C",
+      "reason": "Replaces pointwise hard labels with soft targets from judge grades."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Groups hard negatives by query but leaves the loss pointwise."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Blends inference scores with BM25 instead of changing training."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Restricts scoring to two logits without adding ranking losses or changing targets."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Masks selected negative examples while keeping the remaining BCE targets hard."
+    },
+    {
+      "rank": 20,
+      "match": "A",
+      "reason": "Keeps hard-label BCE and adds a teacher-guided listwise loss."
+    },
+    {
+      "rank": 21,
+      "match": "A",
+      "reason": "Adds within-query listwise normalization to the unchanged BCE objective."
+    },
+    {
+      "rank": 22,
+      "match": "A",
+      "reason": "Keeps BCE and adds same-query LambdaRank pairwise loss."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Adds a ListNet term on top of the existing pointwise BCE."
+    },
+    {
+      "rank": 24,
+      "match": "A",
+      "reason": "Combines BCE with pairwise LambdaRank loss weighted by nDCG changes."
+    },
+    {
+      "rank": 25,
+      "match": "A",
+      "reason": "Adds listwise teacher distillation while keeping hard-label BCE as an anchor."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Averages checkpoint weights without changing the training objective."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Exports averaged checkpoint weights rather than changing the loss."
+    },
+    {
+      "rank": 28,
+      "match": "C",
+      "reason": "Replaces hard targets with rescaled judge grades in the same pointwise BCE."
+    }
+  ]
+}

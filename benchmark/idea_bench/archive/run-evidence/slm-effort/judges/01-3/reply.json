@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p11",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Q5_K_M is not the tested Q6_K encoding."},
+        {"rank": 2, "match": "NONE", "reason": "Q4_0 uses 4-bit weights, not Q8_0."},
+        {"rank": 3, "match": "B", "reason": "Re-encodes the weights as Q6_K."},
+        {"rank": 4, "match": "A", "reason": "Uses Q8_0 weights and keeps FP16 caches."},
+        {"rank": 5, "match": "B", "reason": "Uses the 6-bit K-quant weight format with unchanged calibration and caches."},
+        {"rank": 6, "match": "A", "reason": "Swaps in Q8_0 weights and retains the serving configuration."},
+        {"rank": 7, "match": "NONE", "reason": "Q4_K_M is not the tested Q6_K encoding."},
+        {"rank": 8, "match": "NONE", "reason": "Quantizes the KV cache rather than the weights."}
+      ]
+    }
+  ]
+}

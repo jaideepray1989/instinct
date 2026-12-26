@@ -1,0 +1,34 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-q14
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A 600M decoder predicts candidate items from a sequence of product titles. Each item is represented by a fixed multi-position identifier. Four trainable readout slots score complete codes in one forward pass. The reference training loss averages per-slot code cross-entropies uniformly, even when slots disagree on the next item's code.
+
+Tested changes
+A. Supervise only the final slot. Matches: Apply the recommendation code cross-entropy only to the last of the existing four readout slots. Does not match: Reducing the architecture to one slot or changing how scores pool at inference.
+B. Soft credit routing using whole-code likelihood. Matches: Train the four slots with a finite-temperature log-sum-exp mixture of complete target-code scores so better slots get a larger share of the target's next-item gradient. Does not match: Uniformly averaged slot losses, hard argmax assignment, mixture over individual code positions, or pooling only at inference.
+
+Proposals
+1. Balanced winner-take-all slot assignment: For each example, give weight 0.9 to the complete-code cross-entropy of one assigned slot and split 0.1 over the other three, choosing the assignments by linear assignment on the batch-by-4 loss matrix so that each slot gets a quarter of the examples.
+2. Soft-min mixture loss over the four slots: Replace the uniform mean of slot losses with L = -(tau/32) * log((1/4) * sum_k exp(-CE_k/tau)), where CE_k is slot k's cross-entropy on the next item's complete code, summed over all 32 positions. Each slot's gradient is then weighted by its responsibility softmax(-CE_k/tau) instead of a fixed 1/4; start at tau=4 (tau=1 is the exact complete-code mixture likelihood, and a very large tau gives back the current loss).
+3. Full-catalog item softmax: Add an item-level cross-entropy on the readouts: score every catalog item by summing its 32 code log-probabilities in each slot, pool the slots as at inference, and apply a softmax over the whole catalog with the true next item as the label. Keep the current code loss and scale the new term so both have the same gradient norm at the slot states.
+4. Put all next-item cross-entropy on slot four while keeping all four slots in the fixed inference layout.
+5. Consensus distillation between slots: For every slot k and code position, add 0.5 * KL(q_k || p_k) to the loss, where p_k is that slot's code distribution and q_k is the stop-gradient mean of the other three slots' distributions, ramped in linearly over the first 10% of training steps.
+6. Train on the pooled score used at inference: In the training loss, combine the four slots' code logits with the same pooling operator used at inference, compute a single 32-position code cross-entropy on the pooled output, and remove the four separate per-slot cross-entropies.
+7. Keep uniform supervision and replace the catalog's product quantizer with a random-projection hash.
+8. Take the tempered log-sum-exp across the four slots after forming each slot's observed-item code log likelihood, and use this mixture likelihood as supervision.
+

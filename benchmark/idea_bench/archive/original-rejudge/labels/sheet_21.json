@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "A",
+      "reason": "Signed-log compression and standardization change the existing dense input encoding."
+    },
+    {
+      "rank": 2,
+      "match": "H",
+      "reason": "Muon replaces AdamW on dense attention, feed-forward, and projection matrices."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Item-conditioned attention changes the readout, not the encoding of positive and negative history."
+    },
+    {
+      "rank": 4,
+      "match": "H",
+      "reason": "Muon orthogonalizes dense matrix updates while leaving other parameter optimizers unchanged."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Explicit feature crosses before prediction are not a backbone width or depth increase."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Signed-log and per-column scaling transform raw dense statistics before projection."
+    },
+    {
+      "rank": 7,
+      "match": "H",
+      "reason": "Dense transformer and projection matrices switch from AdamW to Muon."
+    },
+    {
+      "rank": 8,
+      "match": "C",
+      "reason": "The model-wide EMA includes averaging dense weights along training."
+    },
+    {
+      "rank": 9,
+      "match": "C",
+      "reason": "An exponential moving average smooths dense training weights for evaluation and serving."
+    },
+    {
+      "rank": 10,
+      "match": "F",
+      "reason": "Resetting high-cardinality embedding tables and optimizer state restrains memorization across epochs."
+    },
+    {
+      "rank": 11,
+      "match": "C",
+      "reason": "The evaluation and serving checkpoints use averaged non-embedding weights."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Separate dense-field encoders produce individual tokens instead of mixed projections."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Auction prices and advertiser budgets are new features, not new encodings."
+    },
+    {
+      "rank": 14,
+      "match": "A",
+      "reason": "Log scaling and field-group tokens change existing dense feature representations."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Candidate attention changes the readout without separating converting from non-converting events."
+    },
+    {
+      "rank": 16,
+      "match": "A",
+      "reason": "Quantile buckets turn existing numeric statistics into learned embeddings."
+    },
+    {
+      "rank": 17,
+      "match": "H",
+      "reason": "Muon optimizes transformer and MLP weights without changing embedding updates."
+    },
+    {
+      "rank": 18,
+      "match": "A",
+      "reason": "Statistics and pretrained vectors receive separate field-level tokenizers."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Candidate-query attention changes the pooling mechanism, not the tested behavior channels."
+    },
+    {
+      "rank": 20,
+      "match": "A",
+      "reason": "Separate projections emit one token per existing dense field group."
+    },
+    {
+      "rank": 21,
+      "match": "A",
+      "reason": "Raw dense statistics receive a signed-log transform and z-scoring before projection."
+    },
+    {
+      "rank": 22,
+      "match": "C",
+      "reason": "The moving average covers only dense, non-embedding weights."
+    },
+    {
+      "rank": 23,
+      "match": "C",
+      "reason": "Dense AdamW parameters are averaged across optimizer steps for evaluation and serving."
+    },
+    {
+      "rank": 24,
+      "match": "A",
+      "reason": "Individual dense encoders scale existing fields and produce distinct tokens."
+    },
+    {
+      "rank": 25,
+      "match": "A",
+      "reason": "Learned Fourier features re-encode the existing scalar dense statistics."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Existing raw statistics are compressed and standardized before dense projection."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Flattening final tokens changes the readout, not how dense inputs are encoded."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Per-field projections replace the shared dense input tokenization."
+    }
+  ]
+}

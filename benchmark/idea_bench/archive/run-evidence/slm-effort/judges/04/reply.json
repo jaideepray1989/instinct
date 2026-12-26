@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-q12",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Native features select original spans for frozen replay."},
+        {"rank": 2, "match": "NONE", "reason": "Uses a lexical index over a full token log."},
+        {"rank": 3, "match": "A", "reason": "Rank-8 adapters activate only for native span replay and answering."},
+        {"rank": 4, "match": "NONE", "reason": "Replaces the state with a snapshot instead of replaying text."},
+        {"rank": 5, "match": "NONE", "reason": "Adapts evidence-based answering without native span archiving or routing."},
+        {"rank": 6, "match": "NONE", "reason": "Rescans the entire log after seeing the question."},
+        {"rank": 7, "match": "NONE", "reason": "Selects cached segment states rather than replaying spans."},
+        {"rank": 8, "match": "NONE", "reason": "Attends over cached keys and values instead of replaying text."}
+      ]
+    },
+    {
+      "case_id": "slm-q13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Trains a prefix rather than an answer-slot vector."},
+        {"rank": 2, "match": "NONE", "reason": "Computes a question-specific prior rather than fixed biases."},
+        {"rank": 3, "match": "A", "reason": "Centroid pseudo-labels train one shared vector at the duplicated answer slot."},
+        {"rank": 4, "match": "NONE", "reason": "Rescales visual attention per item at inference."},
+        {"rank": 5, "match": "C", "reason": "Attention pseudo-labels fit a constant bias per answer letter."},
+        {"rank": 6, "match": "NONE", "reason": "Ensembles swapped option orders at inference."},
+        {"rank": 7, "match": "B", "reason": "Trains frozen-base LoRA on consistency-derived pseudo-labels."},
+        {"rank": 8, "match": "B", "reason": "Trains frozen-base LoRA on grounding-derived pseudo-labels."}
+      ]
+    },
+    {
+      "case_id": "slm-q14",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Adds per-position distillation while keeping uniform supervision."},
+        {"rank": 2, "match": "B", "reason": "Detached soft weights reproduce the tempered whole-code mixture gradient."},
+        {"rank": 3, "match": "NONE", "reason": "Uses catalog contrast within each slot but keeps uniform slot credit."},
+        {"rank": 4, "match": "A", "reason": "Supervises only the last slot without removing any slots."},
+        {"rank": 5, "match": "NONE", "reason": "Assigns a hard winner with a fixed credit floor."},
+        {"rank": 6, "match": "NONE", "reason": "Uses a catalog softmax over pooled scores, not a target-code slot mixture."},
+        {"rank": 7, "match": "NONE", "reason": "Changes the code generator but leaves supervision uniform."},
+        {"rank": 8, "match": "B", "reason": "Mixes complete target-code likelihoods across slots with tempered log-sum-exp."}
+      ]
+    }
+  ]
+}

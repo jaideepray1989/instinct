@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Multi-row 4-bit projection kernel",
+      "change": "Replace the upstream 4-bit matrix-multiply kernel used by the Q, K, V, output and feed-forward projections with a multi-row version. It unpacks each weight tile once in on-chip memory (VTCM) and multiplies it against all ready positions, four rows per inner loop with 2- and 1-row variants for leftovers, before moving to the next tile.",
+      "why": "Ready positions already arrive as a batch that shares one set of weights, but upstream kernels typically take input rows one or two at a time and so reload and unpack those weights repeatedly, and projections are most of the arithmetic in all four passes."
+    },
+    {
+      "rank": 2,
+      "title": "Vector-native key/value cache layout",
+      "change": "Replace the ordinary cache layout with one the vector unit (HVX) can read directly: for each layer and round, store 16-bit keys in aligned blocks of 64 positions, transposed so one 128-byte vector holds a single key dimension for all 64 positions. New keys are written straight into this layout, so the shared attention kernel scores every grouped query by vertical multiply-accumulate with no transpose, repack or horizontal sum at read time.",
+      "why": "Same-round queries already share an attention operation, so the remaining attention cost is largely reading the ordinary layout, which is paid for every cached key in the separate cache each round keeps per layer."
+    },
+    {
+      "rank": 3,
+      "title": "One fused operator per layer",
+      "change": "Replace the separate accelerator launches for normalization, projections, rotary embedding, attention and feed-forward with a single fused operator per decoder layer. It runs the same math in the same order but keeps intermediates in on-chip memory and worker threads awake between steps.",
+      "why": "Running the stack four times multiplies operator launches, and with only a few rows per launch the fixed launch and synchronization cost takes a meaningful share of decode time."
+    },
+    {
+      "rank": 4,
+      "title": "One attention operation across rounds",
+      "change": "Merge the per-round attention calls in each layer into one operator that takes a round index for each query, selects that round's cache region, and spreads all (round, head) work items over the vector threads in one launch.",
+      "why": "Ready positions can sit in different rounds, so sharing attention only within a round still leaves up to four small, unevenly loaded attention launches per layer."
+    },
+    {
+      "rank": 5,
+      "title": "Prefetch weights across operators",
+      "change": "In the accelerator's weight loader, use double-buffered background DMA to copy the next projection's 4-bit weight tiles from DRAM into on-chip memory while the current projection, attention or normalization step is still computing.",
+      "why": "The weights are far larger than on-chip memory and are re-read from DRAM on every pass, so load stalls recur in all four rounds and hurt most when few positions are ready to share them."
+    }
+  ]
+}

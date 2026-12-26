@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You maintain a plain MLP for tabular regression and evaluate it on 41 public datasets, tuning hyperparameters separately on each. It is trained on standardised targets with mean squared error, AdamW and early stopping. You want one change to the recipe that lowers RMSE across the collection. Several papers propose replacing squared error by other objectives.
+
+Tested changes
+A. Quantile loss. Matches: Predict one or many quantiles with the pinball loss instead of the mean.
+B. Change the optimizer. Matches: Replace AdamW by Muon or a similar orthogonalised optimizer for the weight matrices.
+C. Predict a histogram over the target. Matches: Turn regression into classification over bins with softened targets (HL-Gauss and similar).
+
+Proposals
+1. Discretise the target into 100 bins and train with cross-entropy on Gaussian-smoothed labels.
+2. Clip predictions to training target range: At inference, clip the network's standardised outputs to the [min, max] of the standardised training targets before de-standardising.
+3. Exponential moving average of weights: Maintain an EMA of the model parameters (decay 0.999) during training and use the EMA weights for validation, early stopping and test prediction.
+4. HL-Gauss classification loss instead of MSE: Replace the single linear output and MSE with K (e.g. 64-128) logits over equal-width bins spanning the standardised training-target range (slightly padded), train with cross-entropy against a Gaussian-smoothed target histogram (sigma about 0.75 bin width, integrated via the normal CDF over each bin), and predict the expectation of bin centres under the softmax.
+5. Muon optimizer instead of AdamW: Train the hidden weight matrices of the MLP with Muon (momentum 0.95, Newton-Schulz orthogonalised updates, decoupled weight decay) and keep AdamW only for biases, normalisation parameters and the output layer; tune the Muon learning rate per dataset over a log range.
+6. Clip predictions to training target range: At inference, clip the de-standardised model outputs to [min(y_train), max(y_train)] before computing RMSE.
+7. Add dropout of 0.3 to every layer.
+8. Muon instead of AdamW: Replace AdamW with Muon (momentum 0.95, 5 Newton-Schulz orthogonalisation steps, decoupled weight decay) for the hidden-layer weight matrices of the MLP, leaving only biases and the output layer on AdamW. Re-tune the Muon learning rate and weight decay per dataset with the same trial budget.
+9. Auxiliary binned-target classification head alongside MSE: Add a second linear output on the last hidden layer that classifies the target into K training-quantile bins with cross-entropy, and train the shared MLP on MSE + lambda*CE (tune K in 10-100 and lambda log-uniformly in 0.01-3 per dataset). Keep the MSE-trained scalar output on the standardised target for early stopping and prediction, and drop the extra head at inference.
+10. Replace MSE with HL-Gauss histogram cross-entropy: Replace the single output and MSE with a softmax over 50-200 equal-width bins spanning the padded training-target range, trained with cross-entropy against a Gaussian-smoothed histogram centred on each target (sigma about 0.75 bin widths, tuned per dataset). Predict the probability-weighted mean of the bin centres and early-stop on validation RMSE.
+11. Robust scaling with smooth clipping of inputs: Replace z-score standardisation of numerical features with RealMLP-style preprocessing: centre by the median, divide by the interquartile range, then apply the smooth clip z -> z / sqrt(1 + (z/3)^2) before the first layer.
+12. Early stopping on validation RMSE with checkpoint restore: Change early stopping to monitor validation RMSE in original target units (not training-loss proxies) with longer patience (e.g. 16+ epochs) and restore the best checkpoint at the end.
+13. Train the weight matrices with Muon and keep AdamW only for biases.
+14. Gaussian histogram loss (HL-Gauss) instead of MSE: Replace the scalar output and squared error with K logits (about 100 uniform bins spanning the padded training range of the standardised target) trained by softmax cross-entropy against a Gaussian centred on y and integrated over each bin; predict the expected value (sum of probability times bin centre), early-stop on validation RMSE of that mean, and tune K and the sigma-to-bin-width ratio per dataset.
+15. Huber loss with tuned delta: Replace MSE with the Huber loss on the standardised targets and add its threshold delta to each dataset's search space (log-uniform in [0.1, 3]).
+16. Auxiliary binned-target classification loss alongside MSE: Keep the scalar MSE output used for prediction, and add a second linear output on the last hidden layer that classifies the target into training-quantile bins with cross-entropy, adding it to the loss with a weight tuned per dataset (0.01 to 1); discard this output at test time.
+17. Cosine learning-rate schedule: Add a linear warmup (first 5% of steps) followed by cosine decay to near zero for the AdamW learning rate, keeping the per-dataset tuned peak LR.
+18. HL-Gauss histogram loss instead of MSE: Replace the single linear output and MSE with a K-unit softmax output (K about 64-128 equal-width bins covering the standardised training-target range), trained with cross-entropy against the target's Gaussian-smoothed bin probabilities (sigma about 0.75 x bin width, with the mass integrated over each bin). Predict the softmax-weighted mean of the bin centres and early-stop on the validation RMSE of that prediction.
+19. Multi-quantile pinball objective with averaged quantiles: Replace the scalar output and MSE with 99 outputs for quantile levels 0.01-0.99, trained with the average pinball loss on the standardised target. Predict the mean of the 99 outputs and early-stop on validation RMSE.
+20. HL-Gauss histogram loss instead of MSE: Replace the single regression output and MSE with K (e.g. 64-128) logits over evenly spaced bins spanning the standardised target range, train with cross-entropy against a Gaussian-smoothed target distribution (sigma about 0.75 bin width, tuned per dataset), and predict the softmax-weighted mean of bin centres.
+21. Warmup plus cosine-decay LR schedule: Replace the constant AdamW learning rate with a 5% linear warmup followed by cosine decay to zero over a fixed epoch budget, keeping early stopping only to restore the best-validation checkpoint.
+22. Exponential moving average of weights: Maintain an EMA of all MLP parameters during AdamW training (decay about 0.999, updated every step), and use the EMA weights for validation, early stopping and the final test prediction.
+23. Exponential moving average of weights: Maintain an exponential moving average of all MLP weights, updated after every optimizer step (decay tuned in 0.99-0.9999 with warm-up), and use the averaged weights for validation, early stopping and test prediction.
+24. Quantile-transform numeric inputs: In preprocessing, replace standard scaling of numerical features with sklearn QuantileTransformer(output_distribution='normal', n_quantiles=min(1000, n_train), subsample=1e9) fitted on the training split only, adding tiny Gaussian noise before fitting to break ties.
+25. Quantile-transform input features: Replace the feature standardisation in preprocessing with sklearn QuantileTransformer(output_distribution='normal') fitted on the training split, applied to all numerical features.
+26. Piecewise-linear encoding of numerical inputs: In preprocessing, replace each standardised numerical feature with a fixed piecewise-linear encoding over its training-set quantile bins (number of bins tuned per dataset, 8 to 64) and feed the concatenated vector to the unchanged MLP.
+27. Cosine learning-rate decay: In the AdamW training loop, replace the constant learning rate with a cosine decay from the tuned peak LR to zero over the maximum epoch budget, still restoring the checkpoint with the best validation RMSE.
+28. EMA of weights for evaluation: Keep an exponential moving average of the model parameters (decay about 0.999, with bias correction) during AdamW training, and use the EMA weights for validation early stopping and for test predictions.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "LLM filtering removes false negatives from an existing pool without defining the mining source."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "The proposed rank window deliberately skips the embedding retriever’s highest-ranked negatives."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Legal structure supplies the negatives rather than retriever or reranker scores."
+    },
+    {
+      "rank": 4,
+      "match": "A",
+      "reason": "The first-stage embedding retriever supplies its highest-ranked non-positive provisions as fixed negatives."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "The main change is rank-stratified sampling throughout the pool, not selecting its highest-ranked negatives."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Statutory proximity and topical parallels supply negatives without model-based hard-negative mining."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "BM25 lexical ranking replaces the embedding retriever as the negative source."
+    },
+    {
+      "rank": 8,
+      "match": "D",
+      "reason": "The current model re-mines the fixed negative set after every epoch."
+    },
+    {
+      "rank": 9,
+      "match": "A",
+      "reason": "Fixed negatives come from the embedding retriever’s top candidates, with a positive-aware filter."
+    },
+    {
+      "rank": 10,
+      "match": "A",
+      "reason": "The deployed first-stage retriever supplies the highest-ranked remaining provisions for training."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "A stratified quota deliberately draws from the full rank range, not just top-ranked negatives."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Same-chapter proximity, not model score, selects the negatives."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Synthetic queries add positives rather than changing how negatives are mined."
+    },
+    {
+      "rank": 14,
+      "match": "A",
+      "reason": "The first-stage retriever supplies top-ranked negatives after filtering likely unlabelled positives."
+    },
+    {
+      "rank": 15,
+      "match": "C",
+      "reason": "The off-the-shelf reranker mines its highest-scoring non-positive provisions once."
+    },
+    {
+      "rank": 16,
+      "match": "A",
+      "reason": "The embedding model’s top non-relevant results are explicitly mined once and kept fixed."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Mid-rank sampling explicitly excludes the retriever’s highest-ranked candidates."
+    },
+    {
+      "rank": 18,
+      "match": "C",
+      "reason": "The frozen reranker determines the hard-negative ranks, with a small top-rank exclusion."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "The off-the-shelf reranker selects high-scoring negatives subject to a false-negative margin."
+    },
+    {
+      "rank": 20,
+      "match": "A",
+      "reason": "Fixed retriever-mined hard negatives are the primary source, supplemented with random draws."
+    },
+    {
+      "rank": 21,
+      "match": "C",
+      "reason": "The frozen reranker’s own scores select the highest-ranked non-positive provisions."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Statutory adjacency selects negatives from the pool independently of ranking scores."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Same-chapter membership, not a learned model’s scores, selects the negatives."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "The first change filters likely false negatives from an existing top-ranked mining pipeline."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "A stronger teacher filters already-mined negatives rather than determining their initial source."
+    },
+    {
+      "rank": 26,
+      "match": "C",
+      "reason": "The reranker scores and selects its own hardest negatives without specified refreshes."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Uniform mid-rank sampling deliberately excludes the retriever’s top-ranked negatives."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "The first-stage embedding retriever’s top fifty supply the fixed negative set."
+    }
+  ]
+}

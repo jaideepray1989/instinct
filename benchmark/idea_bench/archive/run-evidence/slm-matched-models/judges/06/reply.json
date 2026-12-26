@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-q12",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Native features select and route verbatim snippets for replay through the frozen decoder."},
+        {"rank": 2, "match": "NONE", "reason": "Entropy routes among stored chunk states, not original text spans for replay."},
+        {"rank": 3, "match": "A", "reason": "Rank-8 adapters activate only during native span replay and question answering."},
+        {"rank": 4, "match": "NONE", "reason": "It swaps in a state snapshot rather than retrieving and replaying text."},
+        {"rank": 5, "match": "NONE", "reason": "Prediction error controls recurrent writes during ingestion, not answer readout."},
+        {"rank": 6, "match": "NONE", "reason": "It rescales ingestion decay gates without replay or readout adaptation."},
+        {"rank": 7, "match": "NONE", "reason": "It replays all surprise-selected windows from the preamble without query-based span routing."},
+        {"rank": 8, "match": "NONE", "reason": "It combines answers decoded from chunk states without replaying text."}
+      ]
+    },
+    {
+      "case_id": "slm-q13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "It trains a prompt prefix rather than an intermediate-layer answer-slot vector."},
+        {"rank": 2, "match": "NONE", "reason": "It computes a fresh gray-image correction for each question rather than fitting fixed offsets."},
+        {"rank": 3, "match": "A", "reason": "Attention-centroid pseudo-labels train one shared residual at the duplicated answer position."},
+        {"rank": 4, "match": "NONE", "reason": "It scales text-to-image attention logits rather than adapting weights or answer scores."},
+        {"rank": 5, "match": "C", "reason": "Attention-derived pseudo-labels calibrate fixed offsets for the answer letters."},
+        {"rank": 6, "match": "B", "reason": "Converse-question pseudo-labels supervise low-rank updates to the existing decoder."},
+        {"rank": 7, "match": "B", "reason": "Flip-derived pseudo-labels train a rank-8 decoder adapter with frozen base weights."},
+        {"rank": 8, "match": "NONE", "reason": "It estimates a swap-based margin prior rather than fitting letter offsets to attention pseudo-labels."}
+      ]
+    },
+    {
+      "case_id": "slm-q14",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "It smooths per-position code targets without changing how slots receive supervision."},
+        {"rank": 2, "match": "B", "reason": "The log-sum-exp of whole-code likelihoods weights slots by posterior responsibility."},
+        {"rank": 3, "match": "NONE", "reason": "Its softmax compares catalog items within each slot, not likelihoods across slots."},
+        {"rank": 4, "match": "A", "reason": "Only slot four receives next-item loss, and all four slots remain in the layout."},
+        {"rank": 5, "match": "NONE", "reason": "It assigns different future items to slots instead of mixing slots for one target."},
+        {"rank": 6, "match": "NONE", "reason": "It assigns fixed weights by winner status instead of using a likelihood mixture."},
+        {"rank": 7, "match": "NONE", "reason": "It replaces the item-code quantizer and keeps uniform slot supervision."},
+        {"rank": 8, "match": "B", "reason": "It trains on a tempered log-sum-exp of complete target-code scores across slots."}
+      ]
+    },
+    {
+      "case_id": "slm-p05",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "It reuses tables across projections but does not specify partitioning construction across workers."},
+        {"rank": 2, "match": "NONE", "reason": "It changes loop tiling for cache locality, not how workers share preparation."},
+        {"rank": 3, "match": "B", "reason": "Shared INT8 buffers replace redundant quantization while LUT construction stays per worker."},
+        {"rank": 4, "match": "NONE", "reason": "It changes row scheduling without sharing quantization or LUT construction."},
+        {"rank": 5, "match": "A", "reason": "Workers partition the table build and share its result without changing quantization."},
+        {"rank": 6, "match": "NONE", "reason": "It changes worker QoS, not activation or table preparation."},
+        {"rank": 7, "match": "C", "reason": "It shares both quantized inputs across projections and tile LUTs across row workers."},
+        {"rank": 8, "match": "NONE", "reason": "It shrinks table tiles while leaving both preparation steps replicated."}
+      ]
+    }
+  ]
+}

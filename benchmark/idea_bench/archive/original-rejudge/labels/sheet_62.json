@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "A",
+      "reason": "Repeats the input and uses second-copy positions; max pooling is secondary."
+    },
+    {
+      "rank": 2,
+      "match": "C",
+      "reason": "Adds learned weight specifically to vocabulary terms present in the input."
+    },
+    {
+      "rank": 3,
+      "match": "E",
+      "reason": "Hard-caps active terms per representation from the first training step."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Distils dense retrieval scores without changing term pooling, attention, or sparsity."
+    },
+    {
+      "rank": 5,
+      "match": "C",
+      "reason": "Adds a residual weight to terms that literally occur in the input."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Adds dense-teacher score distillation, which was not tested."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Adds learned literal-only residual weights to sparse output terms."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Changes vector normalisation rather than term selection or weighting by literal occurrence."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Removes query normalisation and adds temperature, not a tested change."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Adds BM25-mined training negatives rather than changing the representations."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Matches frozen dense-model score distributions, an untested loss change."
+    },
+    {
+      "rank": 12,
+      "match": "C",
+      "reason": "Explicitly boosts literal terms with a logit prior, without enforcing a hard cap."
+    },
+    {
+      "rank": 13,
+      "match": "E",
+      "reason": "Keeps only a fixed number of highest-weighted terms in each training vector."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Adds dense-teacher distillation to the ranking objective, not a tested change."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Distils scores over dense-retriever candidates rather than modifying term encoding."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Changes negative sampling by mining BM25 results."
+    },
+    {
+      "rank": 17,
+      "match": "E",
+      "reason": "Hard top-k truncation during training matches despite the changing cap."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Fuses retrieval rankings after scoring, leaving the sparse encoder unchanged."
+    },
+    {
+      "rank": 19,
+      "match": "B",
+      "reason": "Replaces the causal mask with bidirectional attention in the backbone."
+    },
+    {
+      "rank": 20,
+      "match": "E",
+      "reason": "Explicitly masks all but top-k terms early in training."
+    },
+    {
+      "rank": 21,
+      "match": "E",
+      "reason": "Hard-caps active vocabulary terms in the training forward pass."
+    },
+    {
+      "rank": 22,
+      "match": "B",
+      "reason": "Makes all backbone layers bidirectional by removing the causal mask."
+    },
+    {
+      "rank": 23,
+      "match": "C",
+      "reason": "Adds a learned boost exclusively to logits for literal terms."
+    },
+    {
+      "rank": 24,
+      "match": "B",
+      "reason": "Removes the causal mask to allow bidirectional attention."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Mines negatives with the current retriever, not a tested encoder change."
+    },
+    {
+      "rank": 26,
+      "match": "E",
+      "reason": "Applies hard top-k term filtering in early training before reverting to regularisation."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Normalises product vectors, which does not select or boost particular terms."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Repeats the text and encodes only the second copy."
+    }
+  ]
+}

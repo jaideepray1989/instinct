@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Changes host allocation and copy flags without removing layer barriers or scheduling prefetch."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Shrinks sequence activations instead of changing the swap or recompute policy."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Uses separate asynchronous copy streams, early prefetch, and no layer barrier."
+    },
+    {
+      "rank": 4,
+      "match": "C",
+      "reason": "Recomputes cheap outputs and swaps expensive matmul outputs based on recomputation cost."
+    },
+    {
+      "rank": 5,
+      "match": "A",
+      "reason": "Removes layer barriers and prefetches on dedicated streams with tensor-specific waits."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Chooses GPU residency by layer order, without recomputing discarded activations."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Chooses whether to swap or recompute each tensor based on recomputation cost per byte."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Fuses attention to avoid saving intermediates, rather than changing the swapping policy."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Uses pinned host buffers without removing layer barriers or adding prefetch."
+    },
+    {
+      "rank": 10,
+      "match": "B",
+      "reason": "Schedules swapping and recomputation jointly using measured execution and copy timing."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Recomputes attention scores inside a fused kernel, not through the offload policy."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Replaces layer barriers with tensor events on dedicated prefetch and offload streams."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Preallocates pinned host storage but does not eliminate layer synchronisation."
+    },
+    {
+      "rank": 14,
+      "match": "C",
+      "reason": "Uses profiled recomputation cost per byte to decide which saved tensors to offload."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Changes the attention kernel, not the activation offloading or recomputation policy."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Changes what a fused attention kernel saves, not the general swap policy."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Uses reuse distance to choose what stays resident, without recomputation."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Limits offloading by layer order and GPU capacity, not by recomputation or transfer overlap."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Selects swaps by expected idle time and retains the rest, without recomputation."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Compresses transfer payloads without removing barriers or changing which activations are recomputed."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Quantises swapped tensors rather than changing transfer scheduling or recomputation."
+    },
+    {
+      "rank": 22,
+      "match": "B",
+      "reason": "Caps swaps at the PCIe overlap budget and recomputes the other activations."
+    },
+    {
+      "rank": 23,
+      "match": "C",
+      "reason": "Chooses expensive matmul outputs for swapping and cheap outputs for recomputation."
+    },
+    {
+      "rank": 24,
+      "match": "C",
+      "reason": "Uses recomputation cost to prefer swapping expensive outputs over cheap intermediates."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Uses layer order to select resident activations without recomputing any."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Removes layer barriers and overlaps offload and backward prefetch on dedicated streams."
+    },
+    {
+      "rank": 27,
+      "match": "A",
+      "reason": "Replaces layer barriers with asynchronous transfers, per-tensor events, and early prefetch."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Overlaps copies and prefetch with compute, waiting only on tensor-specific events."
+    }
+  ]
+}

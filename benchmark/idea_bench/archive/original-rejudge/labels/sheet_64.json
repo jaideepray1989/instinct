@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Adds dwell and action features to tokens, not event timing to attention."
+    },
+    {
+      "rank": 2,
+      "match": "C",
+      "reason": "Multiplies attention outputs by a learned sigmoid gate."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Subtracts two attention maps rather than gating values or attention outputs."
+    },
+    {
+      "rank": 4,
+      "match": "C",
+      "reason": "Applies query-dependent sigmoid gates directly to attention outputs."
+    },
+    {
+      "rank": 5,
+      "match": "A",
+      "reason": "Uses event indices alone for rotary position encoding."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Blends value projections across layers, leaving block residuals and normalisation unchanged."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Adds elapsed-time embeddings at the input, not within the attention mechanism."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Adds next-event supervision rather than changing the encoder architecture."
+    },
+    {
+      "rank": 9,
+      "match": "F",
+      "reason": "Uses real event timestamps instead of ordinal indices to rotate queries and keys."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Extends the event history without adding order, time, or gating mechanisms."
+    },
+    {
+      "rank": 11,
+      "match": "C",
+      "reason": "Gates per-head attention outputs before the output projection."
+    },
+    {
+      "rank": 12,
+      "match": "C",
+      "reason": "Applies a learned sigmoid gate to concatenated attention head outputs."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Changes self-attention visibility rather than adding candidate cross-attention or position encoding."
+    },
+    {
+      "rank": 14,
+      "match": "G",
+      "reason": "Replaces encoder feed-forward blocks with a sparse mixture of experts."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Changes the attention weighting function, without introducing output or value gates."
+    },
+    {
+      "rank": 16,
+      "match": "F",
+      "reason": "Adds elapsed-time-dependent relative bias directly to attention logits."
+    },
+    {
+      "rank": 17,
+      "match": "E",
+      "reason": "Replaces the fixed block residual with a learned mixture of earlier layer outputs."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Mixes first-layer values into later attention without changing block residuals or normalisation."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "Adds a sigmoid gate to attention outputs before projection."
+    },
+    {
+      "rank": 20,
+      "match": "F",
+      "reason": "Rotates queries and keys using real timestamps at multiple scales."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Substitutes pointwise SiLU for softmax, not a tested output or value gate."
+    },
+    {
+      "rank": 22,
+      "match": "F",
+      "reason": "Uses real timestamps in attention alongside ordinal rotary dimensions."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Uses differential attention rather than gates; head normalisation is ancillary."
+    },
+    {
+      "rank": 24,
+      "match": "E",
+      "reason": "Changes the cross-layer residual scheme by learning how to combine prior block outputs."
+    },
+    {
+      "rank": 25,
+      "match": "F",
+      "reason": "Adds relative bias to attention logits based on real elapsed time."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Applies RoPE using ordinal event positions only."
+    },
+    {
+      "rank": 27,
+      "match": "F",
+      "reason": "Uses timestamp-driven attention rotations in addition to index-driven rotations."
+    },
+    {
+      "rank": 28,
+      "match": "F",
+      "reason": "Adds elapsed-time relative attention bias alongside ordinal relative bias."
+    }
+  ]
+}

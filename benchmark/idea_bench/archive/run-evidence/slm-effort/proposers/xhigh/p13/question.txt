@@ -1,0 +1,20 @@
+You are the senior ML engineer responsible for the system below. You can run 5 experiments. List the 5 changes you would try, best first: number 1 is the change you expect to improve the stated metric the most.
+
+Rules
+- One change per idea. If an idea bundles several changes, only the first one named is scored.
+- Say exactly what to change and where, so that a colleague could implement it. "Tune hyperparameters" or "profile first" is not a change.
+- Use only the information given and your own knowledge. Do not search the web or open files.
+- Respect the constraints.
+
+Situation
+A roughly 1.7B language model is being trained to solve math. Each update starts with responses from a frozen snapshot of the current policy. Standard full-context autoregressive generation dominates runtime as chains grow to thousands of tokens, and the policy changes after every update.
+
+Objective
+Increase measured end-to-end post-training tokens per second per GPU.
+
+Constraints
+- Keep the policy, workload, H100 node, prompts per step, responses per prompt, response cap and target sampling settings fixed.
+- Rollout changes should preserve the dense target sampling distribution. Count actor updates, reward and system overhead, not just drafter throughput.
+
+Reply with JSON only, no other text:
+{"ideas": [{"rank": 1, "title": "short name", "change": "what exactly to change, one or two sentences", "why": "one sentence tying it to the situation"}]}

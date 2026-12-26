@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Learns a sparsity mask without explicitly measuring agreement with the user’s preference profile."
+    },
+    {
+      "rank": 2,
+      "match": "B",
+      "reason": "Adds contrastive alignment between denoised and unweighted graph embeddings."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Down-weights interactions using their standardized training losses."
+    },
+    {
+      "rank": 4,
+      "match": "D",
+      "reason": "Measures similarity to the user’s other items using co-occurrence vectors."
+    },
+    {
+      "rank": 5,
+      "match": "A",
+      "reason": "Uses the interaction’s training loss relative to the user’s baseline."
+    },
+    {
+      "rank": 6,
+      "match": "D",
+      "reason": "Compares the item representation to the user’s neighborhood-derived preference representation."
+    },
+    {
+      "rank": 7,
+      "match": "A",
+      "reason": "Uses persistent high interaction loss to decide which edges to shrink."
+    },
+    {
+      "rank": 8,
+      "match": "D",
+      "reason": "Scores edge reliability by comparing item embeddings to learned user preference embeddings."
+    },
+    {
+      "rank": 9,
+      "match": "D",
+      "reason": "Scores item fit to the user’s leave-one-out preference center."
+    },
+    {
+      "rank": 10,
+      "match": "A",
+      "reason": "Computes trust from a statistical summary of the interaction’s training losses."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Changes propagation depth rather than reliability estimation or contrastive training."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Computes trust from recent trends in each interaction’s training loss."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Uses a peer’s raw predicted score, not loss, prediction error, or profile similarity."
+    },
+    {
+      "rank": 14,
+      "match": "D",
+      "reason": "Uses item similarity to the learned user profile, normalized within each user."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Measures model disagreement rather than error against observed feedback or fit to user history."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Replaces doubtful messages with interpolated prototypes without changing how reliability is scored."
+    },
+    {
+      "rank": 17,
+      "match": "A",
+      "reason": "Drops interactions whose training losses rank highest within each user."
+    },
+    {
+      "rank": 18,
+      "match": "C",
+      "reason": "Learns to combine loss and embedding fit with user activity as an input."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Down-weights interactions using an exponential average of their training losses."
+    },
+    {
+      "rank": 20,
+      "match": "A",
+      "reason": "Retains loss-derived trust and uses a within-user cutoff to shrink low-trust interactions."
+    },
+    {
+      "rank": 21,
+      "match": "D",
+      "reason": "Shrinks edges whose item embeddings poorly match the user’s other items."
+    },
+    {
+      "rank": 22,
+      "match": "B",
+      "reason": "Adds contrastive alignment between embeddings from edge-dropout views."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Bases trust on smoothed per-interaction training loss after warm-up."
+    },
+    {
+      "rank": 24,
+      "match": "B",
+      "reason": "Adds contrastive InfoNCE on two graph views."
+    },
+    {
+      "rank": 25,
+      "match": "A",
+      "reason": "Flags interactions using a confidence bound on their recent training losses."
+    },
+    {
+      "rank": 26,
+      "match": "B",
+      "reason": "Adds contrastive InfoNCE between edge-dropout graph views."
+    },
+    {
+      "rank": 27,
+      "match": "B",
+      "reason": "Adds contrastive alignment between original and reliability-perturbed graph views."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Uses within-user training loss rankings to assign shrink weights."
+    }
+  ]
+}

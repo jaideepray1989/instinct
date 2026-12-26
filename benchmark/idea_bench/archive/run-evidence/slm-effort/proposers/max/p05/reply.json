@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Build each table once: split tokens, not rows",
+      "change": "In the batched ternary linear kernel, divide the 512 prompt tokens among the six workers instead of the output rows, in multiples of 8 tokens (four workers take 88, two take 80). Each worker builds lookup tables only for its own tokens and computes every output row for them.",
+      "why": "With the row split, all six workers build the same tables for all 512 tokens, so five of every six table builds are duplicate work that this removes without an extra barrier."
+    },
+    {
+      "rank": 2,
+      "title": "Reuse tables across projections with the same input",
+      "change": "Run projections that read the same input as one fused lookup operator: Q/K/V together, and feed-forward gate/up together. For each block of inputs, build the tables once and apply them to the rows of every matrix in the group before overwriting them.",
+      "why": "The reference path reuses nothing across projections, yet in a standard gated decoder layer three of the seven table builds repeat an identical input."
+    },
+    {
+      "rank": 3,
+      "title": "One shared table set built by all six workers",
+      "change": "Keep the output-row split, but replace the six private table buffers with one shared buffer: for each batch of tokens, every worker builds the tables for a different sixth of the input columns, then after a barrier all six read the full set for their own rows.",
+      "why": "It removes the same sixfold duplicate build with the row kernels untouched, but I expect less than from idea 1 because tables must move between the M1 Pro's two performance-core clusters."
+    },
+    {
+      "rank": 4,
+      "title": "Stream tables through L1-sized blocks",
+      "change": "Inside each worker, build tables for only as many input groups as fit in L1 (for example 16 four-weight groups x 81 patterns x 32 tokens x 2 bytes = about 83 KB), add them into all of that worker's output rows, then reuse the same buffer for the next block.",
+      "why": "Tables for a full layer input run to megabytes per worker, so if the reference path builds them whole, its lookups come from L2 or memory rather than the performance core's 128 KB L1."
+    },
+    {
+      "rank": 5,
+      "title": "Match index width to each projection's output size",
+      "change": "At load time, repack the same ternary weights so the feed-forward gate and up projections use five-weight indices (243-entry tables), while projections with fewer output rows use four-weight indices (81-entry tables).",
+      "why": "Five-weight indices need 20% fewer lookups than four-weight ones, but their three-times-larger tables pay off only where many output rows reuse them."
+    }
+  ]
+}

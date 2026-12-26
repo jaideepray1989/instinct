@@ -1,0 +1,314 @@
+{
+  "groups": {
+    "Overall": {
+      "GPT-6.2 Sol xhigh": {
+        "cases": 24,
+        "win1": 0,
+        "win5": 3,
+        "gain5": 0.18153884613061763,
+        "mrr": 0.049999999999999996,
+        "calibration_correct": 72,
+        "calibration_total": 72,
+        "unmatched": 106,
+        "proposals": 120
+      },
+      "Opus 5.6 xhigh": {
+        "cases": 12,
+        "win1": 3,
+        "win5": 4,
+        "gain5": 0.5353364286546469,
+        "mrr": 0.2916666666666667,
+        "calibration_correct": 35,
+        "calibration_total": 36,
+        "unmatched": 49,
+        "proposals": 60
+      },
+      "Opus 5.6 max": {
+        "cases": 10,
+        "win1": 3,
+        "win5": 4,
+        "gain5": 0.7880932493850784,
+        "mrr": 0.35,
+        "calibration_correct": 29,
+        "calibration_total": 30,
+        "unmatched": 35,
+        "proposals": 50
+      }
+    },
+    "Quality": {
+      "GPT-6.2 Sol xhigh": {
+        "cases": 12,
+        "win1": 0,
+        "win5": 1,
+        "gain5": 0.0903954802259887,
+        "mrr": 0.041666666666666664,
+        "calibration_correct": 36,
+        "calibration_total": 36,
+        "unmatched": 54,
+        "proposals": 60
+      },
+      "Opus 5.6 xhigh": {
+        "cases": 3,
+        "win1": 1,
+        "win5": 1,
+        "gain5": 0.6382978723404256,
+        "mrr": 0.3333333333333333,
+        "calibration_correct": 9,
+        "calibration_total": 9,
+        "unmatched": 12,
+        "proposals": 15
+      },
+      "Opus 5.6 max": {
+        "cases": 3,
+        "win1": 1,
+        "win5": 1,
+        "gain5": 0.9635990771597026,
+        "mrr": 0.3333333333333333,
+        "calibration_correct": 9,
+        "calibration_total": 9,
+        "unmatched": 11,
+        "proposals": 15
+      }
+    },
+    "Performance": {
+      "GPT-6.2 Sol xhigh": {
+        "cases": 12,
+        "win1": 0,
+        "win5": 2,
+        "gain5": 0.2726822120352465,
+        "mrr": 0.05833333333333333,
+        "calibration_correct": 36,
+        "calibration_total": 36,
+        "unmatched": 52,
+        "proposals": 60
+      },
+      "Opus 5.6 xhigh": {
+        "cases": 9,
+        "win1": 2,
+        "win5": 3,
+        "gain5": 0.501015947426054,
+        "mrr": 0.2777777777777778,
+        "calibration_correct": 26,
+        "calibration_total": 27,
+        "unmatched": 37,
+        "proposals": 45
+      },
+      "Opus 5.6 max": {
+        "cases": 7,
+        "win1": 2,
+        "win5": 3,
+        "gain5": 0.7128764660530965,
+        "mrr": 0.35714285714285715,
+        "calibration_correct": 20,
+        "calibration_total": 21,
+        "unmatched": 24,
+        "proposals": 35
+      }
+    },
+    "After October 2026": {
+      "GPT-6.2 Sol xhigh": {
+        "cases": 12,
+        "win1": 0,
+        "win5": 0,
+        "gain5": 0.07809826839292246,
+        "mrr": 0.0,
+        "calibration_correct": 36,
+        "calibration_total": 36,
+        "unmatched": 54,
+        "proposals": 60
+      },
+      "Opus 5.6 xhigh": {
+        "cases": 7,
+        "win1": 1,
+        "win5": 1,
+        "gain5": 0.42918343677657284,
+        "mrr": 0.14285714285714285,
+        "calibration_correct": 20,
+        "calibration_total": 21,
+        "unmatched": 30,
+        "proposals": 35
+      },
+      "Opus 5.6 max": {
+        "cases": 6,
+        "win1": 2,
+        "win5": 2,
+        "gain5": 0.7475459654955333,
+        "mrr": 0.3333333333333333,
+        "calibration_correct": 17,
+        "calibration_total": 18,
+        "unmatched": 23,
+        "proposals": 30
+      }
+    },
+    "July–October 2026": {
+      "GPT-6.2 Sol xhigh": {
+        "cases": 9,
+        "win1": 0,
+        "win5": 3,
+        "gain5": 0.3333333333333333,
+        "mrr": 0.13333333333333333,
+        "calibration_correct": 27,
+        "calibration_total": 27,
+        "unmatched": 39,
+        "proposals": 45
+      },
+      "Opus 5.6 xhigh": {
+        "cases": 3,
+        "win1": 1,
+        "win5": 2,
+        "gain5": 0.6666666666666666,
+        "mrr": 0.5,
+        "calibration_correct": 9,
+        "calibration_total": 9,
+        "unmatched": 11,
+        "proposals": 15
+      },
+      "Opus 5.6 max": {
+        "cases": 2,
+        "win1": 1,
+        "win5": 1,
+        "gain5": 0.9879518072289157,
+        "mrr": 0.5,
+        "calibration_correct": 6,
+        "calibration_total": 6,
+        "unmatched": 7,
+        "proposals": 10
+      }
+    },
+    "Before July 2026": {
+      "GPT-6.2 Sol xhigh": {
+        "cases": 3,
+        "win1": 0,
+        "win5": 0,
+        "gain5": 0.13991769547325103,
+        "mrr": 0.0,
+        "calibration_correct": 9,
+        "calibration_total": 9,
+        "unmatched": 13,
+        "proposals": 15
+      },
+      "Opus 5.6 xhigh": {
+        "cases": 2,
+        "win1": 1,
+        "win5": 1,
+        "gain5": 0.7098765432098766,
+        "mrr": 0.5,
+        "calibration_correct": 6,
+        "calibration_total": 6,
+        "unmatched": 8,
+        "proposals": 10
+      },
+      "Opus 5.6 max": {
+        "cases": 2,
+        "win1": 0,
+        "win5": 1,
+        "gain5": 0.7098765432098766,
+        "mrr": 0.25,
+        "calibration_correct": 6,
+        "calibration_total": 6,
+        "unmatched": 5,
+        "proposals": 10
+      }
+    }
+  },
+  "paired": [
+    {
+      "left": "Opus 5.6 xhigh",
+      "right": "GPT-6.2 Sol xhigh",
+      "metric": "win@1",
+      "cases": 12,
+      "left_only": 3,
+      "right_only": 0,
+      "delta": 0.25,
+      "p_exact": 0.25,
+      "p_holm": 1.0
+    },
+    {
+      "left": "Opus 5.6 xhigh",
+      "right": "GPT-6.2 Sol xhigh",
+      "metric": "win@5",
+      "cases": 12,
+      "left_only": 2,
+      "right_only": 0,
+      "delta": 0.16666666666666666,
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "left": "Opus 5.6 max",
+      "right": "GPT-6.2 Sol xhigh",
+      "metric": "win@1",
+      "cases": 10,
+      "left_only": 3,
+      "right_only": 0,
+      "delta": 0.3,
+      "p_exact": 0.25,
+      "p_holm": 1.0
+    },
+    {
+      "left": "Opus 5.6 max",
+      "right": "GPT-6.2 Sol xhigh",
+      "metric": "win@5",
+      "cases": 10,
+      "left_only": 3,
+      "right_only": 0,
+      "delta": 0.3,
+      "p_exact": 0.25,
+      "p_holm": 1.0
+    },
+    {
+      "left": "Opus 5.6 max",
+      "right": "Opus 5.6 xhigh",
+      "metric": "win@1",
+      "cases": 10,
+      "left_only": 1,
+      "right_only": 1,
+      "delta": 0.0,
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "left": "Opus 5.6 max",
+      "right": "Opus 5.6 xhigh",
+      "metric": "win@5",
+      "cases": 10,
+      "left_only": 1,
+      "right_only": 0,
+      "delta": 0.1,
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    }
+  ],
+  "all_three_common": {
+    "GPT-6.2 Sol xhigh": {
+      "cases": 10,
+      "win1": 0,
+      "win5": 1,
+      "gain5": 0.22721865444229583
+    },
+    "Opus 5.6 xhigh": {
+      "cases": 10,
+      "win1": 3,
+      "win5": 3,
+      "gain5": 0.5424037143855763
+    },
+    "Opus 5.6 max": {
+      "cases": 10,
+      "win1": 3,
+      "win5": 4,
+      "gain5": 0.7880932493850784
+    }
+  },
+  "all_three_cases": [
+    "slm-q12",
+    "slm-q13",
+    "slm-q14",
+    "slm-p05",
+    "slm-p06",
+    "slm-p07",
+    "slm-p08",
+    "slm-p10",
+    "slm-p12",
+    "slm-p13"
+  ]
+}

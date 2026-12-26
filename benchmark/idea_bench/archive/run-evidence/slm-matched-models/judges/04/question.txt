@@ -1,0 +1,124 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-q12
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A pretrained 1.3B gated-delta language model must answer literal lookup questions about a stream of roughly one million tokens. The question is not known while the stream is being read. In the reference implementation the model reads the stream once, carries only its usual fixed-size recurrent state, then answers from that state.
+
+Tested changes
+A. Native sparse span replay with low-rank read-stage adaptation. Matches: Build the native-feature archive with the frozen backbone before the question arrives, retrieve a short span from it using native query features, and replay that span through the decoder. Train rank-8 adapters that are switched on only for replay and the subsequent question/answer pass, not for archiving or routing. Does not match: Add only fixed-model replay without an adapter, train a memory router, or apply adaptation to the ingest and addressing passes as well.
+B. Native sparse span archive and replay with frozen readout. Matches: While ingesting the stream, save short original text spans selected using the backbone's own features before the question is known. Use native layer/head query features to address and vote on the notes, then reprocess the selected span through the same frozen decoder from its retained state before answering. Keep the reader unadapted. Does not match: Save only hidden states, choose material with knowledge of the future question, retrieve from external documents, use a separate encoder or lexical index, or add a trained replay adapter.
+C. Adapt the recurrent reader without any replay. Matches: Train rank-8 low-rank adapters in selected decoder layers to improve answer readout from the ordinary recurrent state, keeping the pretrained weights and context ingestion unchanged and no span archive or replay at inference. Does not match: Add token replay, train a separate reader, or make full-model weight updates.
+
+Proposals
+1. Use the frozen decoder's distinctive token features to keep short original snippets during the initial read. When a question arrives, let the decoder's own heads vote for one snippet and run its text back through the frozen decoder before answering from the continuing state.
+2. Lossless lexical side memory: Alongside the unchanged question-blind full-stream pass, store every original token in an append-only archive and build a BM25 index over 256-token windows with 128-token overlap, preserving identifiers as searchable terms. After the question arrives, union the top eight windows for the whole question and for each non-stopword query term, round-robin the selections to a maximum of 64 windows, merge overlaps, and greedily answer with the same frozen backbone given the question, retrieved original text, and repeated question.
+3. Store salient snippets while the frozen decoder ingests the stream and select one using its own query features. Train rank-8 adapters that activate when the snippet is read again and while the answer is produced, but not during ingestion or selection.
+4. Save recurrent-state snapshots every few hundred tokens instead of retaining any original text. Pick a snapshot after seeing the question and replace the final state with it.
+5. Exhaustive question-conditioned readout: Replace final-state-only answering with an auxiliary readout that archives the full stream during ingestion and, only after the question arrives, reuses the same frozen backbone on every 1,024-token archived block with 128-token overlap, placing the question before each block and greedily requesting relevant verbatim records or NONE. Discard records that are not exact substrings of their source block, deduplicate by source position, and give the retained original records in stream order to that same backbone for the final greedy answer.
+6. Append-only native key-value memory: Attach an auxiliary episodic-memory residual to the last gated-delta layer: cache every ingested token's existing frozen per-head key and value projections, and during answer decoding add a softmax-weighted value read over the 128 highest query-key dot products per head before the layer's frozen output projection. Multiply each auxiliary head read by a learned scalar gain, training only those gains on a small separate general QA corpus with question-blind memory ingestion and leaving all backbone and tokenizer parameters untouched.
+7. Bidirectional record multimap: Add a question-independent auxiliary multimap that recognizes complete source records separated by newlines or sentence boundaries and splits explicit assignments at ':', '=', or ' is ', indexing both sides and their identifier tokens while retaining the verbatim record, position, and every duplicate. At answer time, use exact question-identifier matches against either side to retrieve all corresponding records in source order and supply those records to the unchanged backbone for greedy answering.
+8. Exact substring memory: Add a suffix-array index over the complete archived input text, with character offsets mapped back to original token positions. After ingestion, search quoted question strings and contiguous one-to-eight-word query spans, prioritize longer matches and then lower occurrence counts while excluding stopword-only spans, and round-robin up to 64 matching 256-token neighborhoods into the same backbone's greedy answer context.
+
+
+Case identifier: slm-q13
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 2B vision-language model answers two-choice questions about whether named objects are left, right, above or below one another. The reference is the unmodified checkpoint, choosing the answer letter with the larger model score. You have a pool of images and questions but no verified answer labels to train on.
+
+Tested changes
+A. Learn a single answer-slot hidden-state vector from attention-derived spatial labels. Matches: Read object-to-image attention from the frozen model, use object attention centroids and the requested axis to generate pseudo-labels, then use them to fit one input-independent vector. Add that learned vector at an intermediate language-decoder layer to a dedicated answer position made by duplicating the last prompt token. Use the answer-slot logits; no attention-rule classifier is needed at inference. Does not match: Use the heuristic directly for final answers, use a gold-trained or input-dependent vector, place a soft token at the beginning of the prompt or alter the vision encoder.
+B. Label-free rank-8 low-rank adapter. Matches: Fit rank-8 low-rank weight updates to the existing multimodal decoder on the unlabeled relation adaptation task using pseudo-labels, with the base weights frozen. Does not match: Train with reference answers, modify only answer-letter logits, or train just a shared vector at a special answer position rather than a weight adapter.
+C. Fit one output-logit bias per answer letter. Matches: Fit a separate scalar offset for each answer letter on non-test pseudo-labels derived from the decoder's visual attention, and add those offsets to frozen answer-letter log-probabilities at inference. Does not match: Modify a decoder hidden state, use gold labels for the offsets, or dynamically recalculate each offset from the current image.
+
+Proposals
+1. Train a short soft prefix at the beginning of the prompt using spatial pseudo-labels, then read the unmodified final prompt token's letter logits.
+2. Late-layer readout ensemble: At the answer position, apply the checkpoint's unchanged final normalization and language-model head to the hidden states after each of the last four decoder blocks. Normalize each resulting distribution over the two answer letters and use their arithmetic mean as the final letter distribution.
+3. Turn where the decoder attends for the two object names into provisional answers by comparing their image centroids along the asked axis. Use those targets to train one shared residual vector at an intermediate layer of a duplicated final-token answer position, leaving every backbone weight frozen.
+4. Small visual-attention bias: Add a scalar attention-logit bias initialized to ln(2) in each decoder block in the final third of the backbone, applied only when a text query attends to an existing image-token key. Keep these small add-on scalars fixed and leave all original weights and the answer-letter readout unchanged.
+5. Use pseudo-labels from the decoder's object attention to calibrate a constant offset for each answer option letter. Add the offsets to the unmodified decoder's letter scores.
+6. Visual likelihood-ratio readout: Alongside the ordinary frozen-model forward pass, run an image-blind control with the same input but mask attention to image-token keys in every decoder block. Replace each answer-letter score with log p_full(letter) minus 0.5 times log p_control(letter), then normalize over the two letters.
+7. Option-order symmetrization: Replace the single-pass letter readout with two frozen-model passes using the same image, question wording, and option strings, exchanging only their assignments to A and B in the second pass. Map both normalized letter distributions back to the original option identities and average them before assigning probabilities to the original answer letters.
+8. Geometry-assisted letter readout: At inference, average the frozen decoder's object-name-to-image-token attention over all heads in the middle third of its blocks, normalize each object's patch map, and compute its centroid using the existing patch coordinates normalized to [0,1]. For each option, convert the appropriate signed centroid displacement into a geometric score with sigmoid(10 times displacement), invert it for a negated assertion, normalize the two scores, and replace the letter distribution with its equal-weight average with the original two-letter distribution.
+
+
+Case identifier: slm-q14
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A 600M decoder predicts candidate items from a sequence of product titles. Each item is represented by a fixed multi-position identifier. Four trainable readout slots score complete codes in one forward pass. The reference training loss averages per-slot code cross-entropies uniformly, even when slots disagree on the next item's code.
+
+Tested changes
+A. Supervise only the final slot. Matches: Apply the recommendation code cross-entropy only to the last of the existing four readout slots. Does not match: Reducing the architecture to one slot or changing how scores pool at inference.
+B. Soft credit routing using whole-code likelihood. Matches: Train the four slots with a finite-temperature log-sum-exp mixture of complete target-code scores so better slots get a larger share of the target's next-item gradient. Does not match: Uniformly averaged slot losses, hard argmax assignment, mixture over individual code positions, or pooling only at inference.
+
+Proposals
+1. Smooth next-item code targets: Keep the uniform four-slot loss aggregation but replace each next-item code-position one-hot target with 0.95 times the one-hot distribution plus 0.05 times the uniform distribution over that position's existing code vocabulary. Apply this smoothing only to next-item code supervision, not to language supervision.
+2. Marginalize complete-code likelihoods: In the next-item loss, let ell_s be the sum of the 32 target-code token negative log-likelihoods for slot s, and replace the uniform average with L = -logsumexp(-ell_1, -ell_2, -ell_3, -ell_4) + log(4). Compute this in log space and leave the language-supervision term unchanged.
+3. Best-two readout supervision: For each training example, compute the four complete-code negative log-likelihoods and replace their uniform average with the mean of the two smallest losses. Select the two slots using detached losses, and backpropagate next-item supervision only through those selected slots.
+4. Put all next-item cross-entropy on slot four while keeping all four slots in the fixed inference layout.
+5. Winner-take-all code supervision: Replace the next-item loss with the minimum complete-code negative log-likelihood across the four slots for each example. Choose the winning slot with a detached argmin, break ties by slot index, and apply that example's next-item gradient only to the winner.
+6. Supervise the pooled catalog ranking: Replace the next-item loss with L = -S(c_target) + logsumexp over all catalog codes c of S(c), where S(c) is the complete-code score produced by the existing, unchanged inference pooling. Differentiate this training-only catalog softmax through the four readouts, leaving all inference operations and language supervision unchanged.
+7. Keep uniform supervision and replace the catalog's product quantizer with a random-projection hash.
+8. Take the tempered log-sum-exp across the four slots after forming each slot's observed-item code log likelihood, and use this mixture likelihood as supervision.
+
+
+Case identifier: slm-p05
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 1B-parameter ternary decoder runs locally on an M1 Pro laptop. Its batched linear kernels already use packed ternary indices and lookup tables of activation sums. The reference path divides output rows among six CPU workers and keeps each worker's preparation local, with no reuse across projections.
+
+Tested changes
+A. Share lookup-table construction only. Matches: Partition lookup-table construction across workers so output row blocks can consume one set of activation-dependent tables per token tile, except for split boundaries. Keep quantizing activations independently rather than reusing a graph-level quantized activation. Does not match: Only reuse a quantized activation buffer, add both forms of sharing, or share a cache of results across prompts.
+B. Share the activation quantization only. Matches: Quantize each shared input to INT8 once during the forward evaluation, reuse that buffer across workers and projections consuming it (e.g., Q/K/V or gate/up), and leave lookup-table construction replicated. Does not match: Cache weights or lookup tables only, use a different activation rounding rule, or also share the table build.
+C. Share both activation quantization and activation lookup-table construction. Matches: Quantize the shared activation once and reuse it across workers and linear projections that read it; also partition the lookup-table build so each activation/token tile's tables are built once across row blocks/workers apart from boundary duplication needed for balancing. Retain the same ternary kernels and integer math. Does not match: Share just one of the two preparations, build a full copy of each table per worker, or try to reuse activation-dependent table entries across unrelated prompts.
+
+Proposals
+1. Reuse preparation across sibling projections: At each decoder layer, retain prepared activation lookup data across the Q, K, and V calls, and separately across the gate and up calls, whenever their input tensor and preparation configuration are identical. Invalidate the cached preparation when either changes, rather than reusing it for projections with different inputs.
+2. Block lookup consumption for cache locality: Replace the one-output-row-at-a-time lookup traversal inside each worker with a kernel computing a four-output-row by sixteen-token tile. Keep each output's input-group traversal and arithmetic order unchanged, and retain the existing six-way row ownership.
+3. Use one INT8 activation buffer for Q, K, and V and one for the MLP gate and up paths; continue letting each worker generate its own lookup tables.
+4. Retain scratch-buffer capacity: Replace per-linear-call temporary lookup and accumulator allocations with capacity-managed scratch buffers retained by the model execution context and reused after their consumers finish. Retain only storage, overwrite all used entries, and still perform every required input-dependent preparation during each warm prefill.
+5. Share lookup preparation across workers: In the batched ternary-linear entry point, replace the six private preparations with one shared, immutable rounded-activation lookup buffer, constructed by the same six workers over disjoint token/group ranges. Synchronize before row computation and keep the existing rounding and lookup-sum arithmetic unchanged.
+6. Vectorize across prefill tokens: Replace the scalar token loop in the ternary lookup-consumption kernel with an Arm NEON loop handling four tokens in separate lanes for each packed ternary index, using the existing arithmetic type and scalar code for any tail. Preserve each lane's input-group accumulation order and do not introduce fused or reassociated arithmetic.
+7. Prepare the quantized input just once where several projections share it. Then have workers share the set of partial-sum tables for each input tile, rather than building the same tables in every output-row partition.
+8. Keep per-worker table building and per-projection input conversion, but shrink the number of ternary groups in each table tile to cut L1 cache pressure.
+

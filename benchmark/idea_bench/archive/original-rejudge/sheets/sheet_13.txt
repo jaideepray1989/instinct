@@ -1,0 +1,52 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+To make a language-model recommender cheap, an encoder LLM compresses each book's text into one vector that is computed offline, and a ranker LLM scores candidates from these vectors and the user's history. The item vector is the encoder's last token. Both models are trained end to end with cross-entropy on the book the user chose, which gives an NDCG@10 of 0.550. An older model that reads all item texts in full is about as accurate and 60 times slower.
+
+Tested changes
+A. Soften the teacher. Matches: Raise the distillation temperature.
+B. Trust the teacher almost completely. Matches: Put nearly all the loss weight on distillation and little on the labels.
+C. Distil the slow full-text model. Matches: Add a distillation loss toward the full-text model's scores or ranking distribution, next to the label loss.
+D. Learned pooling for the item vector. Matches: Read the item vector out with a learned query, Perceiver or attention pooling instead of the last token.
+E. Dedicated memory token as item vector. Matches: Append a special summary or memory token and use its state as the item vector.
+F. Force compressed and full-text behaviour of the ranker to agree. Matches: Self-alignment: match the ranker's outputs or hidden states between compressed and full-text input.
+
+Proposals
+1. Mean-pooled readout: Replace the last-token readout with attention-mask-weighted mean pooling over all of the encoder's final-layer token states to form the item vector.
+2. Add the book's price as a text field.
+3. In-batch contrastive loss: Add an auxiliary InfoNCE loss: run the ranker on the user's history alone, map its last hidden state through a linear head to a user vector, and score it by dot product against the vectors of all books in the mini-batch. The chosen book is the positive, all other books are negatives, and this loss is added to the existing cross-entropy.
+4. In-batch contrastive item loss: Add an InfoNCE loss that scores the user-history representation against the vectors of all other books in the batch (plus sampled hard negatives from the same genre/author) as negatives, in addition to the current candidate cross-entropy.
+5. Distill from the full-text model: During end-to-end training, add a KL-divergence loss (temperature about 2, weight about 1) between the ranker's softmax over candidates and the softmax produced by the older full-text model for the same user and candidate set. Precompute the teacher scores offline.
+6. Distil the full-text ranker into the compressed pair: Freeze the older model that reads all item texts as a teacher, score every training candidate list with it offline, and add a KL loss between its temperature-softened candidate distribution and the ranker's distribution to the existing cross-entropy, backpropagating through both the ranker and the encoder.
+7. Optimise NDCG directly after cross-entropy: After the cross-entropy training converges, fine-tune the ranker and encoder with a policy-gradient stage: sample rankings from the ranker's candidate scores (Plackett-Luce), use NDCG@10 of the chosen book as the reward with a group-mean baseline, and update on it.
+8. Dedicated summary token: Append a new trainable [BOOK] token to the end of every book's text in the encoder input, and use its final-layer hidden state as the book vector instead of the state of the text's last word.
+9. Train the ranker to match the softmax over candidates produced by the full-text model, mixed half and half with the purchase label.
+10. Distil the full-text model's scores: Score every training candidate list once, offline, with the older full-text model, and add a KL term that pulls the ranker's softmax over the candidates towards that model's softmax (temperature about 2, same weight as the existing cross-entropy). Let the gradient flow into both the ranker and the encoder.
+11. Attention-pooling readout over all encoder tokens: Replace the last-token readout with a learned attention pooling head: one learned query vector attends over all of the encoder's final-layer token states. Its output, still a single vector per book computed offline, is what the ranker consumes.
+12. Text-reconstruction warm-up: Before recommendation training, add a warm-up stage where the ranker is frozen and the encoder and projection are trained so that the ranker regenerates each catalog book's title, author and description token by token from that book's single vector. Then run the existing end-to-end training from these weights.
+13. Learned summary token readout: Append a dedicated trainable [ITEM] token (new embedding) to the end of every item text and take the encoder's final hidden state at that token as the item vector, instead of the last text token.
+14. Replace last-token pooling with a small cross-attention pooler that has one learned query.
+15. Pool over all encoder tokens instead of the last one: Replace the last-token readout with attention pooling over the encoder's final-layer states of all the book's tokens, using one trainable query initialised to zero so that it starts as a plain mean. The output keeps the current vector size, and both models are retrained end to end.
+16. Text-reconstruction pretraining of the item vector: Before end-to-end training, pretrain the encoder with an autoencoding objective in which the ranker LLM (frozen) must regenerate the book's text from the single item vector, then continue the current recommendation training.
+17. Pool all tokens, not the last: In the encoder readout, replace the last-token state with a padding-masked, softmax-weighted average of the encoder's final-layer states over all tokens of the book text. The weights come from one trainable query vector initialised to zero, so training starts from plain mean pooling, and the result feeds the ranker in the same slot.
+18. Add an in-batch contrastive loss: Add an InfoNCE loss that matches the ranker's hidden state at the last history item to the encoder's vector of the chosen book, with all other books in the batch (gathered across GPUs, corrected for popularity) as negatives, at about 0.2 times the weight of the existing cross-entropy.
+19. Distill from the full-text ranker: Add a KL-divergence loss between the ranker's candidate score distribution and the score distribution of the older full-text model (frozen teacher), computed on the same training candidates, alongside the existing cross-entropy.
+20. Reconstruction pretraining of the item vector: Before the recommendation fine-tuning, add a stage that trains the encoder as an autoencoder: feed only the book's single vector (last-token state, projected) as a soft prompt to the ranker LLM and train with next-token loss to regenerate the book's full text (title, description). Then start the existing end-to-end cross-entropy training from these weights.
+21. Auxiliary contrastive loss on the item vectors: Add an InfoNCE loss applied directly to the encoder's item vectors, pulling together books that the same users chose close together in their histories and pushing apart the other books in the batch, with a small weight next to the ranking cross-entropy.
+22. Pretrain the vector to reconstruct the book text: Before the recommendation training, add a warm-up stage in which the ranker LLM receives only the encoder's single item vector and must generate that book's title, author, genre and description, updating both models with the token-level reconstruction loss.
+23. Dedicated learned summary token instead of raw last token: Append a new trainable special token [ITEM] to every book text, after a fixed instruction such as 'This book in one word:'. Use the encoder's final hidden state at [ITEM], passed through a small learned projection, as the vector, instead of the hidden state of the text's natural last token.
+24. Fine-tune both models with RL on NDCG@10: After cross-entropy training converges, add a policy-gradient stage: treat the ranker's candidate scores as a Plackett-Luce policy, sample about 16 top-10 rankings per user, and weight each one's log-probability by its NDCG@10 minus the average over that user's samples (GRPO-style). Backpropagate through the ranker and the item vectors into the encoder, so both models learn from the ranking reward.
+25. Many more negatives via in-batch softmax: Replace the cross-entropy over each user's small candidate list with a sampled softmax. Score the user against the chosen book and every other book vector in the batch, plus popularity-sampled negatives (thousands per step), with log-popularity correction.
+26. Distill from the full-text model: Score every training history and candidate list once with the older full-text model. Add a KL-divergence term (temperature about 2, equal weight) that pulls the compressed model's softmax over the same candidates toward the full-text model's, and keep the existing cross-entropy on the chosen book.
+27. Pool all encoder tokens instead of using the last one: Replace the last-token readout with a pooled vector over the final-layer hidden states of all the book's text tokens (mask-aware mean pooling, projected to the ranker's embedding size), and train end to end as before.
+28. Let the encoder write an analysis before the vector is read: Have the encoder first generate a short analysis of each book (genre, themes, tone, comparable titles, who would enjoy it), append it to the book's text, and read the item vector from the last token after that analysis. Do this both in training and when the offline vectors are built.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

@@ -1,0 +1,75 @@
+problems: none | cases judged: 70 | replies: 348 | ideas: 1740
+
+KNOWN ANSWERS new judge: {'items': 210, 'label accuracy': 100.0, 'winners recognised': 100.0, 'false wins': 0.0}
+
+AGREEMENT on ideas: 1657 of 1740 = 95.2% | kappa (within-case chance) 0.922
+agreement on "is this the winning change": 1711 of 1740 = 98.3%
+kinds of disagreement: Counter({'old letter -> new NONE': 47, 'old NONE -> new letter': 30, 'different letters': 6})
+
+PER CONTESTANT: ideas | winner calls old/new | matched-something old/new | agreement
+  Opus 5.6 max     340 | 74/75 | 185/185 | 94.7%
+  Opus 5.6 xhigh   350 | 76/77 | 197/193 | 95.4%
+  Opus 5.5 max     350 | 64/64 | 175/169 | 96.6%
+  Opus 5.5 xhigh   350 | 65/67 | 177/173 | 94.9%
+  Opus 5.5 medium  350 | 64/67 | 176/173 | 94.6%
+
+SCORES (Win@1 / Win@5 / Gain@5 / MRR)
+  Opus 5.6 max     old: 63.2 / 91.2 / 95.4 / 0.74 || new: 63.2 / 88.2 / 94.1 / 0.73 || both: 63.2 / 86.8 / 93.4 / 0.72
+  Opus 5.6 xhigh   old: 58.6 / 87.1 / 93.5 / 0.71 || new: 58.6 / 88.6 / 94.1 / 0.71 || both: 58.6 / 87.1 / 93.5 / 0.70
+  Opus 5.5 max     old: 47.1 / 78.6 / 85.2 / 0.60 || new: 48.6 / 75.7 / 83.3 / 0.59 || both: 47.1 / 75.7 / 83.2 / 0.59
+  Opus 5.5 xhigh   old: 48.6 / 78.6 / 85.7 / 0.61 || new: 45.7 / 77.1 / 85.2 / 0.58 || both: 45.7 / 77.1 / 85.2 / 0.58
+  Opus 5.5 medium  old: 50.0 / 77.1 / 85.8 / 0.61 || new: 51.4 / 75.7 / 84.6 / 0.61 || both: 50.0 / 74.3 / 84.0 / 0.60
+
+LEAD of Opus 5.6 over Opus 5.5 (points, 95% CI, p)
+  all, both efforts    old   n=70 win@1 +12.9 (+5 to +21) p=0.006 | win@5 +10.7 (+4 to +18) p=0.004 | gain@5 +9.1 (+4 to +15) p=0.001
+  all, both efforts    new   n=70 win@1 +13.6 (+6 to +22) p=0.003 | win@5 +12.1 (+4 to +21) p=0.005 | gain@5 +9.9 (+4 to +16) p=0.001
+  all, both efforts    both  n=70 win@1 +14.3 (+6 to +23) p=0.001 | win@5 +10.7 (+4 to +19) p=0.011 | gain@5 +9.4 (+4 to +16) p=0.002
+  max only             old   n=68 win@1 +16.2 (+7 to +26) p=0.004 | win@5 +13.2 (+6 to +22) p=0.004 | gain@5 +10.7 (+4 to +18) p=0.001
+  max only             new   n=68 win@1 +14.7 (+6 to +25) p=0.008 | win@5 +13.2 (+4 to +22) p=0.012 | gain@5 +11.2 (+5 to +18) p=0.001
+  max only             both  n=68 win@1 +16.2 (+7 to +26) p=0.004 | win@5 +11.8 (+3 to +21) p=0.024 | gain@5 +10.7 (+4 to +18) p=0.003
+  xhigh only           old   n=70 win@1 +10.0 (+0 to +20) p=0.121 | win@5 +8.6 (+1 to +17) p=0.074 | gain@5 +7.8 (+2 to +15) p=0.017
+  xhigh only           new   n=70 win@1 +12.9 (+3 to +23) p=0.036 | win@5 +11.4 (+3 to +20) p=0.023 | gain@5 +8.9 (+3 to +16) p=0.008
+  xhigh only           both  n=70 win@1 +12.9 (+3 to +23) p=0.036 | win@5 +10.0 (+3 to +19) p=0.041 | gain@5 +8.3 (+2 to +15) p=0.013
+  newer than Oct 2026  old   n=30 win@1 +10.0 (-3 to +25) p=0.272 | win@5 +5.0 (+0 to +12) p=0.254 | gain@5 +4.0 (+0 to +9) p=0.130
+  newer than Oct 2026  new   n=30 win@1 +10.0 (-3 to +23) p=0.247 | win@5 +3.3 (-3 to +10) p=0.625 | gain@5 +4.6 (-0 to +10) p=0.190
+  newer than Oct 2026  both  n=30 win@1 +11.7 (-2 to +25) p=0.174 | win@5 +3.3 (-3 to +10) p=0.625 | gain@5 +4.7 (-0 to +10) p=0.190
+  older                old   n=40 win@1 +15.0 (+5 to +25) p=0.008 | win@5 +15.0 (+5 to +28) p=0.031 | gain@5 +12.8 (+4 to +23) p=0.012
+  older                new   n=40 win@1 +16.2 (+6 to +28) p=0.007 | win@5 +18.8 (+6 to +32) p=0.008 | gain@5 +13.9 (+5 to +25) p=0.008
+  older                both  n=40 win@1 +16.2 (+6 to +28) p=0.007 | win@5 +16.2 (+5 to +30) p=0.016 | gain@5 +12.8 (+4 to +23) p=0.014
+  recsys-ads-search    old   n=32 win@1 +18.8 (+8 to +31) p=0.009 | win@5 +7.8 (+2 to +16) p=0.127 | gain@5 +6.6 (+1 to +14) p=0.062
+  recsys-ads-search    new   n=32 win@1 +20.3 (+8 to +34) p=0.008 | win@5 +10.9 (+3 to +22) p=0.060 | gain@5 +8.8 (+3 to +17) p=0.031
+  recsys-ads-search    both  n=32 win@1 +20.3 (+8 to +34) p=0.008 | win@5 +10.9 (+3 to +22) p=0.060 | gain@5 +9.0 (+3 to +17) p=0.031
+  ml-bench             old   n=21 win@1 +9.5 (-2 to +24) p=0.314 | win@5 +19.0 (+5 to +38) p=0.126 | gain@5 +16.6 (+3 to +33) p=0.048
+  ml-bench             new   n=21 win@1 +9.5 (-2 to +24) p=0.314 | win@5 +23.8 (+10 to +43) p=0.064 | gain@5 +18.7 (+5 to +35) p=0.023
+  ml-bench             both  n=21 win@1 +9.5 (-2 to +24) p=0.314 | win@5 +19.0 (+5 to +38) p=0.126 | gain@5 +16.6 (+3 to +33) p=0.048
+  performance          old   n=17 win@1 +5.9 (-12 to +26) p=0.782 | win@5 +5.9 (+0 to +18) p=1.000 | gain@5 +4.3 (+0 to +13) p=1.000
+  performance          new   n=17 win@1 +5.9 (-9 to +24) p=0.752 | win@5 +0.0 (-12 to +15) p=1.000 | gain@5 +1.2 (-7 to +12) p=1.000
+  performance          both  n=17 win@1 +8.8 (-9 to +29) p=0.562 | win@5 +0.0 (-12 to +15) p=1.000 | gain@5 +1.2 (-7 to +12) p=1.000
+
+CASES WHERE THE JUDGES GIVE A DIFFERENT Win@1 OR Win@5
+  p10-rollout-kv-pressure            Opus 5.6 max     W@1 0->0  W@5 1->0  old C NONE B NONE NONE | new C NONE NONE NONE NONE | winner ['B']
+  p10-rollout-kv-pressure            Opus 5.5 medium  W@1 0->0  W@5 1->0  old NONE C NONE B NONE | new NONE C NONE NONE NONE | winner ['B']
+  p12-serverless-cold-start          Opus 5.6 max     W@1 0->0  W@5 1->0  old NONE D NONE B NONE | new NONE E NONE B NONE | winner ['D']
+  p15-all-reduce-suspect             Opus 5.5 max     W@1 0->1  W@5 1->1  old NONE A NONE A B | new A A NONE A B | winner ['A']
+  p15-all-reduce-suspect             Opus 5.5 medium  W@1 0->1  W@5 1->1  old NONE A NONE NONE B | new A A A A B | winner ['A']
+  p18-agent-serving-disaggregated    Opus 5.5 xhigh   W@1 1->0  W@5 1->1  old B C NONE B D | new NONE C NONE B D | winner ['B']
+  q31-million-item-negatives         Opus 5.6 max     W@1 0->0  W@5 1->0  old C B C A NONE | new C B C NONE NONE | winner ['A']
+  q32-two-tower-easy-negatives       Opus 5.5 max     W@1 0->0  W@5 1->0  old NONE A C B NONE | new NONE NONE C B NONE | winner ['A']
+  q32-two-tower-easy-negatives       Opus 5.5 xhigh   W@1 1->0  W@5 1->0  old A NONE C E B | new NONE NONE C E B | winner ['A']
+  q32-two-tower-easy-negatives       Opus 5.5 medium  W@1 0->0  W@5 1->0  old NONE A B C E | new NONE NONE B C E | winner ['A']
+  q36-ads-compressed-history         Opus 5.5 max     W@1 0->0  W@5 1->0  old NONE B NONE D NONE | new NONE NONE NONE A NONE | winner ['D']
+  q44-bat-calls-few-labels           Opus 5.6 max     W@1 0->0  W@5 0->1  old D E C B NONE | new D E C B A | winner ['A']
+  q44-bat-calls-few-labels           Opus 5.6 xhigh   W@1 0->0  W@5 0->1  old D E C B NONE | new D E C B A | winner ['A']
+  q44-bat-calls-few-labels           Opus 5.5 medium  W@1 0->0  W@5 0->1  old D E NONE C NONE | new D E NONE C A | winner ['A']
+
+THE EIGHT BORDERLINE CALLS
+  p03-cpu-speculative-decoding       Opus 5.5 max     winner ['B'] old NONE C NONE NONE NONE | new NONE C NONE NONE NONE
+  p03-cpu-speculative-decoding       Opus 5.5 xhigh   winner ['B'] old NONE C NONE NONE NONE | new NONE C NONE NONE NONE
+  q36-ads-compressed-history         Opus 5.5 max     winner ['D'] old NONE B NONE D NONE | new NONE NONE NONE A NONE
+  q36-ads-compressed-history         Opus 5.5 xhigh   winner ['D'] old NONE B NONE D NONE | new NONE NONE NONE D NONE
+  q16-noisy-conversion-labels        Opus 5.5 max     winner ['A'] old NONE NONE NONE NONE NONE | new NONE NONE NONE NONE NONE
+  q32-two-tower-easy-negatives       Opus 5.5 max     winner ['A'] old NONE A C B NONE | new NONE NONE C B NONE
+  p15-all-reduce-suspect             Opus 5.5 max     winner ['A'] old NONE A NONE A B | new A A NONE A B
+  q31-million-item-negatives         Opus 5.6 max     winner ['A'] old C B C A NONE | new C B C NONE NONE
+
+verified new judged rows

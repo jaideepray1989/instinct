@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "C",
+      "reason": "Tunes the RRF constant k as part of the fusion search."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "A dialogue-track text cross-encoder is explicitly excluded."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Fits only retriever weights, with the RRF constant fixed."
+    },
+    {
+      "rank": 4,
+      "match": "D",
+      "reason": "Learns track-to-track affinity from external track sequences."
+    },
+    {
+      "rank": 5,
+      "match": "D",
+      "reason": "Uses track transition counts from an external dataset."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Trains LambdaRank on the individual retrievers\u2019 ranks and scores."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Uses a different fixed fusion formula rather than a learned reranker or RRF tuning."
+    },
+    {
+      "rank": 8,
+      "match": "B",
+      "reason": "Adds candidate-versus-dialogue track features rather than retriever outputs."
+    },
+    {
+      "rank": 9,
+      "match": "A",
+      "reason": "Trains a learned ranker on the union using per-retriever output features."
+    },
+    {
+      "rank": 10,
+      "match": "C",
+      "reason": "Tunes RRF denominator constants, here separately per retriever, alongside weights."
+    },
+    {
+      "rank": 11,
+      "match": "A",
+      "reason": "Gives the ranker every retriever\u2019s score as an explicit feature."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Learns to rank pooled candidates using retriever flags, ranks, and scores."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Uses external sequences for marginal popularity, not co-occurrence or transitions."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "The first change is fine-tuning a text cross-encoder, explicitly excluded."
+    },
+    {
+      "rank": 15,
+      "match": "A",
+      "reason": "Replaces RRF with a learned reranker using per-retriever signals."
+    },
+    {
+      "rank": 16,
+      "match": "D",
+      "reason": "Builds a track co-occurrence signal from external sequences."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Adds only turn-level context, not retriever outputs or candidate-track features."
+    },
+    {
+      "rank": 18,
+      "match": "A",
+      "reason": "Trains a boosted ranker using each retriever\u2019s rank, score, and presence."
+    },
+    {
+      "rank": 19,
+      "match": "D",
+      "reason": "Learns co-occurrence affinities from public track sequences."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Fine-tunes an explicitly excluded text cross-encoder."
+    },
+    {
+      "rank": 21,
+      "match": "D",
+      "reason": "Learns next-track transitions from external playlists and listening sessions."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "The proposed change trains an explicitly excluded text cross-encoder."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Learns a ranking model using explicit retriever ranks, scores, and presence."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Rewrites dialogue text before retrieval instead of changing ranking or sequence data."
+    },
+    {
+      "rank": 25,
+      "match": "B",
+      "reason": "Feeds candidate-versus-conversation features into a learned ranker without specifying retriever outputs."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Applies a hard deduplication filter, not a learned reranker."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Fits retriever weights only, without tuning the fusion constant."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Reranks with an explicitly excluded dialogue-track text cross-encoder."
+    }
+  ]
+}

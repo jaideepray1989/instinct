@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A social feed ranks posts with a value model: a weighted sum of predicted engagements. You want to add a new prediction, the probability that the viewer spends more than ten seconds on a post. A large part of that prediction is not about the post: in some requests every candidate scores high, in others every candidate scores low. The usual advice in the literature is to remove such a shared baseline. Every new term gets its own weight, tuned online.
+
+Tested changes
+A. Baseline-corrected prediction only. Matches: Subtract, divide out or rank-normalise the request, viewer or item baseline and use only the corrected value.
+B. Keep the raw prediction and add the excess over the request's baseline as a second term. Matches: Use both: the raw prediction and, with a separate weight, how far the candidate exceeds the typical prediction (mean, percentile) of its request or context.
+C. Raw prediction only. Matches: Add the prediction as it is, with a tuned weight.
+
+Proposals
+1. Divide the probability by the request average and use only that ratio.
+2. Add raw dwell probability, uncentered: Add w_dwell * p_dwell10s, with no baseline removal, as a new term in the weighted sum and tune w_dwell online on time spent.
+3. Within-request z-score: In the value model, replace w_dwell * p_dwell with w_dwell * (p_dwell - m_r) / max(s_r, 0.01), where m_r and s_r are the mean and standard deviation of p_dwell over all candidates scored in request r.
+4. Add dwell term in log-odds, uncentered: Add a new term w_dwell * logit(clip(p_dwell10s, 0.01, 0.99)) to the value model's weighted sum, without subtracting any per-request baseline, and tune w_dwell online on time spent.
+5. Expected dwell seconds: In the value model, replace w_dwell * p_dwell with w_dwell * exp(probit(p_dwell)) (p_dwell clipped to [0.005, 0.995]), which is proportional to the expected dwell time implied by P(dwell > 10s) if dwell is log-normal with sigma near 1.
+6. Amplify the dwell term by the request baseline: In the value model, add the term w * m * (p_i - m), where p_i is the candidate's P(dwell > 10s) and m is the mean of p over all candidates in the request, computed at scoring time just before the weighted sum. Tune w online.
+7. Weight the dwell term by seconds per post format: Multiply the dwell term's weight by a fixed factor per post format (text, photo, short video, long video, link): the format's average logged viewing time when viewers stay more than ten seconds, divided by the same average over all formats.
+8. Use the dwell prediction on the log-odds scale: In the value model, add the term w * logit(p_i), with p_i = P(dwell > 10s) clipped to [0.01, 0.99], in place of the probability itself. Tune w online.
+9. Add the raw dwell probability, baseline kept: In the value model, add the term w_dwell * P(dwell > 10s) using the model's calibrated output exactly as predicted, with no request-mean subtraction, division, z-scoring or rank transform. Tune w_dwell online as its own weight.
+10. Add two terms: the probability itself, and the probability minus the 75th percentile of the probabilities in the same request, each with its own weight.
+11. Separate dwell weight per viewer group: Replace the single dwell weight with three, looked up by the viewer's number of likes, comments and shares in the past 28 days (0, 1 to 20, more than 20), and tune each one online within its group.
+12. Request-centered log-odds term: Add the term logit(p_dwell) - mean_request(logit(p_dwell)) instead of raw probability, with its own weight.
+13. Add a dwell-times-engagement interaction term: In the value model, add the term w * p_i * E_i, where p_i is the raw P(dwell > 10s) and E_i is the existing weighted sum of the positive engagement predictions for the same post. Tune w online as one additional weighted term.
+14. Add the raw dwell probability, baseline left in: In the final scoring step, add w_dwell * P(dwell > 10 s) to the weighted sum, using the prediction exactly as the model outputs it: no subtraction, division or z-scoring by request or by viewer. Start w_dwell where the term's typical spread within a request is about a fifth of the current score's spread, then test half, double and four times that value online.
+15. Within-request percentile: In the value model, replace w_dwell * p_dwell with w_dwell * (ascending rank of p_dwell among the request's candidates divided by the number of candidates).
+16. Within-request percentile rank: Add the term rank_percentile of p_dwell among the request's candidates (0 to 1) with its own weight.
+17. Isotonic-calibrate dwell before adding: Fit an isotonic regression from p_dwell10s to the observed >10s dwell rate on recent logged impressions, and use the calibrated value as the new term in the weighted sum.
+18. Per-request standardized dwell term: Add the new term to the value model as (p_dwell - mean_request(p_dwell)) / (std_request(p_dwell) + eps), computed over the candidates of each request, with its own online-tuned weight.
+19. Baseline-gated dwell interaction term: Add a second term, w2 * p_dwell10s * (1 - mean_r(p_dwell10s)), where mean_r is the average over the request's candidates, with its own online-tuned weight.
+20. Within-request z-scored dwell term: Before the weighted sum, replace p_dwell10s with (p - mean_r(p)) / (std_r(p) + eps), computed over the candidates of the same request, and give it its own online-tuned weight.
+21. Divide out the request baseline: Before the weight is applied, divide each candidate's P(dwell > 10 s) by the mean over all candidates in the same request, with that mean floored at its 5th percentile over all traffic, and give the ratio its own online-tuned weight.
+22. Divide the dwell probability by the request mean: In the value model, add the term w * p_i / max(m, epsilon), where p_i is the candidate's P(dwell > 10s) and m is the mean of p over the request's candidates, with the ratio clipped at about 3. Tune w online.
+23. Scale the dwell weight up with the request baseline: Multiply the dwell term's weight by the request's baseline: the mean P(dwell > 10 s) over the request's candidates, divided by the all-traffic average of that mean, and clipped to between 0.5 and 2. Every candidate in a request gets the same weight, so the score stays a weighted sum.
+24. Weight per baseline tercile: In the value model, keep raw p_dwell but replace its single weight with three online-tuned weights, picking one per request by which tercile (cut points from logged traffic) the request's mean p_dwell over its candidates falls in.
+25. Ratio to request baseline: Add the term p_dwell / mean_request(p_dwell) (relative lift over the request average) as the new weighted-sum feature.
+26. Dwell term in log-odds: In the value model, replace the new term w_dwell * p_dwell with w_dwell * logit(p_dwell), taking the model's pre-sigmoid output (or logit of p_dwell clipped to [0.005, 0.995]); w_dwell is still tuned online.
+27. Raw probability, no centering: Add raw p_dwell as the new term with its own online-tuned weight, skipping the mean-subtraction step.
+28. Replace the weighted sum with a neural reranker.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

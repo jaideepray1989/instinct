@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Caches multiple vectors and uses cross-attention rather than explicit pair-vector features."
+    },
+    {
+      "rank": 2,
+      "match": "NONE",
+      "reason": "Translates the input text without changing the heads or training objective."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Uses cumulative grade thresholds and an ordinal training objective."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Introduces token-level caching and cross-attention, not explicit pooled-vector feature interactions."
+    },
+    {
+      "rank": 5,
+      "match": "B",
+      "reason": "Lists the absolute difference before the element-wise product."
+    },
+    {
+      "rank": 6,
+      "match": "B",
+      "reason": "Adds the absolute difference to the head input."
+    },
+    {
+      "rank": 7,
+      "match": "E",
+      "reason": "Distils cross-encoder grade probabilities into the bi-encoder."
+    },
+    {
+      "rank": 8,
+      "match": "D",
+      "reason": "Lists the element-wise product before the absolute difference."
+    },
+    {
+      "rank": 9,
+      "match": "E",
+      "reason": "Adds a distillation loss on out-of-fold cross-encoder probabilities."
+    },
+    {
+      "rank": 10,
+      "match": "D",
+      "reason": "Lists the element-wise product before the absolute difference."
+    },
+    {
+      "rank": 11,
+      "match": "B",
+      "reason": "Adds absolute difference first, followed by the product."
+    },
+    {
+      "rank": 12,
+      "match": "E",
+      "reason": "Uses softened cross-encoder grade probabilities alongside a hard-label term."
+    },
+    {
+      "rank": 13,
+      "match": "A",
+      "reason": "Uses an ordinal CORN objective over ordered grade thresholds."
+    },
+    {
+      "rank": 14,
+      "match": "B",
+      "reason": "Names the absolute difference first in both the title and sentence."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Creates dimension-specific cached embeddings, not pairwise interaction features."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Fine-tunes the encoder without changing the grade loss or head input features."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Replaces pooled vectors with sets compared through cross-attention."
+    },
+    {
+      "rank": 18,
+      "match": "E",
+      "reason": "Distils the cross-encoder\u2019s soft grade distributions alongside hard-label training."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Trains an ordinal CORAL head on ordered grade thresholds."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Calibrates per-grade logits after training without imposing ordinal structure."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Changes the text encoder backbone without changing the tested loss or pair features."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Produces dimension-specific embeddings rather than interacting the cached vector pair."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Fits post-training logit offsets to improve macro-F1, not an ordinal loss."
+    },
+    {
+      "rank": 24,
+      "match": "A",
+      "reason": "Uses cumulative-link heads trained on ordered grade thresholds."
+    },
+    {
+      "rank": 25,
+      "match": "E",
+      "reason": "Distils cross-encoder grade probabilities with KL alongside hard-label cross-entropy."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Trains on cumulative ordinal targets instead of nominal cross-entropy."
+    },
+    {
+      "rank": 27,
+      "match": "E",
+      "reason": "Uses the cross-encoder\u2019s softened probabilities as distillation targets."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Uses probabilities from the original grading language model, not the cross-encoder."
+    }
+  ]
+}

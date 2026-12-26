@@ -1,0 +1,30 @@
+{"case_id": "slm-q12", "item": 1, "expected": "A", "observed": "A", "correct": true, "reason": "Native snippet selection and replay through the frozen decoder."}
+{"case_id": "slm-q12", "item": 2, "expected": "C", "observed": "C", "correct": true, "reason": "Native replay with rank-8 adapters only for replay and answering."}
+{"case_id": "slm-q12", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Restores a state snapshot instead of replaying original text."}
+{"case_id": "slm-q13", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Attention centroids supervise one shared vector at the duplicated answer slot."}
+{"case_id": "slm-q13", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Fits constant letter offsets from object-attention pseudo-labels."}
+{"case_id": "slm-q13", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Trains a prompt prefix, not a duplicated answer slot."}
+{"case_id": "slm-q14", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "Mixes whole-code slot likelihoods with tempered log-sum-exp."}
+{"case_id": "slm-q14", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Only the final slot gets code cross-entropy; all four remain."}
+{"case_id": "slm-q14", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Changes the quantizer, not slot supervision."}
+{"case_id": "slm-p05", "item": 1, "expected": "B", "observed": "A", "correct": false, "reason": "The first sentence only proposes shared activation quantization."}
+{"case_id": "slm-p05", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Reuses INT8 activations while keeping worker-local tables."}
+{"case_id": "slm-p05", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Shrinks table tiles without sharing either preparation."}
+{"case_id": "slm-p06", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "Pairs native per-round writes with overlapped weight fetch and unpacking."}
+{"case_id": "slm-p06", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Writes native per-round tiles and leaves projection scheduling unchanged."}
+{"case_id": "slm-p06", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Keeps the original layout and repacks on read."}
+{"case_id": "slm-p07", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Rolls features forward with one block and ranks tree branches by confidence."}
+{"case_id": "slm-p07", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Uses a shallow target prefix, trained adapter, and confidence stop."}
+{"case_id": "slm-p07", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Independent heads predict future tokens directly."}
+{"case_id": "slm-p08", "item": 1, "expected": "D", "observed": "D", "correct": true, "reason": "Uses branch-local trigram PMI with greater weight after divergence."}
+{"case_id": "slm-p08", "item": 2, "expected": "C", "observed": "C", "correct": true, "reason": "Applies trigram PMI with a uniform coefficient."}
+{"case_id": "slm-p08", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Reruns the drafter instead of applying a count-based correction."}
+{"case_id": "slm-p10", "item": 1, "expected": "B", "observed": "B", "correct": true, "reason": "Uses the norm ratio for prefill token pruning and decode page eviction."}
+{"case_id": "slm-p10", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Pins sinks and evicts the oldest non-sink token each step."}
+{"case_id": "slm-p10", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Ranks pages by softmax attention rather than the norm ratio."}
+{"case_id": "slm-p12", "item": 1, "expected": "C", "observed": "C", "correct": true, "reason": "Greedily removes individual attention or FFN branches using calibration perplexity."}
+{"case_id": "slm-p12", "item": 2, "expected": "B", "observed": "B", "correct": true, "reason": "Learns a shared pruning budget across FFN channels and KV groups, then shrinks projections."}
+{"case_id": "slm-p12", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Routes dynamically at runtime without removing parameters."}
+{"case_id": "slm-p13", "item": 1, "expected": "D", "observed": "D", "correct": true, "reason": "The current policy drafts from selected KV entries and verifies with full context."}
+{"case_id": "slm-p13", "item": 2, "expected": "A", "observed": "A", "correct": true, "reason": "Copies continuations from suffix matches within the current request."}
+{"case_id": "slm-p13", "item": 3, "expected": "NONE", "observed": "NONE", "correct": true, "reason": "Sparse generation has no dense verification."}

@@ -1,0 +1,65 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-p10
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You serve a roughly 1B-parameter instruction-tuned decoder on an A100 40 GB with a paged KV cache. The reference retains all key and value states. Long generations under concurrent load leave the decoder reading increasingly long histories, and you can change the cache policy without replacing its attention kernels.
+
+Tested changes
+A. Attention sinks plus a token-level recency window. Matches: Preserve the first few attention-sink tokens and a sliding set of recent tokens; evict one old non-sink token per decode step and only free a whole page after its evictable slots have been removed, as in the benchmarked StreamingLLM integration. Does not match: Do not rank candidate pages by key/value salience, implement a recent-only window without sinks, or compact by moving individual tokens across pages.
+B. Per-token inverse key-norm pruning. Matches: Use inverse L2 norm of the cached key as the importance proxy; evict high-key-norm tokens at token granularity on each decode step under the fixed budget, regardless of page alignment. Does not match: Do not incorporate value norms, key-vector similarity, or the mean importance of a whole page as the eviction unit.
+C. KV-norm-ratio scoring with page-aligned decode eviction. Matches: Rank prefill tokens by value L2 norm divided by key L2 norm and remove the lowest-scoring tokens before paging. During decode average that ratio over tokens in each page and evict the least important whole page only when the newest page fills; update the existing page table without changing the attention kernel. Does not match: Evict individual tokens every decode step, rank solely by key norm or attention scores, evict by age alone, or simply quantize or offload the full cache.
+
+Proposals
+1. Pin a small set of initial attention sinks, retain a rolling window of newer tokens, and remove the oldest non-sink token at each decode step, reclaiming fully depleted pages.
+2. Page-level eviction by value/key norm ratio (PagedEviction-style): In the KV block manager, replace full retention with whole-page eviction: when a request would need a 65th page, free the full page with the lowest average token score, where the score is value L2 norm divided by key L2 norm, computed once when the K/V is written. Average scores over heads and layers so all layers can share one block table, then drop the freed page from that table and pass the retained length to the unchanged kernels.
+3. Multi-step decode scheduling: In the engine loop, run 16 decode iterations per scheduler call (num_scheduler_steps=16 in a vLLM V0-style engine), feeding sampled tokens back on the GPU and reserving the next page for each request up front. Scheduling, input preparation and detokenization then run once per 16 tokens instead of after every token.
+4. Two engine replicas on one GPU under CUDA MPS: In the deployment configuration, run two engine processes on the same A100 under CUDA MPS, each serving 32 of the 64 requests with half of the KV-cache memory.
+5. Token-level eviction by key norm: In the cache-write path, replace full retention with single-token eviction: once a request holds 1,024 tokens, write the K/V of each new token into the slot of the cached token with the largest key L2 norm, so no further pages are allocated. Choose that slot with one batched GPU argmax per step over layer-averaged key norms, protecting the first page and the 16 newest tokens, and feed it to the existing slot mapping.
+6. Before paging the prompt cache, discard states with the smallest value-to-key L2 norm ratio. During generation wait for a page to fill, then drop a whole low-scoring page using the mean of those same ratios across the page.
+7. Attention-sink plus recent-window cache (StreamingLLM-style): In the KV block manager, replace full retention with a fixed window per request: keep only the first page (16 attention-sink tokens) and the most recent 63 pages, 1,024 tokens in total, with each new token overwriting the oldest unpinned token so no further pages are allocated. Keep RoPE position IDs absolute and pass the retained length (at most 1,024) as the context length; slot order does not affect attention, so the CUDA kernels stay unchanged.
+8. Evict a whole page only when the active page fills, but rank candidate pages by their accumulated softmax attention scores from earlier decode steps and leave the prompt cache untouched until then.
+
+
+Case identifier: slm-p12
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You are preparing a 2B-class dense decoder with grouped-query attention and gated FFNs for a data-center endpoint. The unpruned BF16 model runs both attention and feed-forward branches at every layer. You can calibrate and physically remove roughly one fifth of total parameters before deployment.
+
+Tested changes
+A. Similarity-weighted merger of adjacent top layers. Matches: Estimate inter-layer similarity from calibrated activations using diffusion embeddings and neighborhood overlap, then repeatedly fuse the final two layers' attention and FFN projection weights with similarity-derived weights and remove the redundant layer until near the parameter target. Does not match: Do not simply delete complete layers, merge individual FFN neurons within each layer, or average K/V tensors only at runtime.
+B. Globally budgeted FFN-width and KV-group pruning. Matches: Train budget-constrained pruning gates across FFN intermediate neurons and GQA KV groups, harden the global allocation, rescale surviving channels for compensation and materialize narrower weight matrices without deleting whole layers. Does not match: Uniform channel thinning, masking weights without physically shrinking the matrices, or using live input-dependent routing at serving time is not this arm.
+C. Greedy independent attention/FFN sub-block removal. Matches: Test bypassing each remaining attention or FFN residual branch independently on calibration data and greedily select the next branch whose removal leaves the lowest perplexity. Physically remove the selected branches and their associated norms, leaving the identity residual path and removing an entire block only if both branches are dropped; stop at the targeted parameter reduction. Does not match: A whole-layer-only shortlist, structured thinning of neurons or heads inside surviving branches, or computing every branch and merely masking its output is not the measured design.
+
+Proposals
+1. Try ablations of attention and FFN branches one at a time on held-out calibration text and repeatedly remove the candidate that leaves the lowest perplexity. Materialize the resulting model by removing those modules and their branch norms, leaving the other branch and its residual route intact where applicable.
+2. Use learned pruning gates to allocate one parameter budget across feed-forward intermediate channels and grouped-query KV-head groups. Harden and apply the masks, rescale the kept units, and export physically narrower projections.
+3. Delete FFN branches only: Delete the whole FFN branch (pre-norm, gate, up and down projections, residual add) from about 9 of 28 layers, chosen by least added KL divergence on calibration text, and keep attention in every layer.
+4. Delete attention branches only: Delete the attention branch, its pre-norm and its KV-cache slot from about 7 of 28 middle-to-late layers, chosen by least added KL divergence on calibration text, and keep every FFN branch. Meet the rest of the 20% target by trimming the least important FFN channels, for example from 6144 to 4608 per layer.
+5. Replace a run of blocks with a linear map folded into the preceding FFN: Delete one contiguous run of middle-to-late blocks (roughly 7 of 28) and, on calibration activations, fit a ridge least-squares matrix T so that T applied to the FFN output of the last block before the gap, plus that block's residual stream, matches the hidden state after the deleted run. Then multiply T into that block's down-projection weight, so no layer or kernel is added.
+6. Delete whole attention and FFN branches independently: Treat every attention branch and every FFN branch, each with its pre-norm and residual add, as a separate deletion unit (a block disappears if both go). On calibration text, repeatedly delete the branch that adds the least KL divergence from the unpruned model per measured eager millisecond saved, removing its module calls and KV-cache slot rather than zeroing weights, until about 20% of total parameters are gone; at Qwen3-1.7B size that is roughly 12 attention plus 5 FFN branches out of 28 each.
+7. At each decode step, use the current hidden state to decide whether it is worth running each attention or FFN branch, without removing any parameters from the model file.
+8. Delete whole decoder blocks: Delete complete decoder blocks (attention, FFN, both norms and the KV-cache slot) until about 20% of total parameters are gone, roughly 7 of 28 at Qwen3-1.7B size. Choose the blocks whose removal adds the least KL divergence from the unpruned model on calibration text, re-scoring after each deletion.
+

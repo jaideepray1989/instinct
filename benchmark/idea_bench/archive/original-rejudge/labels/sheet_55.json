@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Ensembles models at inference without changing training targets."
+    },
+    {
+      "rank": 2,
+      "match": "C",
+      "reason": "Uses MRI slices to create new training labels, with reports for context."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Blends current model predictions into the labels and retrains."
+    },
+    {
+      "rank": 4,
+      "match": "NONE",
+      "reason": "Masks ambiguous labels rather than blending predictions into targets."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Extracts soft labels from report text alone, without reading the images."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Retrains on an even blend of report labels and out-of-fold image-model predictions."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Has a vision-language model read the MRI slices and label findings for training."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Uses disagreement among existing report label sets, not image-model predictions."
+    },
+    {
+      "rank": 9,
+      "match": "A",
+      "reason": "Blends out-of-fold image-model probabilities with existing labels before retraining."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Turns existing label votes into probabilities without adding model predictions."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Re-extracts labels from reports without having the model inspect the MRI."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Retrains on an average of current labels and out-of-fold image predictions."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Changes encoder pretraining, not MRI labels, sampling, or augmentation."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Combines fold predictions at test time, not in the training targets."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Uses a language model to re-extract labels from the reports only."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Adds auxiliary prediction heads for report attributes rather than relabelling the 12 findings."
+    },
+    {
+      "rank": 17,
+      "match": "A",
+      "reason": "Mixes out-of-fold image-model outputs with the original consensus labels."
+    },
+    {
+      "rank": 18,
+      "match": "NONE",
+      "reason": "Grades findings from the report text without inspecting the images."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Uses paired reports for contrastive encoder pretraining rather than relabelling studies."
+    },
+    {
+      "rank": 20,
+      "match": "C",
+      "reason": "Relabels studies using a vision-language model asked to judge the MRI slices."
+    },
+    {
+      "rank": 21,
+      "match": "NONE",
+      "reason": "Creates soft targets by rereading report text alone."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Changes pooling to finding-specific attention, not the number of windows sampled for training."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Converts existing report-label votes to fractions without adding image-model predictions."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Stacks adjacent slices within inputs rather than increasing sampled windows per study."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Distils a separate teacher that fuses report features as inputs, not merely as reading context."
+    },
+    {
+      "rank": 26,
+      "match": "A",
+      "reason": "Retrains on a blend of report labels and out-of-fold ConvNeXt predictions."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Adds auxiliary heads for fine-grained report attributes, not new targets for the original findings."
+    },
+    {
+      "rank": 28,
+      "match": "A",
+      "reason": "Bootstrapped BCE explicitly blends model predictions with existing labels in the training targets."
+    }
+  ]
+}

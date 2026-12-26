@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "B",
+      "reason": "Combines per-table exchanges into fewer collectives or requests."
+    },
+    {
+      "rank": 2,
+      "match": "D",
+      "reason": "Starts sparse lookups and exchanges early to overlap independent dense work."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Deduplicates rows within each table without fusing operators or combining per-table exchanges."
+    },
+    {
+      "rank": 4,
+      "match": "D",
+      "reason": "Runs next-step sparse lookups concurrently with the current dense update."
+    },
+    {
+      "rank": 5,
+      "match": "D",
+      "reason": "Schedules sparse lookups and exchanges alongside independent dense computation."
+    },
+    {
+      "rank": 6,
+      "match": "D",
+      "reason": "Runs next-batch sparse ID routing and exchange during current dense computation."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Changes checkpointing in dense attention blocks, not sparse scheduling or batching."
+    },
+    {
+      "rank": 8,
+      "match": "A",
+      "reason": "Fuses embedding lookup and pooling across tables in batched kernels."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Overlaps input preparation and copying, not sparse lookups or exchanges."
+    },
+    {
+      "rank": 10,
+      "match": "D",
+      "reason": "Issues sparse work asynchronously and delays waits until dependent dense consumers."
+    },
+    {
+      "rank": 11,
+      "match": "D",
+      "reason": "Starts sparse lookups and exchanges while independent dense blocks compute."
+    },
+    {
+      "rank": 12,
+      "match": "D",
+      "reason": "Overlaps sparse gradient work with the remaining dense backward computation."
+    },
+    {
+      "rank": 13,
+      "match": "B",
+      "reason": "Packs per-table embedding pulls into one request per server."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Reduces duplicated IDs within tables, not the number of per-table operations."
+    },
+    {
+      "rank": 15,
+      "match": "D",
+      "reason": "Starts asynchronous embedding fetches early and waits at dense consumers."
+    },
+    {
+      "rank": 16,
+      "match": "D",
+      "reason": "Starts sparse gradient exchange while dense backward is still running."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Prefetches input and transfers, without starting sparse exchanges or lookups."
+    },
+    {
+      "rank": 18,
+      "match": "C",
+      "reason": "Overlaps independent tables’ post-processing and exchanges, not sparse work with dense compute."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Compiler merges same-type sparse operators across tables into fused batched operators."
+    },
+    {
+      "rank": 20,
+      "match": "D",
+      "reason": "Pipelines next-batch sparse lookup and exchange behind current dense computation."
+    },
+    {
+      "rank": 21,
+      "match": "D",
+      "reason": "Overlaps asynchronous sparse gradient pushes with dense synchronization and updates."
+    },
+    {
+      "rank": 22,
+      "match": "D",
+      "reason": "Runs next-batch sparse forward asynchronously during current dense computation."
+    },
+    {
+      "rank": 23,
+      "match": "A",
+      "reason": "Batches per-table sparse operators by compatible dimensions, data types, and pooling."
+    },
+    {
+      "rank": 24,
+      "match": "A",
+      "reason": "The first change fuses per-table embedding lookups into batched operations."
+    },
+    {
+      "rank": 25,
+      "match": "D",
+      "reason": "Runs next-batch sparse ID exchange early, alongside current computation."
+    },
+    {
+      "rank": 26,
+      "match": "B",
+      "reason": "First packs per-table data to replace many exchanges with one per direction."
+    },
+    {
+      "rank": 27,
+      "match": "A",
+      "reason": "Fuses sparse post-processing into fewer kernels per feature group."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "CUDA Graph replay retains individual operators rather than merging them into fused kernels."
+    }
+  ]
+}

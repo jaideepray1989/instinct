@@ -1,0 +1,50 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+MLE-bench task: decide which of three classic horror writers wrote a sentence, scored by log loss. The current solution stacks TF-IDF features of word 1-2-grams and character 2-5-grams and fits a single logistic regression with C = 1.0. Its log loss of 0.432 is about the middle of the old leaderboard. Standard pretrained weights may be downloaded.
+
+Tested changes
+A. Tune the regularisation strength. Matches: Choose C of the logistic regression by cross-validation, or simply weaken the regularisation.
+B. Stack several different simple models. Matches: Train several sparse text models (for example logistic regressions and naive Bayes on word, character and count features), collect out-of-fold predictions and fit a second-level model on them. Does not match: Averaging two models with fixed weights.
+C. Fine-tune a pretrained transformer. Matches: Replace the model with a fine-tuned RoBERTa-, DeBERTa- or BERT-class network.
+D. Average with naive Bayes. Matches: Add a multinomial naive Bayes model on word counts and average the probabilities with fixed weights.
+
+Proposals
+1. Fine-tune a pretrained transformer: Replace the TF-IDF + logistic regression classifier with microsoft/deberta-v3-base and a 3-class head, fine-tuned end to end on the raw, uncleaned sentences with cross-entropy (max length 128, batch 32, AdamW at 2e-5 with 10% warmup, mixed precision, 3 epochs, a 10% stratified holdout to keep the best-log-loss epoch, and a wall-clock guard that stops training at about 11 minutes), then submit its softmax probabilities.
+2. Stack with multinomial Naive Bayes: Add MultinomialNB models trained on raw word 1-2-gram counts and on character 2-5-gram counts, generate 5-fold out-of-fold probabilities for them and for the current logistic regression, and fit a small multinomial logistic regression on the log-probabilities to produce the final prediction.
+3. Weaken regularization: C from 1.0 to 20: In the existing logistic regression, change C from 1.0 to 20, allowing enough solver iterations to converge, and leave the TF-IDF features as they are.
+4. Build out-of-fold probabilities from four linear and naive Bayes models and feed them to a small logistic regression.
+5. Stack naive Bayes with the logistic regression: Replace the single logistic regression with a two-level stack: collect 5-fold out-of-fold log-probabilities from MultinomialNB (alpha 0.1) on word 1-2-gram counts, MultinomialNB (alpha 0.1) on character 2-5-gram counts and the current logistic regression, then fit a multinomial logistic regression on those nine columns. Refit the three base models on all training data to get the same nine columns for the test set.
+6. NB-SVM log-count-ratio features: Multiply the TF-IDF feature matrix column-wise by per-class NB log-count ratios and fit one-vs-rest logistic regressions on the scaled features, renormalizing the three outputs to sum to 1.
+7. Raise logistic regression C: Change the logistic regression regularization from C=1.0 to C=10 (choose among 3, 10, 30 on a single held-out fold if time allows).
+8. Temperature-scale final probabilities: Fit a single temperature T on the 5-fold out-of-fold logits of the final model by minimizing log loss. Divide the test logits by T before the softmax, and clip probabilities to [1e-6, 1 - 1e-6].
+9. Fine-tune DeBERTa-v3-base, blend with LR: Add a microsoft/deberta-v3-base 3-class sequence classifier fine-tuned on a stratified 90% split of train (max_len 128, batch 32, lr 2e-5, 3 epochs, 10% warmup, fp16, keep the epoch with the lowest holdout log loss) and average its test probabilities with the existing LR's using the weight that minimizes log loss on the 10% holdout.
+10. Stack out-of-fold Naive Bayes predictions: Make 5-fold out-of-fold and test probabilities from MultinomialNB (alpha around 0.05) on raw count vectors of word 1-2-grams and of character 1-5-grams. Feed those 6 probability columns plus the current logistic regression's out-of-fold probabilities into a second-level multinomial logistic regression that produces the final predictions.
+11. Weaken the regularisation by raising C: In the existing LogisticRegression, replace C = 1.0 with the value from {3, 10, 30, 100} that has the lowest 5-fold stratified cross-validated log loss, then refit on all training data with that value.
+12. Average two fine-tuned encoders: Submit the mean of the class probabilities from two fine-tuned encoders instead of one: the DeBERTa-v3 from idea 1 and roberta-large, trained one after the other in the same run with the same recipe. Cap training at 5 minutes per encoder so that both fit inside the 15-minute limit.
+13. Naive Bayes log-count-ratio features (NB-SVM style): Before the logistic regression, multiply each column of the stacked word and character TF-IDF matrix by its per-class Naive Bayes log-count ratio r = log((p+1)/|p+1| / ((q+1)/|q+1|)), computed on training rows only, fit one one-vs-rest logistic regression per author on the scaled matrix, and normalise the three probabilities to sum to 1.
+14. Lemmatise all words before TF-IDF.
+15. Stack with Multinomial Naive Bayes: Fit MultinomialNB(alpha=0.3) on CountVectorizer word 1-2-gram counts with stop words kept, compute 5-fold out-of-fold log-probabilities for it and for the existing LR, and fit a multinomial LogisticRegression meta-model on those 6 columns to produce the test probabilities.
+16. Temperature-scale the LR probabilities: Collect 5-fold out-of-fold decision_function logits from the existing LR, fit a single temperature T that minimizes their log loss, and submit softmax(test_logits / T) instead of predict_proba.
+17. Blend the transformer with the TF-IDF model: Submit a weighted average of two models' class probabilities, the existing TF-IDF logistic regression and the fine-tuned DeBERTa-v3 from idea 1, instead of either one alone. Pick the single weight that minimizes log loss on a 10% split that neither model trained on.
+18. Keep case and punctuation as word tokens: In the word TfidfVectorizer, set lowercase=False and token_pattern=r"\w+|[^\w\s]" so that capitalised words, single-letter words and each punctuation mark become tokens in the 1-2-grams, leaving the character features unchanged.
+19. Blend a fastText-style bigram model: Train a fastText-style classifier (word tokens with punctuation split off as separate tokens plus adjacent-word bigrams, 20-dim embedding bag with mean pooling, softmax over the 3 authors, Adam, early stopping on a 10% holdout's log loss) and average its test probabilities with the LR's using the holdout-optimal weight.
+20. Fine-tune roberta-base for three classes.
+21. Raise LR C from 1.0 to 10: In the single LogisticRegression fitted on the stacked word+char TF-IDF matrix, set C=10 instead of 1.0 (with max_iter=2000 so lbfgs converges).
+22. Keep punctuation and one-letter words as tokens: In the word TF-IDF vectorizer, set token_pattern=r"(?u)\b\w+\b|[^\w\s]" so that tokens like 'I', 'a', ';', ',' and '?' (and bigrams that include them) become word features.
+23. Fine-tune a pretrained transformer (DeBERTa-v3-large): Replace the TF-IDF features and logistic regression with microsoft/deberta-v3-large plus a 3-class head, fine-tuned end to end with cross-entropy on the raw, cased sentences: at most 128 tokens, length-grouped batches of 32, AdamW at 1e-5 with 10% warm-up and linear decay, mixed precision. Train for 3 epochs, or fewer if the measured step time would take training past minute 11, keep the checkpoint with the lowest log loss on a 10% held-out split, and submit its softmax probabilities.
+24. Blend in fine-tuned DeBERTa-v3-base: Fine-tune pretrained microsoft/deberta-v3-base as a 3-class classifier on the training sentences (max_len 128, lr 2e-5, batch 32, 3 epochs, fp16, about 5 minutes on one GPU), then average its test softmax probabilities 50/50 with the existing TF-IDF logistic regression probabilities.
+25. Fine-tune a pretrained transformer and blend: Fine-tune deberta-v3-base (or roberta-base) for 2 epochs, max_len 128, lr 2e-5, batch 32 on a GPU, then average its test probabilities 50/50 with the current logistic regression's probabilities.
+26. Sublinear TF and keep punctuation/case: In both TfidfVectorizers set sublinear_tf=True, and in the char vectorizer set lowercase=False with analyzer='char' (not char_wb) so punctuation and capitalization are kept.
+27. Raise regularization C: In the logistic regression, replace C = 1.0 with the best value from {3, 10, 30}, picked by 5-fold cross-validated log loss on the stacked TF-IDF matrix, then refit on all the training data.
+28. Stack out-of-fold Naive Bayes probabilities: Train MultinomialNB (alpha~0.02-0.1) on raw CountVectorizer word 1-2-gram and char 2-5-gram counts with 5-fold CV, and append its out-of-fold class probabilities (6 columns) as extra features to the existing logistic regression input (test features = mean of fold models).
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

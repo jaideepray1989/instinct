@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+Multi-label chest X-ray classification with a very long tail: a few findings dominate the training images, and the rarest have very few examples. A ConvNeXtV2 classifier reaches 0.367 mAP, a mean AUC of 0.858 and an F1 of 0.32. Findings often occur together, and several rare ones show up only as small regions of the image.
+
+Tested changes
+A. Class-aware attention. Matches: Channel reweighting or class-specific attention maps on top of the backbone.
+B. Synthesise images of rare findings. Matches: Generate additional training images for tail classes, for example with a text-guided diffusion model.
+C. Model which findings occur together. Matches: Graph network, transformer or other module over labels that captures co-occurrence.
+
+Proposals
+1. Chest X-ray self-supervised initialisation of the same backbone: Before supervised fine-tuning, pretrain the unchanged ConvNeXtV2 with its masked-autoencoder (FCMAE) objective on all available chest X-rays with labels ignored, including public unlabelled ones, and start the classifier from those weights instead of the natural-image weights.
+2. Repeat-factor sampling for rare findings: Replace uniform shuffling with LVIS-style repeat-factor sampling: weight each training image by r = max over its positive findings of max(1, sqrt(0.01 / f_c)), where f_c is the fraction of training images containing finding c, and draw batches with a WeightedRandomSampler that keeps the same number of samples per epoch.
+3. Class-weighted asymmetric loss: Replace the training loss (presumably plain binary cross-entropy) with a class-weighted asymmetric loss: focusing 0 on positives, focusing 4 on negatives, and a probability margin of 0.05 below which negatives are ignored. Weight each finding's positive term by exp(1 - p) and its negative term by exp(p), where p is that finding's positive rate in the training set.
+4. Class-weighted asymmetric loss: Replace the current per-label training loss with asymmetric loss (gamma_pos about 1, gamma_neg about 4, probability margin 0.05 on negatives), multiplying each finding's positive term by a weight based on the effective number of positives, normalised to mean 1 and capped at about 10.
+5. Repeat-factor resampling for rare findings: Replace the uniform training sampler with repeat-factor sampling: for each image compute r = max over its positive labels of max(1, sqrt(t / f_c)) with f_c the fraction of images containing finding c and t=0.01, and sample images in proportion to r each epoch.
+6. Per-finding query decoder head instead of global average pooling: Remove the global average pooling and linear classifier after the last ConvNeXtV2 stage, and feed the flattened spatial feature map as keys and values to an ML-Decoder/Query2Label-style transformer decoder with one learnable query per finding. Each query cross-attends to the feature map and its output goes through its own linear layer to give that finding's logit.
+7. Per-finding query attention head: Replace the global-average-pool + linear classifier on top of the ConvNeXtV2 final stage with an ML-Decoder/Query2Label-style head: one learnable query per finding passed through a 2-layer transformer decoder (self-attention among the queries, cross-attention over the flattened final-stage feature-map tokens), followed by a per-query linear layer that outputs that finding's logit.
+8. Self-ensemble with horizontal-flip TTA + EMA: Maintain an exponential moving average of model weights (decay 0.9998) during training and evaluate the EMA model averaging sigmoid outputs over the original and horizontally flipped image.
+9. Fine-tune a text-conditioned latent diffusion model on the rare findings and add its images to the training set.
+10. Asymmetric loss: Swap the per-label binary cross-entropy for Asymmetric Loss (gamma_neg=4, gamma_pos=0, probability margin clip=0.05) on the classifier logits.
+11. Label-query attention head: Replace the global average pooling and linear classifier after the last ConvNeXtV2 stage with a two-layer transformer decoder in the style of Query2Label. Each finding gets its own learned query; the queries attend to each other, then to every position of the unpooled feature map (with 2-D position encodings), and each query's output gives that finding's logit.
+12. Asymmetric loss instead of BCE: Swap the BCE training loss for Asymmetric Loss (gamma_neg=4, gamma_pos=0, probability clip=0.05) applied per finding on the sigmoid outputs.
+13. Asymmetric loss instead of BCE: Swap the per-label binary cross-entropy for Asymmetric Loss with gamma_pos = 0, gamma_neg = 4 and a negative-probability clip of 0.05, leaving the model, data pipeline and optimiser unchanged.
+14. Add a graph network over label co-occurrence on top of the classifier.
+15. Self-distillation from the current model: Train a new ConvNeXtV2 with the same recipe but add a distillation term with weight 1.0: BCE between the student's logits and the frozen current model's sigmoid probabilities on the same augmented batch.
+16. Synthetic images for rare findings: Add synthetic X-rays of the rare findings to the training split: fine-tune a latent diffusion model on the existing training X-rays, conditioned on each image's full label set, and sample real label sets that include a rare finding until every rare finding has at least 1,000 positives. Drop any generated image that the current classifier scores below the median of that finding's real positives.
+17. Repeat-factor sampling for tail findings: In the training data loader, replace uniform sampling with repeat-factor sampling: give each finding the factor max(1, sqrt(t / its image frequency)) with t about 0.01, and repeat each image by the largest factor among its positive findings, capped at about 8, with fresh augmentation on each repeat.
+18. In-domain FCMAE pretraining: Before supervised training, continue ConvNeXtV2's own FCMAE masked-autoencoder pretraining (60% patch masking, lightweight decoder) on all training X-rays without labels at the current resolution, then fine-tune from those weights with the unchanged supervised recipe.
+19. Logit-adjusted bias init: Initialise each class's output bias to log(p_c/(1-p_c)) using that finding's training prevalence p_c, and at inference subtract tau*log prior (tau≈1) from the logits (logit adjustment).
+20. ML-Decoder / query-based classification head: Replace the global-average-pool + linear head of the ConvNeXtV2 with an ML-Decoder (cross-attention transformer decoder head with one learnable query per finding) that attends over the final-stage spatial feature map; backbone, resolution and optimiser stay the same.
+21. Synthetic tail-class X-rays from a diffusion model: Fine-tune a latent diffusion model on the existing training X-rays conditioned on their finding labels, generate images for the rarest findings using label combinations seen in the training set, keep only those the current classifier scores as containing the target finding, and add them to training up to a few hundred positives per tail finding.
+22. EMA weights for evaluation: Keep an exponential moving average of the model weights during training (decay 0.9998, updated every step) and use the EMA model for validation, checkpoint selection and test predictions.
+23. Class-balanced classifier re-training: After normal training, freeze the backbone and re-train only the classification head for a few epochs using a class-aware sampler that draws images by sampling a finding uniformly then an image containing it (decoupled cRT).
+24. Ensemble five random seeds.
+25. Common and rare specialist ensemble: Replace the single model with an ensemble of three copies trained with identical settings: one on all findings as now, one on the common findings only, and one on the rare findings only (images with a rare finding plus three times as many others, redrawn each epoch). At inference, average the logits of the two copies that cover each finding.
+26. FCMAE domain pretraining on the training X-rays: Before fine-tuning, continue ConvNeXtV2's own FCMAE masked-autoencoder self-supervised pretraining on all available training (and any unlabelled) chest X-ray images at the same resolution, then fine-tune the same architecture from those weights.
+27. Chest X-ray pretraining of the backbone: Start supervised training from chest X-ray weights instead of the current ones: first continue ConvNeXtV2's own masked-autoencoder pretraining (60% of patches masked) on the training X-rays plus public chest X-rays used without their labels, then run the existing supervised recipe unchanged.
+28. ML-Decoder class-query head: Replace the global-average-pool + linear classifier on top of the ConvNeXtV2 final-stage feature map with an ML-Decoder head (one learnable query per finding, 1-2 cross-attention decoder layers over the spatial tokens of the last stage, group-fully-connected output), keeping the backbone, resolution and optimiser unchanged.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "A",
+      "reason": "Changes pseudo-label confidence cutoffs without specifying student noise or consistency."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Reweights model-predicted pseudo-labels without adding a student perturbation or consistency loss."
+    },
+    {
+      "rank": 3,
+      "match": "B",
+      "reason": "Aligns views from the same recording with BYOL before fine-tuning."
+    },
+    {
+      "rank": 4,
+      "match": "B",
+      "reason": "Contrasts augmented windows from the same recording against windows from other recordings."
+    },
+    {
+      "rank": 5,
+      "match": "D",
+      "reason": "Uses confident weak-view pseudo-labels to supervise strong views."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Trains with ordinary cross-entropy on model-assigned labels."
+    },
+    {
+      "rank": 7,
+      "match": "D",
+      "reason": "Uses weak-view predictions as targets for strongly augmented views."
+    },
+    {
+      "rank": 8,
+      "match": "C",
+      "reason": "Trains successive students on teacher pseudo-labels with stronger augmentation and noise."
+    },
+    {
+      "rank": 9,
+      "match": "E",
+      "reason": "Pretrains by reconstructing masked spectrogram patches."
+    },
+    {
+      "rank": 10,
+      "match": "D",
+      "reason": "Uses weak-view EMA pseudo-labels to supervise strongly augmented views."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Propagates human labels over a graph rather than using model-predicted species labels."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Adapts confidence filtering without introducing weak-to-strong supervision or student noise."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Matches soft EMA outputs across views without a specified weak-to-strong pseudo-label step."
+    },
+    {
+      "rank": 14,
+      "match": "E",
+      "reason": "Uses masked spectrogram reconstruction before supervised fine-tuning."
+    },
+    {
+      "rank": 15,
+      "match": "E",
+      "reason": "Reconstructs masked spectrogram patches, then transfers the encoder to the classifier."
+    },
+    {
+      "rank": 16,
+      "match": "E",
+      "reason": "Pretrains a masked autoencoder before supervised fine-tuning."
+    },
+    {
+      "rank": 17,
+      "match": "B",
+      "reason": "Uses SimCLR to align augmented call windows before classifier fine-tuning."
+    },
+    {
+      "rank": 18,
+      "match": "C",
+      "reason": "Trains a masked-input student on pseudo-labels from an ensemble teacher."
+    },
+    {
+      "rank": 19,
+      "match": "C",
+      "reason": "Trains fresh, perturbed students on frozen-teacher pseudo-labels."
+    },
+    {
+      "rank": 20,
+      "match": "D",
+      "reason": "Uses confident weak-view labels to supervise strong views with species-specific thresholds."
+    },
+    {
+      "rank": 21,
+      "match": "E",
+      "reason": "Pretrains by reconstructing masked spectrogram patches, then fine-tunes the encoder."
+    },
+    {
+      "rank": 22,
+      "match": "C",
+      "reason": "Reuses teacher pseudo-labels to train students perturbed by augmentation and dropout."
+    },
+    {
+      "rank": 23,
+      "match": "D",
+      "reason": "Supervises strongly augmented inputs with confident predictions on weakly augmented inputs."
+    },
+    {
+      "rank": 24,
+      "match": "C",
+      "reason": "Trains perturbed students using class-balanced pseudo-labels from the teacher."
+    },
+    {
+      "rank": 25,
+      "match": "E",
+      "reason": "Reconstructs masked spectrogram patches before supervised fine-tuning."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Changes supervised class weights without using unlabelled calls."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Matches student and EMA probabilities without specifying weak-to-strong pseudo-label supervision."
+    },
+    {
+      "rank": 28,
+      "match": "B",
+      "reason": "Uses BYOL to align two augmented audio crops before supervised training."
+    }
+  ]
+}

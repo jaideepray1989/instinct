@@ -1,0 +1,126 @@
+Label each case independently. Return one JSON object, with this shape:
+
+{"cases":[{"case_id":"case identifier","matches":[{"rank":1,"match":"A","reason":"short reason"}]}]}
+
+Include all items in each case. Use the displayed letters for that case or NONE.
+
+Case identifier: slm-p06
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You run a 1.4B language model on a Snapdragon phone. Each token traverses the same stack four times. The current decoder copies candidate continuations from matching context, advances ready positions together, and verifies at full depth. Queries in the same round already share an attention operation, but the runtime uses the ordinary cache layout and upstream projection kernels.
+
+Tested changes
+A. Native-layout per-round cache plus pipelined preparation of shared projection weights. Matches: Write per-round keys and values in the accelerator's native attention format. With the ready rows advancing together across recurrent depths, pipeline eligible shared projection blocks: transfer the next quantized block and unpack/prepare it on the vector unit while the matrix unit multiplies the current block. Keep the original readout schedule. Does not match: Only change the cache layout; overlap whole layers on separate devices; run a separate weight fetch for each round group; or also add early intermediate-token checks.
+B. Native-layout per-round cache with original projection schedule. Matches: Keep the existing joint attention within each round, but write each token's key and value directly into the accelerator attention kernel's native tiled layout in its own round-specific cache bank. Read those tiles directly later; leave projection scheduling unchanged. Does not match: Only group same-round queries, pack cached keys or values just before each read, change precision, or also pipeline weight preparation with projection.
+
+Proposals
+1. Whole-pass NPU submission: Compile one full wavefront pass through all layers (norms, projections, rotary embedding, attention, MLP, residual adds, KV writes) into a single prebuilt NPU command list for each ready-row count, and submit it with one host call per pass. Intermediate tensors stay on the NPU, with no CPU fallback ops and no per-op cache flushes or host synchronisation.
+2. Fused multi-query attention kernel: Replace the separate score mat-mul, scale, mask, softmax and value mat-mul operators with one NPU attention kernel that, for each head, processes all same-round queries together over KV chunks held in VTCM, applies each query's causal length as a loop bound instead of a mask tensor, and splits heads across the hardware vector threads.
+3. Write each round's attention state in the read kernel's tile order so the existing joint attention can fetch it directly. Do not change how projection weights are loaded and prepared.
+4. Have each round write keys and values in the layout the matrix kernel reads. Run ready rows together through the shared projections, fetching and unpacking the next weight panel while multiplying the current panel. Leave the prediction and verification schedule alone.
+5. Round- and head-contiguous KV cache layout: Change the KV cache from the ordinary position-major, interleaved-head layout to one aligned arena per (layer, round), stored as [head][position][head_dim] for K and V with vector-aligned rows, and make the attention operator read it in place with no permute, reshape-copy or gather. New K/V rows are written directly to their final slots, and rejected copies are discarded by moving the length pointer back.
+6. Double-buffered DMA of weights into VTCM: In the projection operator, split each 4-bit weight matrix into tiles that fit in the NPU's tightly coupled memory and use the user-DMA engine to fetch tile n+1 from DDR while the vector/matrix units compute on tile n, with activations and accumulators pinned in VTCM for the whole op. This replaces reading weights through the L2 cache with software prefetch.
+7. Multi-row 4-bit projection kernel: Replace the upstream 4-bit mat-mul kernel used for the Q/K/V/O and MLP projections on the NPU with a multi-right-hand-side HVX/HMX micro-kernel: load and unpack each weight block once, then multiply it against all ready activation rows (specialised variants for 2, 4 and 8 rows, plus a 1-row tail) before moving to the next block. Ready positions from different rounds go into the same call because the rounds share weights.
+8. Keep each round's cache in the original order and overlap repacking on read with DMA of the next history tile, without changing the projection kernels.
+
+
+Case identifier: slm-p07
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+An interactive assistant runs a 1.7B, 24-layer instruction-tuned decoder on one 24 GB GPU. The current path produces one token per full forward pass. You can train a small add-on for this checkpoint, but do not want to serve a second full language model or depend on an external text corpus at inference.
+
+Tested changes
+A. Jacobi guesses within the target plus a continuation cache. Matches: Generate tentative future tokens in parallel by iterating a window of guesses within the target, collect n-grams from those Jacobi iterations, and verify candidate continuations. Does not match: Only copy an existing prompt continuation or train a feature-level draft head.
+B. Shallow target prefix with a learned adapter and confidence stop. Matches: Draft by running the first few blocks of the target into a trained adapter and the shared vocabulary head. Stop extending the draft when token confidence drops, and verify the tentative tokens at full depth. Does not match: Use a separate feature-space Transformer fed by late target features, or commit early-exit tokens without target verification.
+C. Single-layer feature autoregression with a confidence-ranked draft tree. Matches: Train a lightweight single Transformer layer to autoregress on the target's hidden features, reusing its vocabulary projection. Use draft confidence to expand or prune alternative token paths, and verify a branching tree in parallel with the unchanged target. Does not match: Run a shallow prefix of the target plus an adapter, use a single unbranched continuation, attach independent next-position logit heads, or replace feature autoregression with direct token prediction from fused multilayer features.
+D. Single continuation from the current context. Matches: Look up a suffix of the active token context elsewhere in that same context, copy a following span as the single proposed continuation and ask the target to verify it. Does not match: Retrieve from an outside datastore, build a tree from multiple matches, or populate a cache from Jacobi iterations.
+
+Proposals
+1. Generate tentative tokens through the first two blocks, an adapter trained for that exit and the existing output head. Stop the current draft at low confidence and let the full decoder check the tentative prefix.
+2. Prompt-lookup n-gram drafting: Before each target pass, match the last 2-4 generated tokens against the current prompt plus generated text using an incrementally updated in-memory n-gram index, and propose the following 8-10 tokens as the draft for greedy verification; when no match exists, fall back to the normal decoding path.
+3. Learn a one-block Transformer to roll the target’s intermediate decoding representation forward in feature space. Reuse the target’s logit projection, prioritize promising branches by draft confidence and check the resulting token tree in a target pass.
+4. Attach independent heads to the final hidden state, one per future position, and verify a candidate tree from their direct token predictions without rolling forward any hidden features.
+5. EAGLE-style feature-conditioned draft head: Train a one-layer causal transformer draft head on the frozen 1.7B model that takes the target's own hidden states (fused from a low, middle and final layer) plus the embedding of the latest token, and autoregressively drafts about 4-6 tokens using the target's embedding table and LM head. Train it on the target's own greedy outputs with multi-step rollout on its own predictions, then check all drafted tokens in one cached target forward pass, keeping the longest prefix that equals the target argmax plus one bonus token.
+6. Medusa-style parallel prediction heads: Attach 3-4 residual-block heads to the frozen model's final hidden state, each trained by distillation on the target's greedy outputs to predict the token 2, 3, 4 or 5 positions ahead, and verify their top candidates in the next target forward pass with exact argmax matching.
+7. Single-pass parallel block drafter: Train a small (2-4 layer) masked block-diffusion drafter that cross-attends to the target's cached intermediate hidden states and fills a block of 8-16 masked future positions in one non-autoregressive forward pass; verify the whole block with one target pass and accept the longest greedy-matching prefix.
+8. Confidence-driven dynamic draft tree: Replace single-chain drafts from the trained draft head with a token tree: at each depth expand only the nodes with the highest cumulative draft probability, prune to a fixed budget of about 16-32 nodes, and verify all branches in one target pass using a tree attention mask and per-depth position ids, then compact the KV cache to the accepted path.
+
+
+Case identifier: slm-p08
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+A roughly 4B hybrid attention and recurrent decoder checks a tree of possible continuations from a fixed one-pass drafter. The tree builder ranks prefixes by multiplying the drafter’s independent per-position token probabilities. The server has room to verify only a fixed number of nodes each round.
+
+Tested changes
+A. Raw conditional count probability with a single weight. Matches: Add the log conditional n-gram probability from local branch tokens to the drafter’s node score at one common weight; do not divide by the unigram probability of the proposed token. Does not match: Apply a conditional-to-unigram ratio (PMI), or use the count table to propose a replacement chain instead of scoring the given tree candidates.
+B. Immediate-parent PMI with a single weight. Matches: Reweight candidate nodes by the log ratio of the bigram probability given the previous branch token to the unigram probability, using one common weight in the tree. Does not match: Condition on the two previous branch tokens, use uncorrected bigram probability, or rescore only the final selected output.
+C. Two-token-context PMI weighted more after a fork. Matches: Count sequences on target-generated text offline. In tree construction, adjust the drafter's scores using trigram PMI from each candidate's own preceding two tokens, dividing the conditional probability by its unigram prior. Use a larger correction once the branch leaves the drafter's greedy path than while it still matches that path. Does not match: Use a uniform weight, use only bigram PMI, use raw trigram likelihood without the unigram correction, train an extra prediction head or rerun the drafter from each fork.
+D. Two-token-context PMI with a single weight. Matches: Reweight candidate nodes by the log ratio of the trigram conditional probability from the preceding two tokens on that branch to the candidate's unigram probability. Use the same weight before and after the branch diverges from the draft's greedy path. Does not match: Use only the immediate parent, skip the unigram correction or raise the weight after the branch takes a non-top-1 token.
+
+Proposals
+1. On every branch that diverges from the top-1 draft, run the draft network again starting from the fork token and use the new logits to score the rest of that branch.
+2. Empirical acceptance lookup instead of raw probability: Offline, log whether each candidate matched the target given an accepted parent, and build a smoothed monotone table of acceptance rate indexed by draft position, candidate rank and drafter-probability bin. Use the log of the table value as the edge score in place of the log of the drafter's softmax probability.
+3. Offline bigram correction of tree edge scores: Offline, count adjacent token pairs in target-generated greedy math, code and chat outputs and store a sparse, smoothed GPU table of log q(v|u) - log q(v). When scoring child v at position i under parent token u, replace log p_i(v) with log p_i(v) + lambda * clip(log q(v|u) - log q(v)), renormalised over that position's top-K drafter candidates, with one lambda (about 0.3-0.5) picked on held-out prompts; the 64-node best-first builder then ranks prefixes by the sum of these conditional scores.
+4. Use the same target-output trigram table to correct each node with the log ratio of its two-token conditional probability to its unigram probability, but apply one coefficient across the whole tree.
+5. Per-position temperature calibration of drafter probabilities: On held-out target greedy traces, fit one scalar temperature for each of the 23 draft positions by minimising the negative log-likelihood of the target's token given that the preceding prefix was accepted. Divide the drafter logits at each position by its temperature before the softmax that feeds the tree builder.
+6. Round-level confidence scaling from recent acceptance: Maintain an exponential moving average of the ratio between realised accepted length and the length predicted by the tree's summed path probabilities, and map it through a small offline-fitted lookup to one global exponent applied to all drafter log-probabilities at positions 2-23 in the next round. A low ratio flattens those distributions to widen the 64-node tree, and a high ratio sharpens them to deepen it.
+7. Online target-successor cache in edge scores: Keep a per-request GPU table keyed by the last one or two tokens that stores the target's top-k next tokens and probabilities, filled from the prompt and from every node already verified, including rejected branches. When a parent's key hits the table, score each child as a fixed-weight mixture of the drafter's marginal and the cached target probability before the builder ranks it.
+8. From offline generations by the target, estimate how much more likely a candidate is after the previous two tokens of its own branch than in isolation. Blend that log ratio into the node score, leaning on it more once the branch contains a non-top-1 choice.
+
+
+Case identifier: slm-p09
+
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+You serve a roughly 4B-parameter hybrid decoder with grouped-query softmax attention in eight of its 32 layers and recurrent mixing in the rest. Requests arrive one at a time on an H200. On a 512K-token prompt, the baseline runs dense attention in each of the eight full-attention layers.
+
+Tested changes
+A. Per-prompt semantic key clusters, 1,024-token mean. Matches: Build a fresh spherical k-means key index for each prompt, separately for each full-attention layer and KV head, with a target mean of 1,024 tokens per cluster. Score cluster centroids separately for each query position, share its selection across query heads in its GQA group, and attend causally to the selected original keys and values. Execute by gathering queries that selected the same cluster. Does not match: A 2,048-token target, fixed positional blocks, centroids fitted once on a shared corpus, or one selection shared across separate query positions is not this arm.
+B. Per-prompt semantic key clusters, 2,048-token mean. Matches: Build a fresh spherical k-means index from pre-RoPE keys for each prompt and each full-attention layer and KV head. Target a mean of 2,048 tokens per cluster, with membership based on key similarity rather than sequence adjacency. Select clusters separately for each query position using centroid scores aggregated across its GQA query heads, then batch queries that chose the same cluster and attend causally to its original keys and values. Does not match: Generic sparse attention, contiguous blocks, fixed corpus centroids, 1,024-token clusters, or sharing selections across neighboring positions is not the timed setting; pooling key/value contents into replacement tokens is also different.
+C. Contiguous 16-token key blocks, shared over 32 query positions. Matches: Make blocks of 16 consecutive history tokens, represent each by its mean pre-RoPE key, and score the blocks jointly for 32 neighboring prompt-query positions so all 32 share the selected block set. Keep the common sparse budget and original token-level causal attention within the selected blocks. Does not match: Do not score noncontiguous clusters or choose independently for every query position; other block sizes or sharing spans are not this measured setting.
+
+Proposals
+1. In the global attention layers, cluster each prompt's keys by similarity per KV head rather than by token position. Aim for about 2,048 keys per cluster. Each query position ranks the centroids for its GQA group, then run exact causal attention over the retained original entries, processing queries together when they selected the same cluster.
+2. Content-free strided block history: In the eight attention layers, replace dense history for each 4K-query chunk with 16K tokens taken as evenly spaced 512-token blocks (32 blocks whose stride grows with the prefix length, the last one adjacent to the chunk), using precomputed indices, and copy them into a contiguous K/V buffer for one FlashAttention call.
+3. Chunk-shared block top-k gathered into a contiguous KV buffer: In each of the eight attention layers, split history into 128-token blocks with running mean keys, score them once per 4K-query chunk using the chunk's mean-pooled queries summed over all heads, and take one shared top-128 block set (16K tokens). Sort the indices by position, index_select those blocks' rotated K/V plus the current chunk into one contiguous buffer, and run a single ordinary FlashAttention call (history fully visible, current chunk causal).
+4. Cluster keys into 2,048-token semantic groups once on the entire calibration corpus. At serving time, assign each prompt's keys to the fixed corpus centroids with no per-prompt clustering, then select groups separately for every query.
+5. Contiguous 16K recent-history window, zero-copy: In all eight softmax-attention layers, replace dense history with a fixed sliding window: process queries in 4K-token chunks, and let each chunk attend causally to itself plus only the immediately preceding 16,384 tokens (512K/32), staying fully dense while history is <=16K. Pass K/V as a pointer-offset slice of the already contiguous, already RoPE-rotated KV cache to the FlashAttention kernel, with no scoring, top-k, gather or sink block.
+6. Give each group of 32 neighboring queries one selection of positional blocks. Use 16 adjacent tokens per block, summarize the block by the mean of its unrotated keys, and attend to the selected tokens under the normal causal mask.
+7. Per-KV-group block routing with batched dense kernels: In the eight attention layers, let each GQA key/value group choose its own top-128 history blocks of 128 tokens per 1K-query chunk, using that group's mean query against block-mean keys, then gather to a [KV-group, 16K+chunk, dim] tensor and run the groups as a batch through FlashAttention rather than using a masked or per-query sparse kernel.
+8. Select blocks once and reuse across all eight attention layers: Compute the chunk-level top-128 block index list (128-token blocks, 16K history tokens per 4K-query chunk) only in the first full-attention layer, cache it, and have the other seven full-attention layers gather their own K/V with that same index list before a standard FlashAttention call, skipping their block pooling, scoring and top-k.
+

@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+Detect vehicles and people in high-resolution drone photos, where many objects are only a few pixels wide. A small YOLO detector, trained and run on the whole image at 2048 pixels, reaches 33.5 AP on the test set at 128 GFLOPs per image. Up to about four times the compute per image is acceptable.
+
+Tested changes
+A. Tiles merged as boxes. Matches: Standard sliced inference (SAHI): detect on overlapping tiles and merge the boxes with non-maximum suppression or box fusion.
+B. Tiles merged before boxes are formed. Matches: Run overlapping tiles plus the full image and combine the raw dense predictions of all passes, weighted by position or coverage, before extracting objects. Does not match: Merging finished boxes from tiles.
+C. Higher input resolution. Matches: Train and run a single pass at a higher resolution, for example 2560 pixels.
+
+Proposals
+1. Zoomed second pass on dense regions (adaptive crops): After the usual whole-image pass, pick up to three windows, each one third of the image's width and height, that hold the most small detections (confidence above 0.1), enlarge each window to 2048 px, run the same detector on it and merge all boxes with class-wise NMS. In training, add windows picked the same way from the ground-truth boxes so the detector learns the zoomed view; the cost is at most 4x (512 GFLOPs).
+2. Native-resolution tiled training and inference: Stop downscaling the full photo to 2048: cut each image at its native resolution into overlapping 1024x1024 tiles (about 20% overlap), train the same small YOLO on these tiles, and at test time run it on every tile and merge the tile detections back into image coordinates with NMS. Choose the tile count so total compute stays at or below about 4x (about 512 GFLOPs per image).
+3. Work at 2x scale (4096 px): Resize every photo to 2x the current scale (~4096 px long side; native pixels if the originals are that large, otherwise bilinear upsampling), train on random 2048x2048 crops of these 2x-scaled training images, and at test time run the detector once on the full 2x-scaled image (~512 GFLOPs = 4x).
+4. Small-object copy-paste augmentation: Add an augmentation in the training data pipeline that copies segment- or box-cropped instances of people and vehicles from the same training images and pastes them at random plausible locations (about 10 to 30 per image, with no downscaling), and limit mosaic and random-scale augmentation to scales of 1.0 or larger.
+5. Zoom-in-only scale augmentation: In the training augmentation (mosaic/random affine), change the random scale jitter from [0.5, 1.5] to [1.0, 1.5] so training images are never downscaled.
+6. NWD-based label assignment and box loss: In the detector's training loss, replace the IoU metric used by the label assigner (the TAL/SimOTA alignment score) and by the box-regression loss (CIoU) with the Normalized Wasserstein Distance between Gaussian-modelled boxes (for example, a 0.5 NWD + 0.5 CIoU blend for regression).
+7. Sliced inference with full-image fusion: At test time, additionally run the detector on overlapping 1024-pixel tiles (20% overlap) upsampled to 2048, merge tile detections with the full-image detections using NMS/WBF (SAHI-style).
+8. Raise detection cap and lower eval threshold: In the post-processing/evaluation config, raise max detections per image from the default 300 to 2000, set the evaluation confidence threshold to 0.001, and raise the NMS pre-topk accordingly.
+9. Small-object copy-paste augmentation: In the training data loader, copy-paste instance crops of small vehicles and people (from the same training images) into random plausible locations of each image, several per image.
+10. NWD-based label assignment: In the training label assigner, select positive anchor points by Normalized Gaussian Wasserstein Distance to each ground-truth box (top-k by NWD, constant C ~12 px) and use NWD in place of IoU in the matching score, instead of requiring the anchor point to lie inside the box.
+11. Double the whole-image input resolution: Fine-tune the current checkpoint and run inference on the whole image at 4096 px instead of 2048 px, using random 2048 px crops of the 4096 px image in training if memory is limited.
+12. Run overlapping tiles and add up the raw score maps of all passes with weights that fall off near tile borders, then pick peaks.
+13. Sliced training and inference on enlarged overlapping tiles: Cut every image into a 2x2 grid of overlapping tiles (each about 55-60% of the width and height), upscale each tile to about 1792 px, and train the same detector on these tiles plus the whole images. At test time run the detector on the four tiles plus the whole image at 2048, map the boxes back to image coordinates, drop boxes truncated at inner tile borders, and merge with class-wise NMS.
+14. Add stride-4 P2 detection head: Add a P2 (stride-4) output level to the neck/head, fed from the backbone's stride-4 feature via an extra top-down FPN/PAN step, and assign the smallest anchors/targets to it.
+15. Double input resolution to 4096: Train and run the same small YOLO at 4096-pixel input (long side) instead of 2048, keeping the full image, which costs about 4x compute (~512 GFLOPs).
+16. NWD-based label assignment: Replace IoU with Normalized Wasserstein Distance between Gaussian-modeled boxes in the label assigner (task-aligned/SimOTA matching metric) and add an NWD term to the box regression loss.
+17. Tiny-object-aware label assignment and box loss: In the label assigner and box regression loss, replace the IoU term with a blend of IoU and normalized Gaussian Wasserstein distance (about 50/50) for boxes smaller than 32x32 px, and guarantee a minimum number of positive locations per tiny ground-truth box.
+18. Tiled training and inference with overlapping, enlarged tiles: Train and run the same detector on tiles instead of the whole image alone: cut every image into a 2x2 grid of tiles with 20% overlap, enlarge each tile to 1792 px on its long side, and train on these tiles mixed with the whole images (keep a box if at least half of it is inside the tile). At test time run the four tiles plus the whole image at 2048 px, drop tile boxes that touch an inner tile edge, map the rest back to image coordinates and merge with class-wise NMS; this costs about 4.1x the compute (520 GFLOPs).
+19. Flip + upscale TTA fused with WBF: At inference, run the 2048 image, its horizontal flip and a 1.4x upscaled copy (2880 px), then merge all boxes with Weighted Boxes Fusion (IoU 0.55) instead of NMS on a single pass (~4x FLOPs, no retraining).
+20. Whole image at 4096 px: Set the input size to 4096 px instead of 2048 px on the long side, in both training and testing, enlarging images with bicubic interpolation; use 1-2 images per GPU with gradient accumulation to fit memory. The network is unchanged and compute rises 4x to 512 GFLOPs.
+21. Distil from a large high-resolution teacher: Train an extra-large version of the YOLO on the same training images at a higher input resolution, then retrain the small detector with added distillation losses on the teacher's class scores, box distributions and foreground-weighted neck features, keeping the small detector unchanged at inference.
+22. Adaptive zoom into dense small-object regions: Use the whole-image 2048 pass as a coarse stage, cluster its low-threshold small detections into 2-4 crop windows per image, enlarge each crop 2-3x and re-run the same detector on it, then replace the coarse boxes inside each crop with the crop's boxes via NMS. Build the training crops the same way by clustering the ground-truth boxes.
+23. Add mosaic augmentation.
+24. Use SAHI: detect on 640-pixel tiles and merge the boxes with NMS.
+25. Distill from a large teacher: Train a large model of the same YOLO family (e.g. the -L variant) at 2048 on the same training images, then retrain the small detector with an added channel-wise distillation loss between teacher and student P3-P5 neck features (student features passed through 1x1 adapter convs).
+26. Distillation from a large teacher trained on the same images: Train the large model of the same YOLO family on the same images at 2048 px, freeze it, and retrain the small detector with an extra loss that matches the teacher's class scores and box-edge distributions in the grid cells where the teacher is confident. Only the small detector is deployed, so test-time compute stays at 128 GFLOPs.
+27. Multi-scale and flip test-time augmentation: At test time only, run the current detector on each image at 1536, 2048 and 2560 px and on a horizontally flipped copy at 2048 px, then combine the four sets of boxes with weighted box fusion at an IoU threshold of 0.6. No retraining is needed and the cost is about 4.1x (528 GFLOPs).
+28. Multi-scale and flip test-time augmentation: At inference, also run the model on the horizontally flipped image and on a 1.3x upscaled image (about 3.7x compute in total with the original pass), then fuse all predictions with Weighted Boxes Fusion instead of plain NMS.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

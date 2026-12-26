@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p13",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Overlaps actor training with decoding; it does not change drafting."},
+        {"rank": 2, "match": "NONE", "reason": "Drafts with a quantized copy and the full KV cache, not selected entries."},
+        {"rank": 3, "match": "C", "reason": "The current policy drafts from selected KV entries and verifies with full context."},
+        {"rank": 4, "match": "NONE", "reason": "The draft head is retrained every update, not kept frozen."},
+        {"rank": 5, "match": "NONE", "reason": "Sparse generation has no dense verification."},
+        {"rank": 6, "match": "C", "reason": "Unchanged policy weights draft with sparse attention and verify with dense attention."},
+        {"rank": 7, "match": "A", "reason": "Copies continuations from suffix matches within the current request."},
+        {"rank": 8, "match": "D", "reason": "The per-prompt index retrieves earlier responses for current-policy verification."}
+      ]
+    }
+  ]
+}

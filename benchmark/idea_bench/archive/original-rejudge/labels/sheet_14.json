@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "NONE",
+      "reason": "Subsamples frequent queries in the supervised training set."
+    },
+    {
+      "rank": 2,
+      "match": "A",
+      "reason": "Drops low-relevance generated queries using a threshold before indexing."
+    },
+    {
+      "rank": 3,
+      "match": "NONE",
+      "reason": "Drops title echoes by token overlap, not by low predicted relevance."
+    },
+    {
+      "rank": 4,
+      "match": "C",
+      "reason": "Uses relevance judgments on generated queries to train T5 with DPO."
+    },
+    {
+      "rank": 5,
+      "match": "C",
+      "reason": "Builds relevance-ranked pairs of generated queries and trains the generator with DPO."
+    },
+    {
+      "rank": 6,
+      "match": "A",
+      "reason": "Applies a calibrated relevance threshold to generated candidates before indexing."
+    },
+    {
+      "rank": 7,
+      "match": "NONE",
+      "reason": "Filters existing supervised training pairs, not generated expansions headed to the index."
+    },
+    {
+      "rank": 8,
+      "match": "NONE",
+      "reason": "Indexes an additional source of text without changing generator training or output filtering."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Restructures the product fields in the generator’s input."
+    },
+    {
+      "rank": 10,
+      "match": "C",
+      "reason": "Uses relevance winners and losers among generated queries for direct preference optimization."
+    },
+    {
+      "rank": 11,
+      "match": "NONE",
+      "reason": "Conditions supervised generation on a score-band tag instead of learning from preference pairs."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Adds a relevance control token to supervised training and decoding."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Reranks a fixed number by combined relevance and novelty without excluding low-relevance outputs."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "Changes generation targets from full queries to missing product terms."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Drops low-relevance examples from the supervised fine-tuning set rather than filtering indexed expansions."
+    },
+    {
+      "rank": 16,
+      "match": "A",
+      "reason": "Drops generated queries below a relevance threshold in the offline indexing pipeline."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Adds a lexical novelty rule after relevance filtering rather than introducing relevance filtering."
+    },
+    {
+      "rank": 18,
+      "match": "A",
+      "reason": "Removes low-scoring generated queries before indexing."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Thresholds relevance scores for sampled queries before appending survivors."
+    },
+    {
+      "rank": 20,
+      "match": "NONE",
+      "reason": "Cleans existing training pairs and repeats supervised fine-tuning."
+    },
+    {
+      "rank": 21,
+      "match": "C",
+      "reason": "Builds relevance-based preferences from model outputs and continues training with DPO."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Uses accepted generations as positive supervised examples, not preferences or indexed expansions."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Filters supervised fine-tuning examples rather than generated queries for indexing."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Thresholds relevance on existing training pairs before rerunning supervised training."
+    },
+    {
+      "rank": 25,
+      "match": "A",
+      "reason": "Drops low-relevance generated outputs between T5 and index construction."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Reformats structured catalog fields for the generator’s input."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Changes decoding parameters without adding relevance filtering or preference training."
+    },
+    {
+      "rank": 28,
+      "match": "C",
+      "reason": "Uses relevance judgments on generated queries to construct DPO training pairs."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "C",
+      "reason": "Retrieves items sharing all but the last token of a decoded ID."
+    },
+    {
+      "rank": 2,
+      "match": "D",
+      "reason": "Subtracts a popularity prior from prefix scores during beam search."
+    },
+    {
+      "rank": 3,
+      "match": "B",
+      "reason": "Uses user-item affinity under each prefix to steer beam pruning."
+    },
+    {
+      "rank": 4,
+      "match": "B",
+      "reason": "Adds personalized similarity to each candidate prefix’s beam score."
+    },
+    {
+      "rank": 5,
+      "match": "NONE",
+      "reason": "Reserves a tail-only beam lane rather than debiasing its scores."
+    },
+    {
+      "rank": 6,
+      "match": "NONE",
+      "reason": "Adds auxiliary decoder training examples without changing IDs or decoding."
+    },
+    {
+      "rank": 7,
+      "match": "D",
+      "reason": "Subtracts a conditional popularity prior during beam search."
+    },
+    {
+      "rank": 8,
+      "match": "C",
+      "reason": "Retrieves tail items from incomplete ID prefixes without changing their IDs."
+    },
+    {
+      "rank": 9,
+      "match": "D",
+      "reason": "Penalizes prefix popularity in token scores at each decoding step."
+    },
+    {
+      "rank": 10,
+      "match": "D",
+      "reason": "Debiases token scores by conditional prefix popularity before pruning."
+    },
+    {
+      "rank": 11,
+      "match": "C",
+      "reason": "Allows mismatched ID tokens and ranks the resulting near matches."
+    },
+    {
+      "rank": 12,
+      "match": "NONE",
+      "reason": "Reserves slots using tail eligibility, without recalibrating beam scores."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Runs a separate embedding retrieval lane without steering the generative beam."
+    },
+    {
+      "rank": 14,
+      "match": "NONE",
+      "reason": "First constrains decoding to valid item IDs; it does not accept partial matches."
+    },
+    {
+      "rank": 15,
+      "match": "NONE",
+      "reason": "Retokenizes tail items and retrains; retrieval still matches their complete assigned IDs."
+    },
+    {
+      "rank": 16,
+      "match": "NONE",
+      "reason": "Adjusts the training softmax only, not beam scores at inference."
+    },
+    {
+      "rank": 17,
+      "match": "NONE",
+      "reason": "Enforces a per-code quota without using popularity or semantic similarity scores."
+    },
+    {
+      "rank": 18,
+      "match": "D",
+      "reason": "Subtracts a prefix-popularity penalty at each beam step."
+    },
+    {
+      "rank": 19,
+      "match": "NONE",
+      "reason": "Masks invalid continuations and renormalizes; retrieval still requires valid complete IDs."
+    },
+    {
+      "rank": 20,
+      "match": "C",
+      "reason": "Retrieves and ranks tail items under an incomplete surviving prefix."
+    },
+    {
+      "rank": 21,
+      "match": "B",
+      "reason": "Scores partial IDs by similarity between user embedding and reconstructed codewords before pruning."
+    },
+    {
+      "rank": 22,
+      "match": "NONE",
+      "reason": "Rebuilds shorter assigned IDs and retrains rather than matching partial existing IDs."
+    },
+    {
+      "rank": 23,
+      "match": "D",
+      "reason": "Subtracts smoothed prefix popularity from beam ranking scores at each level."
+    },
+    {
+      "rank": 24,
+      "match": "NONE",
+      "reason": "Caps beams by coarse code to promote diversity without semantic or popularity scoring."
+    },
+    {
+      "rank": 25,
+      "match": "NONE",
+      "reason": "Changes training sampling rather than ID construction, matching, or decoding."
+    },
+    {
+      "rank": 26,
+      "match": "NONE",
+      "reason": "Uses separate ANN retrieval instead of semantic guidance inside the beam."
+    },
+    {
+      "rank": 27,
+      "match": "D",
+      "reason": "Ranks the reserved sub-beam using popularity-adjusted scores during decoding."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Constrains decoding to valid complete IDs, which partial matching explicitly excludes."
+    }
+  ]
+}

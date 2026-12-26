@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p06",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Graph replay changes verifier submission, not cache layout or weight preparation."},
+        {"rank": 2, "match": "NONE", "reason": "Fuses top-1 reduction into the vocabulary head."},
+        {"rank": 3, "match": "B", "reason": "Writes native per-round tiles and leaves weight preparation unchanged."},
+        {"rank": 4, "match": "A", "reason": "Combines native per-round tiles with pipelined preparation of shared weights."},
+        {"rank": 5, "match": "B", "reason": "Writes persistent per-round KV directly in the attention operand layout."},
+        {"rank": 6, "match": "NONE", "reason": "Fuses QKV projections without changing the cache layout."},
+        {"rank": 7, "match": "NONE", "reason": "Reuses weight tiles across rows without the combined cache and pipeline change."},
+        {"rank": 8, "match": "NONE", "reason": "Repacks on read rather than storing native tiles."}
+      ]
+    },
+    {
+      "case_id": "slm-p07",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Uses a shallow target prefix, a trained adapter, and a confidence stop before verification."},
+        {"rank": 2, "match": "NONE", "reason": "Uses a shallow adapter draft but specifies no confidence-based stop."},
+        {"rank": 3, "match": "C", "reason": "A single Transformer block rolls features forward and ranks tree branches by confidence."},
+        {"rank": 4, "match": "NONE", "reason": "Independent position heads predict tokens without feature autoregression."},
+        {"rank": 5, "match": "NONE", "reason": "A token-fed recurrent head with its own readout drafts a single path."},
+        {"rank": 6, "match": "A", "reason": "Refines guesses by Jacobi iteration and verifies cached continuations."},
+        {"rank": 7, "match": "NONE", "reason": "Offset-specific heads predict directly rather than rolling forward hidden features."},
+        {"rank": 8, "match": "D", "reason": "Copies one continuation from an earlier suffix match in the active context."}
+      ]
+    },
+    {
+      "case_id": "slm-p08",
+      "matches": [
+        {"rank": 1, "match": "NONE", "reason": "Reruns the drafter at forks rather than applying count-based scores."},
+        {"rank": 2, "match": "NONE", "reason": "Boosts a retrieved continuation rather than estimating conditional count probabilities."},
+        {"rank": 3, "match": "NONE", "reason": "Calibrates probabilities by rank and confidence gap, not branch token counts."},
+        {"rank": 4, "match": "D", "reason": "Applies two-token-context PMI with one coefficient throughout the tree."},
+        {"rank": 5, "match": "NONE", "reason": "Tunes top-token biases by draft position, not branch token statistics."},
+        {"rank": 6, "match": "NONE", "reason": "Adjusts top-token probabilities using recent verifier agreement."},
+        {"rank": 7, "match": "NONE", "reason": "Boosts runner-ups at a low-confidence position without using n-gram counts."},
+        {"rank": 8, "match": "C", "reason": "Uses two-token-context PMI and increases its weight after a fork."}
+      ]
+    },
+    {
+      "case_id": "slm-p09",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Builds per-prompt semantic clusters averaging 2,048 keys with per-query selection."},
+        {"rank": 2, "match": "NONE", "reason": "Routes 128-token tiles by key bounds, sharing across 128 queries."},
+        {"rank": 3, "match": "NONE", "reason": "Selects local and strided tiles by position without key scoring."},
+        {"rank": 4, "match": "NONE", "reason": "Uses fixed corpus centroids rather than clustering each prompt."},
+        {"rank": 5, "match": "NONE", "reason": "Uses a recency window rather than scored blocks or semantic clusters."},
+        {"rank": 6, "match": "C", "reason": "Scores 16-token blocks by mean unrotated key and shares selection across 32 queries."},
+        {"rank": 7, "match": "NONE", "reason": "Routes 128-token tiles by sampled keys, sharing across 128 queries."},
+        {"rank": 8, "match": "NONE", "reason": "Uses rotated means for 128-token blocks and shares across 128 queries."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "case_id": "slm-p09",
+      "matches": [
+        {"rank": 1, "match": "B", "reason": "Fresh 2,048-token semantic clusters with per-position GQA selection."},
+        {"rank": 2, "match": "NONE", "reason": "Uses 128-token blocks shared across 128 queries, not 16 and 32."},
+        {"rank": 3, "match": "NONE", "reason": "Uses an unscored recent-history window."},
+        {"rank": 4, "match": "NONE", "reason": "Uses fixed corpus centroids instead of per-prompt clustering."},
+        {"rank": 5, "match": "NONE", "reason": "Uses 128-token blocks shared across 4,096 queries, not 16 and 32."},
+        {"rank": 6, "match": "C", "reason": "Scores 16-token positional blocks by mean unrotated key and shares selection across 32 queries."},
+        {"rank": 7, "match": "NONE", "reason": "Routes per query to positional blocks, not semantic clusters."},
+        {"rank": 8, "match": "NONE", "reason": "Reranks individual tokens after a positional-block shortlist."}
+      ]
+    }
+  ]
+}

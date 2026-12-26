@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+To close the gap between shoppers' words and product text, a T5-base model writes likely search queries for every product, and they are appended to the product before lexical indexing. It was fine-tuned on product-query pairs. Among its top five queries per product, too many have nothing to do with the product, and others only repeat its title. A separate model that judges query-product relevance is available and cheap to run offline.
+
+Tested changes
+A. Filter the generated queries. Matches: Drop generated queries whose predicted relevance is low before indexing.
+B. A second round of preference tuning. Matches: Repeat the preference-tuning step on the already tuned model.
+C. Preference-tune the generator with the relevance model. Matches: Score the generator's own outputs with the relevance model, build better/worse pairs and train with DPO or a similar preference or reward method.
+
+Proposals
+1. Cap head queries in the fine-tuning set: Before re-fine-tuning T5-base, randomly subsample the product-query pairs so that no single query string appears more than about 20 times, keeping all pairs of rarer queries.
+2. Filter generated queries with the relevance model before indexing: In the offline expansion job, score every (generated query, product) pair with the existing relevance model and append only queries above a global score threshold, drawing from an over-generated pool of about 40 sampled candidates per product instead of the raw top five. Set the threshold on a small human-labelled set, and append fewer than five queries (or none) when too few pass.
+3. Drop title-echo queries: After generation, remove any query whose non-stopword tokens (after lowercasing and stemming) all appear in the product title, and backfill with the next-best candidate.
+4. Train T5-base with the relevance model as reward (DPO): After the current fine-tuning, continue training T5-base with the relevance model as the reward, using DPO. Sample about 16 queries per product and pair a query judged relevant that adds a word missing from the product text (preferred) with one that is judged irrelevant or only repeats the title (rejected).
+5. Preference-tune T5 with relevance-model labels (DPO): For a sample of products, generate 10 queries each, use the relevance model to form (relevant, irrelevant) pairs, and run a DPO pass on the fine-tuned T5-base before regenerating the expansions.
+6. Relevance-filter a larger sampled pool (Doc2Query--): Add an offline filter step between generation and indexing: have T5-base sample about 40 candidate queries per product (top-k sampling, k=10) instead of keeping only its top 5, score every candidate against its product with the relevance model, and append only the deduplicated candidates whose score clears a threshold calibrated on a few hundred human-labeled pairs.
+7. Clean the fine-tuning pairs with the relevance model: Score every product-query pair in the T5-base fine-tuning set with the relevance model, drop the pairs scored below a calibrated relevance threshold, and re-fine-tune T5-base on the cleaned set before regenerating queries.
+8. Index customer reviews as an extra field.
+9. Structured, field-tagged generator input: Change the T5 input from truncated free text to a field-tagged string, 'title: … | brand: … | category: … | attributes: … | description: …', with the description truncated last, and re-fine-tune on the same pairs.
+10. Sample several queries per product, let the relevance model pick winners and losers, and run direct preference optimisation on the pairs.
+11. Tag training pairs by relevance: Keep all training pairs, but start each T5 input with a tag for the score band (high, middle or low) that the relevance model gives the pair, and fine-tune again. When generating queries for the catalogue, always use the high tag.
+12. Train with a relevance control token: Prefix each T5-base training input with a token for the relevance model's score bucket of that product-query pair (for example <rel_high>, <rel_mid>, <rel_low>), fine-tune on all pairs, and always generate with <rel_high> in the offline job.
+13. Pick the final five by relevance plus new terms: Replace likelihood ranking of the candidates with a greedy selection that maximises relevance-model score plus a weighted bonus for each stemmed, IDF-weighted query term not already in the product text or in the queries already picked, and give title-only repeats no bonus.
+14. Train T5-base to write only the missing words: Change the fine-tuning target from the full query to only the query words that do not appear in the product text, skipping pairs with no such words, and append these generated words to the product in place of full queries.
+15. Clean fine-tuning data with the relevance model: Score every product-query pair in the T5-base fine-tuning set with the relevance model, remove pairs below a threshold (noisy click/log pairs), and retrain T5-base on the filtered set.
+16. Oversample then filter with the relevance model: In the offline expansion job, sample 30 candidate queries per product from T5-base (top-k=10 sampling), score each (query, product) pair with the existing relevance model, discard those below a threshold tuned on a small labelled set, and append the top 5 survivors to the product before indexing.
+17. Penalize title-copying candidates: After relevance filtering, discard candidates whose tokens are almost all already in the product title/text (e.g., share of novel terms < 0.3) and fill the 5 slots with the next-best relevant candidates that add new terms.
+18. Remove generated queries whose relevance score is below a threshold before they are indexed.
+19. Relevance-filter an oversampled query pool: In the offline expansion pipeline, sample ~40 queries per product with top-k/nucleus sampling, score each (product, query) pair with the existing relevance model, drop those below a threshold tuned on a labeled dev set, and append the top 5 survivors.
+20. Remove mismatched pairs from the training set: Score every product-query pair in the fine-tuning set with the relevance model, drop the pairs below a threshold, and fine-tune T5-base again from its pretrained weights on the rest.
+21. Preference-tune T5 with the relevance model as reward (DPO): Sample about 20 queries per product from the current fine-tuned T5-base, score them with the relevance model, and build pairs where the chosen query is relevant and adds at least one term missing from the product text, and the rejected query is either irrelevant or a title copy. Then continue training T5-base on these pairs with the DPO loss, using the current checkpoint as the frozen reference.
+22. Self-training on judge-approved generations: Generate many queries per catalog product with the current model, keep those the relevance model scores highly and that contain at least one novel term, and further fine-tune T5-base on these pseudo-pairs.
+23. Clean the fine-tuning pairs with the relevance model: Score every product-query pair in the T5 fine-tuning set with the relevance model, drop pairs below a threshold (e.g. the bottom 20-30%), and re-fine-tune T5-base on the cleaned set.
+24. Clean the fine-tuning pairs with the relevance model: Score all product-query training pairs with the relevance model, drop those below a relevance threshold, and re-run the same T5-base fine-tuning from the pretrained checkpoint on the remaining pairs.
+25. Filter generated queries with the relevance model: Add an offline step between T5 and the index that scores each generated query against its product with the relevance model and drops every query below a threshold set on a small hand-labelled sample. Feed it about 40 sampled candidates per product instead of 5, and append up to five that pass, taking first those with words missing from the product text.
+26. Feed T5 structured product fields: Change the T5 input for both fine-tuning and generation to a fielded string built from catalog data ('brand: ... | category: ... | title: ... | attributes: ... | description: ...', truncated to 512 tokens) and re-fine-tune T5-base on the same pairs.
+27. Lower sampling temperature with top-p: Change decoding from the current setting to nucleus sampling with top_p=0.9 and temperature 0.7 when producing candidate queries.
+28. Preference-tune T5-base against the relevance judge (DPO): Add a DPO stage on top of the fine-tuned T5-base: sample about 20 queries for each training product, score them with the relevance model, and train on pairs where the chosen query is judged relevant and contains a term absent from the product text and the rejected query is judged irrelevant.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

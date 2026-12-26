@@ -1,0 +1,144 @@
+{
+  "matches": [
+    {
+      "rank": 1,
+      "match": "D",
+      "reason": "Adds a loss term on the summed replenishment-window forecast error."
+    },
+    {
+      "rank": 2,
+      "match": "B",
+      "reason": "Conditions the model on date-aligned free-text note embeddings."
+    },
+    {
+      "rank": 3,
+      "match": "A",
+      "reason": "Adds national and other-centre sales series through attention."
+    },
+    {
+      "rank": 4,
+      "match": "B",
+      "reason": "Encodes planners\u2019 free-text notes as date-aligned covariates."
+    },
+    {
+      "rank": 5,
+      "match": "C",
+      "reason": "Feeds structured business conditions known across the forecast horizon."
+    },
+    {
+      "rank": 6,
+      "match": "D",
+      "reason": "Adds a window-total error term and retains a smaller daily term."
+    },
+    {
+      "rank": 7,
+      "match": "C",
+      "reason": "Embeds known structured history and future business conditions in the forecaster."
+    },
+    {
+      "rank": 8,
+      "match": "B",
+      "reason": "Uses gated cross-attention over free-text planner note embeddings."
+    },
+    {
+      "rank": 9,
+      "match": "NONE",
+      "reason": "Adds static product and centre attributes, not date-specific business conditions."
+    },
+    {
+      "rank": 10,
+      "match": "NONE",
+      "reason": "Replaces the daily loss outright instead of adding a window loss alongside it."
+    },
+    {
+      "rank": 11,
+      "match": "B",
+      "reason": "Conditions on planner notes through event fields extracted from their text."
+    },
+    {
+      "rank": 12,
+      "match": "A",
+      "reason": "Feeds lagged sales from other centres and the national total."
+    },
+    {
+      "rank": 13,
+      "match": "NONE",
+      "reason": "Adds static identity tokens rather than date-specific business conditions."
+    },
+    {
+      "rank": 14,
+      "match": "D",
+      "reason": "Adds a loss on the summed forecast and retains a daily loss."
+    },
+    {
+      "rank": 15,
+      "match": "A",
+      "reason": "Uses cross-series attention over national and other-centre sales histories."
+    },
+    {
+      "rank": 16,
+      "match": "A",
+      "reason": "Feeds selected other-centre sales windows; business conditions only select the windows."
+    },
+    {
+      "rank": 17,
+      "match": "C",
+      "reason": "Feeds structured future-known business covariates through cross-attention."
+    },
+    {
+      "rank": 18,
+      "match": "D",
+      "reason": "Adds a planning-window sum error to the daily loss."
+    },
+    {
+      "rank": 19,
+      "match": "A",
+      "reason": "Adds historical national sales as a model input channel."
+    },
+    {
+      "rank": 20,
+      "match": "D",
+      "reason": "Adds a dominant window-total loss alongside the daily loss."
+    },
+    {
+      "rank": 21,
+      "match": "C",
+      "reason": "Feeds known future business conditions as decoder covariates."
+    },
+    {
+      "rank": 22,
+      "match": "A",
+      "reason": "Adds lagged sales from other centres and national aggregates."
+    },
+    {
+      "rank": 23,
+      "match": "NONE",
+      "reason": "Changes sales-history patch length rather than adding inputs or a window loss."
+    },
+    {
+      "rank": 24,
+      "match": "B",
+      "reason": "Injects date-aligned embeddings from planners\u2019 free-text notes."
+    },
+    {
+      "rank": 25,
+      "match": "C",
+      "reason": "Adds dated, structured business conditions known at forecast time."
+    },
+    {
+      "rank": 26,
+      "match": "C",
+      "reason": "Adds future-known business covariates to history and forecast tokens."
+    },
+    {
+      "rank": 27,
+      "match": "NONE",
+      "reason": "Adds a direct prediction head and reconciliation rather than a loss on summed forecasts."
+    },
+    {
+      "rank": 28,
+      "match": "NONE",
+      "reason": "Reconciles predictions at inference instead of feeding national sales into the model."
+    }
+  ]
+}

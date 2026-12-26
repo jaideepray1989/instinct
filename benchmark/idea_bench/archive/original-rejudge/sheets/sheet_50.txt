@@ -1,0 +1,50 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+In e-commerce search an LLM generates the semantic ids of products for a query. Its prompt has the current query and the ids of products the user interacted with. The last id token is a rank within its prefix that reflects business value. After supervised fine-tuning, HR@1 is 6.39%, HR@10 is 26.33% and HR@100 is 54.59%. You can run one more supervised stage before RL. For each training pair you also know the sales value, the query-item conversion strength, the user's recent search queries, and a cross-domain interest profile.
+
+Tested changes
+A. Ordinal supervision on the rank token. Matches: Treat neighbouring rank-token values as near misses instead of unrelated classes (ordinal or soft labels).
+B. Richer intent context in the prompt. Matches: Add the user's recent search queries and/or a summary of long-term interests to the model input.
+C. Weight examples by value or conversion strength. Matches: Re-weight training pairs by sales value, conversion or query-item strength.
+D. Weight the loss by id level. Matches: Put different loss weights on coarse and fine id tokens.
+
+Proposals
+1. Higher loss weight on the last, value-rank id token: Within each target id, scale the cross-entropy of the final token (the business-value rank within the prefix) by about 2 relative to the earlier prefix tokens, leaving sample weights and prompts as they are.
+2. Generate ten times more training pairs with an LLM query simulator.
+3. Add user context (recent search queries and interest profile) to the prompt: In the extra SFT stage, start from the current checkpoint and rebuild every training and inference prompt so that, besides the current query and interacted item ids, it carries a user-context block: the user's recent search queries in time order (most recent last, about 10-20, only those issued before the target event), followed by the cross-domain interest profile as short text. Keep the target semantic id and the cross-entropy loss unchanged.
+4. Filter low-conversion training pairs: Drop training pairs whose query-item conversion strength is below a threshold (e.g. bottom 30%) before the second SFT stage.
+5. Mild sales-value weighting: Weight each pair's loss by w = 1 + 0.2 * log(1 + sales value of the target item), normalized to mean 1, so high-selling targets count slightly more.
+6. Prefix-level auxiliary targets: Add auxiliary training examples where the target is only the coarse semantic id prefix (first codes) of the purchased item, mixed at about 20% of the data.
+7. Add cross-domain interest profile to the prompt: Turn the cross-domain interest profile into a short text segment (top categories/brands with weights) and add it to the prompt after the interacted-item ids for every training example.
+8. Weight the SFT loss by conversion strength and sales value: Multiply each training pair's cross-entropy loss by a per-sample weight built from its query-item conversion strength and log-scaled sales value, for example w = 1 + a*norm(conversion) + b*norm(log(1+sales)), clipped to about [0.5, 3] and normalised to mean 1 per batch.
+9. Add user context to the prompt: Add one user-context block to the prompt template, right after the current query: the user's last 10 or so search queries as text, newest first, followed by the cross-domain interest profile as short text tags. Use the same template for training and evaluation, and include only queries and profile data from before the target interaction.
+10. Weight each training example by its conversion value so high-GMV pairs count more.
+11. Train the last rank token on business-value order: Build preference-aware targets where, for each query, multiple relevant items are included as targets ordered by sales value, and train the model to generate them in that order with extra loss weight on the final rank token.
+12. Upsample near-miss pairs: Before the stage, decode the training set with the current SFT model at beam 100 and duplicate once every pair whose target lands at ranks 11-100, leaving all other pairs as they are.
+13. Conversion-strength loss weights: Multiply each training pair's sequence cross-entropy by a weight derived from its query-item conversion strength, e.g. w = 1 + log(1 + strength), normalized to mean 1 over the data and clipped at 3, with prompts and pairs unchanged.
+14. Listwise ranking loss on the model's own beam negatives: Run beam search (width about 100) with the current checkpoint on the training queries, take 10-20 high-scoring wrong items per query as hard negatives, and add a softmax ranking loss over the summed id log-probabilities of the positive and those negatives to the cross-entropy, with weight about 0.1-0.3.
+15. Cross-domain interest profile in prompt: Serialize the cross-domain interest profile as one short text line (top 5 interest categories or brands with weights) and prepend it to the prompt of every training and evaluation example in this stage.
+16. Conversion-strength weighted SFT loss: Weight each training pair's cross-entropy loss by its normalized query-item conversion strength (e.g. log(1+conversions) scaled to mean 1), so strongly converting pairs dominate the stage.
+17. Soft targets from other converting products: At each id position, replace the one-hot target with 0.8 on the pair's own token and 0.2 spread over the tokens that continue the same prefix towards other products that convert for this query, in proportion to their conversion strength.
+18. Recent search queries in prompt: In this SFT stage, rebuild every training and evaluation prompt to include, as plain text between the interacted-item ids and the current query, the user's last 10 search queries issued strictly before the current one (newest first, deduplicated); targets and loss stay unchanged.
+19. Value-aware soft labels on last id token: For the final id token only, replace the one-hot target with a soft target that puts most mass (e.g. 0.8) on the true rank token and spreads the rest over sibling rank tokens in the same prefix in proportion to their sales value.
+20. Put the shopper's last few search queries and a short profile of favourite brands and price range into the prompt.
+21. Conversion-strength-weighted SFT loss: Multiply each training pair's token cross-entropy by a weight based on its query-item conversion strength (e.g. normalized log(1+conversion), clipped to [0.5, 3]), so strongly converting pairs count more and weak or noisy click pairs count less.
+22. Add user recent queries and cross-domain profile to the prompt: In the second SFT stage, extend each training prompt (and the inference prompt) with the user's recent search queries and a short text summary of the cross-domain interest profile, placed before the current query and interacted ids.
+23. Choose history by relevance to the query: Select the interacted products shown in the prompt by relevance to the current query: first, newest first, those whose id starts with the same token as products that convert for this query, then the most recent others until the current length limit is reached.
+24. Mix in semantic-id alignment tasks: Add auxiliary examples to the SFT mixture (about 20%) that map item title/keywords to its semantic id and its semantic id back to title/category, using the same model and ids.
+25. Weight the loss by conversion and sales value: Multiply the id-token cross-entropy of each training pair by w = 1 + c + 0.5*v, where c and v are the pair's percentiles (0 to 1) in the training set for query-item conversion strength and sales value. Conversion gets the larger share because HR@10 counts hits, not revenue; normalise w to a mean of 1 in each batch so the effective learning rate stays the same.
+26. Add recent search queries to the prompt: In the extra SFT stage, put the user's last N (e.g. 10-20) search queries, ordered by time, into the prompt before the current query, next to the interacted-item ids, and keep the same target semantic ids.
+27. Soft multi-positive targets per query: Replace the one-hot next-token target with a distribution over the valid next id tokens of all items that converted for the same query, with probability proportional to conversion strength, mixed about 0.7 observed item and 0.3 query-level distribution at every semantic id position.
+28. Rank the target against the model's own top 100: Run beam search once on the training prompts with the current checkpoint. For each pair whose target is in the top 100, add to the cross-entropy, with weight 0.2, a softmax over the summed id log-probabilities of the target and 20 other products drawn at random from that top 100, with the target as the label.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

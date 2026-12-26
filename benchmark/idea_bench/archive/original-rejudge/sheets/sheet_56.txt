@@ -1,0 +1,49 @@
+You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
+
+For each proposal pick the one tested change it matches, or NONE.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- A shared goal or bottleneck with a different mechanism is not a match.
+- If a proposal names several changes, use only its first one (the title and first sentence).
+- If two tested changes fit, pick the one with the closer mechanism.
+- A vague proposal ("tune it", "profile it", "optimise the kernels") matches NONE.
+
+System
+On eight CPU threads you run a 3B model in 8-bit with a 1B draft model using llama.cpp. Plain decoding gives 2.19 tokens/s and speculative decoding gives 6.47 tokens/s at a 2,048-token context. The draft and target models run as two runtime contexts, each with its own graph, thread pool and KV cache, and control passes between them at every speculative step. When draft tokens are rejected, the KV cache is rolled back.
+
+Tested changes
+A. Constant-time KV rollback. Matches: Make rollback a pointer or length reset in preallocated memory, without copying or reallocating.
+B. One persistent graph for draft and target. Matches: Merge draft and target into a single cached or prebuilt graph, context and thread pool so nothing is rebuilt or switched between speculative steps.
+C. Cheaper draft model with low-bit kernels. Matches: Use a more heavily quantised or distilled draft (e.g. ternary) with matching SIMD kernels.
+
+Proposals
+1. Small token tree instead of a single draft chain: Let the draft fork an extra branch on a new KV sequence id whenever an alternative token has probability above 0.2, up to 4 branches (llama.cpp speculative: -np 4 --draft-p-split 0.2), verify all branches in one batched target call with lossless multi-draft rejection sampling, and keep the longest accepted branch with seq_keep/seq_cp.
+2. 4-bit draft model: Re-quantize only the 1B draft to Q4_0 with llama-quantize (this assumes it is in 8-bit now, like the target) and load it with CPU weight repacking on (the default), so that it uses llama.cpp's interleaved 4-bit kernels. Leave the 3B target in 8-bit.
+3. Replace the 1B draft with an EAGLE-style head: Train a one-layer EAGLE-type draft head on the frozen 3B target's hidden states, sharing its embedding and output head, and use it in place of the separate 1B model with the same lossless acceptance rule.
+4. Confidence-gated draft length: Replace the fixed draft length with early stopping on draft confidence: draft up to 16 tokens but stop at the first position whose draft top-1 probability is below 0.8 (llama.cpp --draft-max 16 --draft-p-min 0.8).
+5. One shared runtime thread pool for draft and target: Create a single persistent ggml CPU threadpool (8 workers, one pinned per core) once and attach it to both the target and the draft llama_context with llama_attach_threadpool(ctx, tp, tp), instead of each context owning its own 8-thread pool, so the draft passes and the verification pass are dispatched back-to-back to the same already-running workers.
+6. Single shared thread pool for draft and target: Create one ggml threadpool (ggml_threadpool_new with 8 threads) and attach it to both the draft and target llama_context via llama_attach_threadpool, instead of letting each context spin up its own 8-thread pool.
+7. Incremental draft KV reuse instead of re-decoding: After verification, remove only the rejected positions from the draft KV cache with llama_kv_cache_seq_rm and feed just the newly accepted/corrected token, rather than re-evaluating the accepted prefix or clearing the draft cache each step.
+8. Short output vocabulary for the draft: At load time, copy the rows of the draft's output matrix for the 32,000 tokens the target produces most often (counted on a sample of its past outputs) into a smaller matrix, compute the draft's logits only over those rows, and map the chosen index back to its token ID. The target keeps its full vocabulary.
+9. Quantise the draft to ternary weights and write AVX2 kernels for it.
+10. Stop drafting at the break-even point: In the draft loop, replace the current stop rule with a break-even test: after each drafted token, draft another only while the running product of the draft's probabilities for its proposed tokens is greater than (extra seconds one more drafted token adds to the step) x (current output tokens per second). Measure both numbers at run time as moving averages.
+11. Interleaved int8 matrix kernels for verification: Repack the target's Q8_0 weight matrices at load time into an interleaved block layout (for example 4x8 or 8x8) and route the multi-token verification batch through int8 matrix-matrix kernels (AVX-VNNI/AMX on x86, i8mm on ARM) instead of per-token vector dot products.
+12. One shared thread pool for draft and target: Create one ggml_threadpool with 8 threads (ggml_threadpool_new) and attach it to both the draft and target llama_context via llama_attach_threadpool, instead of letting each context own its own pool.
+13. Fuse draft and target into one graph: In the speculative loop, replace the separate draft and target contexts with one fused ggml graph that chains the K draft steps (K = current draft length), the target's pass over K+1 tokens and the accept/reject test, with each drafted token feeding the next step inside the graph. Run it as one compute call on one eight-thread pool, with both KV caches in one preallocated buffer, so that rolling back rejected tokens only resets a length index.
+14. Strict core pinning for worker threads: Pin the 8 worker threads one-to-one to 8 physical cores (--cpu-mask for those cores plus --cpu-strict 1, with --prio 2) for both draft and target.
+15. Pin draft and target threads with explicit CPU affinity and polling: Set --cpu-mask/--cpu-strict 1 for both contexts on the same 8 physical cores and set --poll 100 on the shared pool so threads stay hot between the alternating draft and target graphs.
+16. Stop drafting early on low confidence: In the drafting loop, replace the fixed draft length with a per-step stop rule: end drafting and verify as soon as the running product of the draft's top-token probabilities falls below a threshold (start at about 0.4), with a cap of about 8 to 12 tokens.
+17. Quantize the draft model to 4-bit: Convert only the 1B draft GGUF to Q4_0 (or Q4_K_M) with the CPU-repacked kernels, and leave the 3B target at 8-bit with the standard speculative accept/resample rule.
+18. Overlap drafting with verification: Give the draft and target disjoint pinned core sets (4 + 4 threads) and run them concurrently: while the target verifies block i, the draft keeps drafting block i+1 from the assumed-accepted prefix, and on a rejection only that speculative continuation is discarded and redrafted.
+19. 4-bit draft model: Quantize the 1B draft from its F16 weights to Q4_0 with llama-quantize and load that file as the draft (-md draft-q4_0.gguf), keeping the 3B target at 8-bit.
+20. Quantize the draft model to Q4_0: Requantize the 1B draft from 8-bit to Q4_0 (llama-quantize) and use it as the -md model, keeping the 3B target in 8-bit.
+21. Fuse draft and target into one runtime graph: Replace the two llama.cpp contexts with a single compiled speculative-step graph that contains the draft steps, the target verification pass and the accept/reject logic, run by one persistent pinned 8-thread pool over one preallocated memory arena holding both models' KV buffers. Build the graph once with static shapes and reuse it every step, so that rejection only moves a shared KV length index back.
+22. Adaptive draft length via draft-confidence cutoff: In the speculative loop, stop drafting as soon as the draft model's top-token probability falls below a threshold (e.g. --draft-p-min 0.75) and cap with a larger max draft (e.g. 16), instead of always drafting a fixed number of tokens.
+23. Copy from the context before using the draft: Before each draft, look up the last three tokens in an n-gram index of the prompt and the text generated so far. On a match, send up to eight of the tokens that followed the latest occurrence straight to target verification and skip the 1B draft for that step; the draft catches up on the accepted tokens in one batch the next time it runs.
+24. Load both models into one context with a shared thread pool and reuse the same compiled compute graph across steps.
+25. Confidence-based early stop for drafting: In the speculative loop, stop drafting as soon as the draft's top-token probability falls below p_min = 0.75 (--draft-p-min 0.75), and raise the maximum draft length to 16.
+26. Quantize the draft model to 4-bit: Re-quantize the 1B draft GGUF to Q4_0 with llama-quantize and keep the 3B target at Q8_0.
+27. Reuse the compute graph across steps: Keep the draft context's single-token decode graph (and the target's fixed-size verify batch) cached and reused between steps by turning on llama.cpp graph reuse and keeping ubatch shapes constant, instead of rebuilding and re-allocating the graph on every llama_decode.
+28. Pin the process to performance cores and raise the clock limit.
+
+Reply with JSON only, no other text:
+{"matches": [{"rank": 1, "match": "a letter from the list, or NONE", "reason": "at most 15 words"}]}

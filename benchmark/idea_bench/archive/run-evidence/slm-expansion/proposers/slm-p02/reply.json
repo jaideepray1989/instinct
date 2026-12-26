@@ -1,0 +1,34 @@
+{
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "FP8 core projections",
+      "change": "Replace the shared core’s BF16 attention and feed-forward projection GEMMs with Transformer Engine FP8 linears using its HYBRID scaling recipe. Keep projection outputs, the residual streams, and routing in their existing precision.",
+      "why": "The same large projections run in all 16 core calls, so Hopper’s higher FP8 Tensor Core throughput can save time in both the forward pass and the tracked backward pass."
+    },
+    {
+      "rank": 2,
+      "title": "FlashAttention for the 4K core",
+      "change": "Use a Hopper FlashAttention kernel for the scaled dot-product attention in every core call, with the same causal mask and attention settings.",
+      "why": "At 4K tokens, fused tiled attention avoids writing and rereading the quadratic score and probability tensors on every iteration."
+    },
+    {
+      "rank": 3,
+      "title": "Fuse two-stream mixing",
+      "change": "Replace the eager tensor operations that apply the learned routing coefficients at each attention and feed-forward boundary with a fused Triton operator that reads both streams and writes the routed outputs directly. Its backward must return gradients for both streams and the coefficients.",
+      "why": "Applying the same routing rule without intermediate tensors reduces memory traffic and kernel launches at every repeated sublayer boundary."
+    },
+    {
+      "rank": 4,
+      "title": "Replay the fixed unroll",
+      "change": "Capture the warmed-up two-pass forward and backward in a CUDA Graph for a fixed fitting microbatch shape, then copy each batch into fixed-address input and label buffers before replay. Preserve the gradient stops and existing gradient accumulation behavior, and leave the optimizer step outside the graph.",
+      "why": "Graph replay cuts Python dispatch and CPU kernel-launch overhead across all 16 core calls without shortening the unroll."
+    },
+    {
+      "rank": 5,
+      "title": "Pack QKV projections",
+      "change": "Replace separate query, key, and value linears in each core attention block with one linear whose parameter stores their weights concatenated along the output dimension. Split its output into views of the original sizes before attention.",
+      "why": "A single wider GEMM per core call reduces launch overhead and avoids reading the same routed attention input for three separate projections."
+    }
+  ]
+}
