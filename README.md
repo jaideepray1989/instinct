@@ -6,7 +6,19 @@ The Python package and command remain `modelgrove`. Historical studies use the o
 
 Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
-## Try it in 30 seconds
+## Can an agent suggest the change that won?
+
+[IdeaBench](benchmark/idea_bench/README.md) includes **106 new OSS cases** and the [99-case original and SLM archive](benchmark/idea_bench/archive/README.md). Each new case asks for an engineering change, then compares proposals with measured alternatives. Start with the [blind prompts](benchmark/idea_bench/oss/data/cases.jsonl) or inspect the [catalog with results](benchmark/idea_bench/oss/catalog.md).
+
+For example, a Python editor completed identifiers correctly 43.8% of the time using a training dictionary. Preferring the most recent matching name in the current file raised accuracy to 65.0% across three held-out file splits. [Check the three measurements](benchmark/idea_bench/oss/data/measurements.jsonl#L84).
+
+Verify the new keys and raw scores offline with the Python standard library.
+
+```bash
+python benchmark/idea_bench/oss/bench.py validate
+```
+
+## Try the modeling assistant in 30 seconds
 
 From the repository root, run these commands. No API key, model download or training job is required.
 

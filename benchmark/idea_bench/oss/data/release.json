@@ -1,0 +1,287 @@
+{
+  "revision": "0ec1de9353caafc22e0b959652994b767ff682b7",
+  "date": "2026-12-26",
+  "screened_out": [
+    {
+      "module": "ranking",
+      "slug": "fusion",
+      "metric": "NDCG@3",
+      "direction": "higher",
+      "values": {
+        "base": [
+          0.5726391714389915,
+          0.573732709580128,
+          0.6708710167020255,
+          0.5170457590867442,
+          0.5437962280546756
+        ],
+        "A": [
+          0.6622015047057112,
+          0.5908907920223926,
+          0.6270330676843892,
+          0.4745792119879848,
+          0.6170726297400793
+        ],
+        "B": [
+          0.6657279624854139,
+          0.6556706934066023,
+          0.6645038021020586,
+          0.49147772953920726,
+          0.6024738870551875
+        ]
+      },
+      "protocol": "Real ModelGrove fixtures in modelgrove/assets. 100 issue titles and authored probes from colbert, onerec, pygaggle, rqvae, splade, in order. Each required playbook earns binary gain. Within-repository experiments keep only positive scores. Pooling ranks all eligible documents. Ties use repository order then ID. TF-IDF uses scikit-learn defaults unless specified, fitted to the documents only. MiniLM uses cached vectors.",
+      "support": 2,
+      "arms": [
+        "Dense cosine only",
+        "Reciprocal ranks",
+        "Peak scaling"
+      ]
+    },
+    {
+      "module": "tabular",
+      "slug": "assay-distance",
+      "metric": "Brier score",
+      "direction": "lower",
+      "values": {
+        "base": [
+          0.3832199546485261,
+          0.3726379440665155,
+          0.33257747543461824,
+          0.3786848072562358,
+          0.3356009070294785
+        ],
+        "A": [
+          0.041572184429327294,
+          0.03552532123960695,
+          0.039304610733182165,
+          0.08616780045351474,
+          0.0710506424792139
+        ],
+        "B": [
+          0.03476946334089191,
+          0.04081632653061224,
+          0.036281179138321996,
+          0.10430839002267572,
+          0.06953892668178382
+        ],
+        "C": [
+          0.09977324263038545,
+          0.13378684807256236,
+          0.18518518518518523,
+          0.18972033257747542,
+          0.15268329554043839
+        ]
+      },
+      "protocol": "scikit-learn Wine, stratified 70/30 split. Paired split seeds 17, 41, 73, 101, 137.",
+      "support": 2,
+      "arms": [
+        "Raw Euclidean 7-NN",
+        "Range scaling",
+        "Z scores",
+        "Full whitening"
+      ]
+    },
+    {
+      "module": "tabular",
+      "slug": "lab-budget",
+      "metric": "Brier score",
+      "direction": "lower",
+      "values": {
+        "base": [
+          0.03853600413821268,
+          0.057570735681789845,
+          0.08961774234726401,
+          0.11317379799366127,
+          0.11529037790402992
+        ],
+        "A": [
+          0.03665926063975733,
+          0.0685966691888536,
+          0.07623607920159342,
+          0.11173719542522831,
+          0.07937282075627584
+        ],
+        "B": [
+          0.034706025517245304,
+          0.06664561937429617,
+          0.07001486479404642,
+          0.11802400714463986,
+          0.08643363899988248
+        ],
+        "C": [
+          0.05782886437756355,
+          0.09393338279826328,
+          0.0949694273695723,
+          0.053469426726980566,
+          0.10856024430061674
+        ]
+      },
+      "protocol": "scikit-learn Wine, stratified 70/30 split. Stratified starter labels. Scaling uses all development inputs. Only selected labels enter refitting. Paired split seeds 17, 41, 73, 101, 137.",
+      "support": 1,
+      "arms": [
+        "Predictive entropy batch",
+        "Random batch",
+        "Smallest margin",
+        "Coverage"
+      ]
+    },
+    {
+      "module": "tabular",
+      "slug": "short-cohort",
+      "metric": "RMSE",
+      "direction": "lower",
+      "values": {
+        "base": [
+          61.152828066594985,
+          66.4114974270502,
+          61.01951029045756,
+          60.698060920333326,
+          55.490875361455345
+        ],
+        "A": [
+          58.413836313337605,
+          64.16356125270909,
+          57.85208415527242,
+          58.014852751468354,
+          57.32228630669996
+        ],
+        "B": [
+          57.75814577412899,
+          62.917249528543195,
+          57.93778232812322,
+          58.14706565891444,
+          56.847479892471156
+        ],
+        "C": [
+          57.21011913311414,
+          57.323019150193296,
+          58.770478788933794,
+          59.53610779840962,
+          60.837324641469245
+        ]
+      },
+      "protocol": "scikit-learn Diabetes, raw features, random 70/30 split. Keep only the first 45 rows from each shuffled training partition. Paired split seeds 17, 41, 73, 101, 137.",
+      "support": 0,
+      "arms": [
+        "Ordinary least squares",
+        "Fixed shrinkage",
+        "Bayesian shrinkage",
+        "Reduced rank"
+      ]
+    }
+  ],
+  "inputs": {
+    "modelgrove/assets/colbert.json": "0261e1e7ccebf799be20d1e45da26fc0bb233ca660a147f553a89dffe2e250d2",
+    "modelgrove/assets/colbert-queries.json": "71504c6e0fa0eab1f3d34f98d4aa29473136cf206a4a213e7731ca8ea10b4452",
+    "modelgrove/assets/onerec.json": "8863dddad7f10f48e56cc2ba6b7bdfbd6406cdeadc2b0bb66753d6a386da14ce",
+    "modelgrove/assets/onerec-queries.json": "42508e07bb4bd28aa97aa307ddfa42b3c31f074472f8aa3102fa4efcd8dbacb5",
+    "modelgrove/assets/pygaggle.json": "ff5ae84864813712b380f75bf34143d46f449f8f15da2c614fcf704a2d4d9015",
+    "modelgrove/assets/pygaggle-queries.json": "ef4324935c1fd9d8b2b56dc7f1b2af0784df65df43fb24e9c76f2638990b0c93",
+    "modelgrove/assets/rqvae.json": "086366dbd9f22f5d87943d26462aaa5188b137fa2827fab3347eb98ede8aded2",
+    "modelgrove/assets/rqvae-queries.json": "d0650ca825a5c1fabfecb2585f687848820a6169856c3b088eecbbfdae1cc9c8",
+    "modelgrove/assets/splade.json": "2f72aace06b29932e53c8399ba3db5d26c7fe2ea2c2c4967af02bb693387366d",
+    "modelgrove/assets/splade-queries.json": "b93522fa9a43da6ea4cdcc30e997a4e937f14077f82934a7b8319b4e12de3343",
+    "modelgrove/assets/minilm.json.gz": "44a0424232d42393f19558aaa89950fd2d11871aebef5ec9f7da66a93e078b21",
+    "modelgrove/assets/source-index.json.gz": "9ad829ce6efd5e2bcd42037eb036ea44de6c02c2aa3fd53a5084406ee87f0fff",
+    "modelgrove/assets/memory-grid.jsonl.gz": "f620282bdd68f4c0b565be328ea28f2e44648c15c4e9f1ca9287caf7dfece450",
+    "modelgrove/assets/memory-pilot.jsonl.gz": "290bbddf228e4e3345a5e339ae3e7de8bf88df800de89b21d2cc5ad3ac867e48",
+    "modelgrove/assets/memory-patio.jsonl.gz": "28bd9d6ed6149a72cd707e893f416f27be848ec71841ae447e5a524f857ecf22",
+    "sklearn/datasets/data/wine_data.csv": "10e8a802908b34f86e5da8ce962f3c806694bc98450a18f61851af59f324bede",
+    "sklearn/datasets/data/iris.csv": "f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449",
+    "sklearn/datasets/data/breast_cancer.csv": "fed3eb72d0575ef6192293f5093c6e801b1476b577d0386bf4455504522172ed",
+    "sklearn/datasets/data/diabetes_data_raw.csv.gz": "7fc0ded571454b1982210d3bb43f0aca44eae01a0b8654a3b24022bdb6b38009",
+    "sklearn/datasets/data/diabetes_target.csv.gz": "8e53f65eb811df43c206f3534bb3af0e5fed213bc37ed6ba36310157d6023803",
+    "sklearn/datasets/data/digits.csv.gz": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+    "sklearn/cluster/_affinity_propagation.py": "ccd233144439f7621e8f42e70da4fb9c89b6d251838b8bc6f5b4b70fd85cfaf6",
+    "sklearn/cluster/_agglomerative.py": "3c935660cff0b0c83d102f38263fdc235497d97c79b998b1293c03713857a24f",
+    "sklearn/cluster/_birch.py": "92070c94072b679e22dd298c07e5d0c1387b7fa7237bfe38d27a35a130a28de3",
+    "sklearn/cluster/_dbscan.py": "aaceef32c714ba5d9450a6be04e075e8511364a385351301f0a381ecc7ba1ffa",
+    "sklearn/cluster/_kmeans.py": "67115e4a9e4bace9aabd6f75f2da173d0be7ee07526f4de12cc5e42c125169d7",
+    "sklearn/cluster/_spectral.py": "d31eb4ddb6cf94f1d4cdbbd91ea8f6dde73c05c8e0af74592ea5bfa84b1d3c20",
+    "sklearn/decomposition/_dict_learning.py": "fc25e39e672b6e00d23cf58d146a4d388b2c1976266c672d8723abf2b00f974f",
+    "sklearn/decomposition/_factor_analysis.py": "8c012690179f0930c4374a64a3e0a04193aa1fed93883f5676974de421d8ed1f",
+    "sklearn/decomposition/_fastica.py": "436a658a584ba3a6899313078c22e89f203f93e5c40607173d32402a35beee67",
+    "sklearn/decomposition/_lda.py": "f815001aeaeb3a1a6f440c81f0f6af6667630ad7b9c279ebf0550f6a39f15b84",
+    "sklearn/decomposition/_nmf.py": "fc65539b6a08eccfe9fa67de8e2cb7486113ea41b831aee968f3d2154ec8418f",
+    "sklearn/decomposition/_pca.py": "65a2cdedafdc2becedba140d219461201c8777aef35235e383ab221f3df70c6f",
+    "sklearn/ensemble/_bagging.py": "918746ce227555cb0bfa8c816f7eb735335cbf88b7b7c21219adaf09ab6751f2",
+    "sklearn/ensemble/_forest.py": "c1e8d4ce4036fda18b8033f7d7892ec9b8534f0e5663cfa57e5455ca404c891c",
+    "sklearn/ensemble/_gb.py": "a8c9d8c9366c097a662670da82ef9df145d823d52ff7f27bff10b787b6aa6c38",
+    "sklearn/ensemble/_iforest.py": "f2f91a66fbec1dce225e27fd872058a0474e8e5510938269d57546655d834cab",
+    "sklearn/ensemble/_stacking.py": "69c82fdbc08fc2d859462b71009ef65c3bbd92676371b2c2794b941ee05916ce",
+    "sklearn/ensemble/_voting.py": "cc937dcf0bbd29abddbe260fe0457e0ea7e202186735a3833533f54cc43a21c4",
+    "sklearn/linear_model/_bayes.py": "163865d74d1b799909a557658de998da8a11c1b34d1ec4ca175fec611b761064",
+    "sklearn/linear_model/_coordinate_descent.py": "ff1204082ea46bab1bf8df934873671b8f2f1ae3f1f65ed65e878dac16ebe27f",
+    "sklearn/linear_model/_huber.py": "3f740fc469eb8cc11fbb8d6a5af6d5447fe459acd3c407467aac4252e8516f81",
+    "sklearn/linear_model/_logistic.py": "683755f12d707f3109e7207c60b27aec76e9a98433bb1b02617f972ccc03edb8",
+    "sklearn/linear_model/_ridge.py": "c11784ed57fb21b95eb77d1bd3eccfe00aac2bd283b748417972c9dc952a7d61",
+    "sklearn/linear_model/_theil_sen.py": "f48dd75c36cdccac66f4bffdc4117d21cd8a17844c0c50aa39f967c5eae331f5",
+    "sklearn/neighbors/_classification.py": "75818091a646e442c38c4da0bc76487d7eaa94ccf0425b8b3ea5d81d055d0ecf",
+    "sklearn/neighbors/_graph.py": "4d00be760450850768c019952b512a02eb0a70555be1d983cb8ba0889f9cb4ba",
+    "sklearn/neighbors/_kde.py": "b0a0c623c26c0c393718483f8141089a89a68a2bd2d5843d1c1624371fa575df",
+    "sklearn/neighbors/_lof.py": "55d310a799e9a5b6de6b39139455f9a6f2307f3380e46e193cf1a7392d475ea9",
+    "sklearn/neighbors/_nca.py": "ae69d445fbf31ae8354776c686af427237713af85e532898c06bc825d20a78b3",
+    "sklearn/neighbors/_regression.py": "8b8d90270dec4009916ff65944f81901968443b0c839bd65fb6fd4acfdf80627"
+  },
+  "experiments": {
+    "ranking": "a5f6c7c398132eeae448e1e402d39d0505a96fb8ab80d701a896171866ec407e",
+    "tabular": "26a3f80466f7f1ecc816922a439d6d095340fc63f9977e6e076cca0b6f341b19",
+    "vision": "951b2080457544caf81d89cdabceb2336aec6f9bf61aeb29cb712de70cbf673a",
+    "code": "5863ded533caef7aab31df624ecc4e5b37b7f0cc64c669e8c48b203e551376d6",
+    "runtime": "d4f865cd1bd570c3a1e16058f173e84775a23674b5c4a38f103d4087e9469a04",
+    "storage": "dc4ad18988fd4a6ad9e70acced2e61919a0e8dffa61b7dc7892a46ea85f5492e"
+  },
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "zlib": "1.3.2",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "threads": [
+    {
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "num_threads": 1
+    },
+    {
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "num_threads": 1
+    },
+    {
+      "internal_api": "openmp",
+      "version": null,
+      "num_threads": 1
+    }
+  ],
+  "counts": {
+    "cases": 106,
+    "tracks": {
+      "quality": 87,
+      "performance": 19
+    },
+    "modules": {
+      "ranking": 26,
+      "tabular": 24,
+      "vision": 27,
+      "code": 10,
+      "runtime": 12,
+      "storage": 7
+    },
+    "interventions": 227,
+    "measurements": 1493,
+    "calibration_items": 318
+  },
+  "sha256": {
+    "cases": "56a8f6d70d3ce33fe0e4b4a5b7b20b79e9e0c551179498a03e74f56d639526b8",
+    "answers": "3f0099e26558320d8c5dbb08daf8b1ce802f83afeb475cd141c4bec31d92b861",
+    "judge_gold": "d4c6458e712a177b9a209b18d7cc27e1a8fb396b8a9dcdd4dbe02beafc650f07",
+    "measurements": "5bad7f6f9c927f8659ae75ca72e49377b9ae988eb975dfdc23d41541bb576034"
+  }
+}
