@@ -1,4 +1,4 @@
-# How ModelGrove tests a new decision
+# How Instinct tests a new decision
 
 The [eight-repository evaluation](results/README.md) covers 181 questions and compares the new repositories with direct source search. This document describes the original three-corpus baseline and the L1 promotion protocol.
 

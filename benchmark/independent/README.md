@@ -27,7 +27,7 @@ The scorer ranks the full unseen catalog on the 2014 Amazon five-core Musical In
 
 ## What passed the filter
 
-The [protocol and filter](https://github.com/jaideepray1989/modelgrove/commit/59331de800a211be90e52d52d1a2a9f384ef40d3) were fixed locally before the continuations ran. The runner called `reflect(mode="critique")` on a validation-only ledger with 270 pilot and Patio records and the current independent results. Target and target-exposed external observations were excluded. The runner matched model, metric, direction, mixed reference and five epochs. Only the Patio experiments supplied matched external comparisons.
+The [protocol and filter](https://github.com/jaideepray1989/instinct/commit/59331de800a211be90e52d52d1a2a9f384ef40d3) were fixed locally before the continuations ran. The runner called `reflect(mode="critique")` on a validation-only ledger with 270 pilot and Patio records and the current independent results. Target and target-exposed external observations were excluded. The runner matched model, metric, direction, mixed reference and five epochs. Only the Patio experiments supplied matched external comparisons.
 
 We mapped nine single-signal actions to the available features. We excluded product fields with less than 50% coverage. To check whether a formula used a signal, we zeroed its channel on 32 validation histories and checked for a logit change above 0.0001. We grouped centered and raw forms, adjusted the starting score consistently, and checked the learned contribution on all 486 task-level proposals. This heuristic can miss effects outside the sample and conflates some uses of a feature. Seeing a signal used in a bundle does not isolate its effect.
 
@@ -35,7 +35,7 @@ Reflect offered up to two untried alternatives supported by consistent gains on 
 
 ## Verification and uncertainty
 
-We [locked the programs and winners](https://github.com/jaideepray1989/modelgrove/commit/69ec8a9f2f7e1c15d83196c74dba1d4ab6d16b6a) before scoring on test. We selected the best validation NDCG@10 at three and six attempts per task, including the starter and keeping the earliest winner on ties. The archive has 756 entries including starters and duplicated prefixes. All replayed with zero absolute error. The 162 independent proposals were shared. Each arm added 162 follow-ups.
+We [locked the programs and winners](https://github.com/jaideepray1989/instinct/commit/69ec8a9f2f7e1c15d83196c74dba1d4ab6d16b6a) before scoring on test. We selected the best validation NDCG@10 at three and six attempts per task, including the starter and keeping the earliest winner on ties. The archive has 756 entries including starters and duplicated prefixes. All replayed with zero absolute error. The 162 independent proposals were shared. Each arm added 162 follow-ups.
 
 The primary statistic is the change in mean test NDCG@10 after six attempts. We averaged equally over domains, families and five common refits within each session. We subtracted the no-KB mean from the Reflect mean within each pair and divided the mean difference by the no-KB mean for the relative effect. The exact two-sided sign-flip test covers all 512 assignments at a 5% threshold. The 95% percentile interval uses 10,000 paired bootstrap draws. The sensitivity interval also resamples refits and users within domains, sharing indices between arms. Only the nine pairs serve as independent units. All other outcomes are descriptive. The intervals do not account for new domains, model versions or alternative filters.
 

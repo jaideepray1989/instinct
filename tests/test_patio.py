@@ -17,6 +17,10 @@ class Patio(unittest.TestCase):
     def test_paper_code_and_local_evidence(self):
         g = load("patio")
         self.assertEqual(g, build_graph())
+        for card in g["evidence"].values():
+            if card["kind"] == "local":
+                for span in card["spans"]:
+                    self.assertTrue(span["url"].startswith("https://github.com/jaideepray1989/instinct/blob/"))
         self.assertEqual(verify(g, ROOT), 3)
         self.assertEqual(len({p["repo"] for p in papers()}), 6)
         self.assertEqual(len({p["url"] for p in papers()}), 6)

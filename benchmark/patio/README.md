@@ -13,7 +13,7 @@
 
 Mean Recall@10 increased from 9.96% to 10.82% and hit rate from 11.58% to 12.55%. Each of the 15 family and seed comparisons improved NDCG@10. They share the same 1,409 users and are dependent. The interval resamples users jointly across models and seeds and conditions on the fitted models. It does not quantify uncertainty across other domains, temporal splits or future training runs.
 
-The [plan](PLAN.md), training code, [validation log](results/validation.jsonl) and [winner](results/selection.json) were locked in [bb84e22](https://github.com/jaideepray1989/modelgrove/commit/bb84e22ce6851d16b836dd2e4920f63eaa1c939b) before confirmation. Only the selected policy and the mixed reference ran on held-out targets, with five fresh seeds. [Confirmation results](results/confirmation.json) are separate from the search graph and experimental memory.
+The [plan](PLAN.md), training code, [validation log](results/validation.jsonl) and [winner](results/selection.json) were locked in [bb84e22](https://github.com/jaideepray1989/instinct/commit/bb84e22ce6851d16b836dd2e4920f63eaa1c939b) before confirmation. Only the selected policy and the mixed reference ran on held-out targets, with five fresh seeds. [Confirmation results](results/confirmation.json) are separate from the search graph and experimental memory.
 
 ## What to collect
 

@@ -13,6 +13,9 @@ readme = "README.md"
 [project.optional-dependencies]
 semantic = ["torch>=2.2", "transformers>=4.44,<5", "safetensors>=0.4"]
 
+[project.urls]
+Repository = "https://github.com/jaideepray1989/instinct"
+
 [project.scripts]
 modelgrove = "modelgrove.cli:main"
 

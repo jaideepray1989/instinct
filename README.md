@@ -1,6 +1,8 @@
-# ModelGrove
+# Instinct
 
-**Give a modeling agent the code and the experiment history behind a decision.** ModelGrove connects L1 questions, L2 playbooks and evidence cards to measured outcomes, failures and training costs. It can also propose missing questions and test whether they improve retrieval.
+**Give a modeling agent the code and the experiment history behind a decision.** Instinct connects L1 questions, L2 playbooks and evidence cards to measured outcomes, failures and training costs. It can also propose missing questions and test whether they improve retrieval.
+
+The Python package and command remain `modelgrove`. Historical studies use the original ModelGrove name.
 
 Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
@@ -23,7 +25,7 @@ The [two-round search adapter](REFLECT.md) asks the coding agent for three propo
 
 ## Let a coding agent choose the next experiment
 
-`reflect` gives the agent a shortlist of implementation evidence, matched validation outcomes and local feedback. The agent selects one idea or abstains. ModelGrove checks the selection against the current packet and returns the tags to log with the next trial.
+`reflect` gives the agent a shortlist of implementation evidence, matched validation outcomes and local feedback. The agent selects one idea or abstains. Instinct checks the selection against the current packet and returns the tags to log with the next trial.
 
 ```bash
 python -m modelgrove memory --db .grove/patio-review.db seed --study patio

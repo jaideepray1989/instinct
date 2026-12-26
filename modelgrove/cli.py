@@ -1,4 +1,4 @@
-"""Command-line entry points for the ModelGrove workflow."""
+"""Command-line entry points for the Instinct workflow."""
 import argparse
 import json
 import sqlite3
@@ -42,7 +42,7 @@ def demo():
     drafts = propose(graph, discovery, "routed", templates=[inference()])
     draft = drafts[0]
     after = extend(graph, draft)
-    print("ModelGrove  /  RecBole  /  retrospective replay")
+    print("Instinct  /  RecBole  /  retrospective replay")
     print(f"Discovery on {len(discovery)} questions. Reusing a reviewed template.")
     print(f"Proposed L1   {draft['question']}")
     print("Links        ", ", ".join(draft["children"]))

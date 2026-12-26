@@ -24,7 +24,7 @@ The mean depends on the intervention mix. The large loss from adding reversed tr
 
 On the 201 existing labeled implementation queries, both lexical `ask` and the implementation-only `reflect` shortlist returned every required playbook within three results for the same 134 queries. This checks compatibility on a named graph. It leaves open how well an agent selects among sources when searching across the catalog.
 
-[The example decision](decision.json) is a separate coding-agent walkthrough using Digital Music catalog coverage and external Patio evidence. It is excluded from the replay.
+[The example decision](decision.json) is a separate coding-agent walkthrough using Digital Music catalog coverage and external Patio evidence. It is excluded from the replay. Its packet ID was refreshed for the Instinct repository URLs after verifying that the evidence differed only in those URLs. The choice and rationale are unchanged.
 
 ## Reproduce
 

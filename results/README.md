@@ -1,4 +1,4 @@
-# How much does ModelGrove help?
+# How much does Instinct help?
 
 **The combination of code and curated playbooks found all required evidence for 83 of 100 questions.** Code search alone succeeded on 66. The largest gains came from questions written for the benchmark. In 40 public issue titles, the combined method won six cases and lost two against code search.
 

@@ -97,7 +97,11 @@ def validate_span(ref):
 def permalink(span):
     if "repo" not in span:
         return span
-    url = f"https://github.com/{span['repo']}/blob/{span['revision']}/{quote(span['path'])}"
+    # Keep stored trial identities stable across the repository rename.
+    repo = span["repo"]
+    if repo == "jaideepray1989/modelgrove":
+        repo = "jaideepray1989/instinct"
+    url = f"https://github.com/{repo}/blob/{span['revision']}/{quote(span['path'])}"
     if not span["path"].endswith(".gz"):
         url += f"#L{span['first']}-L{span['last']}"
     return dict(span, url=url)

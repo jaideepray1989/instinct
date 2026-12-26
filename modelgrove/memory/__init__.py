@@ -1,4 +1,4 @@
-"""First-class experimental memory for ModelGrove."""
+"""First-class experimental memory for Instinct."""
 import gzip
 import json
 from pathlib import Path

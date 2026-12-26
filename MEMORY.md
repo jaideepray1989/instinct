@@ -2,7 +2,7 @@
 
 An agent can now ask three questions together. What changed in the model? Under what conditions did it work or fail? How much training did it take to find the best result?
 
-ModelGrove stores one validation trial per record. An explicit baseline links each comparison to an earlier successful trial in the same run. The SQLite ledger works offline with Python 3.10 or later. It needs no server, model API or tracking service.
+Instinct stores one validation trial per record. An explicit baseline links each comparison to an earlier successful trial in the same run. The SQLite ledger works offline with Python 3.10 or later. It needs no server, model API or tracking service.
 
 ## Try a decision with conflicting evidence
 
