@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import __version__
 from .graph import ASSETS, CATALOG, EXAMPLES, examples, load, read_json, save, union_graph, verify
 from .grow import assess, check_queries, compare, discover, extend, measure, propose
 from .harvest import harvest
@@ -60,6 +61,7 @@ def demo():
 
 def parser():
     main = argparse.ArgumentParser(prog="modelgrove", description=__doc__)
+    main.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = main.add_subparsers(dest="command", required=True)
     memory_cli.add_commands(commands)
     review = commands.add_parser("reflect", help="review relevant evidence and validate an agent choice")

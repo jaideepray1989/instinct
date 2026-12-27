@@ -1,5 +1,7 @@
 # Instinct AutoResearch
 
+[Run the CPU demo](../../docs/quickstart.md#train-and-score-a-model) · [Evaluate your own agent](../../docs/evaluation.md) · [Astra Max study](../../results/complementary/README.md)
+
 Can an agent identify a failing layer, design a better model and predict how two edits work together? Each of the **240 tasks** supplies a trainable PyTorch starter and a fixed experiment budget. Up to eight trials use validation feedback. The evaluator retrains the locked selection and the starter on three new seeds.
 
 ## Choose a suite

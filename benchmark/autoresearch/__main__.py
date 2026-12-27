@@ -1,25 +1,16 @@
 """Run an Instinct architecture experiment from the repository root."""
 
 import argparse
-import fcntl
 import json
 import os
 from dataclasses import asdict
 from pathlib import Path
+from statistics import mean
 from tempfile import NamedTemporaryFile
 
-from . import judge, research, study
-from .engine import (
-    BATCH,
-    BUDGET,
-    MAX_PARAMETERS,
-    MAX_SECONDS,
-    TASKS,
-    compare,
-    public_data,
-    task_ids,
-)
 from .spec import CONFIGS, SUITES, canonical_name
+
+INSTALL = "python -m pip install -r benchmark/autoresearch/requirements.txt"
 
 
 def dump(obj):
@@ -42,6 +33,7 @@ def save(path, obj):
 def discovery_feedback(run, row):
     """Display gains relative to the same opponent used in the final assessment."""
     from .challenge import margin
+    from .engine import TASKS, compare
 
     task = TASKS[run["task"]]
     control = run["trials"][1]["validation"]
@@ -51,9 +43,61 @@ def discovery_feedback(run, row):
     return output
 
 
+def demo(out):
+    """Exercise the public training, lock and score path without a session file."""
+    from . import judge, study
+    from .engine import TASKS
+
+    if out is not None:
+        if out.exists():
+            raise ValueError("Refusing to overwrite an evaluation")
+        out.parent.mkdir(parents=True, exist_ok=True)
+    task = TASKS["search.dnn.ad-fields"]
+    example = CONFIGS / "examples" / f"{task.id}.json"
+    config = json.loads(example.read_text(encoding="utf-8"))
+    run = study.new_session(task)
+    trial = study.attempt(
+        run,
+        {"config": config},
+        "A signed log transform should stabilize the large numeric fields.",
+    )
+    if "error" in trial:
+        raise ValueError(trial["error"])
+    study.lock(run)
+    result = judge.score(run)
+    assessment = result["assessment"]
+    print(f"{task.id} | Raw vs signed log features | Width {config['width']}")
+    print(f"Selected trial {result['selected']} by validation NLL (lower is better)")
+    print(
+        f"Mean test NLL: {mean(result['baseline']):.4f} -> {mean(result['final']):.4f}"
+    )
+    print(f"Paired wins: {assessment['quality_wins']}/{len(result['final'])}")
+    print(f"confirmed={assessment['confirmed']}  supported={assessment['supported']}")
+    if out is not None:
+        write_new(out, result)
+        print(f"Full score saved to {out}")
+
+
 def cli():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        prog="python -m benchmark.autoresearch",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=f"CPU setup on Linux x86-64 with Python 3.12\n{INSTALL}",
+    )
     commands = parser.add_subparsers(dest="cmd", required=True)
+    example = commands.add_parser(
+        "demo",
+        help="Train and score a public ad conversion model on CPU",
+        description="Compare raw and signed log features on search.dnn.ad-fields. "
+        "Lock the best trial and score it on three paired test seeds.",
+    )
+    example.add_argument(
+        "--out",
+        type=Path,
+        metavar="PATH",
+        help="Save the full score to a new JSON file",
+    )
     commands.add_parser(
         "suites", help="Show the task counts and evaluation rules for each suite"
     )
@@ -72,7 +116,7 @@ def cli():
     )
     listing = commands.add_parser("list", help="List architecture questions")
     listing.add_argument("--suite", type=canonical_name, choices=SUITES)
-    listing.add_argument("--family", choices=sorted({t.family for t in TASKS.values()}))
+    listing.add_argument("--family", help="Filter by architecture family, such as slm")
     listing.add_argument("--track", choices=["quality", "perf"])
     for action, help_text in (
         ("show", "Print the input contract and search space"),
@@ -164,6 +208,30 @@ def cli():
         help="Execute a reviewed custom model in this process",
     )
     args = parser.parse_args()
+    # Help and argument parsing must work before installing the training stack.
+    try:
+        import fcntl
+
+        from . import judge, research, study
+        from .engine import (
+            BATCH,
+            BUDGET,
+            MAX_PARAMETERS,
+            MAX_SECONDS,
+            TASKS,
+            public_data,
+            task_ids,
+        )
+    except ModuleNotFoundError as error:
+        if error.name and error.name.startswith(("benchmark.", "modelgrove")):
+            raise
+        parser.error(
+            f"AutoResearch requires the CPU environment (missing {error.name}). "
+            f"On Linux x86-64 with Python 3.12, run from the checkout root:\n{INSTALL}"
+        )
+    if args.cmd == "demo":
+        demo(args.out)
+        return
     if args.cmd == "suites":
         for name, policy in SUITES.items():
             count = sum(t.suite == name for t in TASKS.values())
@@ -175,6 +243,9 @@ def cli():
             print(f"{name:10} {count:3} tasks   {policy.title} ({evaluation})")
         return
     if args.cmd == "list":
+        families = sorted({t.family for t in TASKS.values()})
+        if args.family is not None and args.family not in families:
+            parser.error(f"Unknown family. Choose from {', '.join(families)}")
         for key in task_ids():
             t = TASKS[key]
             if all(

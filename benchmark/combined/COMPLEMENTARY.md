@@ -1,5 +1,7 @@
 # Complementary generation for ML architecture research
 
+[Four-policy results and reproducible scorecard](../../results/complementary/README.md)
+
 Given an independent draft, find an important assumption shared by its ideas and propose an experiment that could reveal what the draft overlooks. Keep the original lead. Check practical constraints before considering novelty.
 
 [Coverage](../../modelgrove/memory/coverage.py) · [Retrieval](../../modelgrove/memory/transfer.py) · [Decision rule](../../modelgrove/memory/complementary.py) · [Benchmarks](complementary.py) · [Scoring](../../modelgrove/memory/utility.py)

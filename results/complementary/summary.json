@@ -1,0 +1,124 @@
+{
+  "discovery": {
+    "n": 50,
+    "sha256": "756638af1cf1a9a3aed3abd1a188cd474e1df1daa87539693078db032316ed6f",
+    "policies": {
+      "plain": {
+        "confirmed": 25,
+        "supported": 10,
+        "points": 14.436835633833006
+      },
+      "independent": {
+        "confirmed": 28,
+        "supported": 12,
+        "points": 16.557471343462336
+      },
+      "evidence": {
+        "confirmed": 29,
+        "supported": 11,
+        "points": 15.17765218246819
+      },
+      "complementary": {
+        "confirmed": 27,
+        "supported": 11,
+        "points": 15.897762848703055
+      }
+    },
+    "complementary_vs": {
+      "plain": {
+        "wins": 2,
+        "losses": 0,
+        "ties": 48,
+        "ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "independent": {
+        "wins": 1,
+        "losses": 2,
+        "ties": 47,
+        "ci95": [
+          -0.08,
+          0.04
+        ]
+      },
+      "evidence": {
+        "wins": 0,
+        "losses": 2,
+        "ties": 48,
+        "ci95": [
+          -0.1,
+          0.0
+        ]
+      }
+    }
+  },
+  "plans": {
+    "n": 200,
+    "sha256": "9573cc3e3aa5e139008847ed953a66fbab6cb7585d460b7f43cd2193f181ec61",
+    "policies": {
+      "plain": {
+        "win1": 92,
+        "win5": 146,
+        "appended": 0,
+        "expanded": 146,
+        "recovered": 0,
+        "unmatched": 0
+      },
+      "independent": {
+        "win1": 92,
+        "win5": 146,
+        "appended": 200,
+        "expanded": 146,
+        "recovered": 0,
+        "unmatched": 175
+      },
+      "evidence": {
+        "win1": 92,
+        "win5": 146,
+        "appended": 35,
+        "expanded": 147,
+        "recovered": 1,
+        "unmatched": 31
+      },
+      "complementary": {
+        "win1": 92,
+        "win5": 146,
+        "appended": 198,
+        "expanded": 146,
+        "recovered": 0,
+        "unmatched": 181
+      }
+    },
+    "complementary_vs": {
+      "plain": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 200,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "independent": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 200,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "evidence": {
+        "wins": 0,
+        "losses": 1,
+        "ties": 199,
+        "ci95": [
+          -0.017543859649122806,
+          0.0
+        ]
+      }
+    }
+  }
+}

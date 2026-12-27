@@ -1,5 +1,7 @@
 # How much does Instinct help?
 
+[Architecture and memory scorecard](complementary/README.md) · [All benchmark results](../docs/results.md)
+
 **The combination of code and curated playbooks found all required evidence for 83 of 100 questions.** Code search alone succeeded on 66. The largest gains came from questions written for the benchmark. In 40 public issue titles, the combined method won six cases and lost two against code search.
 
 Use repository identity as a search filter when available. Keep the source search alongside the curated playbooks. Test the combination on new questions before making it the default.

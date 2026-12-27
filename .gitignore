@@ -7,3 +7,6 @@ build/
 .coverage
 .grove/
 .env
+
+# Generated offline manual entry point
+/START.html

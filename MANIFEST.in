@@ -1,0 +1,4 @@
+# The remaining tests depend on benchmark data in a repository checkout.
+prune tests
+include tests/test_modelgrove.py
+include tests/test_critique.py

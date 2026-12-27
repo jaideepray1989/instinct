@@ -1,5 +1,7 @@
 # Instinct benchmarks
 
+[Quickstart](../docs/quickstart.md) · [Evaluate your own agent](../docs/evaluation.md) · [Astra Max results](../results/complementary/README.md)
+
 | Goal | Where to start |
 |---|---|
 | Propose a change based on a historical experiment | [Research Proposals · 205 cases](proposals/README.md) |

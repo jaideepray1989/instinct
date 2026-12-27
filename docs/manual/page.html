@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$title · Instinct</title>
+<link rel="stylesheet" href="${base}manual.css">
+<script defer src="${base}catalog.js"></script>
+<script defer src="${base}manual.js"></script>
+</head>
+<body data-base="$base">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a href="${base}../../START.html" class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" d="M4 28V16m9 12V6m9 22V11m9 17V2"/></svg>Instinct</a>
+<span class="rev">$version</span>
+<div class="finder">
+<label for="search">Search</label>
+<input id="search" type="search" placeholder="Search guides and cases" autocomplete="off" aria-controls="hits">
+<kbd>/</kbd>
+<div id="hits" hidden></div>
+</div>
+</header>
+<div class="layout">
+<nav aria-label="Documentation">$navigation</nav>
+<main id="content">
+$article
+<footer>Instinct $version · Offline documentation · <a href="${base}THIRD_PARTY.html">Sources and reuse</a></footer>
+</main>
+</div>
+</body>
+</html>

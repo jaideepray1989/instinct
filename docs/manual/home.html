@@ -1,0 +1,21 @@
+<div class="lead">
+<p class="eyebrow">ML architecture research</p>
+<h1>Which experiment<br>should come next?</h1>
+<p>Evaluate a research agent under a fixed budget. Track what it tried, lock the best model and measure how well the change transfers.</p>
+<a class="action" href="build/manual/docs/quickstart.html#from-a-downloaded-bundle">Run the quickstart →</a>
+<a class="secondary" href="build/manual/docs/evaluation.html">Evaluate your agent</a>
+</div>
+<h2>Choose a benchmark</h2>
+<div class="tracks">
+<a href="build/manual/benchmark/autoresearch/README.html"><b>240 tasks</b><strong>AutoResearch →</strong>Train and compare ML architectures across six suites.</a>
+<a href="build/manual/benchmark/proposals/cases/README.html"><b>205 cases</b><strong>Research Proposals →</strong>Match ranked ideas to recorded experiments and outcomes.</a>
+</div>
+<h2>Does memory help?</h2>
+<p>Each Astra Max policy had six edits on every Hard Discovery task. For research plans, the first five ideas stayed fixed and a reviewer could add one more.</p>
+<table><thead><tr><th>Policy</th><th>Confirmed</th><th>Mean points</th><th>Plan coverage</th></tr></thead>
+<tbody>$scores</tbody></table>
+<p><a href="build/manual/results/complementary/README.html">Read the paired comparisons and limits →</a></p>
+<h2>Verify the results offline</h2>
+<p>From the extracted folder, run the following with Python 3.10 or later.</p>
+<pre><code>python -m scripts.scorecard</code></pre>
+<p>This bundle includes evaluator answers and historical results. For a blind test, <a href="build/manual/docs/evaluation.html#run-a-blind-transfer-trial">export a participant packet</a>.</p>

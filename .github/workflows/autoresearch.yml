@@ -5,6 +5,10 @@ on:
       - 'benchmark/autoresearch/**'
       - 'benchmark/paper_memory/**'
       - 'benchmark/combined/**'
+      - 'modelgrove/memory/**'
+      - 'results/complementary/**'
+      - 'scripts/scorecard.py'
+      - 'tests/test_scorecard.py'
       - 'modelgrove/combined.py'
       - 'modelgrove/reflection.py'
       - 'modelgrove/critique.py'
@@ -34,4 +38,6 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r benchmark/autoresearch/requirements.txt
       - run: python -m unittest discover -s tests -p 'test_autoresearch*.py' -v
+      - run: python -m unittest discover -s tests -p 'test_scorecard.py' -v
       - run: python -m benchmark.autoresearch.report --check
+      - run: python -m benchmark.combined.report --check

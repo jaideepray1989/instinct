@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Instinct, cite the software and include the commit and evaluation protocol in your methods."
+type: software
+title: "Instinct: A benchmark for ML architecture research agents"
+authors:
+  - name: "Instinct contributors"
+repository-code: "https://github.com/jaideepray1989/Instinct"
+version: "0.4.0"
+license: Apache-2.0
