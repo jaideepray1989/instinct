@@ -5,6 +5,7 @@
 | Propose a change based on a historical experiment | [Research Proposals · 205 cases](proposals/README.md) |
 | Train an architecture and measure its performance | [AutoResearch · 240 tasks](autoresearch/README.md) |
 | Choose a task and configure a run | [Architecture Search](autoresearch/search/README.md) · [Transfer](autoresearch/transfer/README.md) · [Plateau](autoresearch/plateau/README.md) · [Configuration files](autoresearch/README.md#configuration-files) |
+| Combine papers with local trials and external validation | [Combined Reflection](combined/README.md) · [Three-arm Astra High scorecard](combined/RESULTS.md) |
 | Test paper memory in a matched search | [Astra High vs High + Reflect](paper_memory/README.md) · [Paired scorecard](paper_memory/RESULTS.md) |
 | Diagnose, design or ablate a neural architecture | [Diagnosis](autoresearch/diagnosis/README.md) · [Discovery](autoresearch/discovery/README.md) · [Interactions](autoresearch/interactions/README.md) · [Replicated experiments](autoresearch/RESEARCH.md) |
 

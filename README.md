@@ -50,9 +50,11 @@ python -m modelgrove ask recbole "Which optimizer and learning rate control trai
 
 The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
 
-## Does paper memory help?
+## Does reflection help break a plateau?
 
-In a [matched Astra High pilot](benchmark/paper_memory/README.md), Reflect retrieved architecture insights from [30 arXiv papers](benchmark/paper_memory/PAPERS.md). High confirmed 53 of 90 plateau breaks on the first pack and 55 on replication. High with Reflect confirmed 54 and 49. The gain did not repeat. [Inspect all 30 tasks](benchmark/paper_memory/RESULTS.md) or [query a paper graph](benchmark/paper_memory/README.md#what-reflect-retrieves).
+[Combined Reflection](benchmark/combined/README.md) uses [30 arXiv papers](benchmark/paper_memory/PAPERS.md), the current validation history and 544 comparisons from related tasks. It suggests up to two feasible changes and updates them after three new trials.
+
+On 30 architecture tasks in three orders, **Astra High with Combined Reflection confirmed 45 of 90 breaks** on the primary workload. Plain High confirmed 44 and literature-only High confirmed 47. Replication yielded 56, 53 and 54 respectively. The small lead over plain High remains uncertain. [Compare all three arms](benchmark/combined/RESULTS.md) · [Inspect a decision](benchmark/combined/README.md#inspect-a-decision) · [Original paper-only experiment](benchmark/paper_memory/README.md)
 
 ## Start AutoResearch with independent ideas
 

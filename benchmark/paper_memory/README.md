@@ -18,7 +18,7 @@ The primary paired 95% task-bootstrap interval was −2.2 to +4.4 percentage poi
 
 Reflect offered a note on 29/30 tasks. The memory researcher reported using a note on 32/90 continuations. A cited submission produced the locked model on 18 occasions. On 12 of those, plain High independently selected exactly the same model. Only six cited selections differed from the plain choice. Each of the three primary and six replication disagreements about confirmation came from continuations where the memory researcher cited no note. An unacknowledged influence is still possible.
 
-The retrieval was concentrated. The [DeepFM](https://arxiv.org/abs/1703.04247v1) note for dense models accounted for 18 of 39 batch and follow-up citations. Some paper suggestions involved operations outside the task's available axes. For the next experiment, test whether filtering by feasible operations and the incumbent's observed failure mode helps. Include a length-matched placebo to separate the effects of evidence and added context.
+The retrieval was concentrated. The [DeepFM](https://arxiv.org/abs/1703.04247v1) note for dense models accounted for 18 of 39 batch and follow-up citations. Some paper suggestions involved operations outside the task's available axes. The [Combined Reflection follow-up](../combined/README.md) filters by feasible changes and uses validation feedback. A length-matched placebo would help distinguish the effects of evidence and additional context.
 
 ### Two illustrative cases selected after scoring
 

@@ -61,7 +61,7 @@ def collect(root):
             }
 
 
-def verify_lock(item, key, arm, seed):
+def verify_lock(item, key, arm, seed, *, attribution_for_history=None):
     run = item["run"]
     task = study.check_lock(run)
     require(task.id == key and item["arm"] == arm and item["order_seed"] == seed, key)
@@ -112,7 +112,10 @@ def verify_lock(item, key, arm, seed):
             ),
             key,
         )
-        if arm == "reflect":
+        if attribution_for_history is not None:
+            history = rows[:4] if label == "batch" else rows[:7]
+            require(decision == attribution_for_history(task, proposal, history), key)
+        elif arm == "reflect":
             require(decision == attribution(task, proposal), key)
         else:
             require(proposal["tag"] == "-" and decision is None, key)

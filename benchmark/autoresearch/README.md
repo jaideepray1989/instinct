@@ -14,7 +14,7 @@ Can an agent identify a failing layer, design a better model and predict how two
 | [Interactions](interactions/README.md) (`interactions`) | 40 | 0 | Predict an interaction, run a 2×2 ablation and refit all four arms. |
 | **Total** | **217** | **23** | **240 architecture tasks** |
 
-[Run Diagnosis, Discovery and Interactions](RESEARCH.md) · [Read the scoring rules](SCORING.md) · [Compare five search policies](BASELINES.md) · [Astra High with and without paper memory](../paper_memory/README.md)
+[Run Diagnosis, Discovery and Interactions](RESEARCH.md) · [Read the scoring rules](SCORING.md) · [Compare five search policies](BASELINES.md) · [Astra High with and without paper memory](../paper_memory/README.md) · [Combined Reflection](../combined/README.md)
 
 **Blind evaluation** · Case pages include solutions and outcomes. Participants should receive only the exported packet. Use fresh, isolated packs for new comparisons.
 

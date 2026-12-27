@@ -55,6 +55,23 @@ Call `modelgrove.reflect(..., mode="critique", scope=scope, memory=db, run=run_i
 
 [The Astra High experiment](benchmark/paper_memory/README.md) uses the same review API with seven [architecture-specific graphs](benchmark/paper_memory/graphs/). It supplies up to two paper insights after four fixed validation trials. Each suggestion carries a transfer limitation and a proposed test. Abstracts receive `inspect` status because they provide no compatible experimental ledger. [See the paired results](benchmark/paper_memory/RESULTS.md) and [30 arXiv sources](benchmark/paper_memory/PAPERS.md).
 
+## Combined Reflection
+
+Use `reflect(..., mode="combined", graph=graph, scope=scope, k=2)` when the agent can edit specific architecture settings and has access to validation measurements from related tasks. The [Astra High study](benchmark/combined/README.md) includes an [executable example](benchmark/combined/README.md#inspect-a-decision) and a [three-arm comparison](benchmark/combined/RESULTS.md).
+
+The caller supplies a JSON-compatible scope. Use this mode with a curated graph and validation history. The caller is responsible for excluding held-out information, related datasets that overlap the target, and comparisons that changed more than one setting. The [study adapter](benchmark/combined/protocol.py) builds this scope from the public trial prefix and a [fixed list of source tasks](benchmark/combined/history.py).
+
+| Field | Contents |
+|---|---|
+| `choices` | Map each architecture axis to its distinct allowed string values. |
+| `trials` | Ordered observations with a complete `config`, finite validation `score`, positive integer `elements` and boolean `eligible`. |
+| `track` and `incumbent` | Use `quality` or `perf` (model size) and the one-based index of the leading eligible trial. |
+| `actions` | A list of proposed `axis`, `value`, graph L2 ID in `paper`, a description in `analogy` and a list of `contrasts`. |
+
+Each contrast names the `donor` task, its `axis`, string values `before` and `after`, distinct positive trial numbers `from_trial` and `to_trial`, and the donor `metric`. Supply `gains` for at least two matched validation seeds, oriented so that positive means improvement, and `size_delta` as one minus the ratio of new to old element counts. The API checks the shape, rejects direct target matches and duplicate pairs within an action, and rejects a stale decision if the underlying scope changes. Leave the separate ledger options unset.
+
+The output includes the local validation gaps, evidence and source links for each untried probe, and the donor comparisons behind each count. A paper motivates a hypothesis. A mixed or adverse result on a related task stays visible. The agent can choose one idea or abstain. A submitted decision uses `packet_id`, `choice`, `why` and `check`. Call again after recording new trials. No default choice is made.
+
 ## Direct review for an individual decision
 
 Use `reflect` to give a coding agent a specific decision. Which piece of evidence applies to this code, and what validation result would change the decision?

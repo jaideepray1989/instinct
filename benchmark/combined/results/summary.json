@@ -1,0 +1,1613 @@
+{
+  "alignment": {
+    "batch": {
+      "cited_and_tested": 44,
+      "locked": 10,
+      "offered": 90,
+      "tested": 44
+    },
+    "changed": 61,
+    "last": {
+      "cited_and_tested": 32,
+      "locked": 8,
+      "offered": 87,
+      "tested": 33
+    }
+  },
+  "arms": {
+    "combined": {
+      "attributed_selections": 56,
+      "attributed_sessions": 80,
+      "citations": {
+        "dnn/1703.04247v1/interaction=cross": 4,
+        "dnn/1810.11921v2/features=gaps": 1,
+        "dnn/1905.09433v1/interaction=gate": 11,
+        "dnn/2008.13535v2/width=16": 1,
+        "dnn/2008.13535v2/width=32": 3,
+        "dnn/2008.13535v2/width=8": 1,
+        "gr/1809.07426v1/summary=recent": 3,
+        "gr/2305.05065v3/slots=local": 11,
+        "gr/2305.05065v3/slots=shared": 3,
+        "sets/1612.00593v2/encoder=single": 3,
+        "sets/1612.00593v2/encoder=stacked": 4,
+        "sets/1703.06114v3/pool=mean": 4,
+        "slm/1412.3555v1/mixer=gru": 1,
+        "slm/1705.03122v3/mixer=conv3": 5,
+        "slm/1706.03762v7/readout=query": 5,
+        "slm/2104.09864v5/position=learned": 8,
+        "tabular/1703.04247v1/block=bilinear": 1,
+        "tabular/2106.11959v5/width=16": 3,
+        "tabular/2106.11959v5/width=24": 5,
+        "temporal/1803.01271v2/kernel=3": 3,
+        "temporal/1803.01271v2/kernel=5": 6,
+        "temporal/2201.12740v3/view=increments": 3,
+        "temporal/2211.14730v2/readout=attention": 6,
+        "vision/1511.07122v3/kernel=3": 4,
+        "vision/1511.07122v3/spacing=2": 3,
+        "vision/1602.07360v4/width=12": 3,
+        "vision/1704.04861v1/kernel=1": 3,
+        "vision/1908.07919v2/reduction=mean": 5
+      },
+      "confirmed_both": 43,
+      "pack1": {
+        "confirmed": 45,
+        "eligible": 87,
+        "supported": 21
+      },
+      "pack2": {
+        "confirmed": 56,
+        "eligible": 87,
+        "supported": 18
+      },
+      "supported_both": 14,
+      "validation": {
+        "5": 55,
+        "7": 65,
+        "8": 72
+      }
+    },
+    "plain": {
+      "attributed_selections": 0,
+      "attributed_sessions": 0,
+      "citations": {},
+      "confirmed_both": 39,
+      "pack1": {
+        "confirmed": 44,
+        "eligible": 87,
+        "supported": 16
+      },
+      "pack2": {
+        "confirmed": 53,
+        "eligible": 87,
+        "supported": 15
+      },
+      "supported_both": 11,
+      "validation": {
+        "5": 51,
+        "7": 67,
+        "8": 73
+      }
+    },
+    "reflect": {
+      "attributed_selections": 18,
+      "attributed_sessions": 32,
+      "citations": {
+        "dnn/1703.04247v1": 18,
+        "gr/2305.05065v3": 1,
+        "sets/1612.00593v2": 4,
+        "sets/1703.06114v3": 4,
+        "slm/1705.03122v3": 1,
+        "tabular/2004.13912v2": 1,
+        "temporal/2210.02186v3": 2,
+        "vision/1511.07122v3": 4,
+        "vision/1704.04861v1": 4
+      },
+      "confirmed_both": 44,
+      "pack1": {
+        "confirmed": 47,
+        "eligible": 87,
+        "supported": 20
+      },
+      "pack2": {
+        "confirmed": 54,
+        "eligible": 87,
+        "supported": 14
+      },
+      "supported_both": 11,
+      "validation": {
+        "5": 52,
+        "7": 67,
+        "8": 71
+      }
+    }
+  },
+  "by_family": {
+    "dnn": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 12,
+          "attributed_sessions": 14,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 15,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 15,
+            "supported": 4
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 4,
+            "7": 5,
+            "8": 6
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 15,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 15,
+            "supported": 3
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 5,
+            "7": 6,
+            "8": 7
+          }
+        },
+        "reflect": {
+          "attributed_selections": 9,
+          "attributed_sessions": 14,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 15,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 15,
+            "supported": 3
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 6,
+            "7": 6,
+            "8": 6
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 6,
+          "different_openings": 12,
+          "pack1": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 4,
+            "neither": 9,
+            "ties": 9,
+            "wins": 2
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 0,
+            "neither": 9,
+            "ties": 9,
+            "wins": 6
+          }
+        },
+        "reflect": {
+          "different_choices": 8,
+          "different_openings": 15,
+          "pack1": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 7,
+            "neither": 9,
+            "ties": 7,
+            "wins": 1
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 2,
+            "neither": 9,
+            "ties": 7,
+            "wins": 6
+          }
+        }
+      },
+      "pairs": 15
+    },
+    "gr": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 10,
+          "attributed_sessions": 12,
+          "confirmed_both": 9,
+          "pack1": {
+            "confirmed": 9,
+            "eligible": 15,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 12,
+            "7": 12,
+            "8": 12
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 7,
+          "pack1": {
+            "confirmed": 9,
+            "eligible": 15,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 10,
+            "eligible": 15,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 12,
+            "7": 12,
+            "8": 13
+          }
+        },
+        "reflect": {
+          "attributed_selections": 1,
+          "attributed_sessions": 1,
+          "confirmed_both": 7,
+          "pack1": {
+            "confirmed": 9,
+            "eligible": 15,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 9,
+            "eligible": 15,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 12,
+            "7": 13,
+            "8": 14
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 4,
+          "different_openings": 5,
+          "pack1": {
+            "both": 9,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 3,
+            "neither": 6,
+            "ties": 11,
+            "wins": 1
+          },
+          "pack2": {
+            "both": 10,
+            "combined_only": 2,
+            "control_only": 0,
+            "delta": 0.13333333333333333,
+            "losses": 1,
+            "neither": 3,
+            "ties": 11,
+            "wins": 3
+          }
+        },
+        "reflect": {
+          "different_choices": 6,
+          "different_openings": 10,
+          "pack1": {
+            "both": 9,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 2,
+            "neither": 6,
+            "ties": 9,
+            "wins": 4
+          },
+          "pack2": {
+            "both": 9,
+            "combined_only": 3,
+            "control_only": 0,
+            "delta": 0.2,
+            "losses": 0,
+            "neither": 3,
+            "ties": 9,
+            "wins": 6
+          }
+        }
+      },
+      "pairs": 15
+    },
+    "sets": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 3,
+          "attributed_sessions": 8,
+          "confirmed_both": 3,
+          "pack1": {
+            "confirmed": 3,
+            "eligible": 9,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 9,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 6,
+            "7": 9,
+            "8": 9
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 3,
+          "pack1": {
+            "confirmed": 3,
+            "eligible": 9,
+            "supported": 0
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 9,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 7,
+            "7": 9,
+            "8": 9
+          }
+        },
+        "reflect": {
+          "attributed_selections": 4,
+          "attributed_sessions": 6,
+          "confirmed_both": 3,
+          "pack1": {
+            "confirmed": 3,
+            "eligible": 9,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 9,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 8,
+            "7": 9,
+            "8": 9
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 4,
+          "different_openings": 4,
+          "pack1": {
+            "both": 3,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 4,
+            "neither": 6,
+            "ties": 5,
+            "wins": 0
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 2,
+            "neither": 3,
+            "ties": 5,
+            "wins": 2
+          }
+        },
+        "reflect": {
+          "different_choices": 1,
+          "different_openings": 4,
+          "pack1": {
+            "both": 3,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 1,
+            "neither": 6,
+            "ties": 8,
+            "wins": 0
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 1,
+            "neither": 3,
+            "ties": 8,
+            "wins": 0
+          }
+        }
+      },
+      "pairs": 9
+    },
+    "slm": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 11,
+          "attributed_sessions": 13,
+          "confirmed_both": 9,
+          "pack1": {
+            "confirmed": 11,
+            "eligible": 15,
+            "supported": 0
+          },
+          "pack2": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 3
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 11,
+            "7": 14,
+            "8": 14
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 9,
+          "pack1": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 0
+          },
+          "pack2": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 3
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 12,
+            "7": 15,
+            "8": 15
+          }
+        },
+        "reflect": {
+          "attributed_selections": 1,
+          "attributed_sessions": 1,
+          "confirmed_both": 12,
+          "pack1": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 0
+          },
+          "pack2": {
+            "confirmed": 15,
+            "eligible": 15,
+            "supported": 2
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 10,
+            "7": 15,
+            "8": 15
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 9,
+          "different_openings": 13,
+          "pack1": {
+            "both": 11,
+            "combined_only": 0,
+            "control_only": 1,
+            "delta": -0.06666666666666667,
+            "losses": 2,
+            "neither": 3,
+            "ties": 6,
+            "wins": 7
+          },
+          "pack2": {
+            "both": 10,
+            "combined_only": 2,
+            "control_only": 2,
+            "delta": 0,
+            "losses": 3,
+            "neither": 1,
+            "ties": 6,
+            "wins": 6
+          }
+        },
+        "reflect": {
+          "different_choices": 11,
+          "different_openings": 14,
+          "pack1": {
+            "both": 11,
+            "combined_only": 0,
+            "control_only": 1,
+            "delta": -0.06666666666666667,
+            "losses": 7,
+            "neither": 3,
+            "ties": 4,
+            "wins": 4
+          },
+          "pack2": {
+            "both": 12,
+            "combined_only": 0,
+            "control_only": 3,
+            "delta": -0.2,
+            "losses": 6,
+            "neither": 0,
+            "ties": 4,
+            "wins": 5
+          }
+        }
+      },
+      "pairs": 15
+    },
+    "tabular": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 4,
+          "attributed_sessions": 7,
+          "confirmed_both": 4,
+          "pack1": {
+            "confirmed": 4,
+            "eligible": 9,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 9,
+            "supported": 3
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 6,
+            "7": 7,
+            "8": 9
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 3,
+          "pack1": {
+            "confirmed": 3,
+            "eligible": 9,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 9,
+            "supported": 3
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 3,
+            "7": 5,
+            "8": 8
+          }
+        },
+        "reflect": {
+          "attributed_selections": 1,
+          "attributed_sessions": 1,
+          "confirmed_both": 4,
+          "pack1": {
+            "confirmed": 5,
+            "eligible": 9,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 4,
+            "eligible": 9,
+            "supported": 3
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 3,
+            "7": 4,
+            "8": 6
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 4,
+          "different_openings": 7,
+          "pack1": {
+            "both": 3,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.1111111111111111,
+            "losses": 1,
+            "neither": 5,
+            "ties": 5,
+            "wins": 3
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 1,
+            "neither": 3,
+            "ties": 5,
+            "wins": 3
+          }
+        },
+        "reflect": {
+          "different_choices": 5,
+          "different_openings": 8,
+          "pack1": {
+            "both": 3,
+            "combined_only": 1,
+            "control_only": 2,
+            "delta": -0.1111111111111111,
+            "losses": 4,
+            "neither": 3,
+            "ties": 4,
+            "wins": 1
+          },
+          "pack2": {
+            "both": 4,
+            "combined_only": 2,
+            "control_only": 0,
+            "delta": 0.2222222222222222,
+            "losses": 2,
+            "neither": 3,
+            "ties": 4,
+            "wins": 3
+          }
+        }
+      },
+      "pairs": 9
+    },
+    "temporal": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 8,
+          "attributed_sessions": 12,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 6
+          },
+          "pack2": {
+            "confirmed": 8,
+            "eligible": 12,
+            "supported": 6
+          },
+          "supported_both": 6,
+          "validation": {
+            "5": 8,
+            "7": 9,
+            "8": 9
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 5,
+          "pack1": {
+            "confirmed": 5,
+            "eligible": 12,
+            "supported": 4
+          },
+          "pack2": {
+            "confirmed": 7,
+            "eligible": 12,
+            "supported": 5
+          },
+          "supported_both": 4,
+          "validation": {
+            "5": 4,
+            "7": 9,
+            "8": 9
+          }
+        },
+        "reflect": {
+          "attributed_selections": 0,
+          "attributed_sessions": 2,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 5
+          },
+          "pack2": {
+            "confirmed": 8,
+            "eligible": 12,
+            "supported": 6
+          },
+          "supported_both": 5,
+          "validation": {
+            "5": 7,
+            "7": 9,
+            "8": 9
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 3,
+          "different_openings": 10,
+          "pack1": {
+            "both": 5,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.08333333333333333,
+            "losses": 1,
+            "neither": 6,
+            "ties": 9,
+            "wins": 2
+          },
+          "pack2": {
+            "both": 7,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.08333333333333333,
+            "losses": 0,
+            "neither": 4,
+            "ties": 9,
+            "wins": 3
+          }
+        },
+        "reflect": {
+          "different_choices": 3,
+          "different_openings": 10,
+          "pack1": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 1,
+            "neither": 6,
+            "ties": 9,
+            "wins": 2
+          },
+          "pack2": {
+            "both": 7,
+            "combined_only": 1,
+            "control_only": 1,
+            "delta": 0,
+            "losses": 1,
+            "neither": 3,
+            "ties": 9,
+            "wins": 2
+          }
+        }
+      },
+      "pairs": 12
+    },
+    "vision": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 8,
+          "attributed_sessions": 14,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 2
+          },
+          "supported_both": 2,
+          "validation": {
+            "5": 8,
+            "7": 9,
+            "8": 13
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 1
+          },
+          "supported_both": 1,
+          "validation": {
+            "5": 8,
+            "7": 11,
+            "8": 12
+          }
+        },
+        "reflect": {
+          "attributed_selections": 2,
+          "attributed_sessions": 7,
+          "confirmed_both": 6,
+          "pack1": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 3
+          },
+          "pack2": {
+            "confirmed": 6,
+            "eligible": 12,
+            "supported": 0
+          },
+          "supported_both": 0,
+          "validation": {
+            "5": 6,
+            "7": 11,
+            "8": 12
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 7,
+          "different_openings": 15,
+          "pack1": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 4,
+            "neither": 9,
+            "ties": 11,
+            "wins": 0
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 2,
+            "neither": 9,
+            "ties": 11,
+            "wins": 2
+          }
+        },
+        "reflect": {
+          "different_choices": 7,
+          "different_openings": 15,
+          "pack1": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 4,
+            "neither": 9,
+            "ties": 10,
+            "wins": 1
+          },
+          "pack2": {
+            "both": 6,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 2,
+            "neither": 9,
+            "ties": 10,
+            "wins": 3
+          }
+        }
+      },
+      "pairs": 15
+    }
+  },
+  "by_order": {
+    "247": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 21,
+          "attributed_sessions": 28,
+          "confirmed_both": 14,
+          "pack1": {
+            "confirmed": 14,
+            "eligible": 29,
+            "supported": 7
+          },
+          "pack2": {
+            "confirmed": 19,
+            "eligible": 29,
+            "supported": 7
+          },
+          "supported_both": 5,
+          "validation": {
+            "5": 18,
+            "7": 21,
+            "8": 22
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 13,
+          "pack1": {
+            "confirmed": 15,
+            "eligible": 29,
+            "supported": 6
+          },
+          "pack2": {
+            "confirmed": 17,
+            "eligible": 29,
+            "supported": 6
+          },
+          "supported_both": 4,
+          "validation": {
+            "5": 16,
+            "7": 23,
+            "8": 23
+          }
+        },
+        "reflect": {
+          "attributed_selections": 4,
+          "attributed_sessions": 8,
+          "confirmed_both": 15,
+          "pack1": {
+            "confirmed": 16,
+            "eligible": 29,
+            "supported": 7
+          },
+          "pack2": {
+            "confirmed": 18,
+            "eligible": 29,
+            "supported": 5
+          },
+          "supported_both": 4,
+          "validation": {
+            "5": 18,
+            "7": 24,
+            "8": 24
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 12,
+          "different_openings": 25,
+          "pack1": {
+            "both": 14,
+            "combined_only": 0,
+            "control_only": 1,
+            "delta": -0.03333333333333333,
+            "losses": 8,
+            "neither": 15,
+            "ties": 19,
+            "wins": 3
+          },
+          "pack2": {
+            "both": 16,
+            "combined_only": 3,
+            "control_only": 1,
+            "delta": 0.06666666666666667,
+            "losses": 2,
+            "neither": 10,
+            "ties": 19,
+            "wins": 9
+          }
+        },
+        "reflect": {
+          "different_choices": 13,
+          "different_openings": 28,
+          "pack1": {
+            "both": 14,
+            "combined_only": 0,
+            "control_only": 2,
+            "delta": -0.06666666666666667,
+            "losses": 8,
+            "neither": 14,
+            "ties": 17,
+            "wins": 5
+          },
+          "pack2": {
+            "both": 17,
+            "combined_only": 2,
+            "control_only": 1,
+            "delta": 0.03333333333333333,
+            "losses": 3,
+            "neither": 10,
+            "ties": 17,
+            "wins": 10
+          }
+        }
+      },
+      "pairs": 30
+    },
+    "731": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 15,
+          "attributed_sessions": 23,
+          "confirmed_both": 14,
+          "pack1": {
+            "confirmed": 15,
+            "eligible": 29,
+            "supported": 7
+          },
+          "pack2": {
+            "confirmed": 19,
+            "eligible": 29,
+            "supported": 5
+          },
+          "supported_both": 4,
+          "validation": {
+            "5": 16,
+            "7": 22,
+            "8": 25
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 13,
+          "pack1": {
+            "confirmed": 14,
+            "eligible": 29,
+            "supported": 5
+          },
+          "pack2": {
+            "confirmed": 19,
+            "eligible": 29,
+            "supported": 4
+          },
+          "supported_both": 4,
+          "validation": {
+            "5": 17,
+            "7": 22,
+            "8": 24
+          }
+        },
+        "reflect": {
+          "attributed_selections": 8,
+          "attributed_sessions": 14,
+          "confirmed_both": 14,
+          "pack1": {
+            "confirmed": 16,
+            "eligible": 29,
+            "supported": 6
+          },
+          "pack2": {
+            "confirmed": 18,
+            "eligible": 29,
+            "supported": 4
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 16,
+            "7": 21,
+            "8": 23
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 13,
+          "different_openings": 22,
+          "pack1": {
+            "both": 14,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.03333333333333333,
+            "losses": 4,
+            "neither": 15,
+            "ties": 18,
+            "wins": 8
+          },
+          "pack2": {
+            "both": 18,
+            "combined_only": 1,
+            "control_only": 1,
+            "delta": 0,
+            "losses": 3,
+            "neither": 10,
+            "ties": 18,
+            "wins": 9
+          }
+        },
+        "reflect": {
+          "different_choices": 12,
+          "different_openings": 23,
+          "pack1": {
+            "both": 15,
+            "combined_only": 0,
+            "control_only": 1,
+            "delta": -0.03333333333333333,
+            "losses": 8,
+            "neither": 14,
+            "ties": 19,
+            "wins": 3
+          },
+          "pack2": {
+            "both": 17,
+            "combined_only": 2,
+            "control_only": 1,
+            "delta": 0.03333333333333333,
+            "losses": 4,
+            "neither": 10,
+            "ties": 19,
+            "wins": 7
+          }
+        }
+      },
+      "pairs": 30
+    },
+    "946": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 20,
+          "attributed_sessions": 29,
+          "confirmed_both": 15,
+          "pack1": {
+            "confirmed": 16,
+            "eligible": 29,
+            "supported": 7
+          },
+          "pack2": {
+            "confirmed": 18,
+            "eligible": 29,
+            "supported": 6
+          },
+          "supported_both": 5,
+          "validation": {
+            "5": 21,
+            "7": 22,
+            "8": 25
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 13,
+          "pack1": {
+            "confirmed": 15,
+            "eligible": 29,
+            "supported": 5
+          },
+          "pack2": {
+            "confirmed": 17,
+            "eligible": 29,
+            "supported": 5
+          },
+          "supported_both": 3,
+          "validation": {
+            "5": 18,
+            "7": 22,
+            "8": 26
+          }
+        },
+        "reflect": {
+          "attributed_selections": 6,
+          "attributed_sessions": 10,
+          "confirmed_both": 15,
+          "pack1": {
+            "confirmed": 15,
+            "eligible": 29,
+            "supported": 7
+          },
+          "pack2": {
+            "confirmed": 18,
+            "eligible": 29,
+            "supported": 5
+          },
+          "supported_both": 4,
+          "validation": {
+            "5": 18,
+            "7": 22,
+            "8": 24
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 12,
+          "different_openings": 19,
+          "pack1": {
+            "both": 15,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.03333333333333333,
+            "losses": 7,
+            "neither": 14,
+            "ties": 19,
+            "wins": 4
+          },
+          "pack2": {
+            "both": 17,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.03333333333333333,
+            "losses": 4,
+            "neither": 12,
+            "ties": 19,
+            "wins": 7
+          }
+        },
+        "reflect": {
+          "different_choices": 16,
+          "different_openings": 25,
+          "pack1": {
+            "both": 15,
+            "combined_only": 1,
+            "control_only": 0,
+            "delta": 0.03333333333333333,
+            "losses": 10,
+            "neither": 14,
+            "ties": 15,
+            "wins": 5
+          },
+          "pack2": {
+            "both": 16,
+            "combined_only": 2,
+            "control_only": 2,
+            "delta": 0,
+            "losses": 7,
+            "neither": 10,
+            "ties": 15,
+            "wins": 8
+          }
+        }
+      },
+      "pairs": 30
+    }
+  },
+  "by_track": {
+    "perf": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 7,
+          "attributed_sessions": 15,
+          "confirmed_both": 12,
+          "pack1": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 9
+          },
+          "pack2": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 7
+          },
+          "supported_both": 6,
+          "validation": {
+            "5": 12,
+            "7": 13,
+            "8": 14
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 12,
+          "pack1": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 9
+          },
+          "pack2": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 8
+          },
+          "supported_both": 6,
+          "validation": {
+            "5": 10,
+            "7": 14,
+            "8": 14
+          }
+        },
+        "reflect": {
+          "attributed_selections": 3,
+          "attributed_sessions": 6,
+          "confirmed_both": 12,
+          "pack1": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 9
+          },
+          "pack2": {
+            "confirmed": 12,
+            "eligible": 15,
+            "supported": 6
+          },
+          "supported_both": 6,
+          "validation": {
+            "5": 9,
+            "7": 14,
+            "8": 14
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 5,
+          "different_openings": 11,
+          "pack1": {
+            "both": 12,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 1,
+            "neither": 6,
+            "ties": 16,
+            "wins": 1
+          },
+          "pack2": {
+            "both": 12,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 1,
+            "neither": 6,
+            "ties": 16,
+            "wins": 1
+          }
+        },
+        "reflect": {
+          "different_choices": 3,
+          "different_openings": 14,
+          "pack1": {
+            "both": 12,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 0,
+            "neither": 6,
+            "ties": 17,
+            "wins": 1
+          },
+          "pack2": {
+            "both": 12,
+            "combined_only": 0,
+            "control_only": 0,
+            "delta": 0,
+            "losses": 0,
+            "neither": 6,
+            "ties": 17,
+            "wins": 1
+          }
+        }
+      },
+      "pairs": 18
+    },
+    "quality": {
+      "arms": {
+        "combined": {
+          "attributed_selections": 49,
+          "attributed_sessions": 65,
+          "confirmed_both": 31,
+          "pack1": {
+            "confirmed": 33,
+            "eligible": 72,
+            "supported": 12
+          },
+          "pack2": {
+            "confirmed": 44,
+            "eligible": 72,
+            "supported": 11
+          },
+          "supported_both": 8,
+          "validation": {
+            "5": 43,
+            "7": 52,
+            "8": 58
+          }
+        },
+        "plain": {
+          "attributed_selections": 0,
+          "attributed_sessions": 0,
+          "confirmed_both": 27,
+          "pack1": {
+            "confirmed": 32,
+            "eligible": 72,
+            "supported": 7
+          },
+          "pack2": {
+            "confirmed": 41,
+            "eligible": 72,
+            "supported": 7
+          },
+          "supported_both": 5,
+          "validation": {
+            "5": 41,
+            "7": 53,
+            "8": 59
+          }
+        },
+        "reflect": {
+          "attributed_selections": 15,
+          "attributed_sessions": 26,
+          "confirmed_both": 32,
+          "pack1": {
+            "confirmed": 35,
+            "eligible": 72,
+            "supported": 11
+          },
+          "pack2": {
+            "confirmed": 42,
+            "eligible": 72,
+            "supported": 8
+          },
+          "supported_both": 5,
+          "validation": {
+            "5": 43,
+            "7": 53,
+            "8": 57
+          }
+        }
+      },
+      "comparisons": {
+        "plain": {
+          "different_choices": 32,
+          "different_openings": 55,
+          "pack1": {
+            "both": 31,
+            "combined_only": 2,
+            "control_only": 1,
+            "delta": 0.013888888888888888,
+            "losses": 18,
+            "neither": 38,
+            "ties": 40,
+            "wins": 14
+          },
+          "pack2": {
+            "both": 39,
+            "combined_only": 5,
+            "control_only": 2,
+            "delta": 0.041666666666666664,
+            "losses": 8,
+            "neither": 26,
+            "ties": 40,
+            "wins": 24
+          }
+        },
+        "reflect": {
+          "different_choices": 38,
+          "different_openings": 62,
+          "pack1": {
+            "both": 32,
+            "combined_only": 1,
+            "control_only": 3,
+            "delta": -0.027777777777777776,
+            "losses": 26,
+            "neither": 36,
+            "ties": 34,
+            "wins": 12
+          },
+          "pack2": {
+            "both": 38,
+            "combined_only": 6,
+            "control_only": 4,
+            "delta": 0.027777777777777776,
+            "losses": 14,
+            "neither": 24,
+            "ties": 34,
+            "wins": 24
+          }
+        }
+      },
+      "pairs": 72
+    }
+  },
+  "comparisons": {
+    "plain": {
+      "different_choices": 37,
+      "different_openings": 66,
+      "pack1": {
+        "both": 43,
+        "combined_only": 2,
+        "control_only": 1,
+        "delta": 0.011111111111111112,
+        "losses": 19,
+        "neither": 44,
+        "paired_task_interval": [
+          -0.02222222222222222,
+          0.04444444444444444
+        ],
+        "ties": 56,
+        "wins": 15
+      },
+      "pack2": {
+        "both": 51,
+        "combined_only": 5,
+        "control_only": 2,
+        "delta": 0.03333333333333333,
+        "losses": 9,
+        "neither": 32,
+        "paired_task_interval": [
+          -0.011111111111111115,
+          0.09999999999999999
+        ],
+        "ties": 56,
+        "wins": 25
+      }
+    },
+    "reflect": {
+      "different_choices": 41,
+      "different_openings": 76,
+      "pack1": {
+        "both": 44,
+        "combined_only": 1,
+        "control_only": 3,
+        "delta": -0.022222222222222223,
+        "losses": 26,
+        "neither": 42,
+        "paired_task_interval": [
+          -0.05555555555555555,
+          0.0
+        ],
+        "ties": 51,
+        "wins": 13
+      },
+      "pack2": {
+        "both": 50,
+        "combined_only": 6,
+        "control_only": 4,
+        "delta": 0.022222222222222223,
+        "losses": 14,
+        "neither": 30,
+        "paired_task_interval": [
+          -0.05555555555555555,
+          0.1111111111111111
+        ],
+        "ties": 51,
+        "wins": 25
+      }
+    }
+  },
+  "pairs": 90
+}

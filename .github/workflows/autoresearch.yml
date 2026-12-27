@@ -4,6 +4,8 @@ on:
     paths:
       - 'benchmark/autoresearch/**'
       - 'benchmark/paper_memory/**'
+      - 'benchmark/combined/**'
+      - 'modelgrove/combined.py'
       - 'modelgrove/reflection.py'
       - 'modelgrove/critique.py'
       - 'modelgrove/search.py'

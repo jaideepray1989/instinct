@@ -76,13 +76,17 @@ def _filter(item, rule, available, current, history):
 
 
 def reflect(question, *, mode="review", scope=None, agent=None, decision=None, k=5, **options):
-    """Review as before, or critique a frozen independent run without a default pick."""
+    """Review evidence, critique a frozen run, or combine papers and measurements."""
+    if mode == "combined":
+        from .combined import combined
+
+        return combined(question, scope=scope, agent=agent, decision=decision, k=k, **options)
     if mode == "review":
         if scope is not None:
-            raise ValueError("Scope requires critique mode")
+            raise ValueError("Scope requires critique or combined mode")
         return retrieve(question, agent=agent, decision=decision, k=k, **options)
     if mode != "critique" or type(k) is not int or not 1 <= k <= 20:
-        raise ValueError("Expected review or critique mode and 1 to 20 candidates")
+        raise ValueError("Expected review, critique or combined mode and 1 to 20 candidates")
     if agent is not None and (not callable(agent) or decision is not None):
         raise ValueError("Use one agent callback or one decision")
     available, actions = _scope(scope)

@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "arms": ["plain", "reflect", "combined"],
+  "controls": "benchmark/paper_memory/results/sessions.jsonl",
+  "order_seeds": [731, 247, 946],
+  "suite": "plateau",
+  "starting_trials": 4,
+  "new_trials": [3, 1],
+  "combined_reviews_after": [4, 7],
+  "top_k": 2,
+  "primary": "Combined minus plain mean confirmed plateau break rate on pack 1",
+  "secondary": "Combined minus literature only, replication, consistency, interval support, raw wins and decision changes",
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 80193,
+  "bootstrap_unit": "task after averaging three paired order differences"
+}
