@@ -72,6 +72,31 @@ class NamedSuites(unittest.TestCase):
                     "interactions.dnn.playbook-scale", [t.id for t in selected]
                 )
 
+    def test_incomplete_suite_stops_before_writing_or_training(self):
+        from benchmark.autoresearch import baselines, control, validate_research
+
+        commands = [
+            (baselines, ["--suite", "search"]),
+            (control, ["--suite", "search"]),
+            (validate_research, ["--pack", "one", "--replication-pack", "two"]),
+        ]
+        for module, options in commands:
+            with (
+                self.subTest(module=module.__name__),
+                tempfile.TemporaryDirectory() as d,
+            ):
+                output = Path(d) / "run"
+                args = [module.__name__, "--out", str(output), *options]
+                with (
+                    mock.patch.object(Path, "is_file", return_value=False),
+                    mock.patch.object(sys, "argv", args),
+                    redirect_stderr(io.StringIO()) as errors,
+                    self.assertRaises(SystemExit),
+                ):
+                    module.main()
+                self.assertIn("requires the full checkout", errors.getvalue())
+                self.assertFalse(output.exists())
+
     def test_prediction_commands_persist_before_trial(self):
         for name, task, flag, choice in [
             ("diagnose", "diagnosis.dnn.probe-244f47", "--cause", "E"),

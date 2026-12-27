@@ -29,7 +29,7 @@ Use the [software citation](../CITATION.bib) and identify the Git commit, task s
 
 ## Typeset the report
 
-The [report source](report/build.py) contains the fixed v0.5.0 tables and figure. Build it from the full checkout in a separate environment on Debian with the `fonts-liberation` package installed.
+The [report source](report/build.py) contains the fixed v0.5.0 tables and figure. Build it in a separate environment on Debian with the `fonts-liberation` package installed.
 
 ```bash
 python -m pip install reportlab==4.4.9

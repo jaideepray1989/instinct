@@ -32,6 +32,8 @@ The demo trains a conversion model with raw inputs and with a signed log transfo
 
 The [six suites](../benchmark/autoresearch/README.md) contain **240 task definitions**. You can run **238** with the kit. Two tasks, `search.dnn.support-search` and `interactions.dnn.playbook-scale`, rely on a retrieval index available only in the research checkout. The task list flags both and private pack creation skips the latter. Use `python -m benchmark.autoresearch list` to see the full list.
 
+The full checkout is also required for developer tests and for any batch that includes one of the two retrieval tasks. This includes the complete `control` run, `baselines --suite search` and `validate_research`. You can still run a comparison on a single available task, for example `python -m benchmark.autoresearch.baselines --task search.dnn.ad-fields --out .grove/ad-baselines`.
+
 ## Check the paired scores
 
 With the CPU dependencies installed, check the selected models against the recorded validation results and paired refits. These commands reuse measurements without training or calling a model provider.

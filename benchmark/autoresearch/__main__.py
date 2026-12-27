@@ -8,18 +8,10 @@ from pathlib import Path
 from statistics import mean
 from tempfile import NamedTemporaryFile
 
+from . import needs_search_assets, require_task_assets
 from .spec import CONFIGS, SUITES, canonical_name
 
 INSTALL = "python -m pip install -r benchmark/autoresearch/requirements.txt"
-
-
-def needs_search_assets(task_id):
-    if task_id not in {"search.dnn.support-search", "interactions.dnn.playbook-scale"}:
-        return False
-    root = Path(__file__).resolve().parents[2] / "modelgrove" / "assets"
-    return not all(
-        (root / name).is_file() for name in ("minilm.json.gz", "source-index.json.gz")
-    )
 
 
 def dump(obj):
@@ -285,11 +277,7 @@ def cli():
             parser.error(
                 "Unknown task. Use list to see IDs in suite.family.slug format."
             )
-        if needs_search_assets(args.task):
-            parser.error(
-                f"{args.task} requires the full checkout with modelgrove/assets. "
-                "The benchmark kit excludes retrieval data. See THIRD_PARTY.md."
-            )
+        require_task_assets(parser, [args.task])
         task = TASKS[args.task]
         if getattr(args, "classic", False) and task.suite != "discovery":
             parser.error("--classic is only available for Discovery")

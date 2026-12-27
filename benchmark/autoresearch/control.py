@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from . import require_task_assets
 from .baselines import SUITES
 from .engine import TASKS, task_ids
 from .judge import score
@@ -34,6 +35,7 @@ def main():
         for key in task_ids()
         if TASKS[key].suite in SUITES and args.suite in (None, TASKS[key].suite)
     ]
+    require_task_assets(parser, (t.id for t in tasks))
     if args.pack is None and any(t.policy.private for t in tasks):
         parser.error("Supply --pack for private tests or use --suite search")
     args.out.mkdir(parents=True, exist_ok=False)

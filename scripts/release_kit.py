@@ -26,7 +26,7 @@ SUITES = {
 # No recursive copies. The only variable paths are the six sets of task pages.
 INCLUDE = {
     "": "CITATION.cff CITATION.bib LICENSE THIRD_PARTY.md SECURITY.md LEADERBOARD.md",
-    "docs/": "kit.md architecture-example.md evaluation.md technical-report.md instinct-report.pdf",
+    "docs/": "kit.md architecture-example.md evaluation.md technical-report.md instinct-report.pdf report/build.py",
     "examples/": "architecture_example.py",
     "scripts/": """
         scorecard.py utility_scorecard.py unified_scorecard.py leaderboard.py
@@ -116,6 +116,19 @@ def document(name, body, files, version):
     """Keep local links relative, including when moving docs/kit.md to README.md."""
     text = body.decode("utf-8")
     source = "docs/kit.md" if name == "README.md" else name
+    if name in {
+        "benchmark/autoresearch/README.md",
+        "benchmark/autoresearch/BASELINES.md",
+        "benchmark/autoresearch/DISCOVERY.md",
+        "benchmark/autoresearch/RESEARCH.md",
+    }:
+        title, _, rest = text.partition("\n")
+        text = (
+            title
+            + "\n\n**Benchmark kit.** Developer tests and batch runs that include "
+            "either retrieval task require the full checkout. "
+            "See the [kit guide](../../README.md#train-and-score-a-model).\n" + rest
+        )
     if name == "docs/evaluation.md":
         text = text.replace("git rev-parse HEAD", "cat REVISION")
         text = text.replace(

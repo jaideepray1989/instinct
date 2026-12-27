@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
-from . import engine, judge, research, study
+from . import engine, judge, require_task_assets, research, study
 
 
 def tasks():
@@ -110,6 +110,7 @@ def main():
     if args.workers < 1:
         parser.error("Choose a positive CPU worker count")
     batch = tasks()
+    require_task_assets(parser, (t.id for t in batch))
     args.out.mkdir(parents=True, exist_ok=False)
     first = judge.provision(args.pack, batch)
     second = judge.provision(args.replication_pack, batch)
