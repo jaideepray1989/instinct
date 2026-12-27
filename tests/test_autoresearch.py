@@ -16,7 +16,7 @@ if HAS_ML:
 @unittest.skipUnless(HAS_ML, "Requires the optional PyTorch environment")
 class AutoResearch(unittest.TestCase):
     def test_budget_lock_and_attempt_snapshot(self):
-        task = engine.TASKS["public.dnn.ad-fields"]
+        task = engine.TASKS["search.dnn.ad-fields"]
         session = study.new_session(task)
         config = {"features": "log", "width": "16"}
         row = study.attempt(
@@ -50,7 +50,7 @@ class AutoResearch(unittest.TestCase):
             return {"score": value, "parameters": size, "buffers": 0}
 
         for task, baseline, ok, bad in (
-            ("public.tabular.cultivar", 0.8, 0.78, 0.779),
+            ("search.tabular.cultivar", 0.8, 0.78, 0.779),
             ("transfer.vision.grain", 0.4, 0.42, 0.421),
         ):
             t = engine.TASKS[task]
@@ -59,7 +59,7 @@ class AutoResearch(unittest.TestCase):
                 engine.compare(t, row(baseline, 10), row(ok, 4))["gain"], 0.6
             )
             self.assertIsNone(engine.compare(t, row(baseline, 10), row(bad, 4))["gain"])
-        t = engine.TASKS["public.dnn.ad-fields"]
+        t = engine.TASKS["search.dnn.ad-fields"]
         self.assertAlmostEqual(
             engine.compare(t, row(0.4, 10), row(0.5, 5))["gain"], -0.1
         )
@@ -67,7 +67,7 @@ class AutoResearch(unittest.TestCase):
             engine.metric(t, torch.tensor([[float("nan"), 0.5]]), torch.tensor([1]))
 
     def test_ndcg_cutoff_and_ties(self):
-        t = engine.TASKS["public.gr.session-turn"]
+        t = engine.TASKS["search.gr.session-turn"]
         scores = torch.zeros(3, 64)
         result = engine.metric(t, scores, torch.tensor([0, 2, 10]))
         self.assertAlmostEqual(result, (1 + 0.5 + 0) / 3)
@@ -99,7 +99,7 @@ class AutoResearch(unittest.TestCase):
             judge.provision(report.ROOT / "forbidden", [task])
 
     def test_reviewed_python(self):
-        task = engine.TASKS["public.dnn.ad-fields"]
+        task = engine.TASKS["search.dnn.ad-fields"]
         run = study.new_session(task)
         code = (report.ROOT / "example.py").read_text()
         row = study.attempt(run, {"source": code}, "Test a separate gating layer")
@@ -140,7 +140,7 @@ class AutoResearch(unittest.TestCase):
         self.assertEqual(
             {
                 p.relative_to(report.ROOT).as_posix()
-                for name in ("public", "transfer", "plateau")
+                for name in ("search", "transfer", "plateau")
                 for p in (report.ROOT / name).rglob("*.md")
             },
             set(files),

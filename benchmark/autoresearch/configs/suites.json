@@ -1,6 +1,6 @@
 {
-  "public": {
-    "title": "Public",
+  "search": {
+    "title": "Architecture Search",
     "private": false,
     "plateau": false,
     "tie_break": "first"

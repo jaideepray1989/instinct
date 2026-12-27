@@ -31,7 +31,7 @@ class PlateauResearch(unittest.TestCase):
         quality = engine.TASKS["plateau.slm.operator"]
         for pair in ([first, second], [second, first]):
             self.assertIs(study.best_trial(perf, pair), second)
-            for legacy in ("public.tabular.cultivar", "transfer.vision.grain"):
+            for legacy in ("search.tabular.cultivar", "transfer.vision.grain"):
                 self.assertIs(study.best_trial(engine.TASKS[legacy], pair), pair[0])
         for pair in ([first, small], [small, first]):
             self.assertIs(study.best_trial(quality, pair), small)

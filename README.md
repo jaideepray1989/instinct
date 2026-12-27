@@ -8,11 +8,11 @@ Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
 ## Choose a benchmark
 
-Use [**AutoResearch**](benchmark/autoresearch/README.md) to train models in 100 architecture experiments. Use [**IdeaBench**](benchmark/idea_bench/README.md) to score proposed changes against 205 historical outcomes.
+In [**Research Proposals**](benchmark/proposals/README.md), an agent suggests changes and earns credit based on 205 recorded experiments. In [**AutoResearch**](benchmark/autoresearch/README.md), an agent trains and evaluates models on 100 tasks across three suites.
 
 | AutoResearch suite | Tasks | When to use it | Example task ID |
 |---|---:|---|---|
-| [Public](benchmark/autoresearch/public/README.md) | 20 | Run a reproducible CPU experiment with a public test split. | [`public.dnn.ad-fields`](benchmark/autoresearch/public/quality/dnn/ad-fields.md) |
+| [Architecture Search](benchmark/autoresearch/search/README.md) | 20 | Run a reproducible CPU experiment with a public test split. | [`search.dnn.ad-fields`](benchmark/autoresearch/search/quality/dnn/ad-fields.md) |
 | [Transfer](benchmark/autoresearch/transfer/README.md) | 50 | Check whether a change works on a private dataset or a shifted workload. | [`transfer.gr.cross-store`](benchmark/autoresearch/transfer/quality/gr/cross-store.md) |
 | [Plateau](benchmark/autoresearch/plateau/README.md) | 30 | Resume a stalled search with four trials left, or start from scratch. | [`plateau.slm.statement`](benchmark/autoresearch/plateau/quality/slm/statement.md) |
 
@@ -20,18 +20,18 @@ Each AutoResearch task gives the agent eight trials including the starter model.
 
 [Run an experiment](benchmark/autoresearch/README.md#run-an-experiment) · [Resume a stalled search](benchmark/autoresearch/README.md#resume-a-stalled-search) · [Configuration files](benchmark/autoresearch/README.md#configuration-files) · [Evaluation protocol](benchmark/autoresearch/PROTOCOL.md)
 
-## IdeaBench proposal cases
+## Research Proposals
 
-[**Browse all 205 IdeaBench cases**](benchmark/idea_bench/cases/README.md) by [quality](benchmark/idea_bench/cases/quality/README.md) or [performance](benchmark/idea_bench/cases/perf/README.md), then by model family or workload. Each page explains the problem, constraints, tested changes, measured results and sources.
+[**Browse all 205 proposal cases**](benchmark/proposals/cases/README.md) by [quality](benchmark/proposals/cases/quality/README.md) or [performance](benchmark/proposals/cases/perf/README.md), then by model family or workload. Each page explains the problem, constraints, tested changes, measured results and sources.
 
-Start with [ad conversion prediction](benchmark/idea_bench/cases/quality/ads/q01-ads-cvr-mixed-features.md) or [Python name completion](benchmark/idea_bench/cases/quality/code/oss-q084.md). For a blind evaluation, use the [prompt files only](benchmark/idea_bench/README.md).
+Start with [ad conversion prediction](benchmark/proposals/cases/quality/ads/q01-ads-cvr-mixed-features.md) or [Python name completion](benchmark/proposals/cases/quality/code/oss-q084.md). For a blind evaluation, use the [prompt files only](benchmark/proposals/README.md).
 
-For example, a Python editor completed identifiers correctly 43.8% of the time using a training dictionary. Preferring the most recent matching name in the current file raised accuracy to 65.0% across three held-out file splits. [Check the three measurements](benchmark/idea_bench/oss/data/measurements.jsonl#L84).
+For example, a Python editor completed identifiers correctly 43.8% of the time using a training dictionary. Preferring the most recent matching name in the current file raised accuracy to 65.0% across three held-out file splits. [Check the three measurements](benchmark/proposals/oss/data/measurements.jsonl#L84).
 
 Verify the OSS answer keys and raw scores offline with the Python standard library.
 
 ```bash
-python benchmark/idea_bench/oss/bench.py validate
+python benchmark/proposals/oss/bench.py validate
 ```
 
 ## Try the modeling assistant in 30 seconds

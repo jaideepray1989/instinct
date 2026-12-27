@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - 'benchmark/autoresearch/**'
-      - 'benchmark/idea_bench/oss/requirements.txt'
+      - 'benchmark/proposals/oss/requirements.txt'
       - 'modelgrove/assets/**'
       - 'tests/test_autoresearch*.py'
       - '.github/workflows/autoresearch.yml'

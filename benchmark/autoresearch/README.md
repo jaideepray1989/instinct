@@ -6,26 +6,26 @@ Can an agent improve a neural architecture in eight trials? Each of the **100 ta
 
 | Suite | Quality | Model efficiency | How it works |
 |---|---:|---:|---|
-| [Public](public/README.md) | 12 | 8 | Start here for a reproducible CPU experiment with a public test split. |
-| [Transfer](transfer/README.md) | 41 | 9 | Evaluate the final choice on a private workload drawn by the evaluator. |
-| [Plateau](plateau/README.md) | 24 | 6 | Resume a stalled search or run all eight trials. Evaluate on a private workload. |
+| [Architecture Search](search/README.md) (`search`) | 12 | 8 | Start here for a reproducible CPU experiment with a public test split. |
+| [Transfer](transfer/README.md) (`transfer`) | 41 | 9 | Evaluate the final choice on a private workload drawn by the evaluator. |
+| [Plateau](plateau/README.md) (`plateau`) | 24 | 6 | Resume a stalled search or run all eight trials. Evaluate on a private workload. |
 | **Total** | **77** | **23** | **100 architecture tasks** |
 
 Task IDs use `suite.family.slug`. For example, [`plateau.slm.statement`](plateau/quality/slm/statement.md) is a small language model task in the Plateau suite. It predicts the next kind of Python statement. The track describes the goal. Quality (`quality`) tasks optimize accuracy, NDCG@10, log loss or RMSE. Efficiency (`perf`) tasks minimize parameter and buffer counts while preserving predictive quality.
 
-For the 205 historical cases where agents propose changes without training, see [IdeaBench](../idea_bench/README.md).
+For the 205 historical cases where agents propose changes without training, see [Research Proposals](../proposals/README.md).
 
 ## Explore the model families
 
-| Family | Public | Transfer | Plateau | Example decision |
+| Family | Architecture Search | Transfer | Plateau | Example decision |
 |---|---:|---:|---:|---|
 | Small language and sequence models (`slm`) | 6 | 14 | 5 | [Should the model retrieve the value after a matching key?](transfer/quality/slm/binding.md) |
 | Two-token generative retrieval (`gr`) | 3 | 7 | 5 | [How should a decoder handle conflicting codes across stores?](transfer/quality/gr/cross-store.md) |
-| Neural ranking and ads (`dnn`) | 3 | 7 | 5 | [How should a network transform numeric ad features?](public/quality/dnn/ad-fields.md) |
-| Vision (`vision`) | 4 | 11 | 5 | [How much spatial structure should a small CNN keep?](public/perf/vision/digit-pooling.md) |
+| Neural ranking and ads (`dnn`) | 3 | 7 | 5 | [How should a network transform numeric ad features?](search/quality/dnn/ad-fields.md) |
+| Vision (`vision`) | 4 | 11 | 5 | [How much spatial structure should a small CNN keep?](search/perf/vision/digit-pooling.md) |
 | Tabular models (`tabular`) | 2 | 3 | 3 | [What happens when a whole block of inputs disappears?](transfer/quality/tabular/panel-outage.md) |
 | Time series (`temporal`) | 1 | 4 | 4 | [How should a model represent irregular observation times?](transfer/quality/temporal/irregular.md) |
-| Sets (`sets`) | 1 | 4 | 3 | [How can pooling preserve one anomalous observation?](public/quality/sets/batch-defect.md) |
+| Sets (`sets`) | 1 | 4 | 3 | [How can pooling preserve one anomalous observation?](search/quality/sets/batch-defect.md) |
 
 AutoResearch includes 25 tasks based on source files, digit scans, tabular datasets or support queries and 75 controlled simulations. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
 
@@ -38,17 +38,17 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r benchmark/autoresearch/requirements.txt
 python -m benchmark.autoresearch suites
-python -m benchmark.autoresearch list --suite public --family dnn --track quality
-python -m benchmark.autoresearch show public.dnn.ad-fields
+python -m benchmark.autoresearch list --suite search --family dnn --track quality
+python -m benchmark.autoresearch show search.dnn.ad-fields
 ```
 
 Train the starter and submit a first change. The run file `.grove/ad.json` records each hypothesis, architecture, seed, loss trace, score and CPU time.
 
 ```bash
-python -m benchmark.autoresearch start public.dnn.ad-fields .grove/ad.json
+python -m benchmark.autoresearch start search.dnn.ad-fields .grove/ad.json
 python -m benchmark.autoresearch trial .grove/ad.json \
   --hypothesis 'A signed log transform should stabilize the large numeric fields.' \
-  --config-file benchmark/autoresearch/configs/examples/public.dnn.ad-fields.json
+  --config-file benchmark/autoresearch/configs/examples/search.dnn.ad-fields.json
 ```
 
 You can pass the same choices inline with `--config '{"features":"log","width":"32"}'` in place of `--config-file`. Use one form per submission. Retrying an identical configuration costs a trial.
@@ -73,7 +73,7 @@ Use `lock RUN --pick 1` to retain the starter or specify another eligible trial.
 |---|---|
 | [`configs/suites.json`](configs/suites.json) | Which suites need private test data, which support a stalled start and how they break ties. |
 | [`configs/protocol.json`](configs/protocol.json) | Shared training budgets and seeds for reproducible runs. |
-| [`configs/examples/`](configs/examples/) | Architecture proposals for [Public](configs/examples/public.dnn.ad-fields.json), [Transfer](configs/examples/transfer.gr.cross-store.json) and Plateau ([operator](configs/examples/plateau.slm.operator.json), [statement](configs/examples/plateau.slm.statement.json)). Each filename gives its task ID. |
+| [`configs/examples/`](configs/examples/) | Architecture proposals for [Architecture Search](configs/examples/search.dnn.ad-fields.json), [Transfer](configs/examples/transfer.gr.cross-store.json) and Plateau ([operator](configs/examples/plateau.slm.operator.json), [statement](configs/examples/plateau.slm.statement.json)). Each filename gives its task ID. |
 
 For a new trial, run `python -m benchmark.autoresearch show TASK_ID` to see the allowed choices. Copy an example to your working directory, supply one value for every axis of the target task and pass the file to `trial --config-file`. The [statement prediction example](configs/examples/plateau.slm.statement.json) combines a dilated convolution with learned query pooling and a residual head. Leave the suite and protocol settings fixed when comparing researchers. Changing those settings invalidates the affected experiment receipts.
 
@@ -96,7 +96,7 @@ During scoring, inspect `plateau.confirmed` for a breakthrough over the incumben
 
 ## Evaluate Transfer and Plateau in isolation
 
-By default `provision` covers both private suites. Pass `--suite transfer` or `--suite plateau` to prepare just one. Public tasks can be scored locally without a pack. The **operator** provisions a private pack before the evaluation, keeps the printed pack commitment, then gives the participant only the exported folder. Choose a fresh folder outside the repository on a machine the agent cannot access. Never share the pack, the operator's checkout, validation journal access or evaluation credentials with participants.
+By default `provision` covers both private suites. Pass `--suite transfer` or `--suite plateau` to prepare just one. Architecture Search tasks can be scored locally without a pack. The **operator** provisions a private pack before the evaluation, keeps the printed pack commitment, then gives the participant only the exported folder. Choose a fresh folder outside the repository on a machine the agent cannot access. Never share the pack, the operator's checkout, validation journal access or evaluation credentials with participants.
 
 ```bash
 python -m benchmark.autoresearch provision "$HOME/instinct-judge-01"
@@ -135,12 +135,12 @@ The published control selected among the starter and seven uniformly sampled alt
 
 | Suite | Improved | Starter retained | Regressed |
 |---|---:|---:|---:|
-| Public | 12 | 6 | 2 |
+| Architecture Search | 12 | 6 | 2 |
 | Transfer pilot | 41 | 6 | 3 |
 | Plateau pilot | 26 | 3 | 1 |
 | **Total** | **79** | **15** | **6** |
 
-In [GR session prediction](public/quality/gr/session-turn.md), held-out NDCG@10 rose from 0.1644 to 0.7802. In [accessory ranking](public/quality/dnn/bundle.md), a validation gain reversed on test. The [repair task](transfer/quality/slm/repair.md) also regressed when the gap between matching phrases grew.
+In [GR session prediction](search/quality/gr/session-turn.md), held-out NDCG@10 rose from 0.1644 to 0.7802. In [accessory ranking](search/quality/dnn/bundle.md), a validation gain reversed on test. The [repair task](transfer/quality/slm/repair.md) also regressed when the gap between matching phrases grew.
 
 These numbers describe one random search from scratch per task. Compare plateau continuations separately, using the same initial history on both sides. The 80 private pilot workloads are retired for competitive use. Generate a separate pack for each new evaluation round.
 

@@ -9,6 +9,12 @@ from pathlib import Path
 CONFIGS = Path(__file__).with_name("configs")
 
 
+def canonical_name(name):
+    """Read earlier CLI arguments and session IDs while emitting the current namespace."""
+    prefix, dot, suffix = name.partition(".")
+    return "search" + dot + suffix if prefix == "public" else name
+
+
 @dataclass(frozen=True)
 class Suite:
     title: str

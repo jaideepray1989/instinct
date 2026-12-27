@@ -22,7 +22,7 @@ from . import (
     structured,
     vision,
 )
-from .spec import PROTOCOL, SUITES
+from .spec import PROTOCOL, SUITES, canonical_name
 
 MODULES = (
     language,
@@ -51,7 +51,7 @@ def task_ids():
 
 def archive_id(task):
     """Stable key used in the original seed derivation, sessions and private packs."""
-    number = {"public": 2, "transfer": 3, "plateau": 4}.get(task.suite)
+    number = {"search": 2, "transfer": 3, "plateau": 4}.get(task.suite)
     if number is None:
         return task.id
     return f"v{number}-{task.family}-{task.slug}"
@@ -62,6 +62,7 @@ _ARCHIVED = {archive_id(t): t for t in TASKS.values()}
 
 def recorded_task(key):
     """Accept previously saved sessions without advertising obsolete identifiers."""
+    key = canonical_name(key)
     return TASKS[key] if key in TASKS else _ARCHIVED[key]
 
 

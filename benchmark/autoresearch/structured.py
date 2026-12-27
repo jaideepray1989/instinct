@@ -18,7 +18,7 @@ from .spec import Task
 TASKS = [
     Task(
         "cultivar",
-        "public",
+        "search",
         "tabular",
         "How small can a wine classifier be with thirteen chemical measurements?",
         "An instrument must classify samples into three cultivars from standardized assays. "
@@ -32,7 +32,7 @@ TASKS = [
     ),
     Task(
         "progression",
-        "public",
+        "search",
         "tabular",
         "What kind of nonlinear correction helps predict progression in a small cohort?",
         "Predict a standardized one-year progression score from ten baseline measurements. "
@@ -90,7 +90,7 @@ TASKS = [
     ),
     Task(
         "demand-cycle",
-        "public",
+        "search",
         "temporal",
         "Can a compact model forecast several points of the next demand cycle?",
         "From three consecutive eight-sample cycles forecast the next four demand readings. "
@@ -162,7 +162,7 @@ TASKS = [
     ),
     Task(
         "batch-defect",
-        "public",
+        "search",
         "sets",
         "Which pooling rule can flag a single bad part in an unordered batch?",
         "A batch contains twelve pieces with four inspection readings each. Only the "

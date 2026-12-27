@@ -20,15 +20,15 @@ if HAS_ML:
 
 class Settings(unittest.TestCase):
     def test_settings(self):
-        self.assertEqual(list(spec.SUITES), ["public", "transfer", "plateau"])
-        self.assertFalse(spec.SUITES["public"].private)
+        self.assertEqual(list(spec.SUITES), ["search", "transfer", "plateau"])
+        self.assertFalse(spec.SUITES["search"].private)
         self.assertTrue(spec.SUITES["transfer"].private)
         self.assertTrue(spec.SUITES["plateau"].plateau)
         self.assertTrue(spec.SUITES["plateau"].private)
         with self.assertRaises(TypeError):
             replace(spec.SUITES["transfer"], private="false")
         with self.assertRaises(ValueError):
-            replace(spec.SUITES["public"], tie_break="unknown")
+            replace(spec.SUITES["search"], tie_break="unknown")
         with self.assertRaises(ValueError):
             replace(spec.PROTOCOL, public_refit_seeds=spec.PROTOCOL.validation_seeds)
         with self.assertRaises(ValueError):
@@ -52,7 +52,7 @@ class NamedSuites(unittest.TestCase):
         listing = self.cli("suites").splitlines()
         self.assertEqual(
             [r.split()[:2] for r in listing],
-            [["public", "20"], ["transfer", "50"], ["plateau", "30"]],
+            [["search", "20"], ["transfer", "50"], ["plateau", "30"]],
         )
         self.assertEqual(
             [r.split()[0] for r in self.cli("list").splitlines()], engine.task_ids()
@@ -63,9 +63,46 @@ class NamedSuites(unittest.TestCase):
         self.assertIn("plateau.slm.statement", selected)
         self.assertEqual(len(selected.splitlines()), 4)
         with self.assertRaises(SystemExit):
-            self.cli("provision", "invalid", "--suite", "public")
+            self.cli("provision", "invalid", "--suite", "search")
         with self.assertRaises(SystemExit):
-            self.cli("start", "public.dnn.ad-fields", "invalid", "--plateau")
+            self.cli("start", "search.dnn.ad-fields", "invalid", "--plateau")
+
+    def test_search_alias_and_archived_receipt(self):
+        current = "search.dnn.ad-fields"
+        previous = "public.dnn.ad-fields"
+        self.assertEqual(
+            self.cli("list", "--suite", "public"), self.cli("list", "--suite", "search")
+        )
+        self.assertEqual(json.loads(self.cli("show", previous))["id"], current)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "session.json"
+            self.cli("start", previous, file)
+            run = json.loads(file.read_text())
+            self.assertEqual(run["task"], current)
+            # Previously saved journals keep their original task string in the receipt.
+            run["task"] = previous
+            file.write_text(json.dumps(run))
+            prior_config = spec.CONFIGS / "examples" / (previous + ".json")
+            self.cli(
+                "trial",
+                file,
+                "--config-file",
+                prior_config,
+                "--hypothesis",
+                "Log scaling should stabilize numeric fields.",
+            )
+            self.cli("lock", file)
+            saved = json.loads(file.read_text())
+            self.assertEqual(saved["task"], previous)
+            self.assertEqual(study.check_lock(saved).id, current)
+            self.assertEqual(
+                saved["trials"][1]["candidate"]["config"],
+                {"features": "log", "width": "32"},
+            )
+            saved["task"] = current
+            with self.assertRaises(ValueError):
+                study.check_lock(saved)
 
     def test_example_submissions(self):
         covered = set()

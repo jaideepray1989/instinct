@@ -2,9 +2,9 @@
 
 | Goal | Where to start |
 |---|---|
-| Propose a change based on a historical experiment | [IdeaBench · 205 cases](idea_bench/README.md) |
+| Propose a change based on a historical experiment | [Research Proposals · 205 cases](proposals/README.md) |
 | Train an architecture and measure its performance | [AutoResearch · 100 tasks](autoresearch/README.md) |
-| Choose a task and configure a run | [Public](autoresearch/public/README.md) · [Transfer](autoresearch/transfer/README.md) · [Plateau](autoresearch/plateau/README.md) · [Configuration files](autoresearch/README.md#configuration-files) |
+| Choose a task and configure a run | [Architecture Search](autoresearch/search/README.md) · [Transfer](autoresearch/transfer/README.md) · [Plateau](autoresearch/plateau/README.md) · [Configuration files](autoresearch/README.md#configuration-files) |
 
 ## Does ModelGrove help develop recommender models?
 

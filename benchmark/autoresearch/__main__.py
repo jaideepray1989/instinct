@@ -18,7 +18,7 @@ from .engine import (
     public_data,
     task_ids,
 )
-from .spec import SUITES
+from .spec import CONFIGS, SUITES, canonical_name
 
 
 def dump(obj):
@@ -45,7 +45,7 @@ def cli():
         "suites", help="Show the task counts and evaluation rules for each suite"
     )
     export = commands.add_parser("export", help="Create a clean participant packet")
-    export.add_argument("task")
+    export.add_argument("task", type=canonical_name)
     export.add_argument("directory", type=Path)
     export.add_argument(
         "--plateau",
@@ -53,7 +53,7 @@ def cli():
         help="Include the four recorded trials of a stalled search",
     )
     listing = commands.add_parser("list", help="List architecture questions")
-    listing.add_argument("--suite", choices=SUITES)
+    listing.add_argument("--suite", type=canonical_name, choices=SUITES)
     listing.add_argument("--family", choices=sorted({t.family for t in TASKS.values()}))
     listing.add_argument("--track", choices=["quality", "perf"])
     for action, help_text in (
@@ -62,7 +62,7 @@ def cli():
         ("control", "Run and lock a random search on one task"),
     ):
         p = commands.add_parser(action, help=help_text)
-        p.add_argument("task")
+        p.add_argument("task", type=canonical_name)
         if action != "show":
             p.add_argument("run", type=Path)
         if action == "start":
@@ -205,7 +205,11 @@ def cli():
         run = json.loads(args.run.read_text())
         if args.cmd == "trial":
             if args.config_file is not None:
-                args.config = json.loads(args.config_file.read_text(encoding="utf-8"))
+                path = args.config_file
+                # Only fall back for the bundled example. Always honor user files.
+                if not path.exists() and path.parent.resolve() == CONFIGS / "examples":
+                    path = path.with_name(canonical_name(path.name))
+                args.config = json.loads(path.read_text(encoding="utf-8"))
             candidate = (
                 {"source": args.reviewed_model.read_text()}
                 if args.reviewed_model

@@ -18,7 +18,7 @@ _WIDTHS = ("16", "12", "8")
 TASKS = [
     Task(
         "digit-pooling",
-        "public",
+        "search",
         "vision",
         "How small can a digit CNN be while preserving accuracy?",
         "Read a centered 8×8 gray scan as one of ten digits. Choose channel width, the first "
@@ -32,7 +32,7 @@ TASKS = [
     ),
     Task(
         "patch-positions",
-        "public",
+        "search",
         "vision",
         "How should an attention model encode tiny handwriting patches?",
         "A digit reader sees sixteen patches of an 8×8 image. Choose whether neighboring patches "
@@ -49,7 +49,7 @@ TASKS = [
     ),
     Task(
         "scan-pairs",
-        "public",
+        "search",
         "vision",
         "How should two scans be compared to verify a digit match?",
         "Given two distinct handwritten scans, decide whether they represent the same digit. "
@@ -66,7 +66,7 @@ TASKS = [
     ),
     Task(
         "thumbnail",
-        "public",
+        "search",
         "vision",
         "How can a compact decoder restore an 8×8 scan from 16 pixels?",
         "A scanner transmits the mean intensity in each nonoverlapping 2×2 block. Choose an "

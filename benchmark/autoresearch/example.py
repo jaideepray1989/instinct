@@ -1,4 +1,4 @@
-"""An alternative architecture for public.dnn.ad-fields, ready for code review."""
+"""An alternative architecture for search.dnn.ad-fields, ready for code review."""
 
 import torch
 from torch import nn
@@ -18,6 +18,6 @@ class GatedTower(nn.Module):
 
 
 def build(task):
-    if task.id != "public.dnn.ad-fields":
+    if task.id != "search.dnn.ad-fields":
         raise ValueError("This tower expects the ad-fields schema")
     return GatedTower()

@@ -22,7 +22,7 @@ class ArchitectureModels(unittest.TestCase):
         self.assertEqual(len(engine.TASKS), len(tasks))
         self.assertEqual(set(engine.TASKS), set(engine.OWNERS))
         expected = {
-            "public": {"slm": 6, "gr": 3, "dnn": 3, "tabular": 2, "temporal": 1, "sets": 1, "vision": 4},
+            "search": {"slm": 6, "gr": 3, "dnn": 3, "tabular": 2, "temporal": 1, "sets": 1, "vision": 4},
             "transfer": {
                 "slm": 14,
                 "gr": 7,
@@ -98,7 +98,7 @@ class ArchitectureModels(unittest.TestCase):
             {
                 s: {
                     row.numpy().tobytes()
-                    for row in engine.public_data("public.dnn.support-search", s)[0]
+                    for row in engine.public_data("search.dnn.support-search", s)[0]
                 }
                 for s in ("train", "val", "test")
             },

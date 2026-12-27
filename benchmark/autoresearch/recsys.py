@@ -33,21 +33,21 @@ def _gr(slug, suite, title, problem, source, shift, reductions, perf=False):
 
 TASKS = [
     _gr(
-        "session-turn", "public", "How quickly should a music decoder adapt to a new listening session?",
+        "session-turn", "search", "How quickly should a music decoder adapt to a new listening session?",
         "A listener changes playlists mid-session. Some songs are exploratory plays. "
         "Decide how much earlier listening to retain when predicting the next genre and artist.",
         "Two consecutive noisy preference regimes per user, with a late switch.",
         "Fresh listeners with the same switch pattern.", ("last-three", "attention"),
     ),
     _gr(
-        "lessons", "public", "How should a course recommender learn which lesson comes next?",
+        "lessons", "search", "How should a course recommender learn which lesson comes next?",
         "Learners move through numbered lessons in one subject. They also review previous material. "
         "Compare sequence summaries for predicting the next subject and lesson number.",
         "A progression through an eight-lesson cycle interrupted by review events.",
         "New students following the same curriculum.", ("last", "recurrent"),
     ),
     _gr(
-        "basket-compression", "public", "How small can a decoder for repeat grocery orders be?",
+        "basket-compression", "search", "How small can a decoder for repeat grocery orders be?",
         "A grocery customer orders different products but tends to favor a department and pack size. "
         "Choose a compact history representation and decide whether to share size predictors across departments.",
         "Department and pack preferences with occasional independent substitutions.",
@@ -250,7 +250,7 @@ def _slate(slug, suite, title, problem, source, shift, features, perf=False):
 
 TASKS += [
     Task(
-        "ad-fields", "public", "dnn", "How should a conversion model combine dense fields at different scales?",
+        "ad-fields", "search", "dnn", "How should a conversion model combine dense fields at different scales?",
         "A single ad model predicts conversion after a click. Five numeric fields span several "
         "orders of magnitude alongside two continuous engagement features and a one-hot campaign. "
         "Compare input transforms without using batch statistics at serving time.",
@@ -259,14 +259,14 @@ TASKS += [
         {"features": ("raw", "log", "bounded"), "width": ("32", "16", "8")},
     ),
     _slate(
-        "bundle", "public", "Which interactions help a store recommend compatible accessories?",
+        "bundle", "search", "Which interactions help a store recommend compatible accessories?",
         "A shopper has selected a device. Both devices and accessories have six compatibility "
         "coordinates. Choose how to represent the relationship between each pair.",
         "Device and accessory features with choice probabilities driven by compatibility.",
         "New device and accessory combinations.", ("products", "gaps"),
     ),
     Task(
-        "support-search", "public", "dnn", "How compact can a code search reranker be on an unseen repository?",
+        "support-search", "search", "dnn", "How compact can a code search reranker be on an unseen repository?",
         "A new technical question has fourteen candidate playbooks and one relevant result. "
         "Each candidate has three lexical overlap scores and two frozen embedding similarities. "
         "Choose a small network that assigns probabilities over the entire candidate list.",

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .engine import TASKS, task_ids
 from .judge import score
-from .spec import SUITES
+from .spec import SUITES, canonical_name
 from .study import control
 
 
@@ -21,11 +21,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pack", type=Path, help="Required for private test workloads")
-    parser.add_argument("--suite", choices=SUITES, help="Run one suite (default all)")
+    parser.add_argument(
+        "--suite",
+        type=canonical_name,
+        choices=SUITES,
+        help="Run one suite (default all)",
+    )
     args = parser.parse_args()
     tasks = [TASKS[key] for key in task_ids() if args.suite in (None, TASKS[key].suite)]
     if args.pack is None and any(t.policy.private for t in tasks):
-        parser.error("Supply --pack for private tests or use --suite public")
+        parser.error("Supply --pack for private tests or use --suite search")
     args.out.mkdir(parents=True, exist_ok=False)
     print("Searching on validation only")
     runs = [control(t) for t in tasks]

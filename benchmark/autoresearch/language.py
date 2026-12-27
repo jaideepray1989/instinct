@@ -40,21 +40,21 @@ FILES = {
 }
 CODE = {
     "byte": (
-        "public",
+        "search",
         129,
         "How should a small decoder predict the next source byte?",
         "Predict the next byte from the last 24 bytes of Python source, including comments and whitespace. "
         "Bytes above 127 share one symbol. Compare recurrent, convolutional and attention layers.",
     ),
     "token-kind": (
-        "public",
+        "search",
         6,
         "What context predicts the next Python token category?",
         "Given 24 observed token categories, predict the next category among name, keyword, literal, opening "
         "delimiter, closing delimiter and other operator. Preserve the coarse vocabulary and ignore comments.",
     ),
     "indent": (
-        "public",
+        "search",
         3,
         "Can a compact head anticipate indentation changes?",
         "Read the last 24 bytes of one nonempty line. Predict whether indentation decreases, holds or "
@@ -85,7 +85,7 @@ CODE = {
 # (suite, number of answers, question, task, shift)
 MEMORY = {
     "lag": (
-        "public",
+        "search",
         8,
         "Can a mixer recover a fixed-lag token?",
         "Predict the token six positions before the last one in a random sequence. Repetitions are allowed. "
@@ -93,7 +93,7 @@ MEMORY = {
         "Independent symbol streams.",
     ),
     "marked": (
-        "public",
+        "search",
         8,
         "How can a decoder copy the value following a marker?",
         "A single marker appears at a varying position among distractors. Recover the symbol immediately "
@@ -101,7 +101,7 @@ MEMORY = {
         "Fresh markers and independent distractors.",
     ),
     "motif": (
-        "public",
+        "search",
         2,
         "Can a short motif be detected anywhere in a stream?",
         "Decide whether the adjacent symbols 8 then 9 occur together. Both markers are always present. "

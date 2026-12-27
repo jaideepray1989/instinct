@@ -1,4 +1,4 @@
 # Linux CPU reference environment, Python 3.12
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.7.1+cpu
--r ../idea_bench/oss/requirements.txt
+-r ../proposals/oss/requirements.txt
