@@ -4,9 +4,8 @@ import json
 import random
 from copy import deepcopy
 from pathlib import Path
-from statistics import mean
 
-from . import engine, study
+from . import engine, scoring, study
 
 ROOT = Path(__file__).parent / "results"
 SCREEN = 32
@@ -55,6 +54,7 @@ def resume(task):
         "task": task.id,
         "protocol": original["protocol"],
         "plateau": original["commitment"],
+        "scoring": scoring.RULE_ID,
         "trials": original["trials"],
     }
 
@@ -145,15 +145,17 @@ def score_delta(run, result, test, seeds):
     old_size = v["parameters"] + v["buffers"]
     sign = -1 if task.metric in ("nll", "rmse") else 1
     delta = [sign * (a - b) for a, b in zip(result["final"], old, strict=True)]
-    size = (old_size - result["final_size"]) / result["baseline_size"]
-    test_delta = mean(delta) if task.track == "quality" else size
-    val_delta = selected["gain"] - incumbent["gain"]
+    assessment = scoring.assess(task, run, result, n, old, old_size)
+    result["assessment"] = assessment
+    if not assessment["eligible"]:
+        result.update(eligible=False, gain=None)
     return {
         "incumbent": n,
         "incumbent_scores": old,
         "incumbent_size": old_size,
-        "validation_delta": val_delta,
+        "validation_delta": assessment["validation_delta"],
         "paired_quality_deltas": delta,
-        "test_delta": test_delta if result["eligible"] else None,
-        "confirmed": val_delta > EPS and result["eligible"] and test_delta > EPS,
+        "test_delta": assessment["delta"],
+        "confirmed": assessment["confirmed"],
+        "supported": assessment["supported"],
     }

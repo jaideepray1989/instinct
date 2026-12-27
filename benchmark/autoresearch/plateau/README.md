@@ -8,7 +8,7 @@ Each question opens a task with the architecture choices, all eight trials and p
 
 ## Two ways to run each task
 
-Start with the baseline and try seven edits, or use a fixed stalled history and choose four more. Each grid contains 108 or 144 configurations. Every history has an unused validation improvement. The researcher decides whether a change will transfer. The control results below start from scratch.
+Start with the baseline and try seven edits, or use a fixed stalled history and choose four more. Each grid contains 108 or 144 configurations. Unused validation gains were screened under the original starter-only rules. The researcher decides whether a change will transfer. The control results below start from scratch.
 
 For a blind handoff, use `export TASK DIRECTORY --plateau`. The evaluator runs `start TASK RUN --plateau` and keeps the test pack private. [Walkthrough](../README.md#resume-a-stalled-search) · [Screening rules](../PROTOCOL.md#plateau-starts) · [Compare researchers](../README.md#compare-two-plateau-runs)
 

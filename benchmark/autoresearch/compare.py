@@ -29,6 +29,10 @@ def load(path):
 
 def pair(left, right):
     task = left["task"]
+    if left.get("assessment", {}).get("rule") != right.get("assessment", {}).get(
+        "rule"
+    ):
+        raise ValueError("Different scoring policies")
     shared = (
         "task",
         "track",

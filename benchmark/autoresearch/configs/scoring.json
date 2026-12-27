@@ -1,0 +1,6 @@
+{
+  "min_absolute_accuracy_or_ndcg": 0.002,
+  "min_relative_loss_reduction": 0.01,
+  "min_relative_element_reduction": 0.01,
+  "confidence": 0.95
+}

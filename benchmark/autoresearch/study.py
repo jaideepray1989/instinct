@@ -20,6 +20,7 @@ from .engine import (
     recorded_task,
 )
 from .spec import PROTOCOL
+from . import scoring
 
 
 def digest(value):
@@ -62,7 +63,12 @@ def fingerprint(task):
 
 
 def new_session(task):
-    run = {"task": task.id, "protocol": fingerprint(task), "trials": []}
+    run = {
+        "task": task.id,
+        "protocol": fingerprint(task),
+        "scoring": scoring.RULE_ID,
+        "trials": [],
+    }
     attempt(run, {"config": task.baseline}, "Measure the unchanged starter.")
     return run
 
@@ -74,7 +80,10 @@ def attempt(run, candidate, hypothesis):
     if len(history) >= BUDGET:
         raise ValueError("Trial budget exhausted")
     task = recorded_task(run["task"])
-    if fingerprint(task) != run["protocol"]:
+    if (
+        run.get("scoring", scoring.RULE_ID) != scoring.RULE_ID
+        or fingerprint(task) != run["protocol"]
+    ):
         raise ValueError("Task or protocol changed")
     candidate = deepcopy(candidate)
     row = {"trial": len(history) + 1, "candidate": candidate, "hypothesis": hypothesis}
@@ -92,6 +101,15 @@ def attempt(run, candidate, hypothesis):
         row["validation"] = result
         base = history[0]["validation"] if history else result
         row.update(compare(task, base, result))
+        if "plateau" in run and task.track == "perf":
+            from .plateau import check_prefix
+
+            index = check_prefix(run)["lock"]["selected"]
+            row["incumbent_eligible"] = scoring.gate(
+                task, history[index - 1]["validation"], result
+            )
+            if not row["incumbent_eligible"]:
+                row.update(eligible=False, gain=None)
     except Exception as e:
         if not history:
             raise
@@ -116,6 +134,8 @@ def best_trial(task, history):
 def lock(run, pick=None):
     if "lock" in run:
         raise ValueError("Already locked")
+    if run.get("scoring", scoring.RULE_ID) != scoring.RULE_ID:
+        raise ValueError("Scoring policy changed")
     history = run["trials"]
     eligible = [r for r in history if r.get("eligible")]
     best = best_trial(recorded_task(run["task"]), eligible)

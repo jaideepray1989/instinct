@@ -25,7 +25,7 @@ Each fit uses 72 AdamW steps at 0.007, batches of 64 and one CPU thread. Keep th
 
 ## Resume a stalled search
 
-This grid has 144 configurations. The last two trials in the optional four-trial history did not improve the incumbent. Of the 32 configurations [screened on validation](../../../PROTOCOL.md#plateau-starts), 2 untried choices beat the incumbent. Test whether your improvement survives retraining on new seeds.
+This grid has 144 configurations. The last two trials in the optional four-trial history did not improve the incumbent. Of the 32 configurations [screened on validation](../../../PROTOCOL.md#plateau-starts), 2 untried choices beat the incumbent. These historical counts predate the [current scoring rules](../../../SCORING.md). Test whether your improvement survives retraining on new seeds.
 
 `python -m benchmark.autoresearch start plateau.vision.scanner-bands .grove/scanner-bands.json --plateau`
 

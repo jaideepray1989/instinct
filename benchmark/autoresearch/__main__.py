@@ -111,6 +111,11 @@ def cli():
         "score", help="Evaluator only. Refit a frozen architecture"
     )
     score.add_argument("run", type=Path)
+    score.add_argument(
+        "--profile",
+        action="store_true",
+        help="Measure CPU inference resources against the reference model",
+    )
     score.add_argument("--pack", type=Path, help="Evaluator's private test folder")
     score.add_argument("--out", type=Path, required=True)
     score.add_argument(
@@ -235,7 +240,9 @@ def cli():
                 parser.error("Run differs from the recorded commitment")
             if args.out.exists():
                 parser.error("Refusing to overwrite an evaluation")
-            result = judge.score(run, args.pack, args.allow_reviewed_code)
+            result = judge.score(
+                run, args.pack, args.allow_reviewed_code, profile=args.profile
+            )
             write_new(args.out, result)
             print(dump(result))
 

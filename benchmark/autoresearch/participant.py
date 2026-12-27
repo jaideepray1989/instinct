@@ -160,6 +160,6 @@ Choose one eligible trial, including the option to keep the baseline, before the
                 "\n## Resume the search\n\n"
                 "The plateau field of `task.json` contains four measured trials. "
                 "Four trials remain. Compare your result to the listed incumbent. "
-                "Any size gate still uses the original starter. "
+                "Size changes must preserve quality against both the starter and the incumbent on validation and test. "
                 "Choose one eligible trial explicitly before the final refit.\n"
             )

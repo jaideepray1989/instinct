@@ -191,7 +191,7 @@ def card(t, run, test, line, remaining):
                 "four-trial history did not improve the incumbent. "
                 f"Of the {plateau.SCREEN} configurations [screened on validation](../../../PROTOCOL.md#plateau-starts), "
                 f"{remaining} untried {'choice beat' if remaining == 1 else 'choices beat'} the incumbent. "
-                "Test whether your improvement survives retraining on new seeds."
+                "These historical counts predate the [current scoring rules](../../../SCORING.md). Test whether your improvement survives retraining on new seeds."
             ),
             "",
             f"`python -m benchmark.autoresearch start {t.id} .grove/{t.slug}.json --plateau`",
@@ -310,7 +310,7 @@ def render():
                 "",
                 (
                     "Start with the baseline and try seven edits, or use a fixed stalled history and choose four more. "
-                    "Each grid contains 108 or 144 configurations. Every history has an unused validation improvement. "
+                    "Each grid contains 108 or 144 configurations. Unused validation gains were screened under the original starter-only rules. "
                     "The researcher decides whether a change will transfer. The control results below start from scratch."
                 ),
                 "",

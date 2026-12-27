@@ -24,7 +24,7 @@ Each fit uses 96 AdamW steps at 0.006, batches of 64 and one CPU thread. Keep th
 
 ## Resume a stalled search
 
-This grid has 108 configurations. The last two trials in the optional four-trial history did not improve the incumbent. Of the 32 configurations [screened on validation](../../../PROTOCOL.md#plateau-starts), 4 untried choices beat the incumbent. Test whether your improvement survives retraining on new seeds.
+This grid has 108 configurations. The last two trials in the optional four-trial history did not improve the incumbent. Of the 32 configurations [screened on validation](../../../PROTOCOL.md#plateau-starts), 4 untried choices beat the incumbent. These historical counts predate the [current scoring rules](../../../SCORING.md). Test whether your improvement survives retraining on new seeds.
 
 `python -m benchmark.autoresearch start plateau.dnn.ad-wearout .grove/ad-wearout.json --plateau`
 

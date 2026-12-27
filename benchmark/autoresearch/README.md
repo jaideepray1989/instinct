@@ -79,7 +79,7 @@ For a new trial, run `python -m benchmark.autoresearch show TASK_ID` to see the 
 
 ## Resume a stalled search
 
-Each [Plateau task](plateau/README.md) supports both an eight-trial search from scratch and a four-trial continuation. Use `--plateau` on both `export` and `start` to resume. Omit it on both to start from scratch. The supplied history contains the starter, an incumbent and two unsuccessful edits. The development screen verified that another eligible configuration improves validation. Whether the improvement survives new data is the experiment.
+Each [Plateau task](plateau/README.md) supports both an eight-trial search from scratch and a four-trial continuation. Use `--plateau` on both `export` and `start` to resume. Omit it on both to start from scratch. The supplied history contains the starter, an incumbent and two unsuccessful edits. The historical screen used a starter-only gate. A remaining improvement under the stricter rules is not guaranteed. Whether the improvement survives new data is the experiment.
 
 ```bash
 python -m benchmark.autoresearch list --suite plateau
@@ -92,7 +92,7 @@ python -m benchmark.autoresearch trial .grove/operator.json \
 
 Use the same history for each researcher. Give the participant only the export folder. Keep the writable session with the evaluator. Use up to three further edits after this example, then record a choice with `lock --pick N`. Omitting `--pick` uses the eligible validation leader. Plateau resolves equal size savings by validation quality and equal quality gains by model size. A final stable ordering of the candidate content removes dependence on submission order.
 
-During scoring, inspect `plateau.confirmed` for a breakthrough over the incumbent. The ordinary `gain` still compares with the starter. [How the histories were selected](PROTOCOL.md#plateau-starts) · [Development records](results/plateaus.jsonl)
+See [practical thresholds, quality gates and paired uncertainty](SCORING.md) and [matched baselines](BASELINES.md). During scoring, inspect `plateau.confirmed` for a breakthrough over the incumbent. The ordinary `gain` still compares with the starter. [How the histories were selected](PROTOCOL.md#plateau-starts) · [Development records](results/plateaus.jsonl)
 
 ## Evaluate Transfer and Plateau in isolation
 

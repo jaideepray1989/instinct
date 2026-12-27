@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from . import scoring
 from .engine import (
     REFITS,
     TASKS,
@@ -75,7 +76,7 @@ def private_data(task, folder):
     return data, info["seeds"], digest(manifest)
 
 
-def score(run, folder=None, reviewed=False):
+def score(run, folder=None, reviewed=False, *, profile=False):
     task = check_lock(run)
     if "plateau" in run:
         from .plateau import check_prefix
@@ -126,4 +127,22 @@ def score(run, folder=None, reviewed=False):
         from .plateau import score_delta
 
         result["plateau"] = score_delta(run, result, test, seeds)
+    else:
+        result["assessment"] = scoring.assess(task, run, result)
+    if profile:
+        from . import resources
+        from statistics import mean
+
+        ref = result["assessment"]["reference_trial"]
+        model = run["trials"][ref - 1]["candidate"]
+        before = resources.profile(task, model)
+        after = before if model == candidate else resources.profile(task, candidate)
+        scores = result.get("plateau", {}).get("incumbent_scores", result["baseline"])
+        result["resources"] = {
+            "reference": before,
+            "selected": after,
+            "pareto": resources.pareto(
+                task.metric, mean(scores), mean(result["final"]), before, after
+            ),
+        }
     return result
