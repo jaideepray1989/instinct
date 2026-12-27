@@ -14,7 +14,62 @@ Each input has 16 continuous measurements grouped into four consecutive panels o
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · The model preserves panel identity while pooling over sensors. A gating network sees signed levels, magnitudes and smooth inverse scales so the contribution of any panel can change with the capacity measured by another. The network learns which panels play each role.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0660213.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class PanelGates(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.gate = nn.Sequential(
+            nn.Linear(24, 32),
+            nn.SiLU(),
+            nn.Linear(32, 12),
+        )
+        self.bias = nn.Parameter(torch.zeros(1))
+
+    def forward(self, x):
+        panels = x.reshape(-1, 4, 4)
+        level = panels.mean(dim=-1)
+        magnitude = panels.abs().mean(dim=-1)
+        rms = (panels.square().mean(dim=-1) + 1e-6).sqrt()
+        features = torch.cat((level, magnitude, rms), dim=-1)
+        # Smooth reciprocal features give the gates sensitivity to small capacities.
+        inverse_scale = (0.5 + features.abs()).reciprocal()
+        weights = self.gate(torch.cat((features, inverse_scale), dim=-1))
+        return (features * weights).sum(dim=-1, keepdim=True) + self.bias
+
+
+def build(task):
+    return PanelGates()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0660336 | 0.0868801 | 0.0809824 | 0.00 | — |
+| Independent | 0.0666103 | 0.0833496 | 0.0887717 | -8.77 | No |
+| Expanded | 0.0486461 | 0.0559559 | 0.0577286 | +28.71 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L30) · [Proposals](../../proposals.jsonl#L30) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L30) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L30)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Per-panel magnitude summaries suppress coordinate orientation before nonlinear calibration.
 

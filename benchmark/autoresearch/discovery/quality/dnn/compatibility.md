@@ -14,7 +14,51 @@ Score 16 alternatives per query. Each row has four query coordinates followed by
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A feature cross allows different users to reverse the ordering along each axis.
+
+The reference design won the validation comparison. Mean NDCG@10 ↑ on the three selection seeds was 0.973518.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class Model(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.head = nn.Sequential(nn.Linear(4, 24), nn.GELU(), nn.Linear(24, 1))
+
+    def forward(self, x):
+        q, a = x.chunk(2, 2)
+        z = q * a
+        return self.head(z).squeeze(2)
+
+
+def build(task):
+    return Model()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.972872 | 0.972893 | 0.97637 | 0.00 | — |
+| Independent | 0.974383 | 0.981714 | 0.983186 | +28.84 | No |
+| Expanded | 0.975275 | 0.974675 | 0.980633 | +6.57 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L2) · [Proposals](../../proposals.jsonl#L2) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L2) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L2)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A feature cross allows different users to reverse the ordering along each axis.
 

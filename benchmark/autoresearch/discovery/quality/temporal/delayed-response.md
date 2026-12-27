@@ -14,7 +14,65 @@ Given 24 observations of two real channels in time order, estimate one scalar as
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A bank of causal cross-correlations compares the response level and its changes with earlier source values. Scaling by the square root of the overlap keeps long and short delays comparable. A factorized linear head learns which delays carry evidence.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0402557.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class LagReader(nn.Module):
+    """Learn a distributed lag model from cross-channel covariances."""
+
+    def __init__(self, lags=12):
+        super().__init__()
+        self.lags = lags
+        samples = 24 - torch.arange(1, lags + 1, dtype=torch.float32)
+        self.register_buffer("scale", samples.rsqrt())
+        self.mixer = nn.Sequential(
+            nn.Linear(2 * lags, 32, bias=False),
+            nn.Linear(32, 1),
+        )
+
+    def forward(self, x):
+        source, response = x.unbind(dim=-1)
+        # For each response time, align the available history, newest first.
+        history = F.pad(source[:, :-1], (self.lags, 0))
+        history = history.unfold(1, self.lags, 1).flip(-1)
+        increment = F.pad(response.diff(dim=1), (1, 0))
+        signals = torch.stack((response, increment), dim=1)
+        features = torch.bmm(signals, history) * self.scale
+        return self.mixer(features.flatten(1))
+
+
+def build(task):
+    return LagReader()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0400593 | 0.0452755 | 0.0464055 | 0.00 | — |
+| Independent | 0.0365409 | 0.0379419 | 0.0362075 | +16.20 | Yes |
+| Expanded | 0.0365409 | 0.0379419 | 0.0362075 | +16.20 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L38) · [Proposals](../../proposals.jsonl#L38) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L38) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L38)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A bank of lagged products exposes candidate transmission delays for a linear readout.
 

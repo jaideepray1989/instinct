@@ -288,7 +288,7 @@ def card(t, run, test, line, remaining):
     return "\n".join(lines) + "\n"
 
 
-def render():
+def render(*, include_metrics=False):
     records = list(verified())
     remaining = screening.verified()
     files = {}
@@ -355,9 +355,11 @@ def render():
                     )
                 lines.append("")
         files[f"{suite}/README.md"] = "\n".join(lines)
+    from . import discovery_report
     from .research_report import render_research
 
     files.update(render_research())
+    discovery_report.render(files, include_metrics=include_metrics)
     return files
 
 
@@ -365,7 +367,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    files = render()
+    files = render(include_metrics=True)
     stale = {
         p.relative_to(ROOT).as_posix()
         for suite in SUITES

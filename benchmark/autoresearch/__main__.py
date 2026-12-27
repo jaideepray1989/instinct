@@ -15,6 +15,7 @@ from .engine import (
     MAX_PARAMETERS,
     MAX_SECONDS,
     TASKS,
+    compare,
     public_data,
     task_ids,
 )
@@ -38,6 +39,18 @@ def save(path, obj):
     os.replace(f.name, path)
 
 
+def discovery_feedback(run, row):
+    """Display gains relative to the same opponent used in the final assessment."""
+    from .challenge import margin
+
+    task = TASKS[run["task"]]
+    control = run["trials"][1]["validation"]
+    output = dict(row, reference_trial=2, minimum=margin(task.metric, control["score"]))
+    if "validation" in row:
+        output.update(compare(task, control, row["validation"]))
+    return output
+
+
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="cmd", required=True)
@@ -52,6 +65,11 @@ def cli():
         action="store_true",
         help="Include the four recorded trials of a stalled search",
     )
+    export.add_argument(
+        "--classic",
+        action="store_true",
+        help="Discovery only. Export the original, easier starter",
+    )
     listing = commands.add_parser("list", help="List architecture questions")
     listing.add_argument("--suite", type=canonical_name, choices=SUITES)
     listing.add_argument("--family", choices=sorted({t.family for t in TASKS.values()}))
@@ -65,6 +83,12 @@ def cli():
         p.add_argument("task", type=canonical_name)
         if action != "show":
             p.add_argument("run", type=Path)
+        if action in ("start", "show"):
+            p.add_argument(
+                "--classic",
+                action="store_true",
+                help="Discovery only. Use the original, easier starter",
+            )
         if action == "start":
             p.add_argument(
                 "--plateau",
@@ -124,6 +148,11 @@ def cli():
         help="Measure CPU inference resources against the reference model",
     )
     score.add_argument("--pack", type=Path, help="Evaluator's private test folder")
+    score.add_argument(
+        "--replication-pack",
+        type=Path,
+        help="Second fresh test pack required for hard Discovery",
+    )
     score.add_argument("--out", type=Path, required=True)
     score.add_argument(
         "--commitment",
@@ -139,6 +168,8 @@ def cli():
         for name, policy in SUITES.items():
             count = sum(t.suite == name for t in TASKS.values())
             evaluation = "private test pack" if policy.private else "public test split"
+            if name == "discovery":
+                evaluation = "strong incumbent, two private test packs"
             if policy.plateau:
                 evaluation += ", optional stalled search"
             print(f"{name:10} {count:3} tasks   {policy.title} ({evaluation})")
@@ -166,22 +197,32 @@ def cli():
                 "Unknown task. Use list to see IDs in suite.family.slug format."
             )
         task = TASKS[args.task]
+        if getattr(args, "classic", False) and task.suite != "discovery":
+            parser.error("--classic is only available for Discovery")
+        hard = task.suite == "discovery" and not getattr(args, "classic", False)
         if getattr(args, "plateau", False) and not task.policy.plateau:
             parser.error("--plateau requires a task from the plateau suite")
     if args.cmd == "export":
         from .participant import export as write_packet
 
-        write_packet(task, args.directory, include_plateau=args.plateau)
+        write_packet(
+            task, args.directory, include_plateau=args.plateau, classic=args.classic
+        )
         return
     if args.cmd == "show":
         x, y = public_data(task.id, "train")
+        info = research.instructions(task)
+        if hard:
+            from . import challenge
+
+            info = challenge.description(task)
         print(
             dump(
                 dict(
                     id=task.id,
                     **asdict(task),
                     baseline=task.baseline,
-                    **research.instructions(task),
+                    **info,
                     train_shape=list(x.shape),
                     input_dtype=str(x.dtype),
                     target_shape=list(y.shape),
@@ -201,6 +242,10 @@ def cli():
                 parser.error("Use a fresh run path")
             if args.cmd == "control":
                 run = study.control(task)
+            elif hard:
+                from . import challenge
+
+                run = challenge.start(task)
             elif args.plateau:
                 from .plateau import resume
 
@@ -213,7 +258,7 @@ def cli():
                 print(
                     dump(
                         run["trials"]
-                        if args.plateau
+                        if args.plateau or hard
                         else {**first, **research.instructions(task)}
                     )
                 )
@@ -223,6 +268,13 @@ def cli():
                 print("Commitment", run["commitment"])
             return
         run = json.loads(args.run.read_text())
+        hard = "challenge" in run
+        if hard:
+            from . import challenge
+
+            challenge.check(run, require_edit=args.cmd in ("lock", "score"))
+            if args.cmd == "lock" and args.pick == 1:
+                parser.error("Keep the incumbent or select a new edit")
         if args.cmd in ("diagnose", "predict"):
             suite = "diagnosis" if args.cmd == "diagnose" else "interactions"
             if TASKS[run["task"]].suite != suite:
@@ -244,13 +296,27 @@ def cli():
             )
             row = study.attempt(run, candidate, args.hypothesis)
             save(args.run, run)
-            print(dump(row))
+            print(dump(discovery_feedback(run, row) if hard else row))
             if "error" in row:
                 raise SystemExit(1)
         elif args.cmd == "lock":
             receipt = study.lock(run, args.pick)
             save(args.run, run)
-            print(dump(run["lock"]))
+            summary = run["lock"]
+            if hard:
+                selected = run["trials"][summary["selected"] - 1]
+                feedback = discovery_feedback(run, selected)
+                summary = {
+                    k: summary[k]
+                    for k in ("selected", "trials_used", "invalid", "validation_best")
+                }
+                summary.update(
+                    reference_trial=2,
+                    edits=len(run["trials"]) - 2,
+                    gain=feedback["gain"],
+                    minimum=feedback["minimum"],
+                )
+            print(dump(summary))
             print("Commitment", receipt)
         elif args.cmd == "score":
             task = study.check_lock(run)
@@ -262,9 +328,26 @@ def cli():
                 parser.error("Run differs from the recorded commitment")
             if args.out.exists():
                 parser.error("Refusing to overwrite an evaluation")
-            result = judge.score(
-                run, args.pack, args.allow_reviewed_code, profile=args.profile
-            )
+            if hard:
+                if not args.pack or not args.replication_pack:
+                    parser.error(
+                        "Hard Discovery requires --pack and --replication-pack"
+                    )
+                result = challenge.score(
+                    run,
+                    args.pack,
+                    args.replication_pack,
+                    args.allow_reviewed_code,
+                    profile=args.profile,
+                )
+            else:
+                if args.replication_pack:
+                    parser.error("--replication-pack is only for hard Discovery")
+                result = judge.score(
+                    run, args.pack, args.allow_reviewed_code, profile=args.profile
+                )
+                if task.suite == "discovery":
+                    result["mode"] = "classic"
             write_new(args.out, result)
             print(dump(result))
 

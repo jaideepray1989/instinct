@@ -14,7 +14,59 @@ Each unordered row contains two coordinates, a measured value and a confidence l
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Centering removes common offsets. Average magnitude, root mean square and energy give the readout complementary information about scale and large deviations. Bias-free layers keep predictions near zero for nearly constant bags.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.03764.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class DeviationEncoder(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.head = nn.Sequential(
+            nn.Linear(3, 32, bias=False),
+            nn.LeakyReLU(0.2),
+            nn.Linear(32, 1, bias=False),
+        )
+
+    def forward(self, x):
+        readings = x[..., 2:3]
+        magnitude = (readings - readings.mean(dim=1, keepdim=True)).abs()
+        energy = magnitude.square().mean(dim=1)
+        rms = (energy + 1e-8).sqrt()
+        # Encode both scale and departures from linear scaling.
+        stats = torch.cat((rms, energy - rms, magnitude.mean(dim=1) - rms), dim=1)
+        return self.head(stats)
+
+
+def build(task):
+    return DeviationEncoder()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0389532 | 0.039886 | 0.0399695 | 0.00 | — |
+| Independent | 0.0364269 | 0.0336663 | 0.034369 | +14.01 | Yes |
+| Expanded | 0.0364269 | 0.0336663 | 0.034369 | +14.01 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L16) · [Proposals](../../proposals.jsonl#L16) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L16) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L16)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Channel-wise moments capture heterogeneity that can disappear from a mean embedding.
 

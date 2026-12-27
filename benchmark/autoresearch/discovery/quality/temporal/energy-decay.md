@@ -14,7 +14,60 @@ Given 24 observations of two real channels in time order, estimate one scalar as
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Learned attention heads summarize signal power over different time scales. A positive decay rate in each head favors recent observations. The mixer learns the combination and scale, and zero power produces zero output.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0411852.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class EnergyMemory(nn.Module):
+    """Learn a mixture of temporal attention heads with different memories."""
+
+    def __init__(self):
+        super().__init__()
+        self.register_buffer("age", torch.arange(23, -1, -1, dtype=torch.float32))
+        self.log_rate = nn.Parameter(torch.linspace(-4.5, 0.0, 32))
+        self.mix = nn.Sequential(
+            nn.Linear(32, 16, bias=False),
+            nn.Linear(16, 1, bias=False),
+        )
+
+    def forward(self, x):
+        power = x[:, :, 0].square()
+        scores = -self.log_rate.exp().unsqueeze(1) * self.age
+        weights = scores.softmax(dim=1)
+        memories = power @ weights.t()
+        return self.mix(memories)
+
+
+def build(task):
+    return EnergyMemory()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0466658 | 0.0392239 | 0.0391002 | 0.00 | — |
+| Independent | 0.0458806 | 0.0550893 | 0.0433096 | -28.80 | No |
+| Expanded | 0.0458806 | 0.0550893 | 0.0433096 | -28.80 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L39) · [Proposals](../../proposals.jsonl#L39) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L39) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L39)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Position-dependent weights on squared amplitudes can learn the decay envelope.
 

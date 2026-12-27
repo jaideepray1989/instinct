@@ -14,7 +14,66 @@ Use channel-first 8 by 8 grayscale input and predict a flattened 64-pixel target
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Directional and square minimum pooling expose the local extent of ink. A shared bank of learned intensity levels encodes both a pixel and its surroundings. A pointwise classifier learns which combinations identify an inner boundary.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0799461.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class OutlineNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.levels = nn.Parameter(torch.linspace(0, 1, 12))
+        self.log_slope = nn.Parameter(torch.full((12,), 3.5))
+        self.classify = nn.Sequential(
+            nn.Conv2d(48, 24, 1),
+            nn.SiLU(),
+            nn.Conv2d(24, 1, 1),
+            nn.Sigmoid(),
+        )
+
+    def forward(self, x):
+        # Directional extrema describe how far a stroke extends around a pixel.
+        negative = F.pad(-x, (1, 1, 1, 1))
+        horizontal = -F.max_pool2d(negative[:, :, 1:-1, :], (1, 3), stride=1)
+        vertical = -F.max_pool2d(negative[:, :, :, 1:-1], (3, 1), stride=1)
+        square = -F.max_pool2d(negative, 3, stride=1)
+        neighborhoods = torch.cat((x, horizontal, vertical, square), dim=1)
+        distance = neighborhoods.unsqueeze(-1) - self.levels
+        codes = torch.sigmoid(distance * self.log_slope.exp())
+        channels = codes.movedim(-1, 2).flatten(1, 2)
+        return self.classify(channels).flatten(1)
+
+
+def build(task):
+    return OutlineNet()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0720636 | 0.112443 | 0.115813 | 0.00 | — |
+| Independent | 0.0515712 | 0.101362 | 0.101951 | +9.86 | Yes |
+| Expanded | 0.0515712 | 0.101362 | 0.101951 | +9.86 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L46) · [Proposals](../../proposals.jsonl#L46) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L46) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L46)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A small segmentation head with a sigmoid output bounds predictions while learning local edge patterns.
 

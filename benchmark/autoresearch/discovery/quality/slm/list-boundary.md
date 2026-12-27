@@ -14,7 +14,72 @@ Use 24 source bytes (non-ASCII bytes map to 128). Return logits for the two alte
 
 **Objective** · Log loss ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · The classifier sees the bytes next to the gap and the first nonblank in the continuation. Separate punctuation counts on each side preserve evidence of lists, brackets and line breaks even when variable-length names shift their positions.
+
+The independent design won the validation comparison. Mean Log loss ↓ on the three selection seeds was 0.257759.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class SeparatorContext(nn.Module):
+    def __init__(self):
+        super().__init__()
+        b = torch.arange(129)
+        blank = (b == 32) | (b == 9)
+        letters = ((97 <= b) & (b <= 122)) | ((65 <= b) & (b <= 90))
+        syntax = torch.stack([
+            letters, (48 <= b) & (b <= 57), b == 95, blank, b == 10,
+            b == 39, b == 34, b == 40, b == 41, b == 91, b == 93,
+            b == 123, b == 125, b == 44, b == 58, b == 46,
+        ], dim=1)
+        self.register_buffer("syntax", syntax.float())
+        self.register_buffer("blank", blank)
+        self.byte = nn.Embedding(129, 10)
+        self.head = nn.Sequential(
+            nn.Linear(5 * 26 + 2 * 16, 64),
+            nn.GELU(),
+            nn.Dropout(0.2),
+            nn.Linear(64, 2),
+        )
+
+    def forward(self, x):
+        left, right = x[:, :18], x[:, 18:]
+        first = (~self.blank[right]).long().argmax(1, keepdim=True)
+        neighbors = torch.cat((left[:, -2:], right[:, :2], right.gather(1, first)), 1)
+        local = torch.cat((0.5 * self.byte(neighbors), 2 * self.syntax[neighbors]), 2)
+        # Preserve the punctuation inventory on each side of the gap.
+        history = self.syntax[left].sum(1).sqrt()
+        continuation = self.syntax[right].sum(1).sqrt()
+        return self.head(torch.cat((local.flatten(1), history, continuation), 1))
+
+
+def build(task):
+    return SeparatorContext()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.243692 | 0.316564 | 0.295707 | 0.00 | — |
+| Independent | 0.228524 | 0.385998 | 0.300418 | -17.99 | No |
+| Expanded | 0.228524 | 0.385998 | 0.300418 | -17.99 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L25) · [Proposals](../../proposals.jsonl#L25) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L25) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L25)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Combine short patterns around the gap with the strongest preceding clause cue.
 

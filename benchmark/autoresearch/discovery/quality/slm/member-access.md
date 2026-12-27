@@ -14,7 +14,83 @@ Use 24 source bytes (non-ASCII bytes map to 128). Return logits for the two alte
 
 **Objective** · Log loss ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A character convolution learns fragments of recurring names. Pooling only within the latest alphanumeric run keeps short identifiers visible. Its preceding delimiter, the final byte and window-level naming style help distinguish expressions from compound names.
+
+The independent design won the validation comparison. Mean Log loss ↓ on the three selection seeds was 0.31889.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class NameContext(nn.Module):
+    def __init__(self):
+        super().__init__()
+        b = torch.arange(129)
+        lower = (97 <= b) & (b <= 122)
+        upper = (65 <= b) & (b <= 90)
+        digit = (48 <= b) & (b <= 57)
+        self.register_buffer("word", lower | upper | digit)
+        kinds = torch.stack([
+            lower, upper, digit, b == 95, b == 46, b == 32, b == 10,
+            (b == 40) | (b == 91), (b == 41) | (b == 93),
+            (b == 34) | (b == 39), b == 61, b == 44,
+        ], dim=1)
+        self.register_buffer("kinds", kinds.float())
+        self.byte = nn.Embedding(129, 12)
+        self.ngrams = nn.Sequential(
+            nn.Conv1d(24, 48, 3, padding=1),
+            nn.GELU(),
+        )
+        self.head = nn.Sequential(
+            nn.Linear(48 * 2 + 24 * 2 + 12 + 1, 64),
+            nn.GELU(),
+            nn.Dropout(0.2),
+            nn.Linear(64, 2),
+        )
+
+    def forward(self, x):
+        # Work backwards through the latest uninterrupted word.
+        rev = x.flip(1)
+        raw = torch.cat((0.5 * self.byte(rev), 2 * self.kinds[rev]), 2)
+        words = self.ngrams(raw.transpose(1, 2))
+        mask = self.word[rev].cumprod(1)
+        length = mask.sum(1, keepdim=True)
+        name = (words * mask.unsqueeze(1)).sum(2) / length.clamp_min(1)
+        index = length.clamp_max(x.size(1) - 1).unsqueeze(2)
+        boundary = raw.gather(1, index.expand(-1, -1, 24)).squeeze(1)
+        style = self.kinds[rev].sum(1).sqrt()
+        features = torch.cat((
+            name, words[:, :, 0], boundary, raw[:, 0], style, length / 4,
+        ), dim=1)
+        return self.head(features)
+
+
+def build(task):
+    return NameContext()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.296359 | 0.401856 | 0.411654 | 0.00 | — |
+| Independent | 0.321957 | 0.402386 | 0.377133 | -0.13 | No |
+| Expanded | 0.321957 | 0.402386 | 0.377133 | -0.13 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L27) · [Proposals](../../proposals.jsonl#L27) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L27) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L27)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Separate the suffix from the entire context so identifier endings survive averaging.
 

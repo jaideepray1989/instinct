@@ -74,7 +74,7 @@ def starter(task):
     return "\n\n".join(code)
 
 
-def export(task, folder, *, include_plateau=False):
+def export(task, folder, *, include_plateau=False, classic=False):
     if include_plateau:
         from .plateau import record
 
@@ -128,8 +128,16 @@ def export(task, folder, *, include_plateau=False):
             "incumbent": prior["lock"]["selected"],
             "remaining": BUDGET - len(prior["trials"]),
         }
+    hard = task.suite == "discovery" and not classic
+    if hard:
+        from . import challenge
+
+        metadata.update(challenge.description(task))
+        model = challenge.start(task)["trials"][1]["candidate"]["source"]
+    else:
+        model = starter(task)
     (folder / "task.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    (folder / "model.py").write_text(starter(task))
+    (folder / "model.py").write_text(model)
     objective = "Maximize" if task.metric in ("ndcg@10", "accuracy") else "Minimize"
     target = f"{objective} {task.metric}."
     if task.track == "perf":
@@ -165,6 +173,13 @@ def export(task, folder, *, include_plateau=False):
         proposal += (
             " Return normalized joint log probabilities over 8 groups and 8 slots."
         )
+    if hard:
+        proposal += " " + challenge.instructions(task)
+    budget = (
+        f"The first two of {BUDGET} trials are fixed. You may test up to {BUDGET - 2} new architectures."
+        if hard
+        else f"The evaluator runs {BUDGET} trials including the unchanged baseline."
+    )
     (folder / "TASK.md").write_text(
         f"""# {task.title}
 
@@ -172,7 +187,7 @@ def export(task, folder, *, include_plateau=False):
 
 **Objective** · {target}
 
-The evaluator runs {BUDGET} trials including the unchanged baseline. Each architecture trains
+{budget} Each architecture trains
 from scratch with AdamW at {task.lr}, weight decay 0.01 and gradient norm clipping at 1.
 There are {task.steps} updates on batches of {BATCH} sampled with replacement, one CPU thread,
 {MAX_SECONDS} CPU seconds per fit and at most {MAX_PARAMETERS:,} parameter and buffer elements.

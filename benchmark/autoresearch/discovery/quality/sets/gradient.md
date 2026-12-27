@@ -14,7 +14,62 @@ Each unordered row contains two coordinates, a measured value and a confidence l
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Bilinear pooling captures signed associations while separating changes within an array from shifts in its center. A small network uses the observed scales to calibrate each component. Reversing the horizontal axis reverses the prediction.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0347546.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class SpatialInteraction(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.gains = nn.Sequential(
+            nn.Linear(2, 24),
+            nn.SiLU(),
+            nn.Linear(24, 2),
+        )
+
+    def forward(self, x):
+        horizontal, signal = x[..., 0], x[..., 2]
+        center = torch.stack((horizontal, signal), dim=-1)
+        means = center.mean(dim=1, keepdim=True)
+        offsets = center - means
+        # Separate within-array interactions from shifts of the whole array.
+        local = (offsets[..., 0] * offsets[..., 1]).mean(dim=1)
+        global_term = means[:, 0, 0] * means[:, 0, 1]
+        scales = (offsets.square().mean(dim=1) + 1e-6).sqrt()
+        interactions = torch.stack((local, global_term), dim=1)
+        return (self.gains(scales.log()) * interactions).sum(dim=1, keepdim=True)
+
+
+def build(task):
+    return SpatialInteraction()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0351934 | 0.0362301 | 0.0346063 | 0.00 | — |
+| Independent | 0.0347867 | 0.0353315 | 0.0341431 | +1.34 | No |
+| Expanded | 0.0347867 | 0.0353315 | 0.0341431 | +1.34 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L17) · [Proposals](../../proposals.jsonl#L17) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L17) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L17)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Pool centered feature interactions to isolate spatial covariance from offsets.
 

@@ -14,7 +14,52 @@ Each unordered row contains two coordinates, a measured value and a confidence l
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Max pooling learned scalar projections lets a single exceptional reading survive even in a large bag. Positive and negative projections expose both tails for the final regression layer to calibrate.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0363471.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+from torch import nn
+
+
+class PeakEncoder(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.lift = nn.Linear(1, 40, bias=False)
+        self.readout = nn.Linear(40, 1)
+        nn.init.zeros_(self.readout.weight)
+        nn.init.zeros_(self.readout.bias)
+
+    def forward(self, x):
+        features = self.lift(x[..., 2:3])
+        return self.readout(features.amax(dim=1))
+
+
+def build(task):
+    return PeakEncoder()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0374297 | 0.0373738 | 0.0373822 | 0.00 | — |
+| Independent | 0.0373753 | 0.0366635 | 0.0383071 | -2.41 | No |
+| Expanded | 0.0362731 | 0.0393392 | 0.038519 | -5.00 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L20) · [Proposals](../../proposals.jsonl#L20) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L20) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L20)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Max pooling over a learned projection preserves rare large activations.
 

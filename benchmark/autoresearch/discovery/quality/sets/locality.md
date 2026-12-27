@@ -14,7 +14,61 @@ Each unordered row contains two coordinates, a measured value and a confidence l
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Learned radial filters count neighbors at several spatial scales. Attention can retain or suppress isolated readings by changing how much support each sensor needs. The final mixture is invariant to rotations, translations and row order.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.035159.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class NeighborhoodPool(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.log_radius = nn.Parameter(torch.linspace(-2.5, 0.7, 12))
+        self.sharpness = nn.Parameter(torch.ones(12))
+        self.readout = nn.Linear(24, 1, bias=False)
+        nn.init.constant_(self.readout.weight, 1.0 / 24)
+
+    def forward(self, x):
+        positions, readings = x[..., :2], x[..., 2:3]
+        delta = positions.unsqueeze(2) - positions.unsqueeze(1)
+        distance_sq = delta.square().sum(dim=-1, keepdim=True)
+        radial = torch.exp(-distance_sq * torch.exp(-2 * self.log_radius))
+        # Leave out the report itself when estimating local support.
+        others = 1 - torch.eye(x.size(1), device=x.device, dtype=x.dtype)
+        count = (radial * others[..., None]).sum(dim=2)
+        features = torch.cat((count.log1p(), (count + 1e-4).log()), dim=-1)
+        weights = (features * self.sharpness.repeat(2)).softmax(dim=1)
+        return self.readout((weights * readings).sum(dim=1))
+
+
+def build(task):
+    return NeighborhoodPool()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0349227 | 0.0375697 | 0.0366721 | 0.00 | — |
+| Independent | 0.0374344 | 0.0384065 | 0.0398698 | -8.02 | No |
+| Expanded | 0.0374344 | 0.0384065 | 0.0398698 | -8.02 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L18) · [Proposals](../../proposals.jsonl#L18) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L18) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L18)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Learn pairwise spatial affinities and pool node signals according to the neighborhood support they receive.
 

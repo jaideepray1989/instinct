@@ -1,0 +1,11 @@
+{
+  "challenge": "341c8fe57e705e0974264f1c6f33e10cff2838f283ee6aa298c5e4aab24aa78f",
+  "classic": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+  "incumbents": "d243bf9da5a06f134f53c96004593d485bf578c57fac59a8dbc783f60ff7243f",
+  "submissions": "dba98a1fd9f305bce4728bf6e68bb26b780bacbe1d44d66ff75c427773c3fc5c",
+  "packs": [
+    "aeab7b666e3bfc6660e99624377c7633093ed9428ba032125c68293c799ea6da",
+    "8c9f208b0faf8ac28aabf04b6e723bdbcf41bbbae6e8718d29ca6cb597636a7b"
+  ],
+  "locks": "4ab9f8fdd01000075f38a6d6cd7e8e05279e2693f3bf006aa97f621e26c4dedc"
+}

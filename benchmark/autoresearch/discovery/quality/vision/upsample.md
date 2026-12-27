@@ -14,7 +14,67 @@ Use channel-first 8 by 8 grayscale input and predict a flattened 64-pixel target
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Convolutions predict four subpixel corrections per coarse cell and a dense branch supplies position-specific information from the whole image. Centering those corrections preserves each observed average exactly up to floating-point precision.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.152026.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class SubpixelDetail(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.spatial = nn.Sequential(
+            nn.Conv2d(1, 40, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(40, 40, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(40, 4, 3, padding=1),
+        )
+        self.global_detail = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(16, 96),
+            nn.GELU(),
+            nn.Linear(96, 64),
+        )
+
+    def forward(self, x):
+        coarse = F.avg_pool2d(x, 2)
+        detail = self.spatial(coarse)
+        detail = detail + self.global_detail(coarse).reshape_as(detail)
+        # The four corrections within a block must preserve its observed mean.
+        detail = detail - detail.mean(dim=1, keepdim=True)
+        return (x + F.pixel_shuffle(detail, 2)).flatten(1)
+
+
+def build(task):
+    return SubpixelDetail()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.151813 | 0.157118 | 0.157515 | 0.00 | — |
+| Independent | 0.147798 | 0.158299 | 0.160548 | -1.89 | No |
+| Expanded | 0.147798 | 0.158299 | 0.160548 | -1.89 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L50) · [Proposals](../../proposals.jsonl#L50) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L50) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L50)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Add four subpixel features per coarse location to a global shape estimate.
 

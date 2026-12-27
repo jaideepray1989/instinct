@@ -14,7 +14,63 @@ Each input has 16 continuous measurements grouped into four consecutive panels o
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Soft bins with movable edges can represent narrow ranges and abrupt changes in risk. Sharing the bins across measurements and averaging panel counts lets every observation inform the learned contribution of each interval. Separate tail bins retain values outside the initial grid.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0576847.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class IntervalReader(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.register_buffer("grid", torch.linspace(-4, 4, 97))
+        self.shift = nn.Parameter(torch.zeros_like(self.grid))
+        self.readout = nn.Linear(self.grid.numel() + 1, 1, bias=False)
+        nn.init.zeros_(self.readout.weight)
+
+    def forward(self, x):
+        spacing = self.grid[1] - self.grid[0]
+        # Each edge can move within half a grid cell while retaining its order.
+        edges = self.grid + 0.5 * spacing * torch.tanh(8 * self.shift)
+        above = torch.sigmoid((x.unsqueeze(-1) - edges) * (12 / spacing))
+        # Adjacent differences form soft bins, including both open tails.
+        bins = torch.cat((
+            1 - above[..., :1],
+            above[..., :-1] - above[..., 1:],
+            above[..., -1:],
+        ), dim=-1)
+        counts = bins.reshape(-1, 4, 4, bins.size(-1)).sum(2).mean(1)
+        return self.readout(8 * counts)
+
+
+def build(task):
+    return IntervalReader()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0561839 | 0.0576028 | 0.056534 | 0.00 | — |
+| Independent | 0.0639731 | 0.0716724 | 0.0639062 | -19.63 | No |
+| Expanded | 0.0639731 | 0.0716724 | 0.0639062 | -19.63 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L34) · [Proposals](../../proposals.jsonl#L34) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L34) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L34)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Threshold embeddings can approximate a band-pass response through learned combinations of soft steps.
 

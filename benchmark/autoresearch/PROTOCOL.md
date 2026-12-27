@@ -10,7 +10,7 @@ Task IDs follow `suite.family.slug`. The [suite configuration](configs/suites.js
 
 ### Diagnosis, Discovery and Interactions
 
-The [research protocol](RESEARCH.md) specifies the three additional designs. Diagnosis requires a pre-edit causal prediction and a registered adapter. Discovery requires reviewed model code. Interactions requires a prediction before a full two-factor experiment and refits all four models. All three use private packs, paired seeds and the secondary metric tie rule.
+The [research protocol](RESEARCH.md) specifies the three additional designs. Diagnosis requires a pre-edit causal prediction and a registered adapter. Discovery requires reviewed model code. [Hard Discovery](DISCOVERY.md) uses two fixed starting trials, up to six new edits and two fresh test packs by default. Interactions requires a prediction before a full two-factor experiment and refits all four models. All three use private packs, paired seeds and the secondary metric tie rule.
 
 ### Architecture Search and Transfer model families and data
 

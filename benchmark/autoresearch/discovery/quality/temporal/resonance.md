@@ -14,7 +14,50 @@ Given 24 observations of two real channels in time order, estimate one scalar as
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Magnitude spectra expose periodic energy irrespective of phase. A learned readout can select the relevant band.
+
+The reference design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.069413.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class Model(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.head = nn.Sequential(nn.Linear(26, 32), nn.GELU(), nn.Linear(32, 1))
+
+    def forward(self, x):
+        z = torch.fft.rfft(x, dim=1, norm='ortho').abs().flatten(1)
+        return self.head(z)
+
+
+def build(task):
+    return Model()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0566636 | 0.0527871 | 0.056964 | 0.00 | — |
+| Independent | 0.043912 | 0.0466216 | 0.0433868 | +11.68 | Yes |
+| Expanded | 0.043912 | 0.0466216 | 0.0433868 | +11.68 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L40) · [Proposals](../../proposals.jsonl#L40) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L40) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L40)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Magnitude spectra expose periodic energy irrespective of phase. A learned readout can select the relevant band.
 

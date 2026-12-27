@@ -14,7 +14,60 @@ Each input has 16 continuous measurements grouped into four consecutive panels o
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · The model compares corresponding measurements for all six panel pairs. Each pair starts with equal channel weights and can adjust them independently. A factorized linear readout learns the direction and magnitude of each pair's contribution.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0385018.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class PanelInteractionReader(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.register_buffer("pairs", torch.triu_indices(4, 4, offset=1))
+        self.channel_offsets = nn.Parameter(torch.zeros(6, 4))
+        self.readout = nn.Sequential(
+            nn.Linear(6, 32, bias=False), nn.Linear(32, 1)
+        )
+        nn.init.zeros_(self.readout[-1].weight)
+        nn.init.zeros_(self.readout[-1].bias)
+
+    def forward(self, x):
+        panels = x.reshape(-1, 4, 4)
+        left, right = self.pairs.unbind(0)
+        products = panels[:, left] * panels[:, right]
+        # Begin with a common scale for all corresponding measurements.
+        alignment = (products * (1 + self.channel_offsets)).sum(-1) / 2
+        return self.readout(alignment)
+
+
+def build(task):
+    return PanelInteractionReader()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0382848 | 0.0381686 | 0.0406342 | 0.00 | — |
+| Independent | 0.0424226 | 0.0435973 | 0.0422294 | -12.45 | No |
+| Expanded | 0.0424226 | 0.0435973 | 0.0422294 | -12.45 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L31) · [Proposals](../../proposals.jsonl#L31) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L31) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L31)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A bilinear path exposes interactions between corresponding coordinates with a small linear readout.
 

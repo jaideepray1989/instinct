@@ -14,7 +14,70 @@ Score 16 alternatives per query. Each row has four query coordinates followed by
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Comparing each attribute with its best rival separates a narrow lead from a rare strength. Softmax shares describe the wider competition. A nonlinear head balances these signals with overall quality and query agreement.
+
+The independent design won the validation comparison. Mean NDCG@10 ↑ on the three selection seeds was 0.812508.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class ScarcityRanker(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.score = nn.Sequential(
+            nn.Linear(9, 48), nn.GELU(), nn.Linear(48, 24), nn.GELU(),
+            nn.Linear(24, 1)
+        )
+
+    def forward(self, x):
+        query, item = x.chunk(2, dim=-1)
+        leaders = item.topk(2, dim=1).values
+        # For a leader the best competing value is the runner-up's.
+        rival = torch.where(item == leaders[:, :1], leaders[:, 1:], leaders[:, :1])
+        margin = item - rival
+        strength = item - item.mean(1, keepdim=True)
+        share = (2 * item).softmax(dim=1)
+        features = torch.stack((
+            margin.amax(-1),
+            margin.relu().sum(-1),
+            strength.amax(-1),
+            share.amax(-1),
+            share.sum(-1),
+            item.amax(-1),
+            item.mean(-1),
+            item.amin(-1),
+            (query * item).mean(-1),
+        ), -1)
+        return self.score(features).squeeze(-1)
+
+
+def build(task):
+    return ScarcityRanker()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.811037 | 0.852647 | 0.851601 | 0.00 | — |
+| Independent | 0.807002 | 0.852537 | 0.853038 | -0.07 | No |
+| Expanded | 0.807002 | 0.852537 | 0.853038 | -0.07 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L4) · [Proposals](../../proposals.jsonl#L4) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L4) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L4)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Compare each feature to the slate maximum and summarize the best relative position alongside raw attributes.
 

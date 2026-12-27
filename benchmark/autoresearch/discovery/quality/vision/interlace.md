@@ -14,7 +14,64 @@ Use channel-first 8 by 8 grayscale input and predict a flattened 64-pixel target
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · The network learns corrections to vertical interpolation at half height, using the two adjacent observed rows and a flag for the bottom boundary. Interleaving its predictions with the measured rows keeps all observations intact.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.114661.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class MissingRows(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.interpolate = nn.Sequential(
+            nn.Conv2d(3, 32, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, 40, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(40, 32, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, 1, 3, padding=1),
+        )
+
+    def forward(self, x):
+        even = x[:, :, ::2, :]
+        following = F.pad(even[:, :, 1:, :], (0, 0, 0, 1), mode="replicate")
+        # The last missing row has no observation below it.
+        support = F.pad(torch.ones_like(even[:, :, 1:, :]), (0, 0, 0, 1))
+        features = torch.cat((even, following, support), dim=1)
+        odd = (even + following) * 0.5 + self.interpolate(features)
+        return torch.stack((even, odd), dim=3).flatten(1)
+
+
+def build(task):
+    return MissingRows()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.113323 | 0.119074 | 0.123032 | 0.00 | — |
+| Independent | 0.1131 | 0.117291 | 0.117353 | +1.50 | No |
+| Expanded | 0.11752 | 0.123387 | 0.123352 | -3.50 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L45) · [Proposals](../../proposals.jsonl#L45) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L45) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L45)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Supplement a global projection with anisotropic kernels to interpolate vertically across retained lines.
 

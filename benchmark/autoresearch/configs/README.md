@@ -29,6 +29,7 @@ The evaluator reads these files automatically. Leave them fixed when comparing r
 | [suites.json](suites.json) | `private` | Final scoring requires a private test pack and a lock receipt. |
 | [suites.json](suites.json) | `plateau` | The suite supports an optional four-trial history on `start` and `export`. |
 | [suites.json](suites.json) | `tie_break` | `first` keeps the earliest validation winner. `secondary_metric` favors better quality for equal size savings and smaller models for equal quality gains. |
+| [discovery.json](discovery.json) | Selection seeds, two-pack requirement, effect thresholds and regression vetoes | [Hard Discovery](../SCORING.md#hard-discovery) |
 | [scoring.json](scoring.json) | Effect thresholds and confidence | Minimum practical improvements and paired interval coverage. [Definitions](../SCORING.md) |
 | [protocol.json](protocol.json) | `trials`, `batch_size`, `max_elements`, `cpu_seconds_per_fit` | Shared search budget and training limits. |
 | [protocol.json](protocol.json) | `validation_seeds`, `public_refit_seeds` | Common validation seeds and test seeds for Architecture Search. Private refit seeds stay in the evaluator's pack. |

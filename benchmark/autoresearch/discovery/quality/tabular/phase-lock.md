@@ -14,7 +14,51 @@ Each input has 16 continuous measurements grouped into four consecutive panels o
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A periodic feature bank gives the regressor a way to express non-monotonic responses.
+
+The reference design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0478048.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class Model(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.head = nn.Sequential(nn.Linear(32, 32), nn.GELU(), nn.Linear(32, 1))
+
+    def forward(self, x):
+        phase = x[:, :4, None] * torch.arange(1, 5, device=x.device)
+        z = torch.cat([phase.sin(), phase.cos()], 2).flatten(1)
+        return self.head(z)
+
+
+def build(task):
+    return Model()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.048994 | 0.0737553 | 0.0605642 | 0.00 | — |
+| Independent | 0.0513944 | 0.0644398 | 0.0625397 | -3.16 | No |
+| Expanded | 0.0588412 | 0.073849 | 0.0700153 | -13.50 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L32) · [Proposals](../../proposals.jsonl#L32) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L32) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L32)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A periodic feature bank gives the regressor a way to express non-monotonic responses.
 

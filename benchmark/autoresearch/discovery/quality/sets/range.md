@@ -14,7 +14,54 @@ Each unordered row contains two coordinates, a measured value and a confidence l
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A shared encoder looks for large excursions in each direction. Averaging the two feature vectors enforces symmetry under reversal of the measurement axis. Centering makes the learned readout insensitive to a common offset.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0499027.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class TwoSidedPool(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.project = nn.Sequential(nn.Linear(1, 48), nn.LeakyReLU(0.2))
+        self.head = nn.Linear(48, 1)
+
+    def forward(self, x):
+        signal = x[..., 2:3]
+        offsets = signal - signal.mean(dim=1, keepdim=True)
+        views = torch.stack((offsets, -offsets), dim=1)
+        peaks = self.project(views).amax(dim=2)
+        return self.head(peaks.mean(dim=1))
+
+
+def build(task):
+    return TwoSidedPool()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0439911 | 0.0536642 | 0.0418799 | 0.00 | — |
+| Independent | 0.0408653 | 0.03815 | 0.0353005 | +15.71 | Yes |
+| Expanded | 0.0408653 | 0.03815 | 0.0353005 | +15.71 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L21) · [Proposals](../../proposals.jsonl#L21) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L21) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L21)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Pool both extremes per input channel to retain unusually low and high reports simultaneously.
 

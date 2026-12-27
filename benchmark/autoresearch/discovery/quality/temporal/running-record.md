@@ -14,7 +14,55 @@ Given 24 observations of two real channels in time order, estimate one scalar as
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Each detector learns a different combination of level and magnitude. Cumulative max pooling carries its strongest activation forward, so a long-lived record contributes at many time steps. A linear layer learns to combine the pooled features.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0413102.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class PersistentFeatures(nn.Module):
+    """Track the best activation so far for each learned detector."""
+
+    def __init__(self):
+        super().__init__()
+        self.detectors = nn.Linear(2, 48, bias=False)
+        self.score = nn.Linear(48, 1, bias=False)
+
+    def forward(self, x):
+        trace = x[:, :, 0]
+        features = self.detectors(torch.stack((trace, trace.abs()), dim=-1))
+        memory = torch.cummax(features, dim=1).values
+        return self.score(memory.mean(dim=1))
+
+
+def build(task):
+    return PersistentFeatures()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0387204 | 0.0504904 | 0.0457941 | 0.00 | — |
+| Independent | 0.0369873 | 0.0366912 | 0.0398788 | +12.92 | Yes |
+| Expanded | 0.0369873 | 0.0366912 | 0.0398788 | +12.92 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L41) · [Proposals](../../proposals.jsonl#L41) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L41) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L41)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A cumulative pooling path retains early peaks through the remaining time steps.
 

@@ -14,7 +14,63 @@ Rank the next item from 12 chronological events. Each contains a group one-hot, 
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · The last event supplies a reference category and variant. The attention network compares earlier events with that reference while learning how age and engagement affect reconsideration. Repeated visits contribute to the same item probability.
+
+The independent design won the validation comparison. Mean NDCG@10 ↑ on the three selection seeds was 0.87412.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class ContextualRecall(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.attention = nn.Sequential(
+            nn.Linear(9, 48), nn.GELU(),
+            nn.Linear(48, 24), nn.GELU(), nn.Linear(24, 1)
+        )
+
+    def forward(self, x):
+        group, slot, signals = x.split((8, 8, 4), dim=-1)
+        t = torch.linspace(-1, 1, x.size(1), device=x.device, dtype=x.dtype)
+        t = t.expand_as(x[..., 0])
+        same_group = (group * group[:, -1:]).sum(-1)
+        same_slot = (slot * slot[:, -1:]).sum(-1)
+        context = torch.stack((
+            t, (t == 1).to(x.dtype), same_group, same_slot, t * same_group
+        ), dim=-1)
+        weights = self.attention(torch.cat((signals, context), dim=-1)).softmax(1)
+        # Repeated visits to the same pair contribute to a single probability.
+        joint = torch.bmm(group.transpose(1, 2), weights * slot)
+        return (joint.flatten(1) + 1e-8).log().log_softmax(-1)
+
+
+def build(task):
+    return ContextualRecall()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.876449 | 0.859218 | 0.862166 | 0.00 | — |
+| Independent | 0.874585 | 0.860619 | 0.863203 | +0.75 | No |
+| Expanded | 0.877462 | 0.861204 | 0.866199 | +1.41 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L8) · [Proposals](../../proposals.jsonl#L8) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L8) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L8)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A dot-product match with the latest group can modulate the learned utility of older events.
 

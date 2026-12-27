@@ -14,7 +14,60 @@ Each input has 16 continuous measurements grouped into four consecutive panels o
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · All four sensors share one calibration network. It receives each sensor’s readings and their pairwise products, which expose cross-panel interactions directly. Summing the calibrated responses makes the prediction invariant to sensor order.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.202503.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class SensorArray(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.calibrate = nn.Sequential(
+            nn.Linear(14, 48),
+            nn.SiLU(),
+            nn.Linear(48, 1),
+        )
+        i, j = torch.triu_indices(4, 4)
+        self.register_buffer("left", i)
+        self.register_buffer("right", j)
+
+    def forward(self, x):
+        # After transposing, each row holds one sensor across all panels.
+        sensors = x.reshape(-1, 4, 4).transpose(1, 2)
+        interactions = sensors[:, :, self.left] * sensors[:, :, self.right]
+        encoded = torch.cat((sensors, interactions), dim=-1)
+        return self.calibrate(encoded).sum(dim=1)
+
+
+def build(task):
+    return SensorArray()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.190373 | 0.320741 | 0.288336 | 0.00 | — |
+| Independent | 0.156937 | 0.210201 | 0.199807 | +30.70 | Yes |
+| Expanded | 0.156937 | 0.210201 | 0.199807 | +30.70 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L35) · [Proposals](../../proposals.jsonl#L35) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L35) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L35)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Tie a nonlinear calibration network across locations to share evidence about the response curve.
 

@@ -14,7 +14,64 @@ Score 16 alternatives per query. Each row has four query coordinates followed by
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Absolute deviations treat overshooting and falling short symmetrically. A small network combines several distance measures, and a separate linear term can adjust the penalty for each coordinate.
+
+The independent design won the validation comparison. Mean NDCG@10 ↑ on the three selection seeds was 0.952889.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class MetricRanker(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.metric = nn.Sequential(
+            nn.Linear(6, 48), nn.GELU(), nn.Linear(48, 1, bias=False)
+        )
+        self.axis = nn.Linear(4, 1, bias=False)
+        nn.init.zeros_(self.axis.weight)
+
+    def forward(self, x):
+        query, item = x.chunk(2, dim=-1)
+        delta = (query - item).abs()
+        measures = torch.stack((
+            delta.sum(-1),
+            delta.square().sum(-1),
+            delta.norm(dim=-1),
+            delta.amax(-1),
+            delta.amin(-1),
+            item.mean(-1),
+        ), -1)
+        relative = measures - measures.mean(1, keepdim=True)
+        return (self.metric(relative) + self.axis(delta)).squeeze(-1)
+
+
+def build(task):
+    return MetricRanker()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.950712 | 0.967455 | 0.960757 | 0.00 | — |
+| Independent | 0.959371 | 0.969139 | 0.970844 | +5.17 | No |
+| Expanded | 0.959371 | 0.969139 | 0.970844 | +5.17 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L6) · [Proposals](../../proposals.jsonl#L6) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L6) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L6)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Represent signed and unsigned differences so the scorer can generalize across target levels.
 

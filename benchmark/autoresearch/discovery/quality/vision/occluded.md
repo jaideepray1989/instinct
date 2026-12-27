@@ -14,7 +14,73 @@ Use channel-first 8 by 8 grayscale input and predict a flattened 64-pixel target
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Visibility-weighted pooling gives a local starting estimate for the gap. A dense branch supplies information from the entire image and a convolutional decoder learns to continue nearby strokes into the gap. The output copies visible pixels.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.102313.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class MaskedCompletion(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.context = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(128, 96),
+            nn.SiLU(),
+            nn.Linear(96, 64),
+        )
+        self.inpaint = nn.Sequential(
+            nn.Conv2d(4, 32, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, 32, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, 24, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(24, 1, 3, padding=1),
+        )
+
+    def forward(self, x):
+        visible = x[:, 1:2]
+        observed = x[:, :1] * visible
+        support = F.avg_pool2d(visible, 5, stride=1, padding=2)
+        total = F.avg_pool2d(observed, 5, stride=1, padding=2)
+        local = total / support.clamp_min(1e-5)
+        inputs = torch.cat((observed, visible), dim=1)
+        global_map = self.context(inputs).reshape_as(observed)
+        features = torch.cat((inputs, local, global_map), dim=1)
+        fill = local + self.inpaint(features)
+        return (observed + (1 - visible) * fill).flatten(1)
+
+
+def build(task):
+    return MaskedCompletion()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.100352 | 0.647964 | 0.403342 | 0.00 | — |
+| Independent | 0.0965664 | 0.105254 | 0.104053 | +74.20 | Yes |
+| Expanded | 0.0965664 | 0.105254 | 0.104053 | +74.20 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L48) · [Proposals](../../proposals.jsonl#L48) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L48) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L48)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Combine local and dilated kernels to bridge gaps, then gate the reconstruction with observed visibility.
 

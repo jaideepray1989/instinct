@@ -14,7 +14,54 @@ Given 24 observations of two real channels in time order, estimate one scalar as
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A two-sample convolution learns local patterns in the polarity of the first trace. Absolute activations give identical predictions when the whole trace is inverted. Mean pooling makes the learned response independent of where a pattern occurs.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0431893.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class PolarityConv(nn.Module):
+    """A bank of two-sample filters with polarity-invariant activations."""
+
+    def __init__(self):
+        super().__init__()
+        self.filters = nn.Conv1d(1, 64, kernel_size=2, bias=False)
+        self.readout = nn.Linear(64, 1, bias=False)
+
+    def forward(self, x):
+        polarity = x[:, :, 0].sign().unsqueeze(1)
+        activations = self.filters(polarity).abs()
+        return self.readout(activations.mean(dim=-1))
+
+
+def build(task):
+    return PolarityConv()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0396174 | 0.0405035 | 0.0369607 | 0.00 | — |
+| Independent | 0.101433 | 0.108215 | 0.126422 | -100.00 | Severe regression |
+| Expanded | 0.101433 | 0.108215 | 0.126422 | -100.00 | Severe regression |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L36) · [Proposals](../../proposals.jsonl#L36) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L36) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L36)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A saturating input nonlinearity reduces sensitivity to amplitude before a learned local detector.
 

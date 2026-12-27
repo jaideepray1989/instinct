@@ -14,7 +14,79 @@ Use 24 source bytes (non-ASCII bytes map to 128). Return logits for the two alte
 
 **Objective** · Log loss ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · The visible width, trailing blanks and character counts describe the current line. A convolution pools local phrases across the whole window, while the final bytes and nearest nonblank preserve punctuation that can indicate a break.
+
+The independent design won the validation comparison. Mean Log loss ↓ on the three selection seeds was 0.322182.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class LineContext(nn.Module):
+    def __init__(self):
+        super().__init__()
+        b = torch.arange(129)
+        blank = (b == 32) | (b == 9)
+        kinds = torch.stack([
+            (97 <= b) & (b <= 122), (65 <= b) & (b <= 90),
+            (48 <= b) & (b <= 57), b == 95, blank, b == 10, b == 46,
+            b == 44, b == 58, (b == 34) | (b == 39),
+            (b == 40) | (b == 91) | (b == 123),
+            (b == 41) | (b == 93) | (b == 125),
+        ], dim=1)
+        self.register_buffer("kinds", kinds.float())
+        self.register_buffer("blank", blank)
+        self.byte = nn.Embedding(129, 12)
+        self.phrases = nn.Sequential(nn.Conv1d(24, 32, 3), nn.GELU())
+        self.head = nn.Sequential(
+            nn.Linear(3 * 24 + 32 + 12 + 2, 64),
+            nn.GELU(),
+            nn.Dropout(0.2),
+            nn.Linear(64, 2),
+        )
+
+    def forward(self, x):
+        rev = x.flip(1)
+        tokens = torch.cat((0.5 * self.byte(rev), 2 * self.kinds[rev]), 2)
+        # Count the visible part of the current line, including indentation.
+        line = (rev != 10).cumprod(1)
+        width = line.sum(1, keepdim=True)
+        style = (self.kinds[rev] * line.unsqueeze(2)).sum(1).sqrt()
+        spaces = self.blank[rev].cumprod(1).sum(1, keepdim=True)
+        index = spaces.clamp_max(x.size(1) - 1).unsqueeze(2)
+        last = tokens.gather(1, index.expand(-1, -1, 24)).squeeze(1)
+        context = self.phrases(tokens.transpose(1, 2)).mean(2)
+        tail = tokens[:, :2].flatten(1)
+        features = torch.cat((tail, last, context, style, width / 12, spaces / 4), 1)
+        return self.head(features)
+
+
+def build(task):
+    return LineContext()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.343358 | 0.345145 | 0.354789 | 0.00 | — |
+| Independent | 0.335556 | 0.359024 | 0.353395 | -3.87 | No |
+| Expanded | 0.335556 | 0.359024 | 0.353395 | -3.87 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L24) · [Proposals](../../proposals.jsonl#L24) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L24) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L24)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A recurrent state can accumulate indentation runs while remembering the last operator.
 

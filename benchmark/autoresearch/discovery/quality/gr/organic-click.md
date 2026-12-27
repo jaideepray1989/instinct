@@ -14,7 +14,62 @@ Rank the next item from 12 chronological events. Each contains a group one-hot, 
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A direct linear path lets the model adjust observed dwell for exposure. A nonlinear path captures interactions with satisfaction, price and recency. The resulting attention is pooled over visits to each item.
+
+The independent design won the validation comparison. Mean NDCG@10 ↑ on the three selection seeds was 0.886891.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class ExposureReader(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # Preserve a direct linear path for exposure adjustment.
+        self.adjustment = nn.Sequential(
+            nn.Linear(2, 24, bias=False), nn.Linear(24, 1, bias=False)
+        )
+        self.context = nn.Sequential(
+            nn.Linear(5, 48), nn.GELU(), nn.Linear(48, 1)
+        )
+
+    def forward(self, x):
+        groups, slots, signals = x.split((8, 8, 4), dim=-1)
+        observed = torch.stack((signals[..., 0], signals[..., 2]), dim=-1)
+        time = torch.linspace(-1, 1, x.size(1), device=x.device, dtype=x.dtype)
+        position = time.view(1, -1, 1).expand_as(signals[..., :1])
+        features = torch.cat((signals, position), dim=-1)
+        score = self.adjustment(observed) + self.context(features)
+        items = torch.bmm(groups.transpose(1, 2), slots * score.softmax(1))
+        return (items.flatten(1) + 1e-8).log().log_softmax(-1)
+
+
+def build(task):
+    return ExposureReader()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.885286 | 0.896438 | 0.893584 | 0.00 | — |
+| Independent | 0.882249 | 0.887606 | 0.889058 | -7.86 | No |
+| Expanded | 0.882249 | 0.887606 | 0.889058 | -7.86 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L12) · [Proposals](../../proposals.jsonl#L12) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L12) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L12)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A shared linear utility model can discount exposure before aggregating repeated group-slot pairs.
 

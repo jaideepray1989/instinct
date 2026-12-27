@@ -14,7 +14,65 @@ Rank the next item from 12 chronological events. Each contains a group one-hot, 
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A causal window aligns the preceding visit with each potential destination. A shared network can learn which engagement signals carry forward and whether staying in the same category matters. Its attention weights are pooled by destination item.
+
+The independent design won the validation comparison. Mean NDCG@10 ↑ on the three selection seeds was 0.860054.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class TransitionReader(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.transition = nn.Sequential(
+            nn.Linear(13, 64), nn.GELU(), nn.Linear(64, 24), nn.GELU(),
+            nn.Linear(24, 1)
+        )
+
+    def forward(self, x):
+        group, slot, signals = x.split((8, 8, 4), dim=-1)
+        # Align a causal two-event window with its destination.
+        previous = torch.cat((torch.zeros_like(x[:, :1]), x[:, :-1]), dim=1)
+        prev_group, _, prev_signals = previous.split((8, 8, 4), dim=-1)
+        same_group = (group * prev_group).sum(-1, keepdim=True)
+        has_previous = prev_group.sum(-1, keepdim=True)
+        time = torch.linspace(-1, 1, x.size(1), device=x.device, dtype=x.dtype)
+        features = torch.cat((
+            prev_signals, signals, prev_signals[..., :2] * signals[..., :2],
+            same_group, has_previous, time.view(1, -1, 1).expand_as(same_group)
+        ), dim=-1)
+        attention = self.transition(features).softmax(1)
+        joint = torch.bmm(group.transpose(1, 2), attention * slot)
+        return (joint.flatten(1) + 1e-8).log().log_softmax(-1)
+
+
+def build(task):
+    return TransitionReader()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.856193 | 0.870244 | 0.856914 | 0.00 | — |
+| Independent | 0.861242 | 0.869495 | 0.860665 | -0.57 | No |
+| Expanded | 0.862463 | 0.870915 | 0.859781 | +0.52 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L10) · [Proposals](../../proposals.jsonl#L10) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L10) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L10)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A causal two-event convolution can associate preceding engagement with the current ID.
 

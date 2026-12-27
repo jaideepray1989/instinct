@@ -1,0 +1,8 @@
+{
+  "selection_seeds": [3817, 5003, 6151],
+  "min_relative_error_reduction": 0.03,
+  "min_absolute_ndcg_increase": 0.005,
+  "max_error_ratio": 2.0,
+  "max_ndcg_loss": 0.10,
+  "packs": 2
+}

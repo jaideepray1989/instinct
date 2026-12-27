@@ -492,5 +492,6 @@ def render_research():
                 )
                 files[f"{suite}/{path}"] = card(i, t, run, r, replication, ablations)
             lines.append("")
-        files[f"{suite}/README.md"] = "\n".join(lines)
+        if suite != "discovery":
+            files[f"{suite}/README.md"] = "\n".join(lines)
     return files

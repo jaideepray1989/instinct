@@ -1,0 +1,213 @@
+{
+  "independent": {
+    "tasks": 50,
+    "classic": 48,
+    "validation": 19,
+    "confirmed": 14,
+    "supported": 4,
+    "severe": 1,
+    "mean_points": 1.6045741373533562,
+    "median_points": 0.05252754447158146,
+    "median_elements_ratio": 1.4330641382073352,
+    "mean_points_per_edit": 0.8022870686766781
+  },
+  "expanded": {
+    "tasks": 50,
+    "classic": 47,
+    "validation": 23,
+    "confirmed": 15,
+    "supported": 5,
+    "severe": 2,
+    "mean_points": -2.1540339967069406,
+    "median_points": 0.05252754447158146,
+    "median_elements_ratio": 1.4111236835607466,
+    "mean_points_per_edit": -1.0770169983534703
+  },
+  "by_family": {
+    "slm": {
+      "independent": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 3,
+        "confirmed": 2,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": -4.334443354898742,
+        "median_points": -0.3205941688426428,
+        "median_elements_ratio": 1.1004654999705379,
+        "mean_points_per_edit": -2.167221677449371
+      },
+      "expanded": {
+        "tasks": 7,
+        "classic": 6,
+        "validation": 3,
+        "confirmed": 1,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": -9.936500459989169,
+        "median_points": -3.8659011074318954,
+        "median_elements_ratio": 1.3010837438423646,
+        "mean_points_per_edit": -4.9682502299945845
+      }
+    },
+    "gr": {
+      "independent": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 1,
+        "confirmed": 0,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": -0.9037301902422671,
+        "median_points": 0.03878739195624306,
+        "median_elements_ratio": 1.5682792406613595,
+        "mean_points_per_edit": -0.45186509512113354
+      },
+      "expanded": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 1,
+        "confirmed": 0,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": -0.6537844297636234,
+        "median_points": 0.5173451925361098,
+        "median_elements_ratio": 1.5682792406613595,
+        "mean_points_per_edit": -0.3268922148818117
+      }
+    },
+    "dnn": {
+      "independent": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 2,
+        "confirmed": 0,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": 3.1161959987302215,
+        "median_points": 0.06626769698691985,
+        "median_elements_ratio": 6.105670103092783,
+        "mean_points_per_edit": 1.5580979993651107
+      },
+      "expanded": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 2,
+        "confirmed": 0,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": -0.06516844499325454,
+        "median_points": 0.06626769698691985,
+        "median_elements_ratio": 6.105670103092783,
+        "mean_points_per_edit": -0.03258422249662727
+      }
+    },
+    "vision": {
+      "independent": {
+        "tasks": 8,
+        "classic": 6,
+        "validation": 4,
+        "confirmed": 3,
+        "supported": 1,
+        "severe": 0,
+        "mean_points": 15.97963685268798,
+        "median_points": 8.962007954436455,
+        "median_elements_ratio": 1.0813810827408887,
+        "mean_points_per_edit": 7.98981842634399
+      },
+      "expanded": {
+        "tasks": 8,
+        "classic": 6,
+        "validation": 5,
+        "confirmed": 3,
+        "supported": 1,
+        "severe": 1,
+        "mean_points": -5.038792958095208,
+        "median_points": -0.6368308100985136,
+        "median_elements_ratio": 0.812330399803414,
+        "mean_points_per_edit": -2.519396479047604
+      }
+    },
+    "tabular": {
+      "independent": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 2,
+        "confirmed": 2,
+        "supported": 2,
+        "severe": 0,
+        "mean_points": -3.705456903023578,
+        "median_points": -8.774523350614833,
+        "median_elements_ratio": 1.4631901840490797,
+        "mean_points_per_edit": -1.852728451511789
+      },
+      "expanded": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 4,
+        "confirmed": 4,
+        "supported": 3,
+        "severe": 0,
+        "mean_points": 5.395820010050992,
+        "median_points": 3.3894686941262817,
+        "median_elements_ratio": 1.3675856307435255,
+        "mean_points_per_edit": 2.697910005025496
+      }
+    },
+    "temporal": {
+      "independent": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 5,
+        "confirmed": 5,
+        "supported": 1,
+        "severe": 1,
+        "mean_points": -3.4528993994410304,
+        "median_points": 12.917223645478193,
+        "median_elements_ratio": 1.8473520249221185,
+        "mean_points_per_edit": -1.7264496997205152
+      },
+      "expanded": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 5,
+        "confirmed": 5,
+        "supported": 1,
+        "severe": 1,
+        "mean_points": -3.4528993994410304,
+        "median_points": 12.917223645478193,
+        "median_elements_ratio": 1.8473520249221185,
+        "mean_points_per_edit": -1.7264496997205152
+      }
+    },
+    "sets": {
+      "independent": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 2,
+        "confirmed": 2,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": 2.479135569755964,
+        "median_points": -0.9267843163793095,
+        "median_elements_ratio": 2.962962962962963,
+        "mean_points_per_edit": 1.239567784877982
+      },
+      "expanded": {
+        "tasks": 7,
+        "classic": 7,
+        "validation": 3,
+        "confirmed": 2,
+        "supported": 0,
+        "severe": 0,
+        "mean_points": -0.9148038716618231,
+        "median_points": -0.9267843163793095,
+        "median_elements_ratio": 1.1851851851851851,
+        "mean_points_per_edit": -0.45740193583091154
+      }
+    }
+  },
+  "incumbents_from_independent_designs": 44,
+  "expanded_only": 2,
+  "independent_only": 1
+}

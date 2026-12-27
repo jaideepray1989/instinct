@@ -10,7 +10,7 @@ Can an agent identify a failing layer, design a better model and predict how two
 | [Transfer](transfer/README.md) (`transfer`) | 41 | 9 | Evaluate the final choice on a private workload drawn by the evaluator. |
 | [Plateau](plateau/README.md) (`plateau`) | 24 | 6 | Resume a stalled search or run all eight trials. Evaluate on a private workload. |
 | [Diagnosis](diagnosis/README.md) (`diagnosis`) | 50 | 0 | Diagnose a bottleneck before submitting an isolated repair. |
-| [Discovery](discovery/README.md) (`discovery`) | 50 | 0 | Write an architecture without a menu of edits. Submit reviewed Python. |
+| [Discovery](discovery/README.md) (`discovery`) | 50 | 0 | Beat a strong incumbent on two fresh workloads with up to six edits. [Calibration](DISCOVERY.md) |
 | [Interactions](interactions/README.md) (`interactions`) | 40 | 0 | Predict an interaction, run a 2×2 ablation and refit all four arms. |
 | **Total** | **217** | **23** | **240 architecture tasks** |
 
@@ -70,7 +70,7 @@ python -m benchmark.autoresearch lock .grove/ad.json
 python -m benchmark.autoresearch score .grove/ad.json --allow-reviewed-code --out .grove/ad-score.json
 ```
 
-Use `lock RUN --pick 1` to retain the starter or specify another eligible trial. The default is the best eligible validation result. A locked session cannot accept more proposals. The Python path executes code locally. Review it before use. For agents without code review, accept only JSON choices.
+Use `lock RUN --pick 2` to retain the hard Discovery incumbent, or `lock RUN --pick 1` for the original starter in a fresh search or specify another eligible trial. The default is the best eligible validation result. A locked session cannot accept more proposals. The Python path executes code locally. Review it before use. For agents without code review, accept only JSON choices.
 
 ## Configuration files
 
@@ -79,6 +79,7 @@ Use `lock RUN --pick 1` to retain the starter or specify another eligible trial.
 | File | What it controls |
 |---|---|
 | [`configs/suites.json`](configs/suites.json) | Which suites need private test data, which support a stalled start and how they break ties. |
+| [`configs/discovery.json`](configs/discovery.json) | Hard Discovery selection seeds, practical margins and regression thresholds. |
 | [`configs/scoring.json`](configs/scoring.json) | Minimum changes and paired confidence level. |
 | [`configs/protocol.json`](configs/protocol.json) | Shared training budgets and seeds for reproducible runs. |
 | [`configs/examples/`](configs/examples/) | Architecture proposals for [Architecture Search](configs/examples/search.dnn.ad-fields.json), [Transfer](configs/examples/transfer.gr.cross-store.json) and Plateau ([operator](configs/examples/plateau.slm.operator.json), [statement](configs/examples/plateau.slm.statement.json)). Each filename gives its task ID. |

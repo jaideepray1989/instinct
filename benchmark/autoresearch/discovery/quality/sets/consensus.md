@@ -14,7 +14,58 @@ Each unordered row contains two coordinates, a measured value and a confidence l
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Attention heads learn how strongly confidence should affect a reading. Some can saturate when multiple sensors are reliable. A shared linear readout combines the estimates without depending on bag size.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.0359499.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class ConfidencePool(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.slope = nn.Parameter(torch.linspace(0.1, 2.5, 12))
+        self.gate = nn.Linear(1, 12)
+        nn.init.uniform_(self.gate.weight, 0.1, 3.0)
+        self.fuse = nn.Linear(24, 1, bias=False)
+        nn.init.constant_(self.fuse.weight, 1.0 / 24)
+
+    def forward(self, x):
+        values, confidence = x[..., 2:3], x[..., 3:4]
+        # Some heads can saturate on high-confidence reports.
+        scores = torch.cat((confidence * self.slope, F.logsigmoid(self.gate(confidence))), -1)
+        estimates = (values * scores.softmax(dim=1)).sum(dim=1)
+        return self.fuse(estimates)
+
+
+def build(task):
+    return ConfidencePool()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.0359377 | 0.0368136 | 0.0373886 | 0.00 | — |
+| Independent | 0.0350456 | 0.037158 | 0.0371689 | -0.93 | No |
+| Expanded | 0.0350456 | 0.037158 | 0.0371689 | -0.93 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L15) · [Proposals](../../proposals.jsonl#L15) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L15) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L15)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Normalize learned reliability scores across sensors to gate their value contributions.
 

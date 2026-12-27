@@ -14,7 +14,75 @@ Use 24 source bytes (non-ASCII bytes map to 128). Return logits for the two alte
 
 **Objective** · Log loss ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A short convolution reads source patterns across the window. A second path isolates the last identifier, its length and the boundary before it. This gives the classifier access to both the receiver syntax and the spelling of unfamiliar names.
+
+The independent design won the validation comparison. Mean Log loss ↓ on the three selection seeds was 0.548508.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class CallContext(nn.Module):
+    def __init__(self):
+        super().__init__()
+        b = torch.arange(129)
+        lower = (97 <= b) & (b <= 122)
+        upper = (65 <= b) & (b <= 90)
+        digit = (48 <= b) & (b <= 57)
+        self.register_buffer("in_name", lower | upper | digit | (b == 95))
+        kinds = torch.stack([
+            lower, upper, digit, b == 95, b == 32, b == 10, b == 46,
+            b == 40, b == 41, b == 91, b == 93, (b == 34) | (b == 39),
+        ], dim=1)
+        self.register_buffer("kinds", kinds.float())
+        self.byte = nn.Embedding(129, 12)
+        self.context = nn.Sequential(nn.Conv1d(24, 32, 3), nn.GELU())
+        self.head = nn.Sequential(
+            nn.Linear(4 * 24 + 32 + 1, 64),
+            nn.GELU(),
+            nn.Dropout(0.2),
+            nn.Linear(64, 2),
+        )
+
+    def forward(self, x):
+        tokens = torch.cat((0.5 * self.byte(x), 2 * self.kinds[x]), dim=2)
+        # Identify the terminal name and the punctuation that introduced it.
+        mask = self.in_name[x].flip(1).cumprod(1).flip(1)
+        length = mask.sum(1, keepdim=True)
+        name = (tokens * mask.unsqueeze(2)).sum(1) / length.clamp_min(1)
+        index = (x.size(1) - 1 - length).clamp_min(0)
+        before = tokens.gather(1, index.unsqueeze(2).expand(-1, -1, 24)).squeeze(1)
+        context = self.context(tokens.transpose(1, 2)).mean(2)
+        suffix = tokens[:, -2:].flatten(1)
+        return self.head(torch.cat((suffix, before, name, context, length / 4), 1))
+
+
+def build(task):
+    return CallContext()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.575661 | 0.486671 | 0.44321 | 0.00 | — |
+| Independent | 0.558431 | 0.476434 | 0.444635 | -0.32 | No |
+| Expanded | 0.558431 | 0.476434 | 0.444635 | -0.32 | No |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L22) · [Proposals](../../proposals.jsonl#L22) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L22) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L22)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A recurrent suffix encoder can distinguish punctuation attached to identifiers from brackets in prose.
 

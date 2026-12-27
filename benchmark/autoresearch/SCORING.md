@@ -2,7 +2,21 @@
 
 Use the [protocol](PROTOCOL.md), [threshold settings](configs/scoring.json) and [policy runner](BASELINES.md) together. The scorer records a digest of the rule implementation and settings in new sessions and assessments. Compare runs under the same rules. Existing pilot receipts and measurements are historical.
 
-## What earns credit
+## Hard Discovery
+
+New Discovery sessions compare an open PyTorch submission to a stronger incumbent at trial 2. The participant gets six further trials. Invalid and duplicate edits count against this budget. At least one valid proposal is required. The default lock picks the best eligible validation result and can retain the incumbent for zero points. The original starter at trial 1 is reserved for comparison.
+
+A **confirmed** result must satisfy all three requirements in [the hard profile](configs/discovery.json).
+
+1. On the mean of the two validation fits and separately on each of two held-out packs, reduce NLL or RMSE by at least 3% relative to the incumbent, or increase NDCG@10 by at least 0.005 absolute.
+2. Win at least two of three paired refits on **each** pack. Each pair shares the training seed and test workload. The evaluator rejects repeated pack identities, equal input tensors or reuse of a refit seed between packs.
+3. Avoid any severe regression. If any individual held-out refit doubles the incumbent loss or RMSE or loses 0.10 or more in NDCG, the submission fails and scores −100.
+
+**Points** measure the size of the change separately from the pass threshold. Convert each pack mean to error, using loss or RMSE directly and `1 − NDCG` for retrieval. If the incumbent has error `a` and the submission has error `b`, the pack score is `100 × (a − b) / max(a, b, 1e-9)`. Use the lower of the two pack scores, subject to the severe regression rule. A drop in RMSE from 0.20 to 0.16 closes 20% of the remaining error. If the other pack improves from 0.20 to 0.18, the final score is 10. Report the mean across assigned tasks, including failures and retained incumbents.
+
+The stricter `supported` flag requires confirmation and a paired 95% Student lower bound reaching the practical threshold on both packs. Record `points_per_edit`, attempted edits, invalid edits, model size ratio and validation CPU time alongside the score. Time covers completed edit fits and excludes the fixed history, aborted fits and researcher inference. Efficiency is descriptive because machine speed varies. Inspect [the calibration study](DISCOVERY.md) for limitations.
+
+## Other suites and classic Discovery
 
 Use the starter as the reference for a fresh search and the locked incumbent for a continuation. Report the raw measurements even on a loss. Check `assessment.confirmed` for a practical gain and `assessment.supported` for the stricter interval criterion.
 

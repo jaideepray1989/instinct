@@ -14,7 +14,61 @@ Use channel-first 8 by 8 grayscale input and predict a flattened 64-pixel target
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · A learned channel mixture accounts for differing exposure quality and starts from an equal average. A residual convolutional network sees the fused image and each exposure’s disagreement with it, so local detail can inform denoising.
+
+The independent design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.121659.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class ExposureFusion(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.logits = nn.Parameter(torch.zeros(1, 3, 1, 1))
+        self.denoise = nn.Sequential(
+            nn.Conv2d(4, 20, 1),
+            nn.GELU(),
+            nn.Conv2d(20, 24, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(24, 24, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(24, 1, 1),
+        )
+
+    def forward(self, x):
+        weights = (8 * self.logits).softmax(dim=1)
+        fused = (weights * x).sum(dim=1, keepdim=True)
+        features = torch.cat((fused, x - fused), dim=1)
+        return (fused + self.denoise(features)).flatten(1)
+
+
+def build(task):
+    return ExposureFusion()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.117404 | 0.122954 | 0.124201 | 0.00 | — |
+| Independent | 0.109263 | 0.113033 | 0.112834 | +8.07 | Yes |
+| Expanded | 0.113858 | 0.115954 | 0.113573 | +5.69 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L47) · [Proposals](../../proposals.jsonl#L47) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L47) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L47)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 A pointwise mixer can weight the scans before spatial denoising.
 

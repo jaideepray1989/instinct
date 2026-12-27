@@ -14,7 +14,50 @@ Each input has 16 continuous measurements grouped into four consecutive panels o
 
 **Objective** · RMSE ↓. Each architecture trains for 80 AdamW steps at learning rate 0.005, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
-## Architectural intervention
+## Hard Discovery
+
+Beat the incumbent below on validation and both held-out workloads. The original starter and incumbent count as two of eight trials.
+
+**Incumbent** · Route each example to a mixture of affine experts using the control panel as a gate.
+
+The reference design won the validation comparison. Mean RMSE ↓ on the three selection seeds was 0.194801.
+
+<details><summary>Incumbent PyTorch model</summary>
+
+```python
+import torch
+from torch import nn
+
+
+class Model(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.gate = nn.Sequential(nn.Linear(4, 32), nn.Linear(32, 4))
+        self.experts = nn.Sequential(nn.Linear(16, 48), nn.Linear(48, 4))
+
+    def forward(self, x):
+        return ((4 * self.gate(x[:, :4])).softmax(1) * self.experts(x)).sum(1, keepdim=True)
+
+
+def build(task):
+    return Model()
+```
+
+</details>
+
+| Locked design | Validation | Pack 1 | Pack 2 | Points | Confirmed |
+|---|---:|---:|---:|---:|---|
+| Incumbent | 0.193151 | 0.246162 | 0.237405 | 0.00 | — |
+| Independent | 0.300157 | 0.340694 | 0.355237 | -33.17 | No |
+| Expanded | 0.186904 | 0.220464 | 0.229358 | +3.39 | Yes |
+
+[Scoring](../../../SCORING.md#hard-discovery) · [Incumbent selection](../../../results/discovery-incumbents.jsonl#L29) · [Proposals](../../proposals.jsonl#L29) · [Locked trials](../../../results/discovery-hard/sessions.jsonl#L29) · [Paired scores](../../../results/discovery-hard/refits.jsonl#L29)
+
+## Classic reference experiment
+
+The following historical example uses the original starter, scoring rules and test packs. Its measurements are separate from the hard comparison.
+
+### Architectural intervention
 
 Route each example to a mixture of affine experts using the control panel as a gate.
 

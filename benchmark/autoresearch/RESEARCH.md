@@ -37,21 +37,34 @@ Read `diagnosis.correct`, `diagnosis.repaired` and `diagnosis.solved` separately
 
 [50 open architecture tasks](discovery/README.md) · [Task definitions](discovery.py) · [Example case](discovery/quality/sets/peak-load.md)
 
-The packet contains a trainable model and input contract, with no menu of edits or example solutions. Submit a self-contained PyTorch file defining `build(task)`. Use the original family, training data and output interface. Set predictions must be permutation invariant and support variable bag lengths. Generative retrieval requires normalized joint log probabilities over the two-token catalog. The evaluator probes these contracts and checks shapes, finite scores, time and model size. An operator must still review every submission before execution. The harness runs trusted code in process and provides no sandbox.
+**New Discovery runs use hard scoring.** Each task starts from the better eligible architecture in a validation comparison between an operator reference and an independently designed alternative. The original starter and this incumbent occupy two of eight trials. The packet contains the incumbent as `model.py`, its public score and six remaining edits. The outcome is measured against trial 2. [Calibration and limitations](DISCOVERY.md) · [Scoring](SCORING.md#hard-discovery).
+
+Submit a self-contained PyTorch file defining `build(task)`. Keep the input and output contract, including permutation invariance and variable bag length for sets, and normalized two-token joint log probabilities for generative retrieval. Review each model before execution. The operator runs trusted code in process. Keep the evaluator, private inputs and participant environment separate.
+
+The example uses an alternate model for the sensor task to exercise the entire pipeline. Use an empty evaluation directory. Supply the receipt issued at lock time to the evaluator. For a blind run, store the receipt independently before scoring.
 
 ```bash
 task=discovery.sets.peak-load
-run=.grove/discovery.json
+run=.grove/peak.json
+root="$HOME/instinct-discovery-round"
+mkdir -p "$root"
+python -m benchmark.autoresearch provision "$root/first" --suite discovery
+python -m benchmark.autoresearch provision "$root/second" --suite discovery
 python -m benchmark.autoresearch export "$task" .grove/discovery-packet
 python -m benchmark.autoresearch start "$task" "$run"
-# Operator walkthrough using the bundled reference. A blind participant writes this file independently.
 python -c 'from benchmark.autoresearch import discovery, engine; print(discovery.reference(engine.TASKS["discovery.sets.peak-load"]))' > .grove/peak.py
 python -m benchmark.autoresearch trial "$run" --reviewed-model .grove/peak.py \
-  --hypothesis 'Max pooling over learned channels can retain a single extreme reading.'
-python -m benchmark.autoresearch lock "$run"
+  --hypothesis 'Compare a deeper max-pooled encoder with the incumbent.'
+python -m benchmark.autoresearch lock "$run" | tee "$root/lock.txt"
+receipt=$(awk '/^Commitment / {print $2}' "$root/lock.txt")
+python -m benchmark.autoresearch score "$run" --commitment "$receipt" \
+  --pack "$root/first" --replication-pack "$root/second" --allow-reviewed-code \
+  --out "$root/score.json"
 ```
 
-Commit at least one valid edit. Retaining the starter is allowed after testing an alternative. Judge new architectures on their measured gains. The operator example is one possible intervention.
+Test at least one valid new architecture. The best validation trial wins by default. Use `lock RUN --pick 2` to retain the incumbent. The CLI shows validation gains relative to trial 2. The underlying shared session format also keeps trial-1 gains for audit and ranking. The output includes `assessment.confirmed`, `assessment.points`, per-pack outcomes and resource use. Add `--profile` for CPU inference measurements. The Python equivalents are `challenge.start`, `study.attempt`, `study.lock` and `challenge.score`.
+
+To replay historical examples use `--classic` on `show`, `export` and `start`. A classic session uses the original starter, up to seven edits and a single `--pack` per scoring call. Locked runs record their mode, so later commands select the corresponding scoring procedure automatically.
 
 ## Interactions
 
@@ -81,7 +94,7 @@ Report `interactions.correct` for the predicted category, `interactions.test.sup
 
 ## Evaluate a locked session
 
-Run the following for each locked session with its own externally recorded receipt and a new output path. Include `--allow-reviewed-code` only for reviewed source submissions. Add `--profile` for optional CPU resource measurements.
+For hard Discovery, use the [two-pack scoring command](#discovery). For the other suites and classic Discovery, run the following with the externally recorded receipt and a new output path. Include `--allow-reviewed-code` only for reviewed source submissions. Add `--profile` for optional CPU resource measurements.
 
 ```bash
 python -m benchmark.autoresearch score "$run" --pack "$pack" \
@@ -90,12 +103,12 @@ python -m benchmark.autoresearch score "$run" --pack "$pack" \
 
 ## Reference experiments
 
-The release uses two independently provisioned evaluation packs and one set of locked selections. Each architecture uses two validation seeds and three paired refit seeds per pack. The example models were developed with validation feedback. The Diagnosis control uses the known cause. Discovery locks the operator example even if it loses. Interactions locks the validation leader and uses a constant additive forecast. **These are checks of the task designs. They do not measure any researcher's ability.**
+The original reference experiments use two independently provisioned evaluation packs and one set of locked selections. The Discovery figures below use the classic starter. See [hard Discovery calibration](DISCOVERY.md) for the current benchmark. Each architecture uses two validation seeds and three paired refit seeds per pack. The example models were developed with validation feedback. The Diagnosis control uses the known cause. Discovery locks the operator example even if it loses. Interactions locks the validation leader and uses a constant additive forecast. **These are checks of the task designs. They do not measure any researcher's ability.**
 
 | Suite | First pack confirmed | Second pack confirmed | Confirmed on both | Interval support on both |
 |---|---:|---:|---:|---:|
 | Diagnosis | 50/50 | 50/50 | 50/50 | 50/50 |
-| Discovery | 50/50 | 49/50 | 49/50 | 40/50 |
+| Discovery (classic) | 50/50 | 49/50 | 49/50 | 40/50 |
 | Interactions, locked model vs starter | 31/40 | 30/40 | 29/40 | 23/40 |
 | **Total** | **131/140** | **129/140** | **128/140** | **113/140** |
 
