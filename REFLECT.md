@@ -51,6 +51,10 @@ Call `modelgrove.reflect(..., mode="critique", scope=scope, memory=db, run=run_i
 * The packet reports gaps to the best local score, the number rejected by reason, and hashes of the scope and history. There is no default recommendation. Without a callback or submitted choice, `decision` is null. An empty shortlist is valid.
 * The harness controls isolation. Use separate agent contexts and restrict early access to KB files, prior decisions and held-out results. The API checks the ledger and tags. It cannot verify what the agent read elsewhere or prove that an entire model improvement came from one signal.
 
+## Review paper insights during a plateau
+
+[The Astra High experiment](benchmark/paper_memory/README.md) uses the same review API with seven [architecture-specific graphs](benchmark/paper_memory/graphs/). It supplies up to two paper insights after four fixed validation trials. Each suggestion carries a transfer limitation and a proposed test. Abstracts receive `inspect` status because they provide no compatible experimental ledger. [See the paired results](benchmark/paper_memory/RESULTS.md) and [30 arXiv sources](benchmark/paper_memory/PAPERS.md).
+
 ## Direct review for an individual decision
 
 Use `reflect` to give a coding agent a specific decision. Which piece of evidence applies to this code, and what validation result would change the decision?

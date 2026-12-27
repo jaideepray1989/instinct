@@ -1,0 +1,220 @@
+{
+  "repo": "literature-dnn",
+  "l1": {
+    "dnn/research": {
+      "id": "dnn/research",
+      "question": "Which architectural changes should I test for dense ranking networks?"
+    }
+  },
+  "l2": {
+    "dnn/1703.04247v1": {
+      "id": "dnn/1703.04247v1",
+      "question": "Can a shared input support both pairwise and higher-order interactions?",
+      "answer": "DeepFM feeds the same raw features to a factorization machine and a deep network to model different interaction orders jointly.",
+      "action": "Can a shared input support both pairwise and higher-order interactions?",
+      "check": "Remove the factorization branch while keeping feature preprocessing and the deep branch fixed."
+    },
+    "dnn/1706.06978v4": {
+      "id": "dnn/1706.06978v4",
+      "question": "Should a user’s history representation depend on the candidate ad?",
+      "answer": "The Deep Interest Network uses a local activation unit to weight past behaviors according to the ad under consideration.",
+      "action": "Should a user’s history representation depend on the candidate ad?",
+      "check": "Compare candidate-conditioned pooling with mean pooling and measure latency across candidate set sizes."
+    },
+    "dnn/1810.11921v2": {
+      "id": "dnn/1810.11921v2",
+      "question": "Can attention combine categorical and numerical fields for click prediction?",
+      "answer": "AutoInt projects both field types into a shared space and stacks residual multi-head attention layers to model feature combinations of different orders.",
+      "action": "Can attention combine categorical and numerical fields for click prediction?",
+      "check": "Compare field attention with a parameter-matched perceptron using identical input projections."
+    },
+    "dnn/1905.09433v1": {
+      "id": "dnn/1905.09433v1",
+      "question": "Do dynamic feature gates add value alongside bilinear interactions?",
+      "answer": "FiBiNET uses squeeze-and-excitation gates to learn feature importance and bilinear functions to model interactions between fields.",
+      "action": "Do dynamic feature gates add value alongside bilinear interactions?",
+      "check": "Replace learned gates with unit weights while preserving the same bilinear layer."
+    },
+    "dnn/2008.13535v2": {
+      "id": "dnn/2008.13535v2",
+      "question": "How does cross-layer capacity affect ranking quality and cost?",
+      "answer": "DCN-V2 expands the expressiveness of explicit feature crosses and explores mixtures of low-rank components to control computation.",
+      "action": "How does cross-layer capacity affect ranking quality and cost?",
+      "check": "Vary cross-layer rank at fixed depth and record validation loss alongside serving latency."
+    }
+  },
+  "evidence": {
+    "arxiv/1703.04247v1": {
+      "id": "arxiv/1703.04247v1",
+      "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction",
+      "claim": "DeepFM feeds the same raw features to a factorization machine and a deep network to model different interaction orders jointly.",
+      "limit": "Joint training makes the individual contribution of each branch uncertain.",
+      "url": "https://arxiv.org/abs/1703.04247v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 1,
+          "last": 1,
+          "span_sha256": "1dd718815be4fb96509b397467aaae876baf7b6fd3ded232fa57c4704324944b"
+        }
+      ]
+    },
+    "arxiv/1706.06978v4": {
+      "id": "arxiv/1706.06978v4",
+      "title": "Deep Interest Network for Click-Through Rate Prediction",
+      "claim": "The Deep Interest Network uses a local activation unit to weight past behaviors according to the ad under consideration.",
+      "limit": "Candidate-dependent pooling may require extra computation for each ad.",
+      "url": "https://arxiv.org/abs/1706.06978v4",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 2,
+          "last": 2,
+          "span_sha256": "c90fa7c40203199894b743d037d5672aa291c4079a3d74dbe96d06c4d3c88ecd"
+        }
+      ]
+    },
+    "arxiv/1810.11921v2": {
+      "id": "arxiv/1810.11921v2",
+      "title": "AutoInt: Automatic Feature Interaction Learning via Self-Attentive Neural Networks",
+      "claim": "AutoInt projects both field types into a shared space and stacks residual multi-head attention layers to model feature combinations of different orders.",
+      "limit": "Additional attention layers also increase model capacity.",
+      "url": "https://arxiv.org/abs/1810.11921v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 3,
+          "last": 3,
+          "span_sha256": "d6e8598c9c6362009f13a5f59e9a795e4e63ab8ee1d6b4d17d067758df6bb7b2"
+        }
+      ]
+    },
+    "arxiv/1905.09433v1": {
+      "id": "arxiv/1905.09433v1",
+      "title": "FiBiNET: Combining Feature Importance and Bilinear feature Interaction for Click-Through Rate Prediction",
+      "claim": "FiBiNET uses squeeze-and-excitation gates to learn feature importance and bilinear functions to model interactions between fields.",
+      "limit": "Gating and bilinear interactions can independently affect click prediction.",
+      "url": "https://arxiv.org/abs/1905.09433v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 4,
+          "last": 4,
+          "span_sha256": "baba8085ac13b2ba0578cce4a1f35f27188e086fbbe0d376dfb24f2886b944aa"
+        }
+      ]
+    },
+    "arxiv/2008.13535v2": {
+      "id": "arxiv/2008.13535v2",
+      "title": "DCN V2: Improved Deep & Cross Network and Practical Lessons for Web-scale Learning to Rank Systems",
+      "claim": "DCN-V2 expands the expressiveness of explicit feature crosses and explores mixtures of low-rank components to control computation.",
+      "limit": "The reported tradeoff depends on the serving workload and tuning budget.",
+      "url": "https://arxiv.org/abs/2008.13535v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 5,
+          "last": 5,
+          "span_sha256": "813f58b24fbc9db8916ccbd974dad597d5b8e9020060a4c06261e951362b4da9"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "dnn/research",
+      "target": "dnn/1703.04247v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "dnn/1703.04247v1",
+      "target": "arxiv/1703.04247v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "dnn/research",
+      "target": "dnn/1706.06978v4",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "dnn/1706.06978v4",
+      "target": "arxiv/1706.06978v4",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "dnn/research",
+      "target": "dnn/1810.11921v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "dnn/1810.11921v2",
+      "target": "arxiv/1810.11921v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "dnn/research",
+      "target": "dnn/1905.09433v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "dnn/1905.09433v1",
+      "target": "arxiv/1905.09433v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "dnn/research",
+      "target": "dnn/2008.13535v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "dnn/2008.13535v2",
+      "target": "arxiv/2008.13535v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "dnn/1703.04247v1": [
+      0
+    ],
+    "arxiv/1703.04247v1": [
+      1
+    ],
+    "dnn/1706.06978v4": [
+      2
+    ],
+    "arxiv/1706.06978v4": [
+      3
+    ],
+    "dnn/1810.11921v2": [
+      4
+    ],
+    "arxiv/1810.11921v2": [
+      5
+    ],
+    "dnn/1905.09433v1": [
+      6
+    ],
+    "arxiv/1905.09433v1": [
+      7
+    ],
+    "dnn/2008.13535v2": [
+      8
+    ],
+    "arxiv/2008.13535v2": [
+      9
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}

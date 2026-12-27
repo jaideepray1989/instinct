@@ -1,0 +1,180 @@
+{
+  "repo": "literature-sets",
+  "l1": {
+    "sets/research": {
+      "id": "sets/research",
+      "question": "Which architectural changes should I test for unordered sets?"
+    }
+  },
+  "l2": {
+    "sets/1612.00593v2": {
+      "id": "sets/1612.00593v2",
+      "question": "Can a classifier process unordered point clouds directly?",
+      "answer": "PointNet consumes point coordinates directly and uses permutation-invariant aggregation to represent shapes for recognition and segmentation.",
+      "action": "Can a classifier process unordered point clouds directly?",
+      "check": "Check classification stability under separate point shuffles and rigid rotations."
+    },
+    "sets/1703.06114v3": {
+      "id": "sets/1703.06114v3",
+      "question": "How can a prediction stay unchanged when set elements are reordered?",
+      "answer": "Deep Sets describes a permutation-invariant architecture that applies a shared encoder to each element, sums the representations, and maps the sum to a prediction.",
+      "action": "How can a prediction stay unchanged when set elements are reordered?",
+      "check": "Shuffle inputs to verify invariance, then compare sum and mean pooling across set sizes."
+    },
+    "sets/1706.02413v1": {
+      "id": "sets/1706.02413v1",
+      "question": "How can a point cloud model recognize local structure at different sampling densities?",
+      "answer": "PointNet++ groups nearby points into nested neighborhoods and combines features across scales to capture local geometry under uneven sampling.",
+      "action": "How can a point cloud model recognize local structure at different sampling densities?",
+      "check": "Compare multiscale and global pooling after thinning points unevenly across regions."
+    },
+    "sets/1810.00825v3": {
+      "id": "sets/1810.00825v3",
+      "question": "How can set elements influence each other before pooling?",
+      "answer": "Set Transformer uses attention to model interactions among elements and introduces inducing points to reduce the cost of attention on large sets.",
+      "action": "How can set elements influence each other before pooling?",
+      "check": "Compare induced and full attention across set sizes, recording memory use and validation error."
+    }
+  },
+  "evidence": {
+    "arxiv/1612.00593v2": {
+      "id": "arxiv/1612.00593v2",
+      "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+      "claim": "PointNet consumes point coordinates directly and uses permutation-invariant aggregation to represent shapes for recognition and segmentation.",
+      "limit": "Invariance to point order alone does not guarantee invariance to rotation.",
+      "url": "https://arxiv.org/abs/1612.00593v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 11,
+          "last": 11,
+          "span_sha256": "5443233709d2e5463cd4de297ec01e035baaa16bb7ef392a72c85dd5b1d8f5cf"
+        }
+      ]
+    },
+    "arxiv/1703.06114v3": {
+      "id": "arxiv/1703.06114v3",
+      "title": "Deep Sets",
+      "claim": "Deep Sets describes a permutation-invariant architecture that applies a shared encoder to each element, sums the representations, and maps the sum to a prediction.",
+      "limit": "Mean pooling can discard cardinality when repeated elements matter.",
+      "url": "https://arxiv.org/abs/1703.06114v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 12,
+          "last": 12,
+          "span_sha256": "b434ed7cdf8df3b193fffc554d24e40ba1a2f1f199e3cf69424b62de4ed9563c"
+        }
+      ]
+    },
+    "arxiv/1706.02413v1": {
+      "id": "arxiv/1706.02413v1",
+      "title": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space",
+      "claim": "PointNet++ groups nearby points into nested neighborhoods and combines features across scales to capture local geometry under uneven sampling.",
+      "limit": "Neighborhoods are useful only when the distance metric reflects meaningful proximity.",
+      "url": "https://arxiv.org/abs/1706.02413v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 13,
+          "last": 13,
+          "span_sha256": "8e1298cad47673d63ecf497e124fb50dcf471501726b43436032b6e689b85775"
+        }
+      ]
+    },
+    "arxiv/1810.00825v3": {
+      "id": "arxiv/1810.00825v3",
+      "title": "Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks",
+      "claim": "Set Transformer uses attention to model interactions among elements and introduces inducing points to reduce the cost of attention on large sets.",
+      "limit": "A small set of inducing points may obscure rare interactions.",
+      "url": "https://arxiv.org/abs/1810.00825v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 14,
+          "last": 14,
+          "span_sha256": "65076547e621044a6452840c5670c408f5f95208bffc4ccdc295a3d5693c03f2"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "sets/research",
+      "target": "sets/1612.00593v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "sets/1612.00593v2",
+      "target": "arxiv/1612.00593v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "sets/research",
+      "target": "sets/1703.06114v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "sets/1703.06114v3",
+      "target": "arxiv/1703.06114v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "sets/research",
+      "target": "sets/1706.02413v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "sets/1706.02413v1",
+      "target": "arxiv/1706.02413v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "sets/research",
+      "target": "sets/1810.00825v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "sets/1810.00825v3",
+      "target": "arxiv/1810.00825v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "sets/1612.00593v2": [
+      0
+    ],
+    "arxiv/1612.00593v2": [
+      1
+    ],
+    "sets/1703.06114v3": [
+      2
+    ],
+    "arxiv/1703.06114v3": [
+      3
+    ],
+    "sets/1706.02413v1": [
+      4
+    ],
+    "arxiv/1706.02413v1": [
+      5
+    ],
+    "sets/1810.00825v3": [
+      6
+    ],
+    "arxiv/1810.00825v3": [
+      7
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}

@@ -3,6 +3,11 @@ on:
   push:
     paths:
       - 'benchmark/autoresearch/**'
+      - 'benchmark/paper_memory/**'
+      - 'modelgrove/reflection.py'
+      - 'modelgrove/critique.py'
+      - 'modelgrove/search.py'
+      - 'modelgrove/graph.py'
       - 'benchmark/proposals/oss/requirements.txt'
       - 'modelgrove/assets/**'
       - 'tests/test_autoresearch*.py'

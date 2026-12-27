@@ -1,0 +1,220 @@
+{
+  "repo": "literature-slm",
+  "l1": {
+    "slm/research": {
+      "id": "slm/research",
+      "question": "Which architectural changes should I test for small language models?"
+    }
+  },
+  "l2": {
+    "slm/1412.3555v1": {
+      "id": "slm/1412.3555v1",
+      "question": "Does a gated recurrent unit improve on a plain recurrent update?",
+      "answer": "The study compares GRU, LSTM and tanh units and reports similar GRU and LSTM performance on its signal modeling tasks.",
+      "action": "Does a gated recurrent unit improve on a plain recurrent update?",
+      "check": "Compare recurrent cells at matched parameter counts with identical sequence truncation."
+    },
+    "slm/1705.03122v3": {
+      "id": "slm/1705.03122v3",
+      "question": "How do gates affect optimization in a convolutional language model?",
+      "answer": "The authors use gated linear units to help gradients propagate through stacked convolutions and give each decoder layer its own attention module.",
+      "action": "How do gates affect optimization in a convolutional language model?",
+      "check": "Swap only the convolutional activation and track gradient norms by layer."
+    },
+    "slm/1706.03762v7": {
+      "id": "slm/1706.03762v7",
+      "question": "Can attention alone carry information across a token sequence?",
+      "answer": "The Transformer uses attention for sequence interactions and allows parallel computation across positions during translation training.",
+      "action": "Can attention alone carry information across a token sequence?",
+      "check": "Compare masked attention with recurrence at matched width and measure decoding latency separately."
+    },
+    "slm/1803.01271v2": {
+      "id": "slm/1803.01271v2",
+      "question": "How much usable history does a temporal convolution retain?",
+      "answer": "The authors report longer effective memory for their convolutional model than for the recurrent baselines they evaluated.",
+      "action": "How much usable history does a temporal convolution retain?",
+      "check": "Truncate prefixes at increasing distances and compare loss changes across models."
+    },
+    "slm/2104.09864v5": {
+      "id": "slm/2104.09864v5",
+      "question": "Can token spacing influence attention independently of the starting position?",
+      "answer": "RoFormer encodes absolute positions as rotations so that attention scores can depend explicitly on relative positions.",
+      "action": "Can token spacing influence attention independently of the starting position?",
+      "check": "Shift all position indices equally and compare attention logits with identical token inputs."
+    }
+  },
+  "evidence": {
+    "arxiv/1412.3555v1": {
+      "id": "arxiv/1412.3555v1",
+      "title": "Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling",
+      "claim": "The study compares GRU, LSTM and tanh units and reports similar GRU and LSTM performance on its signal modeling tasks.",
+      "limit": "The experiments cover music and speech, leaving transfer to token prediction open.",
+      "url": "https://arxiv.org/abs/1412.3555v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 15,
+          "last": 15,
+          "span_sha256": "7c98d85f24e395af694aa8a7a9fad4f5812105839d981c6bc10ef6dea38be9bb"
+        }
+      ]
+    },
+    "arxiv/1705.03122v3": {
+      "id": "arxiv/1705.03122v3",
+      "title": "Convolutional Sequence to Sequence Learning",
+      "claim": "The authors use gated linear units to help gradients propagate through stacked convolutions and give each decoder layer its own attention module.",
+      "limit": "Decoder attention also contributes to the translation architecture.",
+      "url": "https://arxiv.org/abs/1705.03122v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 16,
+          "last": 16,
+          "span_sha256": "01a8e624ef68588a55691247311618138dea6bc294ac65c0f1e691a34bb12475"
+        }
+      ]
+    },
+    "arxiv/1706.03762v7": {
+      "id": "arxiv/1706.03762v7",
+      "title": "Attention Is All You Need",
+      "claim": "The Transformer uses attention for sequence interactions and allows parallel computation across positions during translation training.",
+      "limit": "Translation training speed does not establish latency for incremental language generation.",
+      "url": "https://arxiv.org/abs/1706.03762v7",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 17,
+          "last": 17,
+          "span_sha256": "14ecd620172ab74e02f635cb977744df89a88502b8f2c3510dbcc8ddcc94069a"
+        }
+      ]
+    },
+    "arxiv/1803.01271v2": {
+      "id": "arxiv/1803.01271v2",
+      "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+      "claim": "The authors report longer effective memory for their convolutional model than for the recurrent baselines they evaluated.",
+      "limit": "A large receptive field alone does not demonstrate use of distant tokens.",
+      "url": "https://arxiv.org/abs/1803.01271v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 18,
+          "last": 18,
+          "span_sha256": "366b8e22e7576c3c1b3f077dc2e5c7cac4a98de87c91430ba2edb20ad7b75b1d"
+        }
+      ]
+    },
+    "arxiv/2104.09864v5": {
+      "id": "arxiv/2104.09864v5",
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "claim": "RoFormer encodes absolute positions as rotations so that attention scores can depend explicitly on relative positions.",
+      "limit": "The long-text classification experiments do not guarantee extrapolation in autoregressive generation.",
+      "url": "https://arxiv.org/abs/2104.09864v5",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 19,
+          "last": 19,
+          "span_sha256": "a077245d61571c6769c6046e1ef01127c6b52a11b20ffb4ffa0903832da53bdd"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "slm/research",
+      "target": "slm/1412.3555v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "slm/1412.3555v1",
+      "target": "arxiv/1412.3555v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "slm/research",
+      "target": "slm/1705.03122v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "slm/1705.03122v3",
+      "target": "arxiv/1705.03122v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "slm/research",
+      "target": "slm/1706.03762v7",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "slm/1706.03762v7",
+      "target": "arxiv/1706.03762v7",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "slm/research",
+      "target": "slm/1803.01271v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "slm/1803.01271v2",
+      "target": "arxiv/1803.01271v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "slm/research",
+      "target": "slm/2104.09864v5",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "slm/2104.09864v5",
+      "target": "arxiv/2104.09864v5",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "slm/1412.3555v1": [
+      0
+    ],
+    "arxiv/1412.3555v1": [
+      1
+    ],
+    "slm/1705.03122v3": [
+      2
+    ],
+    "arxiv/1705.03122v3": [
+      3
+    ],
+    "slm/1706.03762v7": [
+      4
+    ],
+    "arxiv/1706.03762v7": [
+      5
+    ],
+    "slm/1803.01271v2": [
+      6
+    ],
+    "arxiv/1803.01271v2": [
+      7
+    ],
+    "slm/2104.09864v5": [
+      8
+    ],
+    "arxiv/2104.09864v5": [
+      9
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}

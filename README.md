@@ -50,6 +50,10 @@ python -m modelgrove ask recbole "Which optimizer and learning rate control trai
 
 The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
 
+## Does paper memory help?
+
+In a [matched Astra High pilot](benchmark/paper_memory/README.md), Reflect retrieved architecture insights from [30 arXiv papers](benchmark/paper_memory/PAPERS.md). High confirmed 53 of 90 plateau breaks on the first pack and 55 on replication. High with Reflect confirmed 54 and 49. The gain did not repeat. [Inspect all 30 tasks](benchmark/paper_memory/RESULTS.md) or [query a paper graph](benchmark/paper_memory/README.md#what-reflect-retrieves).
+
 ## Start AutoResearch with independent ideas
 
 The [two-round search adapter](REFLECT.md) asks the coding agent for three proposals and scores them before querying the KB. Reflect then filters out unavailable inputs, previously tried changes and ideas without replicated support. The agent can ignore all suggestions. A separate warning can motivate a diagnostic. Each follow-up competes with the best local result. [See the matched no-KB evaluation](benchmark/independent/README.md).

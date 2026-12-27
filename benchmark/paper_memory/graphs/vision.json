@@ -1,0 +1,220 @@
+{
+  "repo": "literature-vision",
+  "l1": {
+    "vision/research": {
+      "id": "vision/research",
+      "question": "Which architectural changes should I test for convolutional vision models?"
+    }
+  },
+  "l2": {
+    "vision/1511.07122v3": {
+      "id": "vision/1511.07122v3",
+      "question": "How can each pixel use more surrounding context without shrinking the feature map?",
+      "answer": "Dilated convolutions space kernel samples apart to gather context at multiple scales while preserving spatial resolution for dense prediction.",
+      "action": "How can each pixel use more surrounding context without shrinking the feature map?",
+      "check": "Vary dilation at fixed stride and inspect boundary errors and receptive field coverage."
+    },
+    "vision/1512.03385v1": {
+      "id": "vision/1512.03385v1",
+      "question": "How can a deeper image model stay easy to train?",
+      "answer": "ResNet adds a learned correction to the block input, which eased optimization of deep image recognition networks in the study.",
+      "action": "How can a deeper image model stay easy to train?",
+      "check": "Toggle shortcuts in equal-depth models and track training loss alongside validation error."
+    },
+    "vision/1602.07360v4": {
+      "id": "vision/1602.07360v4",
+      "question": "Can a smaller convolutional model preserve image classification accuracy?",
+      "answer": "SqueezeNet matched the image classification accuracy of a larger reference with fewer parameters. The authors report further storage reduction from compression.",
+      "action": "Can a smaller convolutional model preserve image classification accuracy?",
+      "check": "Reduce width while preserving resolution. Compare accuracy and parameter counts before compression."
+    },
+    "vision/1704.04861v1": {
+      "id": "vision/1704.04861v1",
+      "question": "Can spatial filtering cost less on a mobile device?",
+      "answer": "MobileNets use depthwise separable convolutions that filter each channel spatially and then mix channels with a pointwise convolution.",
+      "action": "Can spatial filtering cost less on a mobile device?",
+      "check": "Swap dense convolutions for separable ones and measure device latency and accuracy at fixed resolution."
+    },
+    "vision/1908.07919v2": {
+      "id": "vision/1908.07919v2",
+      "question": "How can a model preserve precise locations while gathering broader context?",
+      "answer": "HRNet keeps a high-resolution stream active and repeatedly exchanges features with parallel streams at coarser resolutions.",
+      "action": "How can a model preserve precise locations while gathering broader context?",
+      "check": "Compare parallel streams against late upsampling on localization error and peak memory."
+    }
+  },
+  "evidence": {
+    "arxiv/1511.07122v3": {
+      "id": "arxiv/1511.07122v3",
+      "title": "Multi-Scale Context Aggregation by Dilated Convolutions",
+      "claim": "Dilated convolutions space kernel samples apart to gather context at multiple scales while preserving spatial resolution for dense prediction.",
+      "limit": "Poorly chosen dilation rates can leave gaps in spatial coverage.",
+      "url": "https://arxiv.org/abs/1511.07122v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 28,
+          "last": 28,
+          "span_sha256": "05269cb40ace63eedbe4713179855e09b7157a6b8f8a7c434ad64147a4335f83"
+        }
+      ]
+    },
+    "arxiv/1512.03385v1": {
+      "id": "arxiv/1512.03385v1",
+      "title": "Deep Residual Learning for Image Recognition",
+      "claim": "ResNet adds a learned correction to the block input, which eased optimization of deep image recognition networks in the study.",
+      "limit": "An identity shortcut requires compatible spatial and channel dimensions.",
+      "url": "https://arxiv.org/abs/1512.03385v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 29,
+          "last": 29,
+          "span_sha256": "1d12fc926508304fc0f7a0f1a5f5949fb6203a928f9153ca3270ff72c702f87b"
+        }
+      ]
+    },
+    "arxiv/1602.07360v4": {
+      "id": "arxiv/1602.07360v4",
+      "title": "SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5MB model size",
+      "claim": "SqueezeNet matched the image classification accuracy of a larger reference with fewer parameters. The authors report further storage reduction from compression.",
+      "limit": "Fewer parameters do not guarantee lower latency or accuracy on a different task.",
+      "url": "https://arxiv.org/abs/1602.07360v4",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 30,
+          "last": 30,
+          "span_sha256": "c87aba91e48c7f51c164b89997a3a7d18d781a32c2c9576e4155dc6c793762c1"
+        }
+      ]
+    },
+    "arxiv/1704.04861v1": {
+      "id": "arxiv/1704.04861v1",
+      "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+      "claim": "MobileNets use depthwise separable convolutions that filter each channel spatially and then mix channels with a pointwise convolution.",
+      "limit": "Actual latency depends on how the target device executes each operation.",
+      "url": "https://arxiv.org/abs/1704.04861v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 31,
+          "last": 31,
+          "span_sha256": "0010e1932ca37ed97138da9228ad710ce416fb0035b48fb4d1a279f2fa17849f"
+        }
+      ]
+    },
+    "arxiv/1908.07919v2": {
+      "id": "arxiv/1908.07919v2",
+      "title": "Deep High-Resolution Representation Learning for Visual Recognition",
+      "claim": "HRNet keeps a high-resolution stream active and repeatedly exchanges features with parallel streams at coarser resolutions.",
+      "limit": "Keeping fine feature maps throughout the network can increase memory use.",
+      "url": "https://arxiv.org/abs/1908.07919v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 32,
+          "last": 32,
+          "span_sha256": "e88f592e54eaace9b34bcd950e25806f40576bb6c38816c1845e86ed622ddad3"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "vision/research",
+      "target": "vision/1511.07122v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "vision/1511.07122v3",
+      "target": "arxiv/1511.07122v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "vision/research",
+      "target": "vision/1512.03385v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "vision/1512.03385v1",
+      "target": "arxiv/1512.03385v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "vision/research",
+      "target": "vision/1602.07360v4",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "vision/1602.07360v4",
+      "target": "arxiv/1602.07360v4",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "vision/research",
+      "target": "vision/1704.04861v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "vision/1704.04861v1",
+      "target": "arxiv/1704.04861v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "vision/research",
+      "target": "vision/1908.07919v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "vision/1908.07919v2",
+      "target": "arxiv/1908.07919v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "vision/1511.07122v3": [
+      0
+    ],
+    "arxiv/1511.07122v3": [
+      1
+    ],
+    "vision/1512.03385v1": [
+      2
+    ],
+    "arxiv/1512.03385v1": [
+      3
+    ],
+    "vision/1602.07360v4": [
+      4
+    ],
+    "arxiv/1602.07360v4": [
+      5
+    ],
+    "vision/1704.04861v1": [
+      6
+    ],
+    "arxiv/1704.04861v1": [
+      7
+    ],
+    "vision/1908.07919v2": [
+      8
+    ],
+    "arxiv/1908.07919v2": [
+      9
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}

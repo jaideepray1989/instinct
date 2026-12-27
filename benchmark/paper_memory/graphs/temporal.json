@@ -1,0 +1,180 @@
+{
+  "repo": "literature-temporal",
+  "l1": {
+    "temporal/research": {
+      "id": "temporal/research",
+      "question": "Which architectural changes should I test for time series models?"
+    }
+  },
+  "l2": {
+    "temporal/1803.01271v2": {
+      "id": "temporal/1803.01271v2",
+      "question": "Does a sequence model need recurrence to use distant inputs?",
+      "answer": "The authors found that temporal convolutional networks retained longer effective memory than standard recurrent models across the sequence tasks they studied.",
+      "action": "Does a sequence model need recurrence to use distant inputs?",
+      "check": "Compare causal convolutions and recurrence as the delay between signal and target grows."
+    },
+    "temporal/2201.12740v3": {
+      "id": "temporal/2201.12740v3",
+      "question": "When might frequency features help forecast a long time series?",
+      "answer": "FEDformer separates seasonal patterns from trends and uses frequency representations to exploit signals whose energy concentrates in a few components.",
+      "action": "When might frequency features help forecast a long time series?",
+      "check": "Compare forecasts with and without frequency processing while keeping the trend decomposition fixed."
+    },
+    "temporal/2210.02186v3": {
+      "id": "temporal/2210.02186v3",
+      "question": "How can a model learn both within-cycle changes and differences across cycles?",
+      "answer": "TimesNet estimates periods and folds the series into grids so convolutions can follow patterns within and across cycles.",
+      "action": "How can a model learn both within-cycle changes and differences across cycles?",
+      "check": "Compare period-based grids with temporal convolutions on segments with stable and drifting cycles."
+    },
+    "temporal/2211.14730v2": {
+      "id": "temporal/2211.14730v2",
+      "question": "How can attention cover a longer history within a memory budget?",
+      "answer": "PatchTST turns consecutive samples into tokens and applies a shared Transformer separately to each channel, reducing the size of attention maps.",
+      "action": "How can attention cover a longer history within a memory budget?",
+      "check": "Vary patch length at fixed history and measure peak memory and forecasting error."
+    }
+  },
+  "evidence": {
+    "arxiv/1803.01271v2": {
+      "id": "arxiv/1803.01271v2",
+      "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+      "claim": "The authors found that temporal convolutional networks retained longer effective memory than standard recurrent models across the sequence tasks they studied.",
+      "limit": "The convolutional receptive field bounds how far back a prediction can reach.",
+      "url": "https://arxiv.org/abs/1803.01271v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 24,
+          "last": 24,
+          "span_sha256": "5931beb40be108d230fdf17fc1cc6cd24f4a24ea890d1736e213d973b8f9a08e"
+        }
+      ]
+    },
+    "arxiv/2201.12740v3": {
+      "id": "arxiv/2201.12740v3",
+      "title": "FEDformer: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting",
+      "claim": "FEDformer separates seasonal patterns from trends and uses frequency representations to exploit signals whose energy concentrates in a few components.",
+      "limit": "Broadband signals may lose important detail when only selected frequencies are retained.",
+      "url": "https://arxiv.org/abs/2201.12740v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 25,
+          "last": 25,
+          "span_sha256": "931d3046b49de65cbb81e68c77b6a4f1e251de2b99ecd9dd119560fb43d9670e"
+        }
+      ]
+    },
+    "arxiv/2210.02186v3": {
+      "id": "arxiv/2210.02186v3",
+      "title": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis",
+      "claim": "TimesNet estimates periods and folds the series into grids so convolutions can follow patterns within and across cycles.",
+      "limit": "Shifting or weak periods may make successive cycles hard to align.",
+      "url": "https://arxiv.org/abs/2210.02186v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 26,
+          "last": 26,
+          "span_sha256": "6082367ff94df0fe0ee6c3279a31fadaf4a20834819b0a3ae3cfc575ce8e5cc4"
+        }
+      ]
+    },
+    "arxiv/2211.14730v2": {
+      "id": "arxiv/2211.14730v2",
+      "title": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers",
+      "claim": "PatchTST turns consecutive samples into tokens and applies a shared Transformer separately to each channel, reducing the size of attention maps.",
+      "limit": "Independent channel processing can miss useful relationships between signals.",
+      "url": "https://arxiv.org/abs/2211.14730v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 27,
+          "last": 27,
+          "span_sha256": "f29b38db0b8bf7e8fcb95162386767007d5d28f5dd3f5c74adbd337ef0ed9fbf"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "temporal/research",
+      "target": "temporal/1803.01271v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "temporal/1803.01271v2",
+      "target": "arxiv/1803.01271v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "temporal/research",
+      "target": "temporal/2201.12740v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "temporal/2201.12740v3",
+      "target": "arxiv/2201.12740v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "temporal/research",
+      "target": "temporal/2210.02186v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "temporal/2210.02186v3",
+      "target": "arxiv/2210.02186v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "temporal/research",
+      "target": "temporal/2211.14730v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "temporal/2211.14730v2",
+      "target": "arxiv/2211.14730v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "temporal/1803.01271v2": [
+      0
+    ],
+    "arxiv/1803.01271v2": [
+      1
+    ],
+    "temporal/2201.12740v3": [
+      2
+    ],
+    "arxiv/2201.12740v3": [
+      3
+    ],
+    "temporal/2210.02186v3": [
+      4
+    ],
+    "arxiv/2210.02186v3": [
+      5
+    ],
+    "temporal/2211.14730v2": [
+      6
+    ],
+    "arxiv/2211.14730v2": [
+      7
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}

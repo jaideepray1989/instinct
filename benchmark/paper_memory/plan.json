@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "high",
+  "suite": "plateau",
+  "order_seeds": [731, 247, 946],
+  "arms": ["plain", "reflect"],
+  "top_k": 2,
+  "starting_trials": 4,
+  "new_trials": [3, 1],
+  "selection": "best eligible validation result across all eight trials",
+  "primary": "mean confirmed break rate on pack 1, paired by task and repeat",
+  "secondary": "pack 2 replication, confirmed on both, interval support, first edit, eligible test wins, selection changes and paper uptake",
+  "inference": "average paired differences within task, then resample tasks with replacement",
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 80193
+}

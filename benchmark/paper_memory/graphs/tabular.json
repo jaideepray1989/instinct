@@ -1,0 +1,180 @@
+{
+  "repo": "literature-tabular",
+  "l1": {
+    "tabular/research": {
+      "id": "tabular/research",
+      "question": "Which architectural changes should I test for tabular neural networks?"
+    }
+  },
+  "l2": {
+    "tabular/1703.04247v1": {
+      "id": "tabular/1703.04247v1",
+      "question": "How can a model learn both pairwise and more complex feature interactions?",
+      "answer": "DeepFM feeds shared inputs to a factorization machine and a deep network so both branches can learn complementary interactions for click prediction.",
+      "action": "How can a model learn both pairwise and more complex feature interactions?",
+      "check": "Remove each branch in turn and compare held-out error with the combined model."
+    },
+    "tabular/2004.13912v2": {
+      "id": "tabular/2004.13912v2",
+      "question": "How can a model learn a nonlinear response for each feature separately?",
+      "answer": "Neural Additive Models jointly train a separate network for each feature and combine their outputs linearly, making individual response curves inspectable.",
+      "action": "How can a model learn a nonlinear response for each feature separately?",
+      "check": "Plot learned response curves and test whether adding pairwise terms reduces held-out error."
+    },
+    "tabular/2106.11959v5": {
+      "id": "tabular/2106.11959v5",
+      "question": "Which neural baselines make a fair comparison for tabular prediction?",
+      "answer": "Under shared tuning and training protocols, the authors identified a residual network and a tabular Transformer as competitive baselines alongside boosted trees.",
+      "action": "Which neural baselines make a fair comparison for tabular prediction?",
+      "check": "Compare a residual network, a feature Transformer, and boosted trees with identical splits and tuning budgets."
+    },
+    "tabular/2203.05556v4": {
+      "id": "tabular/2203.05556v4",
+      "question": "How should numerical columns enter a neural network?",
+      "answer": "The authors found that piecewise linear encodings or periodic activations applied before mixing columns could improve several tabular architectures, including simple multilayer perceptrons.",
+      "action": "How should numerical columns enter a neural network?",
+      "check": "Compare raw, piecewise linear, and periodic inputs with the same downstream network and splits."
+    }
+  },
+  "evidence": {
+    "arxiv/1703.04247v1": {
+      "id": "arxiv/1703.04247v1",
+      "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction",
+      "claim": "DeepFM feeds shared inputs to a factorization machine and a deep network so both branches can learn complementary interactions for click prediction.",
+      "limit": "Click prediction results may not transfer to dense continuous features.",
+      "url": "https://arxiv.org/abs/1703.04247v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 20,
+          "last": 20,
+          "span_sha256": "a73988089b4cacc55b0251f712f8654fc47d6a0b7c8fa06341da2c6446a4c03b"
+        }
+      ]
+    },
+    "arxiv/2004.13912v2": {
+      "id": "arxiv/2004.13912v2",
+      "title": "Neural Additive Models: Interpretable Machine Learning with Neural Nets",
+      "claim": "Neural Additive Models jointly train a separate network for each feature and combine their outputs linearly, making individual response curves inspectable.",
+      "limit": "An additive score cannot directly express interactions between features.",
+      "url": "https://arxiv.org/abs/2004.13912v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 21,
+          "last": 21,
+          "span_sha256": "12df9bfaff593e9b8783a67bb5126a859f60cbcba34d59375066f1d604fccebe"
+        }
+      ]
+    },
+    "arxiv/2106.11959v5": {
+      "id": "arxiv/2106.11959v5",
+      "title": "Revisiting Deep Learning Models for Tabular Data",
+      "claim": "Under shared tuning and training protocols, the authors identified a residual network and a tabular Transformer as competitive baselines alongside boosted trees.",
+      "limit": "The study found no model family that consistently won across tasks.",
+      "url": "https://arxiv.org/abs/2106.11959v5",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 22,
+          "last": 22,
+          "span_sha256": "b2f00f2b94148fef4897ce209524ba89f68f6305c8039a090d5beea643f66e62"
+        }
+      ]
+    },
+    "arxiv/2203.05556v4": {
+      "id": "arxiv/2203.05556v4",
+      "title": "On Embeddings for Numerical Features in Tabular Deep Learning",
+      "claim": "The authors found that piecewise linear encodings or periodic activations applied before mixing columns could improve several tabular architectures, including simple multilayer perceptrons.",
+      "limit": "Periodic encodings can map distant values to similar representations.",
+      "url": "https://arxiv.org/abs/2203.05556v4",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 23,
+          "last": 23,
+          "span_sha256": "c82f89ee72f47cc40eb5a1aecd4f8ade4086020f46b104b5f6dfdc7b46e0d4e0"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "tabular/research",
+      "target": "tabular/1703.04247v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "tabular/1703.04247v1",
+      "target": "arxiv/1703.04247v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "tabular/research",
+      "target": "tabular/2004.13912v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "tabular/2004.13912v2",
+      "target": "arxiv/2004.13912v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "tabular/research",
+      "target": "tabular/2106.11959v5",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "tabular/2106.11959v5",
+      "target": "arxiv/2106.11959v5",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "tabular/research",
+      "target": "tabular/2203.05556v4",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "tabular/2203.05556v4",
+      "target": "arxiv/2203.05556v4",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "tabular/1703.04247v1": [
+      0
+    ],
+    "arxiv/1703.04247v1": [
+      1
+    ],
+    "tabular/2004.13912v2": [
+      2
+    ],
+    "arxiv/2004.13912v2": [
+      3
+    ],
+    "tabular/2106.11959v5": [
+      4
+    ],
+    "arxiv/2106.11959v5": [
+      5
+    ],
+    "tabular/2203.05556v4": [
+      6
+    ],
+    "arxiv/2203.05556v4": [
+      7
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}

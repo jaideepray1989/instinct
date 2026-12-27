@@ -1,0 +1,220 @@
+{
+  "repo": "literature-gr",
+  "l1": {
+    "gr/research": {
+      "id": "gr/research",
+      "question": "Which architectural changes should I test for generative retrieval and sequential recommendation?"
+    }
+  },
+  "l2": {
+    "gr/1511.06939v4": {
+      "id": "gr/1511.06939v4",
+      "question": "Does earlier session activity help predict the next interaction?",
+      "answer": "The authors model the entire session recurrently and adapt the training objective to item ranking.",
+      "action": "Does earlier session activity help predict the next interaction?",
+      "check": "Hold the ranking loss fixed and compare full sessions with last-item inputs."
+    },
+    "gr/1808.09781v1": {
+      "id": "gr/1808.09781v1",
+      "question": "Which past interactions matter when predicting the next item?",
+      "answer": "SASRec uses self-attention to select relevant actions from a potentially long history at each prediction step.",
+      "action": "Which past interactions matter when predicting the next item?",
+      "check": "Mask older interactions and measure ranking changes separately for sparse and dense histories."
+    },
+    "gr/1809.07426v1": {
+      "id": "gr/1809.07426v1",
+      "question": "Can local patterns of recent item interactions inform ranking?",
+      "answer": "Caser arranges recent item embeddings across time and latent dimensions so convolutional filters can learn local sequential patterns.",
+      "action": "Can local patterns of recent item interactions inform ranking?",
+      "check": "Shuffle recent items within each history while keeping user features and candidate sets fixed."
+    },
+    "gr/1904.06690v2": {
+      "id": "gr/1904.06690v2",
+      "question": "Can masked item prediction train a bidirectional history encoder?",
+      "answer": "BERT4Rec hides target items and predicts them from surrounding interactions, preventing direct access to the answers during bidirectional training.",
+      "action": "Can masked item prediction train a bidirectional history encoder?",
+      "check": "Evaluate a terminal mask on each observed prefix and exclude all later events."
+    },
+    "gr/2305.05065v3": {
+      "id": "gr/2305.05065v3",
+      "question": "Can a decoder retrieve items by generating their identifiers?",
+      "answer": "The authors represent items as sequences of semantic codewords and train a Transformer to decode the next item’s identifier autoregressively.",
+      "action": "Can a decoder retrieve items by generating their identifiers?",
+      "check": "Measure invalid identifiers and retrieval recall separately for new and previously observed items."
+    }
+  },
+  "evidence": {
+    "arxiv/1511.06939v4": {
+      "id": "arxiv/1511.06939v4",
+      "title": "Session-based Recommendations with Recurrent Neural Networks",
+      "claim": "The authors model the entire session recurrently and adapt the training objective to item ranking.",
+      "limit": "Changing the loss alongside the encoder complicates attribution.",
+      "url": "https://arxiv.org/abs/1511.06939v4",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 6,
+          "last": 6,
+          "span_sha256": "f1eabeb96dc7a56c459b4a21f03c6ac755f8ba397a35492158b4b869d95a5aef"
+        }
+      ]
+    },
+    "arxiv/1808.09781v1": {
+      "id": "arxiv/1808.09781v1",
+      "title": "Self-Attentive Sequential Recommendation",
+      "claim": "SASRec uses self-attention to select relevant actions from a potentially long history at each prediction step.",
+      "limit": "Attention weights alone cannot establish which actions caused a prediction.",
+      "url": "https://arxiv.org/abs/1808.09781v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 7,
+          "last": 7,
+          "span_sha256": "819affe8266b1d6f43f89d072173aeaf22f2bd06647365d6cbe205d61dbab0f2"
+        }
+      ]
+    },
+    "arxiv/1809.07426v1": {
+      "id": "arxiv/1809.07426v1",
+      "title": "Personalized Top-N Sequential Recommendation via Convolutional Sequence Embedding",
+      "claim": "Caser arranges recent item embeddings across time and latent dimensions so convolutional filters can learn local sequential patterns.",
+      "limit": "General user preferences may explain some of the observed ranking quality.",
+      "url": "https://arxiv.org/abs/1809.07426v1",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 8,
+          "last": 8,
+          "span_sha256": "b1db212c30a5e7bd7984ff465e73af350d0e48454064c2a0d4f71684f884ba60"
+        }
+      ]
+    },
+    "arxiv/1904.06690v2": {
+      "id": "arxiv/1904.06690v2",
+      "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+      "claim": "BERT4Rec hides target items and predicts them from surrounding interactions, preventing direct access to the answers during bidirectional training.",
+      "limit": "Future interactions are unavailable at next-item inference.",
+      "url": "https://arxiv.org/abs/1904.06690v2",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 9,
+          "last": 9,
+          "span_sha256": "c7e02162d117149b20828b8699a4e90700d4ad90ff1737a51e486025b7369564"
+        }
+      ]
+    },
+    "arxiv/2305.05065v3": {
+      "id": "arxiv/2305.05065v3",
+      "title": "Recommender Systems with Generative Retrieval",
+      "claim": "The authors represent items as sequences of semantic codewords and train a Transformer to decode the next item’s identifier autoregressively.",
+      "limit": "The approach requires a mapping between codeword sequences and catalog items.",
+      "url": "https://arxiv.org/abs/2305.05065v3",
+      "spans": [
+        {
+          "path": "papers.jsonl",
+          "first": 10,
+          "last": 10,
+          "span_sha256": "9eaca06de307cc5b18fd8a1bad15c8822bab74805922da08d34cbd4e5847011f"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": "gr/research",
+      "target": "gr/1511.06939v4",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "gr/1511.06939v4",
+      "target": "arxiv/1511.06939v4",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "gr/research",
+      "target": "gr/1808.09781v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "gr/1808.09781v1",
+      "target": "arxiv/1808.09781v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "gr/research",
+      "target": "gr/1809.07426v1",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "gr/1809.07426v1",
+      "target": "arxiv/1809.07426v1",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "gr/research",
+      "target": "gr/1904.06690v2",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "gr/1904.06690v2",
+      "target": "arxiv/1904.06690v2",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    },
+    {
+      "source": "gr/research",
+      "target": "gr/2305.05065v3",
+      "relation": "routes_to",
+      "reason": "Same model family."
+    },
+    {
+      "source": "gr/2305.05065v3",
+      "target": "arxiv/2305.05065v3",
+      "relation": "motivated_by",
+      "reason": "Curated interpretation of the paper abstract. Test transfer locally."
+    }
+  ],
+  "reverse_edge_indices": {
+    "gr/1511.06939v4": [
+      0
+    ],
+    "arxiv/1511.06939v4": [
+      1
+    ],
+    "gr/1808.09781v1": [
+      2
+    ],
+    "arxiv/1808.09781v1": [
+      3
+    ],
+    "gr/1809.07426v1": [
+      4
+    ],
+    "arxiv/1809.07426v1": [
+      5
+    ],
+    "gr/1904.06690v2": [
+      6
+    ],
+    "arxiv/1904.06690v2": [
+      7
+    ],
+    "gr/2305.05065v3": [
+      8
+    ],
+    "arxiv/2305.05065v3": [
+      9
+    ]
+  },
+  "source_sha256": {
+    "papers.jsonl": "a18770046436555a05c3c06de534ef3ab8cb3af9a045606df2548ac7a01451f5"
+  }
+}
