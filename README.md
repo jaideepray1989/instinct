@@ -56,6 +56,8 @@ The demo finds a gap around prediction, links five playbooks to a proposed L1, a
 
 [Selective memory](benchmark/combined/SELECTIVE.md) checks for repeated failures. Full selective memory also asks for a new mechanism after two stalled experiment pairs.
 
+[Complementary generation](benchmark/combined/COMPLEMENTARY.md) looks for a missing experiment while preserving the original plan order. Try `python -m benchmark.combined.reserve --demo`.
+
 [The evidence-gated researcher](benchmark/combined/RESEARCHER.md) tracks the outcomes of earlier hypotheses and designs the next experiment pair from validation feedback.
 
 [Evidence-gated ranking](benchmark/combined/EVIDENCE.md) protects the first choice during a plateau review. A challenger needs comparable measurements or a specific constraint violation to replace it.

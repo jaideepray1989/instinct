@@ -1,6 +1,6 @@
 # Combined Reflection for ML architecture search
 
-[Evidence-gated researcher](RESEARCHER.md) · [Evidence-gated ranking](EVIDENCE.md) · [Selective and full selective memory](SELECTIVE.md) · [Discovery experiment memory](EXPERIENCE.md) · [Three-arm scorecard](RESULTS.md) · [30 arXiv sources](../paper_memory/PAPERS.md) · [Study plan](plan.json) · [API guide](../../REFLECT.md#combined-reflection)
+[Complementary generation](COMPLEMENTARY.md) · [Evidence-gated researcher](RESEARCHER.md) · [Evidence-gated ranking](EVIDENCE.md) · [Selective and full selective memory](SELECTIVE.md) · [Discovery experiment memory](EXPERIENCE.md) · [Three-arm scorecard](RESULTS.md) · [30 arXiv sources](../paper_memory/PAPERS.md) · [Study plan](plan.json) · [API guide](../../REFLECT.md#combined-reflection)
 
 Can an agent break a plateau more often if it reads a paper insight alongside its own failed experiments and validation results from other tasks?
 
