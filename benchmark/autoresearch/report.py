@@ -6,7 +6,8 @@ import math
 from pathlib import Path
 from statistics import mean
 
-from .engine import BUDGET, REFITS, VALIDATION, TASKS, OWNERS, compare
+from . import plateau, screening
+from .engine import BUDGET, OWNERS, REFITS, TASKS, VALIDATION, compare
 from .study import check_lock
 
 ROOT = Path(__file__).parent
@@ -40,8 +41,8 @@ def verified():
         ]
 
     runs, tests = load("search.jsonl"), load("refits.jsonl")
-    require(len(TASKS) == len(runs) == len(tests) == 70, "suite")
-    packs = set()
+    require(len(TASKS) == len(runs) == len(tests) == 100, "suite")
+    packs = {3: set(), 4: set()}
     for line, (key, run, test) in enumerate(
         zip(sorted(TASKS), runs, tests, strict=True), 1
     ):
@@ -79,7 +80,7 @@ def verified():
             )
             require(test[field + "_size"] == v["parameters"] + v["buffers"], key)
 
-        def model(field, score):
+        def model(field, score, test=test):
             return {"score": score, "parameters": test[field + "_size"], "buffers": 0}
 
         base, final = test["baseline"], test["final"]
@@ -99,10 +100,10 @@ def verified():
         require(
             test["examples"] > 0 and (test["pack"] is None) == (task.version == 2), key
         )
-        if task.version == 3:
-            packs.add(test["pack"])
+        if task.version >= 3:
+            packs[task.version].add(test["pack"])
         yield line, task, run, test
-    require(len(packs) == 1, "pilot pack")
+    require(all(len(ids) == 1 for ids in packs.values()), "pilot pack")
 
 
 def outcome(test):
@@ -115,7 +116,7 @@ def outcome(test):
     return "Improved" if test["gain"] > 0 else "Regressed"
 
 
-def card(t, run, test, line):
+def card(t, run, test, line, remaining):
     metric = METRICS[t.metric]
     locked = run["lock"]
     title = FAMILIES[t.family]
@@ -151,9 +152,11 @@ def card(t, run, test, line):
         "",
         f"**Held-out workload** · {t.shift}",
         "",
-        f"Each fit uses {t.steps} AdamW steps at {t.lr:g}, batches of 64 and one CPU thread. "
-        "Keep the family, training data and prediction interface fixed. "
-        "The budget is eight trials including the starter. [Full protocol](../../../PROTOCOL.md)",
+        (
+            f"Each fit uses {t.steps} AdamW steps at {t.lr:g}, batches of 64 and one CPU thread. "
+            "Keep the family, training data and prediction interface fixed. "
+            "The budget is eight trials including the starter. [Full protocol](../../../PROTOCOL.md)"
+        ),
         "",
         "| Architecture choice | Starter | Other settings |",
         "|---|---|---|",
@@ -164,6 +167,39 @@ def card(t, run, test, line):
             + ", ".join(f"`{v}`" for v in options[1:])
             + " |"
         )
+    if t.version == 4:
+        record = plateau.record(t)
+        history = record["trials"]
+        lines += [
+            "",
+            "## Resume a stalled search",
+            "",
+            (
+                f"This grid has {len(list(t.grid()))} configurations. The last two trials in the optional "
+                "four-trial history did not improve the incumbent. "
+                f"Of the 32 configurations [screened on validation](../../../PROTOCOL.md#v4-plateau-starts), "
+                f"{remaining} untried {'choice beat' if remaining == 1 else 'choices beat'} the incumbent. "
+                "Test whether your improvement survives retraining on new seeds."
+            ),
+            "",
+            f"`python -m benchmark.autoresearch start {t.id} .grove/{t.slug}.json --plateau`",
+            "",
+            (
+                f"Trial {record['lock']['selected']} is the incumbent. Four trials remain. "
+                "Use `lock --pick N` to choose the final experiment explicitly."
+            ),
+            "",
+            f"| Trial | Architecture | Elements | {metric} | Eligible |",
+            "|---:|---|---:|---:|---|",
+        ]
+        for row in history:
+            v = row["validation"]
+            options = " · ".join(
+                f"{key}={value}" for key, value in row["candidate"]["config"].items()
+            )
+            lines.append(
+                f"| {row['trial']} | {options} | {v['parameters'] + v['buffers']:,} | {v['score']:.6g} | {'Yes' if row['eligible'] else 'No'} |"
+            )
     lines += [
         "",
         f"Run `python -m benchmark.autoresearch show {t.id}` at the repository root to inspect tensor shapes.",
@@ -171,7 +207,12 @@ def card(t, run, test, line):
         "## Random search control",
         "",
         "The first row is the starter. Seven distinct alternatives were drawn without replacement. "
-        "The selected row maximized eligible validation gain over two seeds. Earlier trials break ties.",
+        "The selected row maximized eligible validation gain over two seeds. "
+        + (
+            "Earlier trials break ties."
+            if t.version < 4
+            else "Equal savings favor better quality. Equal quality on quality tasks favors the smaller model."
+        ),
         "",
         f"| Trial | Architecture | Elements | {metric} | Eligible |",
         "|---:|---|---:|---:|---|",
@@ -212,34 +253,61 @@ def card(t, run, test, line):
     ]
     if t.track == "perf":
         lines += [
-            f"Model size changed from {test['baseline_size']:,} to {test['final_size']:,} elements "
-            f"({test['size_saving']:.1%} saved). The quality gate {'passed' if test['eligible'] else 'failed'}.",
+            (
+                f"Model size changed from {test['baseline_size']:,} to {test['final_size']:,} elements "
+                f"({test['size_saving']:.1%} saved). The quality gate {'passed' if test['eligible'] else 'failed'}."
+            ),
             "",
         ]
     lines += [
-        "Positive quality gain means improvement. The three fits share one test set. "
-        "These control scores describe a single search and do not establish statistical significance.",
+        (
+            "Positive quality gain means improvement. The three fits share one test set. "
+            "These control scores describe a single search and do not establish statistical significance."
+        ),
         "",
-        f"[Model and data code](../../../{Path(OWNERS[t.id].__file__).name}) · "
-        f"[All trials](../../../results/search.jsonl#L{line}) · [Refits](../../../results/refits.jsonl#L{line})",
+        (
+            f"[Model and data code](../../../{Path(OWNERS[t.id].__file__).name}) · "
+            f"[All trials](../../../results/search.jsonl#L{line}) · [Refits](../../../results/refits.jsonl#L{line})"
+        ),
     ]
     return "\n".join(lines) + "\n"
 
 
 def render():
     records = list(verified())
+    remaining = screening.verified()
     files = {}
-    for version in (2, 3):
+    for version, title in ((2, "AutoResearch"), (3, "Discovery"), (4, "Plateau")):
         subset = [row for row in records if row[1].version == version]
         lines = [
-            f"# V{version} · {'AutoResearch' if version == 2 else 'Discovery'}",
+            f"# V{version} · {title}",
             "",
             f"[All experiments](../README.md) · [Protocol](../PROTOCOL.md) · {len(subset)} tasks",
             "",
-            "Each question opens a task with the architecture choices, all eight trials and paired refits. "
-            "These pages disclose the random control results. Use the export command for a blind session.",
+            (
+                "Each question opens a task with the architecture choices, all eight trials and paired refits. "
+                "These pages disclose the random control results. Use the export command for a blind session."
+            ),
             "",
         ]
+        if version == 4:
+            lines += [
+                "## Two ways to run each task",
+                "",
+                (
+                    "Start with the baseline and try seven edits, or use a fixed stalled history and choose four more. "
+                    "Each grid contains 108 or 144 configurations. Every history has an unused validation improvement. "
+                    "The researcher decides whether a change will transfer. The control results below start from scratch."
+                ),
+                "",
+                (
+                    "For a blind handoff, use `export TASK DIRECTORY --plateau`. The evaluator runs "
+                    "`start TASK RUN --plateau` and keeps the test pack private. "
+                    "[Walkthrough](../README.md#resume-a-stalled-search) · [Screening rules](../PROTOCOL.md#v4-plateau-starts) · "
+                    "[Compare researchers](../README.md#compare-two-plateau-runs)"
+                ),
+                "",
+            ]
         for track in ("quality", "perf"):
             rows = [row for row in subset if row[1].track == track]
             heading = (
@@ -263,7 +331,9 @@ def render():
                     lines.append(
                         f"| `{t.id}` | [{t.title}]({filename}) | {METRICS[t.metric]} | {outcome(test)} |"
                     )
-                    files[f"v{version}/{filename}"] = card(t, run, test, line)
+                    files[f"v{version}/{filename}"] = card(
+                        t, run, test, line, remaining.get(t.id)
+                    )
                 lines.append("")
         files[f"v{version}/README.md"] = "\n".join(lines)
     return files
@@ -276,7 +346,7 @@ def main():
     files = render()
     stale = {
         p.relative_to(ROOT).as_posix()
-        for v in ("v2", "v3")
+        for v in ("v2", "v3", "v4")
         for p in (ROOT / v).rglob("*.md")
     } - files.keys()
     for name, text in files.items():
@@ -290,7 +360,9 @@ def main():
             path.write_text(text, encoding="utf-8")
     if stale:
         raise SystemExit(f"Unexpected or stale files {sorted(stale)}")
-    print("Checked 70 locked selections, 560 validation trials and 210 paired results.")
+    print(
+        "Checked 100 locked selections, 800 validation trials, 300 paired refits and 30 plateau histories."
+    )
 
 
 if __name__ == "__main__":

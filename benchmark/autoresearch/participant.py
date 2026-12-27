@@ -8,17 +8,17 @@ import numpy as np
 import torch
 
 from .engine import (
-    OWNERS,
     BATCH,
     BUDGET,
     MAX_PARAMETERS,
     MAX_SECONDS,
+    OWNERS,
     VALIDATION,
     language,
+    public_data,
     recsys,
     structured,
     vision,
-    public_data,
 )
 
 
@@ -29,7 +29,16 @@ def starter(task):
         "from torch import nn",
         "from torch.nn import functional as F",
     ]
-    if owner is language:
+    if task.version == 4:
+        # Ship the implementation of the architecture without workload generation.
+        _, marker, model = inspect.getsource(owner).partition("# Participant model")
+        if not marker:
+            raise ValueError(f"Missing participant model for {task.id}")
+        code.extend(
+            ("import math", model.strip().replace("def build(", "def _construct("))
+        )
+        constructor = "_construct(task, config)"
+    elif owner is language:
         for name in ("MEMORY", "CODE"):
             table = getattr(owner, name)
             meta = {task.slug: table[task.slug][:2]} if task.slug in table else {}
@@ -62,7 +71,11 @@ def starter(task):
     return "\n\n".join(code)
 
 
-def export(task, folder):
+def export(task, folder, *, include_plateau=False):
+    if include_plateau:
+        from .plateau import record
+
+        prior = record(task)
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
     tx, ty = public_data(task.id, "train")
@@ -103,6 +116,12 @@ def export(task, folder):
         max_elements=MAX_PARAMETERS,
         cpu_seconds=MAX_SECONDS,
     )
+    if include_plateau:
+        metadata["plateau"] = {
+            "trials": prior["trials"],
+            "incumbent": prior["lock"]["selected"],
+            "remaining": BUDGET - len(prior["trials"]),
+        }
     (folder / "task.json").write_text(json.dumps(metadata, indent=2) + "\n")
     (folder / "model.py").write_text(starter(task))
     objective = "Maximize" if task.metric in ("ndcg@10", "accuracy") else "Minimize"
@@ -134,3 +153,13 @@ Choose one eligible trial, including the option to keep the baseline, before the
 """,
         encoding="utf-8",
     )
+
+    if include_plateau:
+        with (folder / "TASK.md").open("a", encoding="utf-8") as handle:
+            handle.write(
+                "\n## Resume the search\n\n"
+                "The plateau field of `task.json` contains four measured trials. "
+                "Four trials remain. Compare your result to the listed incumbent. "
+                "Any size gate still uses the original starter. "
+                "Choose one eligible trial explicitly before the final refit.\n"
+            )

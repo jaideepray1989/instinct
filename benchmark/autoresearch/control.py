@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 
 from .engine import TASKS
-from .study import control
 from .judge import score
+from .study import control
 
 
 def save(path, rows):
@@ -20,12 +20,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pack", type=Path, required=True)
+    parser.add_argument("--version", type=int, choices=[2, 3, 4])
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     print("Searching on validation only")
-    runs = [control(TASKS[key]) for key in sorted(TASKS)]
+    runs = [
+        control(TASKS[key])
+        for key in sorted(TASKS)
+        if args.version in (None, TASKS[key].version)
+    ]
     save(args.out / "search.jsonl", runs)
-    print("Refitting after all 70 selections are frozen")
+    print(f"Refitting after all {len(runs)} selections are frozen")
     save(args.out / "refits.jsonl", (score(r, args.pack) for r in runs))
 
 

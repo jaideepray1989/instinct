@@ -1,6 +1,6 @@
 # IdeaBench in Instinct
 
-This is the V1 proposal benchmark. For executable neural architecture experiments, see [V2 and V3](../autoresearch/README.md).
+This is the V1 proposal benchmark. For executable neural architecture experiments, see [V2, V3 and V4](../autoresearch/README.md).
 
 [**Browse the 205 case pages**](cases/README.md) by model family, question or case ID. Each page includes the problem, constraints, intervention details, results and source links.
 

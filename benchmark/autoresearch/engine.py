@@ -13,9 +13,9 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from . import language, recsys, structured, vision
+from . import language, perception4, recsys, sequence4, structured, structured4, vision
 
-MODULES = (language, recsys, structured, vision)
+MODULES = (language, recsys, structured, vision, perception4, sequence4, structured4)
 TASKS = {t.id: t for m in MODULES for t in m.TASKS}
 OWNERS = {t.id: m for m in MODULES for t in m.TASKS}
 BUDGET = 8
@@ -56,7 +56,7 @@ def draw(task, split, seed):
 def public_data(task_id, split):
     t = TASKS[task_id]
     if split not in ("train", "val") and not (split == "test" and t.version == 2):
-        raise ValueError("Use an evaluator-owned pack for V3 testing")
+        raise ValueError("Use an evaluator-owned pack for V3 and V4 testing")
     return draw(t, split, public_seed(t, split))
 
 

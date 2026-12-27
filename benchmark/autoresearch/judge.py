@@ -24,7 +24,7 @@ def provision(folder, tasks=None):
     folder.mkdir(parents=True, exist_ok=False, mode=0o700)
     manifest = {}
     for task in TASKS.values() if tasks is None else tasks:
-        if task.version != 3:
+        if task.version < 3:
             continue
         seed = secrets.randbits(32)
         seeds = set()
@@ -50,9 +50,11 @@ def provision(folder, tasks=None):
 
 def private_data(task, folder):
     if not folder:
-        raise ValueError("V3 scoring requires a private pack")
+        raise ValueError(f"V{task.version} scoring requires a private pack")
     folder = Path(folder)
     manifest = json.loads((folder / "manifest.json").read_text())
+    if task.id not in manifest:
+        raise ValueError(f"Private pack has no workload for {task.id}")
     info = manifest[task.id]
     path = folder / (task.id + ".npz")
     if info["protocol"] != fingerprint(task) or sha(path) != info["sha256"]:
@@ -64,13 +66,17 @@ def private_data(task, folder):
 
 def score(run, folder=None, reviewed=False):
     task = check_lock(run)
+    if "plateau" in run:
+        from .plateau import check_prefix
+
+        check_prefix(run)
     selected = run["lock"]["selected"]
     candidate = run["trials"][selected - 1]["candidate"]
     if "source" in candidate and not reviewed:
         raise ValueError(
             "Only evaluator-reviewed Python can run in the scoring environment"
         )
-    if task.version == 3:
+    if task.version >= 3:
         test, seeds, pack = private_data(task, folder)
     else:
         test, seeds, pack = public_data(task.id, "test"), REFITS, None
@@ -85,7 +91,7 @@ def score(run, folder=None, reviewed=False):
         for a, b in zip(baseline["fits"], final["fits"], strict=True)
     ]
     # Validation reports training seeds. Private test seeds stay with the evaluator.
-    return {
+    result = {
         "task": task.id,
         "commitment": run["commitment"],
         "pack": pack,
@@ -105,3 +111,8 @@ def score(run, folder=None, reviewed=False):
         ),
         **compare(task, baseline, final),
     }
+    if "plateau" in run:
+        from .plateau import score_delta
+
+        result["plateau"] = score_delta(run, result, test, seeds)
+    return result

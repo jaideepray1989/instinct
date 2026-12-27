@@ -5,14 +5,15 @@ import json
 import random
 from copy import deepcopy
 from dataclasses import asdict
+from functools import lru_cache
 from pathlib import Path
 from statistics import mean
 
 from .engine import (
     BUDGET,
-    VALIDATION,
-    TASKS,
     OWNERS,
+    TASKS,
+    VALIDATION,
     compare,
     evaluate,
     public_data,
@@ -27,13 +28,29 @@ def digest(value):
     return hashlib.sha256(body).hexdigest()
 
 
+@lru_cache(maxsize=1)
+def _legacy_receipts():
+    # Exact aliases only for the unchanged V2/V3 protocols at the V4 registry
+    # migration. A later edit to any fingerprinted source invalidates the alias.
+    path = Path(__file__).with_name("results") / "legacy-protocols.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def fingerprint(task):
     folder = Path(__file__).parent
     sources = [
         folder / name for name in ("engine.py", "spec.py", "study.py", "judge.py")
     ]
     sources.append(Path(OWNERS[task.id].__file__))
-    return digest([asdict(task), *[p.read_text(encoding="utf8") for p in sources]])
+    if task.version == 4:
+        sources.append(folder / "plateau.py")
+        # The camera, bag and assay tasks reuse original source partitions.
+        if task.family == "vision" or task.slug == "digit-share":
+            sources.append(folder / "vision.py")
+        if task.slug == "assay-alcohol":
+            sources.append(folder / "structured.py")
+    key = digest([asdict(task), *[p.read_text(encoding="utf8") for p in sources]])
+    return _legacy_receipts().get(key, key) if task.version < 4 else key
 
 
 def new_session(task):
@@ -75,12 +92,25 @@ def attempt(run, candidate, hypothesis):
     return row
 
 
+def best_trial(task, history):
+    """Keep historical ordering for V2/V3. V4 ties use evidence, then a stable ID."""
+
+    def priority(row):
+        if task.version < 4:
+            return (row["gain"],)
+        size = row["validation"]["parameters"] + row["validation"]["buffers"]
+        secondary = row["quality_gain"] if task.track == "perf" else -size
+        return row["gain"], secondary, digest(row["candidate"])
+
+    return max((r for r in history if r.get("eligible")), key=priority)
+
+
 def lock(run, pick=None):
     if "lock" in run:
         raise ValueError("Already locked")
     history = run["trials"]
     eligible = [r for r in history if r.get("eligible")]
-    best = max(eligible, key=lambda r: r["gain"])
+    best = best_trial(TASKS[run["task"]], eligible)
     chosen = best["trial"] if pick is None else pick
     if chosen not in {r["trial"] for r in eligible}:
         raise ValueError("Choose a valid, eligible trial")

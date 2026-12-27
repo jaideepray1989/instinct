@@ -136,11 +136,11 @@ class AutoResearch(unittest.TestCase):
 
     def test_catalog_and_saved_results(self):
         files = report.render()
-        self.assertEqual(len(files), 72)
+        self.assertEqual(len(files), 103)
         self.assertEqual(
             {
                 p.relative_to(report.ROOT).as_posix()
-                for v in ("v2", "v3")
+                for v in ("v2", "v3", "v4")
                 for p in (report.ROOT / v).rglob("*.md")
             },
             set(files),

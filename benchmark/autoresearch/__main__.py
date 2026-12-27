@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from . import judge, study
-from .engine import TASKS, BATCH, BUDGET, MAX_PARAMETERS, MAX_SECONDS, public_data
+from .engine import BATCH, BUDGET, MAX_PARAMETERS, MAX_SECONDS, TASKS, public_data
 
 
 def dump(obj):
@@ -35,8 +35,11 @@ def cli():
     export = commands.add_parser("export", help="Create a clean participant packet")
     export.add_argument("task")
     export.add_argument("directory", type=Path)
+    export.add_argument(
+        "--plateau", action="store_true", help="Include the four V4 development trials"
+    )
     listing = commands.add_parser("list", help="List architecture questions")
-    listing.add_argument("--version", type=int, choices=[2, 3])
+    listing.add_argument("--version", type=int, choices=[2, 3, 4])
     listing.add_argument("--family")
     listing.add_argument("--track", choices=["quality", "perf"])
     for action, help_text in (
@@ -48,6 +51,12 @@ def cli():
         p.add_argument("task")
         if action != "show":
             p.add_argument("run", type=Path)
+        if action == "start":
+            p.add_argument(
+                "--plateau",
+                action="store_true",
+                help="Resume a V4 history with four trials left",
+            )
     trial = commands.add_parser(
         "trial", help="Fit one proposed architecture and record validation"
     )
@@ -70,18 +79,24 @@ def cli():
         "--pick", type=int, help="Defaults to the best eligible validation trial"
     )
     private = commands.add_parser(
-        "provision", help="Evaluator only. Draw 50 private V3 workloads"
+        "provision", help="Evaluator only. Draw private V3 and V4 workloads"
     )
     private.add_argument("directory", type=Path)
+    private.add_argument(
+        "--version",
+        type=int,
+        choices=[3, 4],
+        help="Provision only one edition (default both)",
+    )
     score = commands.add_parser(
         "score", help="Evaluator only. Refit a frozen architecture"
     )
     score.add_argument("run", type=Path)
-    score.add_argument("--pack", type=Path, help="Private V3 folder")
+    score.add_argument("--pack", type=Path, help="Private V3 or V4 folder")
     score.add_argument("--out", type=Path, required=True)
     score.add_argument(
         "--commitment",
-        help="Receipt recorded by the evaluator when locking (required in V3)",
+        help="Receipt recorded by the evaluator when locking (required in V3 and V4)",
     )
     score.add_argument(
         "--allow-reviewed-code",
@@ -98,7 +113,8 @@ def cli():
                 print(f"{t.id:36} {t.track:8} {t.title}")
         return
     if args.cmd == "provision":
-        print("Pack commitment", judge.provision(args.directory))
+        tasks = [t for t in TASKS.values() if args.version in (None, t.version)]
+        print("Pack commitment", judge.provision(args.directory, tasks))
         return
     if hasattr(args, "task"):
         if args.task not in TASKS:
@@ -107,7 +123,7 @@ def cli():
     if args.cmd == "export":
         from .participant import export as write_packet
 
-        write_packet(task, args.directory)
+        write_packet(task, args.directory, include_plateau=args.plateau)
         return
     if args.cmd == "show":
         x, y = public_data(task.id, "train")
@@ -134,11 +150,19 @@ def cli():
         if args.cmd in ("start", "control"):
             if args.run.exists():
                 parser.error("Use a fresh run path")
-            run = (
-                study.new_session(task) if args.cmd == "start" else study.control(task)
-            )
+            if args.cmd == "control":
+                run = study.control(task)
+            elif args.plateau:
+                from .plateau import resume
+
+                run = resume(task)
+            else:
+                run = study.new_session(task)
             write_new(args.run, run)
-            print(dump(run["trials"][0] if args.cmd == "start" else run["lock"]))
+            if args.cmd == "start":
+                print(dump(run["trials"] if args.plateau else run["trials"][0]))
+            else:
+                print(dump(run["lock"]))
             if "commitment" in run:
                 print("Commitment", run["commitment"])
             return
@@ -161,8 +185,10 @@ def cli():
             print("Commitment", receipt)
         elif args.cmd == "score":
             task = study.check_lock(run)
-            if task.version == 3 and not args.commitment:
-                parser.error("V3 requires the lock receipt from the evaluator")
+            if task.version >= 3 and not args.commitment:
+                parser.error(
+                    f"V{task.version} requires the lock receipt from the evaluator"
+                )
             if args.commitment and args.commitment != run["commitment"]:
                 parser.error("Run differs from the recorded commitment")
             if args.out.exists():

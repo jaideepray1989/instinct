@@ -10,7 +10,7 @@ HAS_ML = all(find_spec(name) is not None for name in ("torch", "numpy", "scipy",
 if HAS_ML:
     import torch
 
-    from benchmark.autoresearch import engine, language, structured, vision
+    from benchmark.autoresearch import engine, language, sequence4, structured, vision
 
 
 @unittest.skipUnless(HAS_ML, "Install benchmark/autoresearch/requirements.txt for model tests")
@@ -18,7 +18,7 @@ class ArchitectureModels(unittest.TestCase):
     def test_task_catalog(self):
         # Check source lists as well as the index so a duplicate ID cannot disappear silently.
         tasks = [t for module in engine.MODULES for t in module.TASKS]
-        self.assertEqual(len(tasks), 70)
+        self.assertEqual(len(tasks), 100)
         self.assertEqual(len(engine.TASKS), len(tasks))
         self.assertEqual(set(engine.TASKS), set(engine.OWNERS))
         expected = {
@@ -32,6 +32,7 @@ class ArchitectureModels(unittest.TestCase):
                 "sets": 4,
                 "vision": 11,
             },
+            4: {"slm": 5, "gr": 5, "dnn": 5, "tabular": 3, "temporal": 4, "sets": 3, "vision": 5},
         }
         for version, counts in expected.items():
             self.assertEqual(Counter(t.family for t in tasks if t.version == version), counts)
@@ -46,12 +47,15 @@ class ArchitectureModels(unittest.TestCase):
                 self.assertGreaterEqual(len(grid), engine.BUDGET)
                 self.assertEqual(len(grid), len({tuple(sorted(c.items())) for c in grid}))
                 self.assertEqual(grid[0], t.baseline)
+                if t.version == 4:
+                    self.assertGreaterEqual(len(grid), 108)
+                    self.assertIn(t.metric, ("rmse", "ndcg@10", "nll"))
 
     def test_seeded_splits(self):
         for t in engine.TASKS.values():
             for split in ("train", "val", "test"):
                 with self.subTest(task=t.id, split=split):
-                    if t.version == 3 and split == "test":
+                    if t.version >= 3 and split == "test":
                         # Exercise the generator directly. No pack or evaluator seed is used.
                         with self.assertRaises(ValueError):
                             engine.public_data(t.id, split)
@@ -90,7 +94,7 @@ class ArchitectureModels(unittest.TestCase):
         self.assertEqual(sum(len(x) for x, _ in scans.values()), 1797)
         sources = (
             {s: {image.tobytes() for image in x} for s, (x, _) in scans.items()},
-            {s: set(files) for s, files in language.FILES.items()},
+            {s: set(language.FILES[s]) | set(modules) for s, modules in sequence4.MODULES.items()},
             {
                 s: {
                     row.numpy().tobytes()
