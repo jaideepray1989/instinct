@@ -60,3 +60,13 @@ Earlier CI runs named `modelgrove-distributions` retained wheels and full evalua
 * Confirm a clean extraction reproduces the [quickstart](quickstart.md), scorecard and package installation. Compare [CI](https://github.com/jaideepray1989/Instinct/actions) with the intended revision.
 * Review source provenance, third-party notices, dataset permissions, security reports and the scope of any downstream redistribution. The bundle contains operator answers. Send blind agents [only the exported packets](evaluation.md).
 * Record the revision, exact environment and checksums. Publish a tag, registry package or public repository only as a separate release decision.
+
+## Attach verified files to a GitHub draft
+
+Create an empty draft for the desired `vX.Y.Z` tag with its target set to a full commit SHA on `main`. Wait for both CI workflows to succeed. Build a second kit locally at the same revision. Record the digest of its **internal** checksum manifest.
+
+```bash
+unzip -p dist/kit/Instinct-*-benchmark.zip 'Instinct-*/SHA256SUMS' | sha256sum
+```
+
+Run [Attach verified kit to release draft](../.github/workflows/release.yml) from `main`. Enter the draft tag, the numeric run ID of the corresponding `Verify Instinct` push and that digest. The job verifies the two workflows, compares each file with the independent build and attaches the kit, PDF and download checksums. It downloads the attachments again to check them. The release stays in draft for final review. This job neither replaces existing assets nor changes repository visibility.
