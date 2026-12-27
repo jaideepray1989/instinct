@@ -52,16 +52,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `single pass 2048 38.47 33.48 128 9.6`
-- `single pass 2560 39.51 33.98 203 13.6`
-- `2048 + tiles, box fusion 38.85 33.25 562 50.8`
-- `2048 + tiles, SCAHI 39.34 34.53 562 77.3`
-- `2048 + tiles, SCAHI refined† 40.72 35.28 562 77.3`
-
-</details>
 
 ## Sources
 
@@ -69,7 +59,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 2, YOLOv10s on VisDrone
 - [Case prompt](../../../archive/original/data/cases.jsonl#L50) · [Answer key](../../../archive/original/data/answers.jsonl#L50)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

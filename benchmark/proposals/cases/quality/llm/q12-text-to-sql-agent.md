@@ -45,14 +45,6 @@ First select the tables, columns and values relevant to the question, then gener
 
 Turn execution results into dense supervision: a teacher or self-distillation signal that sees the feedback in hindsight, or per-step/process rewards.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `w/o Schema Grounding 66.42`
-- `w/o Execution Hindsight 71.94`
-- `SERL-SQL (Full) 74.95`
-
-</details>
 
 ## Sources
 
@@ -60,7 +52,7 @@ Turn execution results into dense supervision: a teacher or self-distillation si
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L12) · [Answer key](../../../archive/original/data/answers.jsonl#L12)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

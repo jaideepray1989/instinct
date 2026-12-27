@@ -59,7 +59,7 @@ Independent simulations with NumPy default_rng seeds 17, 53 and 101. Draw 200 po
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/vision.py#L1263-L1296) · `vision.py` · `covariances` · 2026-12-26
+- [Experiment code](../../../oss/experiments/vision.py#L1263-L1296) · `vision.py` · `covariances` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L73)
 - [Case prompt](../../../oss/data/cases.jsonl#L73) · [Answer key](../../../oss/data/answers.jsonl#L73)
 

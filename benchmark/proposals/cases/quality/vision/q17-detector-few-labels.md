@@ -69,17 +69,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `SAM3 [1] 58.81 47.95`
-- `YOLOv11x [8] 35.13 39.24`
-- `+ GT-only continuation 35.07 9.62`
-- `+ ET online SSOD 34.76 10.81`
-- `+ Zero-shot teacher 32.74`
-- `STAC-style baseline 37.92`
-
-</details>
 
 ## Sources
 
@@ -87,7 +76,7 @@ These examples do not qualify for the corresponding intervention.
   - Tables 2, 4, 5 and the component table
 - [Case prompt](../../../archive/original/data/cases.jsonl#L17) · [Answer key](../../../archive/original/data/answers.jsonl#L17)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

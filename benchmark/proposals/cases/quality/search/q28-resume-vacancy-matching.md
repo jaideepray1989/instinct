@@ -53,15 +53,6 @@ Add the element-wise product or a similar multiplicative interaction of the two 
 
 Distil the cross-encoder's class probabilities into the bi-encoder instead of, or next to, the hard grades.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `[u; v] 0.837 Hard-label cross-entropy 0.825`
-- `+ cross-encoder soft targets (KD) 0.840`
-- `[u; v; |u - v|] 0.846 + KD + ordinal consistency 0.845`
-- `+ KD + margin (without ordinal)Full objective 0.8440.849`
-
-</details>
 
 ## Sources
 
@@ -69,7 +60,7 @@ Distil the cross-encoder's class probabilities into the bi-encoder instead of, o
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L28) · [Answer key](../../../archive/original/data/answers.jsonl#L28)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

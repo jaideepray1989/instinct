@@ -62,17 +62,6 @@ Use where and at which altitude or in which habitat each species was observed to
 
 Fuse predictions across photos of the same plot taken on different dates.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `0.44521 0.44096 -0.01256`
-- `habitat-fit demotion 0.40446 0.40650 -0.04075`
-- `temporal fusion 0.40079 0.39835 -0.00367`
-- `0.38492 0.36886 -0.01587`
-- `yielded null results`
-- `An inference-time augmentation with instance-aware segmentation crops also did not improve performance`
-
-</details>
 
 ## Sources
 
@@ -80,7 +69,7 @@ Fuse predictions across photos of the same plot taken on different dates.
   - Table 2 and abstract
 - [Case prompt](../../../archive/original/data/cases.jsonl#L40) · [Answer key](../../../archive/original/data/answers.jsonl#L40)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

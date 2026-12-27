@@ -1,9 +1,0 @@
-I consulted SASRec and RecBole on history length, padding and full-sort ranking, OneRec on code coverage, and ColBERT on token-level similarity. I kept the starter neural paths, used all 20 positions, and added a pooled history-to-catalog score. The pair tables use only training prefixes and targets.
-
-Wave 1. A popularity intercept helped most starter models. Squared centered title cosine alone hurt instruments. Degree-normalized pair counts plus title scores and recency led on all three movie tasks (0.0681–0.0752). I tested log pair lift with varying support, recency, direction and reduced title weights next.
-
-Wave 2. Trial 8 pushed MovieLens to 0.1262–0.1295 and Music to 0.0944–0.0945. Its directional counts and recent context worked better together than the more symmetric configurations. Instruments remained near 0.055. I tested stronger recency on movies and music while keeping long context and increasing support smoothing for instruments.
-
-Wave 3. Trial 14 raised Music to 0.0990–0.0996 with more pair weight and less popularity. Very rapid decay reduced both Music and MovieLens scores. Instruments stayed below its earlier best. HSTU's time-feature caveat also informed my use of position only. In the final wave I kept moderate decay and tested whether multiple targets sharing an exact training prefix add useful associations. Equal prefixes can belong to different people. I excluded one-item prefixes and oversized groups for this feature. I also tested sharper title cosine.
-
-Wave 4. Adding co-target counts improved validation NDCG@10 across all nine tasks relative to trial 16. Trial 18 won all six Amazon tasks. MovieLens peaked at 0.13381 (GR), 0.13089 (SLM) and 0.13220 (DNN). Small differences between settings are uncertain with one seed and validation-only selection.

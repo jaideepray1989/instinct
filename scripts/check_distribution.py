@@ -30,6 +30,10 @@ def check(directory, work):
         info = f"{name}.dist-info"
         if {path.split("/")[0] for path in package.namelist()} != {"modelgrove", info}:
             raise SystemExit("Unexpected top-level wheel contents")
+        if (source / "modelgrove" / "assets").exists() or any(
+            path.startswith("modelgrove/assets/") for path in package.namelist()
+        ):
+            raise SystemExit("Legacy assets must be absent from the wheel and sdist")
         metadata = BytesParser().parsebytes(package.read(f"{info}/METADATA"))
         if metadata["License-Expression"] != "Apache-2.0":
             raise SystemExit("Missing or unexpected wheel license expression")
@@ -73,8 +77,13 @@ def check(directory, work):
     for command in ("demo", "benchmark", "impact"):
         run(cli, command)
     seed = json.loads(run(cli, "memory", "seed", capture=True))
-    if seed["inserted"] != 4626 or seed["skipped"] != 0:
-        raise SystemExit(f"Unexpected bundled validation history: {seed}")
+    if seed["inserted"] != 60 or seed["skipped"] != 0:
+        raise SystemExit(f"Unexpected tutorial simulation: {seed}")
+    hits = json.loads(
+        run(cli, "ask", "sequence", "learning rate", "-k", "1", capture=True)
+    )
+    if not hits or hits[0]["playbook"]["id"] != "lr":
+        raise SystemExit("Unusable installation of the sequence tutorial")
     print(f"Verified {expected} in a clean environment")
 
 

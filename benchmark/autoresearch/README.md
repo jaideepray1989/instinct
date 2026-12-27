@@ -22,7 +22,7 @@ Can an agent identify a failing layer, design a better model and predict how two
 
 Task IDs use `suite.family.slug`. For example, [`plateau.slm.statement`](plateau/quality/slm/statement.md) is a small language model task in the Plateau suite. It predicts the next kind of Python statement. The track describes the goal. Quality (`quality`) tasks optimize accuracy, NDCG@10, log loss or RMSE. Efficiency (`perf`) tasks minimize parameter and buffer counts while preserving predictive quality.
 
-For the 205 historical cases where agents propose changes without training, see [Research Proposals](../proposals/README.md).
+For the 178 historical cases where agents propose changes without training, see [Research Proposals](../proposals/README.md).
 
 ## Explore the model families
 
@@ -36,7 +36,7 @@ For the 205 historical cases where agents propose changes without training, see 
 | Time series (`temporal`) | 1 | 4 | 4 | 7 | 7 | 4 | [How should a model represent irregular observation times?](transfer/quality/temporal/irregular.md) |
 | Sets (`sets`) | 1 | 4 | 3 | 7 | 7 | 4 | [How can pooling preserve one anomalous observation?](search/quality/sets/batch-defect.md) |
 
-AutoResearch includes 60 tasks based on source files, digit scans, tabular datasets or support queries and 180 controlled simulations. Several experiments share source partitions. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
+AutoResearch includes 58 tasks based on source files, digit scans or tabular datasets and 182 controlled simulations. Several experiments share source partitions. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
 
 ## Run an experiment
 
@@ -142,7 +142,7 @@ Read the per-task results alongside the win counts. A small difference on one se
 
 ## What the control achieved
 
-For the original 100 grid tasks, the historical control selected among the starter and seven uniformly sampled alternatives per task. We froze the selections for each suite before paired evaluation. Their historical labels remain unchanged. The [140 reference experiments](RESEARCH.md#reference-experiments) use separate protocols and two evaluation packs.
+For the 100 grid tasks, the control selected among the starter and seven uniformly sampled alternatives per task. The evaluator froze each selection before paired evaluation. The [code search task](search/perf/dnn/support-search.md) uses a newly measured simulation that replaces a repository-based workload. The other 99 tasks retain their original results. The [140 reference experiments](RESEARCH.md#reference-experiments) use separate protocols and two evaluation packs.
 
 | Suite | Improved | Starter retained | Regressed |
 |---|---:|---:|---:|

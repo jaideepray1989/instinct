@@ -43,15 +43,6 @@ Generate additional training images for tail classes, for example with a text-gu
 
 Graph network, transformer or other module over labels that captures co-occurrence.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `0.3671 0.8581 0.3227`
-- `0.4361 0.8983 0.4192`
-- `0.4381 0.9000 0.4053`
-- `0.4408 0.8989 0.4369`
-
-</details>
 
 ## Sources
 
@@ -59,7 +50,7 @@ Graph network, transformer or other module over labels that captures co-occurren
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L45) · [Answer key](../../../archive/original/data/answers.jsonl#L45)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

@@ -53,18 +53,6 @@ FixMatch-style: pseudo-labels from weakly augmented calls supervise strongly aug
 
 Pretrain an autoencoder or masked autoencoder on the unlabelled spectrograms, then train the classifier.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `58.74 75.06 62.47`
-- `65.12 80.48 73.45`
-- `61.72 76.06 68.71`
-- `59.71 75.22 67.49`
-- `52.68 69.54 57.69`
-- `44.74 68.53 53.61`
-- `72.46 84.00 80.33`
-
-</details>
 
 ## Sources
 
@@ -72,7 +60,7 @@ Pretrain an autoencoder or masked autoencoder on the unlabelled spectrograms, th
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L44) · [Answer key](../../../archive/original/data/answers.jsonl#L44)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

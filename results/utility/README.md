@@ -1,19 +1,21 @@
 # Does utility ranking learn which architecture edits to try?
 
-**Plain Max confirmed 28 of 50 tasks.** The evidence gate averaged 27.8 and all four utility variants averaged 27.6. All six covered the same 125 of 200 proposal cases. This experiment provides no reason to enable utility ranking by default.
+**Plain Max confirmed 28 of 50 tasks.** The evidence gate averaged 27.8 and all four utility variants averaged 27.6. All six covered the same 119 of 175 proposal cases. This experiment provides no reason to enable utility ranking by default.
 
 We evaluated GPT-6.3 Astra Max's adaptive experiment scripts with six alternative decision policies. The scripts generate proposals from the task and earlier validation results. We used the same scripts and proposal pool in every arm. This isolates the effect of choosing an intervention under a common generation strategy. It does not measure the result of asking Max for a fresh response at every step. The [earlier generation study](../complementary/README.md) used different drafts, a different review process and different test workloads. Compare policies **within** each study.
+
+**Reproduction scope.** These tables use the [175 retained prompts](../README.md). Removing rows leaves gaps in the prior history for five retained small language model prompts. On those prompts we verify the logged review decision against the frozen pool and across policies. For every other family we can also reconstruct the trigger from preceding first-choice outcomes.
 
 ## Results
 
 | Policy | Confirmed per 50 | Rate | Mean points | Confirmations in each order | Plans covered |
 |---|---:|---:|---:|---|---:|
-| Plain Max | **28.0** | **56.0%** | **10.086** | 28, 28, 28, 28, 28 | 125/200 |
-| Evidence gate | 27.8 | 55.6% | 9.884 | 28, 28, 28, 27, 28 | 125/200 |
-| Global utility | 27.6 | 55.2% | 9.871 | 28, 27, 28, 27, 28 | 125/200 |
-| Contextual utility | 27.6 | 55.2% | 9.873 | 28, 27, 28, 27, 28 | 125/200 |
-| Contextual with 20% exploration | 27.6 | 55.2% | 9.875 | 28, 27, 28, 27, 28 | 125/200 |
-| Shuffled utility | 27.6 | 55.2% | 9.851 | 28, 27, 28, 27, 28 | 125/200 |
+| Plain Max | **28.0** | **56.0%** | **10.086** | 28, 28, 28, 28, 28 | 119/175 |
+| Evidence gate | 27.8 | 55.6% | 9.884 | 28, 28, 28, 27, 28 | 119/175 |
+| Global utility | 27.6 | 55.2% | 9.871 | 28, 27, 28, 27, 28 | 119/175 |
+| Contextual utility | 27.6 | 55.2% | 9.873 | 28, 27, 28, 27, 28 | 119/175 |
+| Contextual with 20% exploration | 27.6 | 55.2% | 9.875 | 28, 27, 28, 27, 28 | 119/175 |
+| Shuffled utility | 27.6 | 55.2% | 9.851 | 28, 27, 28, 27, 28 | 119/175 |
 
 Every arm averaged 11/50 on the stricter supported-improvement test. Each column of the order counts uses the same task order across policies. The five orders repeat **50 distinct tasks**, with shared measurements for identical programs. They measure order sensitivity. Treating the 250 observations as independent tasks would overstate precision. The observed 0.4 percentage point gap between contextual utility and the gate comes from one changed confirmation in one order. This is too little evidence to establish that one policy is generally better.
 
@@ -60,13 +62,13 @@ Both test gains for the new choice fell below 0.005. The gate itself lost one co
 
 ## Research plans
 
-Each of 200 prompts had five fresh ordered proposals and two alternatives supplied by a separate Max reviewer with access to the paper notes and original ideas. The first proposal covered 79 cases. The first five covered 125. All policies preserved the original five. We used the same fixed prompt sequence with each completed Discovery ledger. This is a test of transfer to planning. There are no new application rewards during planning.
+Each of 175 prompts had five fresh ordered proposals and two alternatives supplied by a separate Max reviewer with access to the paper notes and original ideas. The first proposal covered 76 cases. The first five covered 119. All policies preserved the original five. We used the same fixed prompt sequence with each completed Discovery ledger. This is a test of transfer to planning. There are no new application rewards during planning.
 
-After two consecutive first-choice misses in the same proposal family, a memory policy could append one alternative. We computed the conditional choices before applying the routing rule. Only earlier first-choice outcomes determined whether to review. The rule triggered on **64 cases**, including 31 of the 75 misses. The gate, global, contextual, exploration and shuffled policies appended 53.8, 53.8, 53.6, 53.6 and 54.0 ideas per order respectively. None covered an additional case.
+After two consecutive first-choice misses in the same proposal family, a memory policy could append one alternative. We computed the conditional choices before applying the routing rule. Only earlier first-choice outcomes determined whether to review. The rule triggered on **47 cases**, including 17 of the 56 misses. The gate, global, contextual, exploration and shuffled policies appended 38.8, 38.6, 38.4, 38.4 and 38.8 ideas per order respectively. None covered an additional case.
 
-Just two misses had a documented winner anywhere in the reserve pool. **Neither triggered review.** They involved dynamic admission based on free KV pages (`p10-rollout-kv-pressure`) and a width-32 GRU instead of mean pooling (`oss-q003`). With perfect selection and unrestricted review, the fixed pool could cover at most 127/200. This ceiling is a retrospective diagnostic. The test cannot establish whether a novel idea without a documented match would work.
+Just two misses had a documented winner anywhere in the reserve pool. **Neither triggered review.** They involved dynamic admission based on free KV pages (`p10-rollout-kv-pressure`) and a width-32 GRU instead of mean pooling (`oss-q003`). With perfect selection and unrestricted review, the fixed pool could cover at most 121/175. This ceiling is a retrospective diagnostic. The test cannot establish whether a novel idea without a documented match would work.
 
-Two separate Max judges classified the shuffled proposals against intervention descriptions without winner labels, policy identities or proposal positions. They agreed on 1,364/1,400 ideas. On 600 interleaved calibration items they matched 600 and 599 reference labels respectively. A hit required agreement on the same documented winner. Both judges used the same model family and may share biases.
+Two separate Max judges classified the shuffled proposals against intervention descriptions without winner labels, policy identities or proposal positions. A hit required agreement on the same documented winner. Both judges used the same model family and may share biases.
 
 ## How the comparison ran
 
@@ -90,4 +92,4 @@ The public tables allow rescoring. They omit the private workloads, seed identit
 
 * [Summary and input hashes](summary.json) and [learning curve](learning-curve.svg)
 * [Locked sessions](discovery.csv) and [review decisions](decisions.csv). Join on `order`, `policy`, `position` and `task`. The review `step` is 6 or 8. Negative and zero rewards are distinct from a blank reward.
-* [Plan outcomes](plans.csv), [candidate matches](pool.csv) and [judge checks](judging.json). Join on `id`. An `extra` value of 0 means no addition. Values 1 and 2 refer to `m1` and `m2`.
+* [Plan outcomes](plans.csv), [candidate matches and recorded review flags](pool.csv). Join on `id`. An `extra` value of 0 means no addition. Values 1 and 2 refer to `m1` and `m2`.

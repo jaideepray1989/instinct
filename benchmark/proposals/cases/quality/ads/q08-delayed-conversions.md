@@ -48,15 +48,6 @@ Train on fresh data and correct the unobserved positives with importance weights
 
 Use not-yet-mature clicks by training several heads or targets, one per time-since-click window, each on the samples observable for that window.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `0.1222(0.0094) 36.282(0.895)`
-- `0.1221(0.0086) 36.357(1.025)`
-- `0.1362(0.0065) 28.880(2.098)`
-- `0.1350(0.0052) 29.499(2.874)`
-
-</details>
 
 ## Sources
 
@@ -64,7 +55,7 @@ Use not-yet-mature clicks by training several heads or targets, one per time-sin
   - Table 1, Criteo columns
 - [Case prompt](../../../archive/original/data/cases.jsonl#L8) · [Answer key](../../../archive/original/data/answers.jsonl#L8)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

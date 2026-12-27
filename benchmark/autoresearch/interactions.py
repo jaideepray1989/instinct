@@ -577,7 +577,7 @@ _QUESTIONS = (
         ("rms_norm", "linear"),
         "Does per-query channel normalization make a linear playbook ranker competitive?",
         "Normalize each input channel by its root mean square across the fourteen candidates. Separately remove the SiLU activation from the shared scorer.",
-        "Channel scales can differ across repositories. Scaling may reduce the need for nonlinear calibration. The small validation set makes individual query changes influential.",
+        "Channel scales differ across queries and splits. Normalizing each channel may let a linear scorer combine lexical and semantic evidence more reliably.",
     ),
     Question(
         "bundle",
@@ -858,7 +858,7 @@ _DATASETS = {
 _BY_SLUG = {q.slug: q for q in _QUESTIONS}
 
 
-_FIXED_PARTITIONS = {"support-search", "cultivar", "progression"}
+_FIXED_PARTITIONS = {"cultivar", "progression"}
 
 
 def _task(q):

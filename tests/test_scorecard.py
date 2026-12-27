@@ -27,7 +27,7 @@ class Comparison(unittest.TestCase):
                 complementary_unmatched="0",
             )
         cases = scorecard.proposals(rows)
-        self.assertEqual(sum(c["complementary"]["recovered"] for c in cases), 54)
+        self.assertEqual(sum(c["complementary"]["recovered"] for c in cases), 34)
         rows[0]["complementary_appended"] = "0"
         with self.assertRaisesRegex(ValueError, "optional idea"):
             scorecard.proposals(rows)

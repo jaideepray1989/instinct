@@ -7,7 +7,6 @@ or an independent data draw in the simulations. Alternatives always share it.
 import gzip
 import hashlib
 import json
-from pathlib import Path
 
 import numpy as np
 from scipy.special import expit
@@ -15,18 +14,14 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import normalize
 
-_ROOT = Path(__file__).resolve().parents[4] / "modelgrove" / "assets"
 _REPOS = ("colbert", "onerec", "pygaggle", "rqvae", "splade")
-ASSETS = tuple(
-    _ROOT / name
-    for name in (
-        *(f"{repo}{suffix}.json" for repo in _REPOS for suffix in ("", "-queries")),
-        "minilm.json.gz",
-        "source-index.json.gz",
-        "memory-grid.jsonl.gz",
-        "memory-pilot.jsonl.gz",
-        "memory-patio.jsonl.gz",
-    )
+ASSETS = (
+    *(f"{repo}{suffix}.json" for repo in _REPOS for suffix in ("", "-queries")),
+    "minilm.json.gz",
+    "source-index.json.gz",
+    "memory-grid.jsonl.gz",
+    "memory-pilot.jsonl.gz",
+    "memory-patio.jsonl.gz",
 )
 _SEEDS = (38, 430, 1957, 2004, 6619)
 
@@ -48,7 +43,10 @@ def _case(
 ):
     # Each row is one paired experiment, in order baseline, A, B, ...
     values = np.asarray(scores, dtype=float)
-    if values.shape != (len(scores), len(variants) + 1) or not np.isfinite(values).all():
+    if (
+        values.shape != (len(scores), len(variants) + 1)
+        or not np.isfinite(values).all()
+    ):
         raise ValueError(f"Invalid measurements for {slug}")
     return {
         "slug": slug,
@@ -66,22 +64,28 @@ def _case(
     }
 
 
-def _logged():
+def _logged(assets):
     """Join recorded validation scores by dataset, model, recipe and seed."""
     logs = {}
     for name in ("grid", "pilot", "patio"):
-        with gzip.open(_ROOT / f"memory-{name}.jsonl.gz", "rt", encoding="utf8") as f:
+        with gzip.open(assets / f"memory-{name}.jsonl.gz", "rt", encoding="utf8") as f:
             for row in map(json.loads, f):
                 edit = row["config"]["recipe" if name == "grid" else "edit"]
                 key = (name, row["dataset"], row["model"], edit, row["seed"])
-                if key in logs or row["metric"] != "ndcg@10" or row["direction"] != "max":
+                if (
+                    key in logs
+                    or row["metric"] != "ndcg@10"
+                    or row["direction"] != "max"
+                ):
                     raise ValueError(f"Unexpected logged trial {key}")
                 logs[key] = row["score"]
 
     def recorded(name, dataset, *arms):
         seeds = (209, 331, 547) if name == "grid" else (4217, 6761, 8243)
         return {
-            "scores": [[logs[name, dataset, m, edit, s] for m, edit in arms] for s in seeds],
+            "scores": [
+                [logs[name, dataset, m, edit, s] for m, edit in arms] for s in seeds
+            ],
             "protocol": (
                 f"Real logged validation, no retraining. modelgrove/assets/memory-{name}.jsonl.gz, "
                 f"dataset {dataset}, (model, recipe or edit) in baseline then label order {arms}, "
@@ -240,7 +244,14 @@ def _logged():
         ],
         "Subtract the log count of each candidate to penalize blockbusters.",
         "This is a retrospective screen on validation users. The scale factor changes along with normalization.",
-        **recorded("pilot", "ml1m", ("gr", "lr"), ("gr", "pop"), ("gr", "pairs"), ("gr", "balanced")),
+        **recorded(
+            "pilot",
+            "ml1m",
+            ("gr", "lr"),
+            ("gr", "pop"),
+            ("gr", "pairs"),
+            ("gr", "balanced"),
+        ),
     )
 
     yield _case(
@@ -277,7 +288,12 @@ def _logged():
         "Append the category to the title before encoding the title vectors again.",
         "Amazon Patio. Historical availability of these metadata snapshots is unknown. These are validation scores for the DNN only.",
         **recorded(
-            "patio", "patio", ("dnn", "mixed"), ("dnn", "leaf"), ("dnn", "description"), ("dnn", "brand")
+            "patio",
+            "patio",
+            ("dnn", "mixed"),
+            ("dnn", "leaf"),
+            ("dnn", "description"),
+            ("dnn", "brand"),
         ),
     )
 
@@ -293,10 +309,10 @@ def _ndcg(relevant, scores, k=10):
     return np.mean((hits @ weights) / ideal)
 
 
-def _search_scores():
-    with gzip.open(_ROOT / "source-index.json.gz", "rt", encoding="utf8") as f:
+def _search_scores(assets):
+    with gzip.open(assets / "source-index.json.gz", "rt", encoding="utf8") as f:
         source = json.load(f)
-    with gzip.open(_ROOT / "minilm.json.gz", "rt", encoding="utf8") as f:
+    with gzip.open(assets / "minilm.json.gz", "rt", encoding="utf8") as f:
         vectors = json.load(f)
     all_codes = np.vstack(
         [source[r]["rows"][k]["vec"] for r in _REPOS for k in sorted(source[r]["rows"])]
@@ -305,14 +321,16 @@ def _search_scores():
     centers = normalize(all_codes.reshape(len(_REPOS), 14, -1).mean(axis=1))
 
     for i, repo in enumerate(_REPOS):
-        path = _ROOT / f"{repo}.json"
+        path = assets / f"{repo}.json"
         graph = json.loads(path.read_text(encoding="utf8"))
         rows = source[repo]["rows"]
-        if hashlib.sha256(path.read_bytes()).hexdigest() != source[repo]["graph_digest"] or set(
-            rows
-        ) != set(graph["l2"]):
+        if hashlib.sha256(path.read_bytes()).hexdigest() != source[repo][
+            "graph_digest"
+        ] or set(rows) != set(graph["l2"]):
             raise ValueError(f"Source cache mismatch for {repo}")
-        labels = json.loads((_ROOT / f"{repo}-queries.json").read_text(encoding="utf8"))
+        labels = json.loads(
+            (assets / f"{repo}-queries.json").read_text(encoding="utf8")
+        )
         queries = [q["query"] for q in labels]
         ids = sorted(rows)
         targets = np.array([[k in q["required"] for k in ids] for q in labels])
@@ -343,29 +361,47 @@ def _search_scores():
             return [_ndcg(targets, np.where(m > 0, m, -np.inf), 3) for m in matrices]
 
         questions = [b["question"] for b in books]
-        full = [" ".join(b[t] for t in ("question", "answer", "action", "check")) for b in books]
+        full = [
+            " ".join(b[t] for t in ("question", "answer", "action", "check"))
+            for b in books
+        ]
         question_answer = [b["question"] + " " + b["answer"] for b in books]
-        question_steps = [" ".join(b[t] for t in ("question", "action", "check")) for b in books]
+        question_steps = [
+            " ".join(b[t] for t in ("question", "action", "check")) for b in books
+        ]
         code = [rows[k]["bag"] for k in ids]
         titles = [" ".join(c["title"] for c in group) for group in cards]
         claims = [" ".join(c["claim"] for c in group) for group in cards]
-        paths = [" ".join(s["path"] for c in group for s in c["spans"]) for group in cards]
-        qvec = normalize([vectors[hashlib.sha256(q.encode()).hexdigest()] for q in queries])
+        paths = [
+            " ".join(s["path"] for c in group for s in c["spans"]) for group in cards
+        ]
+        qvec = normalize(
+            [vectors[hashlib.sha256(q.encode()).hexdigest()] for q in queries]
+        )
         dvec = normalize([rows[k]["vec"] for k in ids])
         # Fixed 384 bits per document payload. Four-bit codes use a global step.
         int4 = np.clip(np.rint(dvec[:, :96] * 40), -8, 7)
         dense = qvec @ dvec.T
         sparse = lex(code)
         routes = lex(parents)
-        ranks = [np.argsort(np.argsort(-s, kind="stable"), kind="stable") + 1 for s in (dense, sparse)]
-        rrf = sum(np.where(s > 0, 1 / (10 + r), 0) for r, s in zip(ranks, (dense, sparse)))
+        ranks = [
+            np.argsort(np.argsort(-s, kind="stable"), kind="stable") + 1
+            for s in (dense, sparse)
+        ]
+        rrf = sum(
+            np.where(s > 0, 1 / (10 + r), 0) for r, s in zip(ranks, (dense, sparse))
+        )
         global_targets = np.zeros((len(labels), len(all_codes)), dtype=bool)
         global_targets[:, i * 14 : (i + 1) * 14] = targets
         pooled = qvec @ all_codes.T
         gate = qvec @ centers.T
         top = np.argsort(-gate, axis=1, kind="stable")
-        adjacent = np.repeat((top[:, :2, None] == np.arange(len(_REPOS))).any(axis=1), 14, axis=1)
-        hard = np.where(np.repeat(top[:, :1] == np.arange(len(_REPOS)), 14, axis=1), pooled, -np.inf)
+        adjacent = np.repeat(
+            (top[:, :2, None] == np.arange(len(_REPOS))).any(axis=1), 14, axis=1
+        )
+        hard = np.where(
+            np.repeat(top[:, :1] == np.arange(len(_REPOS)), 14, axis=1), pooled, -np.inf
+        )
         yield {
             "fields": score(lex(questions), lex(question_answer), lex(question_steps)),
             "analyzer": score(
@@ -376,17 +412,26 @@ def _search_scores():
             "tf": score(sparse, lex(code, sublinear_tf=True), lex(code, binary=True)),
             "enrich": score(
                 sparse,
-                *(lex([x + " " + y for x, y in zip(code, extra)]) for extra in (titles, paths, claims)),
+                *(
+                    lex([x + " " + y for x, y in zip(code, extra)])
+                    for extra in (titles, paths, claims)
+                ),
             ),
             "bits": score(
-                qvec[:, :12] @ normalize(dvec[:, :12].astype(np.float32).astype(float)).T,
+                qvec[:, :12]
+                @ normalize(dvec[:, :12].astype(np.float32).astype(float)).T,
                 qvec[:, :96] @ normalize(int4).T,
                 qvec @ np.where(dvec >= 0, 1.0, -1.0).T,
             ),
             "fusion": score(
-                dense, rrf, normalize(np.maximum(0, dense), norm="max") + normalize(sparse, norm="max")
+                dense,
+                rrf,
+                normalize(np.maximum(0, dense), norm="max")
+                + normalize(sparse, norm="max"),
             ),
-            "routing": score(routes, (routes + lex(questions)) / 2, (routes + lex(claims)) / 2),
+            "routing": score(
+                routes, (routes + lex(questions)) / 2, (routes + lex(claims)) / 2
+            ),
             "pool": [
                 _ndcg(global_targets, m, 3)
                 for m in (
@@ -399,8 +444,8 @@ def _search_scores():
         }
 
 
-def _search():
-    rows = list(_search_scores())
+def _search(assets):
+    rows = list(_search_scores(assets))
 
     def measured(name):
         return {
@@ -686,12 +731,16 @@ def _transitions(rng):
     history = [rng.integers(0, 120, 1500)]
     for _ in range(5):
         next_id = edges[history[-1], rng.integers(0, 4, 1500)]
-        history.append(np.where(rng.random(1500) < 0.2, rng.integers(0, 120, 1500), next_id))
+        history.append(
+            np.where(rng.random(1500) < 0.2, rng.integers(0, 120, 1500), next_id)
+        )
     counts = np.zeros((120, 120))
     np.add.at(counts, (np.concatenate(history[:-2]), np.concatenate(history[1:-1])), 1)
     q = history[-2]
     y = np.eye(120, dtype=bool)[history[-1]]
-    return _compare(y, np.broadcast_to(counts.sum(0), y.shape), counts[q], (counts + counts.T)[q])
+    return _compare(
+        y, np.broadcast_to(counts.sum(0), y.shape), counts[q], (counts + counts.T)[q]
+    )
 
 
 def _drift(rng):
@@ -700,7 +749,9 @@ def _drift(rng):
     history = np.repeat(centers, [17, 3], axis=0) + rng.normal(0, 1.8, (20, 400, 12))
     target = _top(centers[1] @ items.T, 10)
     recent = np.average(history, axis=0, weights=0.6 ** np.arange(19, -1, -1))
-    return _compare(target, *(h @ items.T for h in (history.mean(0), recent, history[-1])))
+    return _compare(
+        target, *(h @ items.T for h in (history.mean(0), recent, history[-1]))
+    )
 
 
 def _actions(rng):
@@ -722,14 +773,21 @@ def _exposure(rng):
     exposures = rng.integers(20, 601, size=p.shape)
     clicks = rng.binomial(exposures, p)
     future = rng.binomial(500, p)
-    return _compare(_top(future, 10), clicks, clicks / exposures, (clicks + 10) / (exposures + 70))
+    return _compare(
+        _top(future, 10), clicks, clicks / exposures, (clicks + 10) / (exposures + 70)
+    )
 
 
 def _neighbors(rng):
     user = rng.normal(size=(450, 5))
     item = normalize(rng.normal(size=(110, 5)))
     ratings = np.clip(
-        3 + rng.normal(size=(450, 1)) + user @ item.T + rng.normal(0, 0.25, size=(450, 110)), 1, 5
+        3
+        + rng.normal(size=(450, 1))
+        + user @ item.T
+        + rng.normal(0, 0.25, size=(450, 110)),
+        1,
+        5,
     )
     seen = rng.random(ratings.shape) < 0.4
     observed = ratings * seen
@@ -743,7 +801,8 @@ def _neighbors(rng):
         return np.where(seen, -np.inf, (sim @ x) / np.maximum(sim @ seen, 1e-8))
 
     centered = [
-        (observed - observed.sum(a, keepdims=True) / seen.sum(a, keepdims=True)) * seen for a in (1, 0)
+        (observed - observed.sum(a, keepdims=True) / seen.sum(a, keepdims=True)) * seen
+        for a in (1, 0)
     ]
     return _compare(target, predict(observed), *(predict(x) for x in centered))
 
@@ -849,7 +908,9 @@ def _features(rng):
         )
         return model.decision_function(x[600:].reshape(-1, x.shape[2])).reshape(200, 70)
 
-    return _compare(target, score([]), score([price * budget]), score([np.abs(price - budget)]))
+    return _compare(
+        target, score([]), score([price * budget]), score([np.abs(price - budget)])
+    )
 
 
 def _negatives(rng):
@@ -1320,7 +1381,8 @@ def _simulated():
     )
 
 
-def generate():
-    yield from _logged()
-    yield from _search()
+def generate(assets=None):
+    if assets is not None:
+        yield from _logged(assets)
+        yield from _search(assets)
     yield from _simulated()

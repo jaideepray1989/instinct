@@ -38,14 +38,6 @@ Once routing is known, decide per missing expert whether to transfer it to the G
 
 Predict which experts the next layer needs and copy them to the GPU during the current layer.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `No assignment 3.074 0.295 3.074 72.44`
-- `SA only 2.515 0.408 2.515 84.62`
-- `EA only 2.220 2.320 2.320 90.31`
-
-</details>
 
 ## Sources
 
@@ -53,7 +45,7 @@ Predict which experts the next layer needs and copy them to the GPU during the c
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L63) · [Answer key](../../../archive/original/data/answers.jsonl#L63)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

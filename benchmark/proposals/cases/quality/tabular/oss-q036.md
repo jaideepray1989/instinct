@@ -67,7 +67,7 @@ scikit-learn Diabetes, raw features, random 70/30 split. Add 500 units to 31 ran
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L757-L797) · `tabular.py` · `registry-errors` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L757-L797) · `tabular.py` · `registry-errors` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L36)
 - [Case prompt](../../../oss/data/cases.jsonl#L36) · [Answer key](../../../oss/data/answers.jsonl#L36)
 

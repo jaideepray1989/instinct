@@ -55,47 +55,47 @@
     }
   },
   "plans": {
-    "n": 200,
-    "sha256": "9573cc3e3aa5e139008847ed953a66fbab6cb7585d460b7f43cd2193f181ec61",
+    "n": 175,
+    "sha256": "13167503a8b88b45768f3df6835fced3c37096050254d0cf68db5fba5b65ae07",
     "policies": {
       "plain": {
-        "win1": 92,
-        "win5": 146,
+        "win1": 90,
+        "win5": 141,
         "appended": 0,
-        "expanded": 146,
+        "expanded": 141,
         "recovered": 0,
         "unmatched": 0
       },
       "independent": {
-        "win1": 92,
-        "win5": 146,
-        "appended": 200,
-        "expanded": 146,
+        "win1": 90,
+        "win5": 141,
+        "appended": 175,
+        "expanded": 141,
         "recovered": 0,
-        "unmatched": 175
+        "unmatched": 151
       },
       "evidence": {
-        "win1": 92,
-        "win5": 146,
-        "appended": 35,
-        "expanded": 147,
+        "win1": 90,
+        "win5": 141,
+        "appended": 24,
+        "expanded": 142,
         "recovered": 1,
-        "unmatched": 31
+        "unmatched": 21
       },
       "complementary": {
-        "win1": 92,
-        "win5": 146,
-        "appended": 198,
-        "expanded": 146,
+        "win1": 90,
+        "win5": 141,
+        "appended": 173,
+        "expanded": 141,
         "recovered": 0,
-        "unmatched": 181
+        "unmatched": 157
       }
     },
     "complementary_vs": {
       "plain": {
         "wins": 0,
         "losses": 0,
-        "ties": 200,
+        "ties": 175,
         "ci95": [
           0.0,
           0.0
@@ -104,7 +104,7 @@
       "independent": {
         "wins": 0,
         "losses": 0,
-        "ties": 200,
+        "ties": 175,
         "ci95": [
           0.0,
           0.0
@@ -113,9 +113,9 @@
       "evidence": {
         "wins": 0,
         "losses": 1,
-        "ties": 199,
+        "ties": 174,
         "ci95": [
-          -0.017543859649122806,
+          -0.0196078431372549,
           0.0
         ]
       }

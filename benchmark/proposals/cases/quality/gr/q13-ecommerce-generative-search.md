@@ -48,14 +48,6 @@ Re-weight training pairs by sales value, conversion or query-item strength.
 
 Put different loss weights on coarse and fine id tokens.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Recent queries + global summary +0.10 +0.26`
-- `LO-SFT +0.06 +0.13`
-- `Level-weighted loss -0.02 0.00`
-
-</details>
 
 ## Sources
 
@@ -63,7 +55,7 @@ Put different loss weights on coarse and fine id tokens.
   - Table 1(a)
 - [Case prompt](../../../archive/original/data/cases.jsonl#L13) · [Answer key](../../../archive/original/data/answers.jsonl#L13)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

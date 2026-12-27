@@ -27,7 +27,7 @@ class CasePages(unittest.TestCase):
         cls.files = pages.render()
 
     def test_committed_pages_are_current_and_linked_once(self):
-        self.assertEqual(len(self.cases), 205)
+        self.assertEqual(len(self.cases), 178)
         self.assertEqual(
             set(self.files),
             {p.relative_to(pages.PAGES).as_posix() for p in pages.PAGES.rglob("*.md")},
@@ -52,7 +52,7 @@ class CasePages(unittest.TestCase):
             self.assertEqual(file, c.id + ".md")
             counts[track] += 1
             folders[track, family].append(file)
-        self.assertEqual(counts, {"quality": 155, "perf": 50})
+        self.assertEqual(counts, {"quality": 141, "perf": 37})
         for track in counts:
             self.assertIn(f"]({track}/README.md)", self.files["README.md"])
             for family in ("slm", "gr"):
@@ -120,7 +120,16 @@ class CasePages(unittest.TestCase):
                     self.assertIn(f"]({url})", text)
                 for field, url in case.key["source"].items():
                     if field.endswith("url"):
-                        self.assertIn(f"]({url}", text)
+                        if case.suite == "oss":
+                            target = (pages.ROOT / "oss/data" / url).resolve()
+                            self.assertEqual(
+                                target.parent, pages.ROOT / "oss/experiments"
+                            )
+                            self.assertIn(
+                                f"](../../../oss/experiments/{target.name}#L", text
+                            )
+                        else:
+                            self.assertIn(f"]({url}", text)
                 if case.samples:
                     self.assertIn(case.samples["protocol"], text)
                     self.assertIn("## Paired observations", text)
@@ -141,6 +150,13 @@ class CasePages(unittest.TestCase):
                         self.assertRegex(link.fragment, r"^L[1-9]\d*$")
                         row = int(link.fragment[1:]) - 1
                         self.assertEqual(source_ids(path)[row], Path(name).stem)
+                    elif link.fragment and path.suffix == ".py":
+                        match = re.fullmatch(r"L(\d+)-L(\d+)", link.fragment)
+                        self.assertIsNotNone(match)
+                        first, last = map(int, match.groups())
+                        self.assertTrue(
+                            1 <= first <= last <= len(path.read_text().splitlines())
+                        )
                     elif link.fragment:
                         self.assertEqual(path, pages.PAGES / "README.md")
                         self.assertIn(link.fragment, anchors)

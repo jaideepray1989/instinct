@@ -57,15 +57,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Embedding-mined 0.8013 0.5603`
-- `Self-Mined 0.7941 0.5543`
-- `Epoch-dynamic 0.7781 0.5447`
-- `Online-dynamic 0.8016 0.5076`
-
-</details>
 
 ## Sources
 
@@ -73,7 +64,7 @@ These examples do not qualify for the corresponding intervention.
   - Table III, CSAID rows
 - [Case prompt](../../../archive/original/data/cases.jsonl#L15) · [Answer key](../../../archive/original/data/answers.jsonl#L15)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

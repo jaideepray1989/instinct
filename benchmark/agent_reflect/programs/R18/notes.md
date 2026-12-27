@@ -1,3 +1,0 @@
-Adding reverse, same-day, and shared-reviewer links improved validation NDCG@10 over the starter in all six tasks. Trial 2 combined the strongest link with metadata and led on Music and Instruments GR. The heavier text and popularity weighting in trial 3 lost to trial 2 everywhere.
-
-For wave 2, trial 4 gave partial credit to additional links and retained more neural influence for Instruments SLM. It led on Instruments SLM and Music GR and SLM. Trial 5 emphasized shared reviewers and lagged trial 4 throughout. Trial 6 pooled edge counts before the log transform and led on both DNN tasks. Trial 2 retained the lead on Instruments GR. The changes were bundled, so individual feature effects remain uncertain.

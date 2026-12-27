@@ -61,7 +61,7 @@ Simulate 600 uniform bearings. The noiseless response is 3 cos(θ) + sin(2θ) wi
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L1265-L1303) · `tabular.py` · `bearing` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L1265-L1303) · `tabular.py` · `bearing` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L46)
 - [Case prompt](../../../oss/data/cases.jsonl#L46) · [Answer key](../../../oss/data/answers.jsonl#L46)
 

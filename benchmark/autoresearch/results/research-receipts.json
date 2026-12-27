@@ -1,5 +1,13 @@
 {
   "first_pack": "cb96ca42b1ef85bb0cbc6e6b90ca308a84aa085b47a501e42e87298f6ed3a730",
   "second_pack": "d3c09a6c9390915a2112bae4b8e6b747edd4374c16e51862bd957868644fd22e",
-  "locks": "257238d6f1379d49417037389fb0068f45fde34045a7d2bbfeff9f58d6eb7916"
+  "locks": "257238d6f1379d49417037389fb0068f45fde34045a7d2bbfeff9f58d6eb7916",
+  "replacements": {
+    "interactions.dnn.playbook-scale": {
+      "prior_lock": "e55955122fc7f1e6e62827c5cdda36add8e8e4ab03fe82740dcd7b0a2802ef0f",
+      "first_pack": "e8d12ae3023b048fb723d48c578ff637e771319344c229bc7734bde5abc8db02",
+      "second_pack": "12c7396b45f78a26bc06aa4efa8487252fbad367e5e6a08e34cccdebd0940e73"
+    }
+  },
+  "current_locks": "f64591dad18c75a18363b0af6abfbc2c3f03ad5fa0c79ccad4e79c7c96cc909e"
 }

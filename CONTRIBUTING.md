@@ -26,7 +26,7 @@ python -m benchmark.combined.report --check
 python -m scripts.scorecard --verify
 ```
 
-For proposal changes, also run `python benchmark/proposals/oss/bench.py validate`. The imported releases in `benchmark/proposals/archive` have independent checksums. Preserve their original files. Verify them with `(cd benchmark/proposals/archive && python verify.py)`.
+For proposal changes, also run `python benchmark/proposals/oss/bench.py validate`. Verify the credited original cases with `python benchmark/proposals/archive/verify.py` and ensure `python benchmark/proposals/pages.py --check` passes. Include new data only when you can document redistribution rights and verify its source.
 
 ## Add a benchmark case
 

@@ -57,16 +57,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `ETEGRec-Q 69.88 66.35 65.21`
-- `ETEGRec-Q+QBR 77.44 73.87 72.70`
-- `ETEGRec-Q+QBR+QSA 77.55 73.98 72.81`
-- `ETEGRec-Q+QBR+QSA+LQE 77.84 74.24 73.06`
-- `ETEGRec-Q+QBR+QSA+LQE+QAM 77.99 74.33 73.13`
-
-</details>
 
 ## Sources
 
@@ -74,7 +64,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L20) · [Answer key](../../../archive/original/data/answers.jsonl#L20)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

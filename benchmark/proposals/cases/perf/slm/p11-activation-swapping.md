@@ -42,13 +42,6 @@ Swap only what the link can absorb without stalling and recompute the rest.
 
 Swap the tensors that are expensive to recompute per byte and recompute the cheap ones, instead of ranking by age or reuse distance.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `GPT-2 XL 50% 97.6 96.6 93.5 62.2`
-- `loses 32–37 points`
-
-</details>
 
 ## Sources
 
@@ -56,8 +49,8 @@ Swap the tensors that are expensive to recompute per byte and recompute the chea
   - Table 3, GPT-2 XL at 50%
 - [Case prompt](../../../archive/original/data/cases.jsonl#L65) · [Answer key](../../../archive/original/data/answers.jsonl#L65)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 
-[← p10-rollout-kv-pressure](p10-rollout-kv-pressure.md) · [All cases](../../README.md) · [slm-p01 →](slm-p01.md)
+[← p10-rollout-kv-pressure](p10-rollout-kv-pressure.md) · [All cases](../../README.md) · [p08-recommender-grpo-step →](../gr/p08-recommender-grpo-step.md)

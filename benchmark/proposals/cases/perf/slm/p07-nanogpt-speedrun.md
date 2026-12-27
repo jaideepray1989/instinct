@@ -87,15 +87,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `CE stack (sampled softmax + prefix-CE + fused kernel) +8.80 -2.4 2 +8.40`
-- `n-gram table (84.6M hashed, sparse) +1.19 +35.8 2 +7.05`
-- `fp8 extension (MLP+lm_head cache) +5.02 -0.4 2 +4.96`
-- `openpack loader +0.07 +0.0 2 +0.07`
-
-</details>
 
 ## Sources
 
@@ -103,7 +94,7 @@ These examples do not qualify for the corresponding intervention.
   - Per-mechanism ablation table
 - [Case prompt](../../../archive/original/data/cases.jsonl#L61) · [Answer key](../../../archive/original/data/answers.jsonl#L61)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

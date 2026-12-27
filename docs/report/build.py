@@ -1,4 +1,4 @@
-"""Typeset the v0.5.0 report using ReportLab 4.4.9. Run from the repository root."""
+"""Typeset the v0.6.0 report using ReportLab 4.4.9. Run from the repository root."""
 
 from pathlib import Path
 
@@ -32,7 +32,7 @@ def fonts():
 
 
 L, R, W, COL = 48, 317, 516, 247
-BASE = "https://github.com/jaideepray1989/instinct/blob/v0.5.0/"
+BASE = "https://github.com/jaideepray1989/instinct/blob/v0.6.0/"
 
 
 def text(x, y, label, size=9, font=SANS, ink=INK, right=False):
@@ -94,7 +94,7 @@ def running(number, title):
     text(
         L,
         764,
-        "Instinct contributors     /     v0.5.0     /     27 December 2026",
+        "Instinct contributors     /     v0.6.0     /     27 December 2026",
         8.3,
         SANS,
         MUTED,
@@ -137,7 +137,7 @@ def introduction():
         "<b>Abstract.</b> A research agent has a limited number of chances to improve an architecture. "
         "How often does a suggestion drawn from past experiments justify spending one of those chances? "
         "Instinct separates model selection on public validation data from paired evaluation on held-out workloads. "
-        "We study six selection policies on 50 tasks and 200 written research plans. A conservative memory policy "
+        "We study six selection policies on 50 tasks and 175 retained research plans. A conservative memory policy "
         "beat the draft it replaced in 65 of 115 matched decisions. None of its 134 replacements earned a practical "
         "gain over the current validation leader. The policies disagreed on confirmation for just one task. "
         "We describe how to distinguish a better draft from a better model and how to reproduce the distinction.",
@@ -167,7 +167,7 @@ def introduction():
             "<b>Confirmation.</b> Validation and each of two held-out workloads must independently clear the practical margin. It is a 3% relative reduction in negative log likelihood or root mean squared error (RMSE), or a 0.005 absolute gain in NDCG@10. Each workload also requires wins on at least two of three matched training seeds. A severe regression on any refit disqualifies the edit [1].",
             "<b>Support.</b> The stricter flag requires the lower bound of a paired 95% Student interval to reach the margin on each workload. With three seeds, this criterion is sensitive to training variation.",
             "<b>Magnitude.</b> For incumbent and selected errors <i>a</i> and <i>b</i>, a workload scores 100 × (<i>a</i> − <i>b</i>) / max(<i>a</i>, <i>b</i>, 10<super>−9</super>). Retrieval uses 1 − NDCG as error. The weaker workload determines the score. A severe regression earns −100.",
-            "<b>Proposals.</b> The historical collection contains 205 cases. The selection study covers 200. A hit means at least one idea matched a documented winner. A new idea can miss even if it would work in practice.",
+            "<b>Proposals.</b> The historical collection contains 178 cases. We report the 175 also evaluated in the original study. A hit means at least one idea matched a documented winner. A new idea can miss even if it would work in practice.",
         ],
     )
     text(L, a + 19, "Table 1. Training suites in the full checkout", 9.3, BOLD, GREEN)
@@ -204,7 +204,7 @@ def results():
     text(
         L,
         y + 21,
-        "Table 2. Unified selection across five orders of the same 50 tasks and 200 plans",
+        "Table 2. Unified selection across five orders of the same 50 tasks and 175 plans",
         10,
         BOLD,
         GREEN,
@@ -214,12 +214,12 @@ def results():
         [L + 8, 257, 335, 403, 473, 554],
         [
             ["Policy", "Confirmed", "Supported", "Points", "Five ideas", "Up to six"],
-            ["Plain Astra Max", "30.0", "10.0", "11.564", "125.0", "125.0"],
-            ["Evidence gate", "29.8", "10.0", "11.375", "125.8", "126.8"],
-            ["Contextual utility", "29.8", "10.0", "11.375", "126.0", "127.0"],
-            ["Unified selection", "29.0", "10.0", "11.426", "126.0", "126.0"],
-            ["Unified with uncertainty", "29.2", "10.0", "11.471", "126.0", "126.0"],
-            ["Unified with exploration", "29.0", "10.0", "11.381", "125.8", "126.0"],
+            ["Plain Astra Max", "30.0", "10.0", "11.564", "119.0", "119.0"],
+            ["Evidence gate", "29.8", "10.0", "11.375", "119.8", "120.8"],
+            ["Contextual utility", "29.8", "10.0", "11.375", "120.0", "121.0"],
+            ["Unified selection", "29.0", "10.0", "11.426", "120.0", "120.0"],
+            ["Unified with uncertainty", "29.2", "10.0", "11.471", "120.0", "120.0"],
+            ["Unified with exploration", "29.0", "10.0", "11.381", "119.8", "120.0"],
         ],
         1,
     )
@@ -254,8 +254,8 @@ def results():
             "On outlier rejection, median rank pooling cut RMSE by 3.15% on validation and 4.73% and 6.19% on the two test workloads. Soft rank pooling cleared both test margins but reached only 2.48% on validation. Plain Max kept median pooling in all five orders. Uncertainty kept it once.",
             "All six policies agreed on confirmation for the other 49 tasks in every order. A difference concentrated in one problem gives little evidence of a general advantage.",
             "#4.4   Why coverage barely moved",
-            "The first five ideas covered 125 plans. Only two of the remaining 75 had a documented winner in the reserve pool. Even a perfect selector could recover at most those two misses. Contextual utility recovered both when it could append a sixth idea.",
-            "Replacing the fifth idea cost contextual utility an existing winner on one plan. Retaining all original ideas protected that win, at a cost of 137 additional ideas per 200 plans on average. The two budgets answer different questions.",
+            "The first five ideas covered 119 plans. Only two of the remaining 56 had a documented winner in the reserve pool. Even a perfect selector could recover at most those two misses. Contextual utility recovered both when it could append a sixth idea.",
+            "Replacing the fifth idea cost contextual utility an existing winner on one plan. Retaining all original ideas protected that win, at a cost of 119.8 additional ideas per 175 plans on average. The two budgets answer different questions.",
         ],
     )
     check(max(a, b))

@@ -63,18 +63,6 @@ Let the generator return a wider candidate set and have a separate learned ranki
 
 Replay general-domain text, code or maths during training.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Multi-token prediction $100$ $0.2804$ $0.2839$ Multi-token prediction $250$ $0.2811$ $0.2840$ Multi-token prediction + ranker $250$ 0.3365 0.3450`
-- `No product attribute data $0.2818$ $0.3250$ 0.2099`
-- `No recommendation data $0.2854$ $0.3263$`
-- `No embedding alignment $0.2860$ $0.3268$ $0.2067$`
-- `Replay $0.2871$ $0.3276$ $0.2027$ 0.3185`
-- `$69.1$ $6.25$ $0.3518$`
-- `$35.3$ $8.32$ $0.3804$`
-
-</details>
 
 ## Sources
 
@@ -82,7 +70,7 @@ Replay general-domain text, code or maths during training.
   - Tables 1, 3, 6, 8, 9 and 11
 - [Case prompt](../../../archive/original/data/cases.jsonl#L33) · [Answer key](../../../archive/original/data/answers.jsonl#L33)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

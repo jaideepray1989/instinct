@@ -24,12 +24,12 @@ text = """
 
 Search implementation evidence, record validation trials in SQLite and review
 architecture changes against earlier experiments. The Python package and CLI
-include an offline demo, curated code references and validation histories.
+include an offline demo, original examples and simulated validation histories.
 
 ```sh
 modelgrove --version
 modelgrove demo
-modelgrove ask recbole "Which optimizer and learning rate control training?" -k 1
+modelgrove ask sequence "Which optimizer and learning rate control training?" -k 1
 ```
 
 See the [Instinct guide](https://github.com/jaideepray1989/Instinct#readme)
@@ -51,10 +51,7 @@ Issues = "https://github.com/jaideepray1989/Instinct/issues"
 modelgrove = "modelgrove.cli:main"
 
 [tool.setuptools]
-packages = ["modelgrove", "modelgrove.memory", "modelgrove.assets"]
+packages = ["modelgrove", "modelgrove.memory"]
 
 [tool.setuptools.dynamic]
 version = {attr = "modelgrove.__version__"}
-
-[tool.setuptools.package-data]
-modelgrove = ["assets/*.json", "assets/*.gz"]

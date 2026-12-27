@@ -53,15 +53,6 @@ Dynamic negative sampling: draw random items and keep those the current model sc
 
 ANCE-style: use a periodically rebuilt nearest-neighbour index to pick each query's closest non-positive items.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `.2298 (+2.0%) .2331 (+3.5%) .2380 (+5.6%) .2346 (+4.2%) .2415 (+7.2%)`
-- `.0261 (+2.8%) .0271 (+6.7%) .0288 (+13.4%) .0279 (+10.1%) .0301 (+18.5%)`
-- `.0090 (+7.1%) .0099 (+17.9%) .0108 (+28.6%) .0110 (+30.9%) .0131 (+55.6%)`
-- `.0054 (+8.0%) .0061 (+22.0%) .0065 (+30.0%) .0067 (+34.2%) .0074 (+47.3%)`
-
-</details>
 
 ## Sources
 
@@ -69,7 +60,7 @@ ANCE-style: use a periodically rebuilt nearest-neighbour index to pick each quer
   - Table 1, HR@50
 - [Case prompt](../../../archive/original/data/cases.jsonl#L32) · [Answer key](../../../archive/original/data/answers.jsonl#L32)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

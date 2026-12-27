@@ -11,8 +11,8 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 
+from scripts import check_public, validate_oss
 from scripts import release_kit as kit
-from scripts import validate_oss
 
 
 class ReleaseKit(unittest.TestCase):
@@ -24,12 +24,15 @@ class ReleaseKit(unittest.TestCase):
         }
         root = kit.ROOT / "benchmark/autoresearch"
         tracked.update(p.relative_to(kit.ROOT).as_posix() for p in root.rglob("*.md"))
+        tracked.update(
+            p.relative_to(kit.ROOT).as_posix()
+            for p in (kit.ROOT / "benchmark/proposals/cases").rglob("*.md")
+        )
         forbidden = {
-            "pyproject.toml",
             "modelgrove/assets/minilm.json.gz",
-            "benchmark/proposals/pages.py",
-            "benchmark/proposals/archive/original/data/answers.jsonl",
-            "benchmark/proposals/cases/quality/gr/oss-q003.md",
+            "benchmark/proposals/archive/run-evidence/raw.json",
+            "benchmark/proposals/archive/slm/data/answers.jsonl",
+            "benchmark/proposals/archive/release-archives/import.zip",
             "benchmark/autoresearch/results/pack/manifest.json",
             "benchmark/autoresearch/results/private.jsonl",
             "results/unified/drafts.csv",
@@ -39,7 +42,14 @@ class ReleaseKit(unittest.TestCase):
         self.assertFalse(names & forbidden)
         self.assertIn("benchmark/proposals/oss/data/measurements.jsonl", names)
         self.assertIn("examples/architecture_example.py", names)
-        self.assertEqual(sum("/quality/" in n or "/perf/" in n for n in names), 240)
+        self.assertEqual(
+            sum(
+                n.startswith("benchmark/autoresearch/")
+                and ("/quality/" in n or "/perf/" in n)
+                for n in names
+            ),
+            240,
+        )
         with self.assertRaisesRegex(ValueError, "Missing committed files"):
             kit.selected_paths(tracked - {"LICENSE"})
         with self.assertRaisesRegex(ValueError, "task pages"):
@@ -47,11 +57,25 @@ class ReleaseKit(unittest.TestCase):
                 tracked | {"benchmark/autoresearch/search/quality/dnn/unreviewed.md"}
             )
 
+    def test_excludes_retired_paths(self):
+        for path in (
+            "modelgrove/assets/sample.json",
+            "benchmark/native/results/users.csv",
+            "benchmark/proposals/archive/slm/data/cases.jsonl",
+            "nested/input.zip",
+        ):
+            self.assertTrue(check_public.excluded(path))
+        self.assertFalse(
+            check_public.excluded(
+                "benchmark/autoresearch/discovery/quality/slm/letter-case.md"
+            )
+        )
+
     @unittest.skipUnless(shutil.which("git"), "Requires Git")
     def test_kit_uses_only_committed_files_and_is_reproducible(self):
         # No dependency on the caller's Git index, hooks, branch or credentials.
         environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        files = {"": "CITATION.cff LICENSE", "docs/": "kit.md"}
+        files = {"": "CITATION.cff LICENSE README.md"}
         with (
             TemporaryDirectory() as tmp,
             patch.dict(os.environ, environment, clear=True),
@@ -82,10 +106,7 @@ class ReleaseKit(unittest.TestCase):
                 )
 
             git("init", "--quiet")
-            (root / "docs").mkdir()
-            (root / "docs/kit.md").write_text(
-                "[License](../LICENSE) · [Other](extra.md)", encoding="utf-8"
-            )
+            (root / "README.md").write_text("[License](LICENSE)", encoding="utf-8")
             (root / "CITATION.cff").write_text('version: "0.5.0"\n', encoding="utf-8")
             (root / "LICENSE").write_bytes(b"approved")
             (root / "private.json").write_bytes(b"excluded")
@@ -112,7 +133,7 @@ class ReleaseKit(unittest.TestCase):
             self.assertEqual(contents["LICENSE"], b"approved")
             self.assertEqual(contents["REVISION"].decode().strip(), commit)
             self.assertIn(b"[License](LICENSE)", contents["README.md"])
-            self.assertIn(b"/blob/v0.5.0/docs/extra.md", contents["README.md"])
+            self.assertEqual(contents["README.md"], (root / "README.md").read_bytes())
             manifest = contents.pop("SHA256SUMS").decode()
             expected = "".join(
                 f"{hashlib.sha256(contents[name]).hexdigest()}  {name}\n"

@@ -46,13 +46,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Structural cleaning and heuristic filtering (Stages 1–2) add 0.65 points`
-- `the full pipeline adds a further 2.86`
-
-</details>
 
 ## Sources
 
@@ -60,7 +53,7 @@ These examples do not qualify for the corresponding intervention.
   - Section 4.1, Table 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L6) · [Answer key](../../../archive/original/data/answers.jsonl#L6)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

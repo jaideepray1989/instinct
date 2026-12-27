@@ -3,7 +3,6 @@
 import gzip
 import json
 from heapq import nlargest
-from pathlib import Path
 from time import process_time_ns
 
 import numpy as np
@@ -12,7 +11,7 @@ from scipy.spatial.distance import cdist
 from sklearn.datasets import load_digits
 from sklearn.tree import DecisionTreeClassifier
 
-ASSETS = (Path(__file__).resolve().parents[4] / "modelgrove/assets/minilm.json.gz",)
+ASSETS = ("minilm.json.gz",)
 ROUNDS = 9
 
 
@@ -39,7 +38,7 @@ def measure(functions):
     return times, loops
 
 
-def generate():
+def generate(assets=None):
     rng = np.random.default_rng(942)
 
     def trial(slug, domain, situation, constraint, baseline, variants, miss, notes):
@@ -62,35 +61,39 @@ def generate():
             "notes": notes,
         }
 
-    with gzip.open(ASSETS[0], "rt") as f:
-        bank = np.array(list(json.load(f).values()))
-    bank /= np.linalg.norm(bank, axis=1, keepdims=True)
-    queries = bank[:64]
-    yield trial(
-        "cosine",
-        "Dense search scoring",
-        "A CPU search service receives 64 normalized queries at once and compares them with 341 resident 384-dimensional unit vectors. Python currently calls a dot product per pair.",
-        "Return the full 64 by 341 cosine matrix in float64. Both inputs are already normalized.",
-        ("Pairwise Python dot products", lambda: np.array([[q @ v for v in bank] for q in queries])),
-        [
+    if assets is not None:
+        with gzip.open(assets / ASSETS[0], "rt") as f:
+            bank = np.array(list(json.load(f).values()))
+        bank /= np.linalg.norm(bank, axis=1, keepdims=True)
+        queries = bank[:64]
+        yield trial(
+            "cosine",
+            "Dense search scoring",
+            "A CPU search service receives 64 normalized queries at once and compares them with 341 resident 384-dimensional unit vectors. Python currently calls a dot product per pair.",
+            "Return the full 64 by 341 cosine matrix in float64. Both inputs are already normalized.",
             (
-                "One GEMV per query",
-                "Apply a matrix-vector product to the whole bank for each query separately.",
-                "Batching all queries into one product.",
-                "Loop over queries, multiplying the bank by one query at a time.",
-                lambda: np.array([bank @ q for q in queries]),
+                "Pairwise Python dot products",
+                lambda: np.array([[q @ v for v in bank] for q in queries]),
             ),
-            (
-                "Batch GEMM",
-                "Multiply the query matrix by the transposed bank in one operation.",
-                "Running one dot call per query.",
-                "Stack the queries and issue one dense matrix multiplication against all documents.",
-                lambda: queries @ bank.T,
-            ),
-        ],
-        "Use an approximate graph index to shortlist vectors before taking dot products.",
-        "The fixture uses cached ModelGrove MiniLM vectors. Search quality and encoder time are outside this kernel.",
-    )
+            [
+                (
+                    "One GEMV per query",
+                    "Apply a matrix-vector product to the whole bank for each query separately.",
+                    "Batching all queries into one product.",
+                    "Loop over queries, multiplying the bank by one query at a time.",
+                    lambda: np.array([bank @ q for q in queries]),
+                ),
+                (
+                    "Batch GEMM",
+                    "Multiply the query matrix by the transposed bank in one operation.",
+                    "Running one dot call per query.",
+                    "Stack the queries and issue one dense matrix multiplication against all documents.",
+                    lambda: queries @ bank.T,
+                ),
+            ],
+            "Use an approximate graph index to shortlist vectors before taking dot products.",
+            "The fixture uses cached ModelGrove MiniLM vectors. Search quality and encoder time are outside this kernel.",
+        )
 
     scores = rng.normal(size=60000)
 
@@ -205,11 +208,15 @@ def generate():
     )
 
     digits, labels = load_digits(return_X_y=True)
-    tree = DecisionTreeClassifier(max_depth=10, random_state=0).fit(digits[:1000], labels[:1000])
+    tree = DecisionTreeClassifier(max_depth=10, random_state=0).fit(
+        digits[:1000], labels[:1000]
+    )
     batch = digits[1000:1256]
 
     def predict(size):
-        return np.concatenate([tree.predict(batch[i : i + size]) for i in range(0, len(batch), size)])
+        return np.concatenate(
+            [tree.predict(batch[i : i + size]) for i in range(0, len(batch), size)]
+        )
 
     yield trial(
         "dispatch",
@@ -237,36 +244,44 @@ def generate():
         "The first 1,000 UCI digits fit the tree. The benchmark excludes queueing and tree training.",
     )
 
-    left, right = bank[:80], bank[80:240]
+    if assets is not None:
+        left, right = bank[:80], bank[80:240]
 
-    def gram():
-        return np.sum(left**2, axis=1)[:, None] + np.sum(right**2, axis=1) - 2 * (left @ right.T)
+        def gram():
+            return (
+                np.sum(left**2, axis=1)[:, None]
+                + np.sum(right**2, axis=1)
+                - 2 * (left @ right.T)
+            )
 
-    yield trial(
-        "distance",
-        "Pairwise embedding distances",
-        "A clustering step materializes an 80 by 160 by 384 tensor of pairwise differences before squaring and summing the feature axis. The input batches change on every call.",
-        "Return all squared Euclidean distances in float64. Include any norm calculations in the timed call.",
-        ("Broadcast differences", lambda: np.sum((left[:, None] - right) ** 2, axis=2)),
-        [
+        yield trial(
+            "distance",
+            "Pairwise embedding distances",
+            "A clustering step materializes an 80 by 160 by 384 tensor of pairwise differences before squaring and summing the feature axis. The input batches change on every call.",
+            "Return all squared Euclidean distances in float64. Include any norm calculations in the timed call.",
             (
-                "Compiled pair loop",
-                "Use SciPy cdist with sqeuclidean.",
-                "A dot-product expansion.",
-                "Call the compiled squared-distance metric in scipy.spatial.distance on the two blocks.",
-                lambda: cdist(left, right, "sqeuclidean"),
+                "Broadcast differences",
+                lambda: np.sum((left[:, None] - right) ** 2, axis=2),
             ),
-            (
-                "Gram expansion",
-                "Combine squared row norms with negative twice the matrix of pairwise dots.",
-                "Using only cosine scores.",
-                "Apply the squared Euclidean identity with one matrix multiply and two broadcast norm vectors.",
-                gram,
-            ),
-        ],
-        "Compute pairwise Manhattan distances in 16-query chunks.",
-        "This uses disjoint slices of normalized MiniLM embeddings. Near-identical vectors can magnify rounding error in the expansion.",
-    )
+            [
+                (
+                    "Compiled pair loop",
+                    "Use SciPy cdist with sqeuclidean.",
+                    "A dot-product expansion.",
+                    "Call the compiled squared-distance metric in scipy.spatial.distance on the two blocks.",
+                    lambda: cdist(left, right, "sqeuclidean"),
+                ),
+                (
+                    "Gram expansion",
+                    "Combine squared row norms with negative twice the matrix of pairwise dots.",
+                    "Using only cosine scores.",
+                    "Apply the squared Euclidean identity with one matrix multiply and two broadcast norm vectors.",
+                    gram,
+                ),
+            ],
+            "Compute pairwise Manhattan distances in 16-query chunks.",
+            "This uses disjoint slices of normalized MiniLM embeddings. Near-identical vectors can magnify rounding error in the expansion.",
+        )
 
     thresholds = np.linspace(-3, 3, 512)
 
@@ -278,7 +293,10 @@ def generate():
         "Calibration curve counts",
         "An evaluation worker needs the number of scores at or above each of 512 cutoffs for 60,000 new scores. It creates and counts a Boolean array once per cutoff.",
         "Include preprocessing on each new score vector. Return exact counts for the supplied ordered cutoffs.",
-        ("Loop over cutoffs", lambda: np.array([np.count_nonzero(scores >= t) for t in thresholds])),
+        (
+            "Loop over cutoffs",
+            lambda: np.array([np.count_nonzero(scores >= t) for t in thresholds]),
+        ),
         [
             (
                 "Sorted lookup",
@@ -341,7 +359,8 @@ def generate():
 
     def sparse_hot():
         a = sparse.csr_matrix(
-            (np.ones(len(labels)), labels, np.arange(len(labels) + 1)), shape=(len(labels), 512)
+            (np.ones(len(labels)), labels, np.arange(len(labels) + 1)),
+            shape=(len(labels), 512),
         )
         return a @ table
 
@@ -464,14 +483,19 @@ def generate():
         "Class probability normalization",
         "A classifier loops over 1,024 rows of 128 logits. For each row it subtracts its maximum, exponentiates and divides by its sum. The worker needs all probabilities.",
         "Preserve numerical stability and leave input values unchanged. Keep float64.",
-        ("Per-row normalization", lambda: np.concatenate([softmax(x[None, :]) for x in logits])),
+        (
+            "Per-row normalization",
+            lambda: np.concatenate([softmax(x[None, :]) for x in logits]),
+        ),
         [
             (
                 "Chunked normalization",
                 "Normalize independent blocks of 16 rows with vectorized row reductions.",
                 "One full matrix or a single row per call.",
                 "Run stable row-wise softmax on successive groups of sixteen and concatenate them.",
-                lambda: np.concatenate([softmax(logits[i : i + 16]) for i in range(0, len(logits), 16)]),
+                lambda: np.concatenate(
+                    [softmax(logits[i : i + 16]) for i in range(0, len(logits), 16)]
+                ),
             ),
             (
                 "Full scratch buffer",

@@ -58,16 +58,6 @@ Append a special summary or memory token and use its state as the item vector.
 
 Self-alignment: match the ranker's outputs or hidden states between compressed and full-text input.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `CE only 0.3748 0.7474 0.5502`
-- `CE+KD (default) 0.4024 0.7452 0.5621`
-- `MEM1 -0.0066 [-0.0108, -0.0024]`
-- `Perceiver1 -0.0286 [-0.0343, -0.0229]`
-- `+ Self-alignment -0.0067 [-0.0106, -0.0028]`
-
-</details>
 
 ## Sources
 
@@ -75,7 +65,7 @@ Self-alignment: match the ranker's outputs or hidden states between compressed a
   - Tables 5 and C2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L26) · [Answer key](../../../archive/original/data/answers.jsonl#L26)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

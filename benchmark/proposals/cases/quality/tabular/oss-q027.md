@@ -67,7 +67,7 @@ scikit-learn Wine, stratified 70/30 split. Paired split seeds 17, 41, 73, 101, 1
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L173-L213) · `tabular.py` · `assay-ensemble` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L173-L213) · `tabular.py` · `assay-ensemble` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L27)
 - [Case prompt](../../../oss/data/cases.jsonl#L27) · [Answer key](../../../oss/data/answers.jsonl#L27)
 

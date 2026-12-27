@@ -19,7 +19,7 @@ python -m scripts.configure_github --apply
 
 ## What the command changes
 
-- **About** sets the description to “Benchmark autonomous ML research agents on 240 architecture tasks and 205 research proposals. Compare experiments, memory policies and held-out results.”
+- **About** sets the description to “Benchmark autonomous ML research agents on 240 architecture tasks and 178 research proposals. Compare experiments, memory policies and held-out results.”
 - **Private vulnerability reporting** enables the feature when the repository is public and GitHub confirms support. Private repositories are ineligible. Follow [SECURITY.md](../SECURITY.md) for confidential reports.
 - **Main rules** checks the active rulesets that cover `main`. If coverage is incomplete, the helper creates an active branch ruleset named `Instinct main safeguards`. It prevents deletion and force pushes and requires GitHub Actions checks [`offline (3.12)` and `distribution (3.12)`](../.github/workflows/test.yml) plus [`cpu`](../.github/workflows/autoresearch.yml). All three run on pull requests. Use a pull request for changes to `main` so the checks can run before merge.
 

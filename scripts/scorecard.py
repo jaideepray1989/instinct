@@ -10,6 +10,7 @@ from pathlib import Path
 from statistics import mean
 
 DATA = Path(__file__).resolve().parents[1] / "results" / "complementary"
+PLAN_COUNT = 175
 POLICIES = ("plain", "independent", "evidence", "complementary")
 
 
@@ -112,8 +113,8 @@ def proposals(rows):
                 "unmatched": unmatched,
             }
         cases[row["id"]] = case
-    if len(cases) != 200:
-        raise ValueError("Expected 200 plans")
+    if len(cases) != PLAN_COUNT:
+        raise ValueError(f"Expected {PLAN_COUNT} plans")
     return list(cases.values())
 
 
@@ -205,12 +206,13 @@ def main():
     print(
         "Astra Max           Confirmed  Supported  Mean points  Plan coverage  Recovered"
     )
+    misses = PLAN_COUNT - result["plans"]["policies"]["plain"]["win5"]
     for p in POLICIES:
         d = result["discovery"]["policies"][p]
         r = result["plans"]["policies"][p]
         print(
             f"{p:18} {d['confirmed']:5}/50 {d['supported']:7}/50 {d['points']:11.2f}"
-            f" {r['expanded']:9}/200 {r['recovered']:7}/54"
+            f" {r['expanded']:9}/{PLAN_COUNT} {r['recovered']:7}/{misses}"
         )
     if args.verify:
         print(

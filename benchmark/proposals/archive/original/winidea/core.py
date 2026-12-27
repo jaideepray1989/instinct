@@ -1,12 +1,21 @@
+# Instinct adapts the Apache-2.0 WinningIdeaBench CLI with case filters and stricter matching.
 """Data loading, prompts and reply parsing."""
+
 import json
 import re
 import threading
+from collections import Counter
+from datetime import date
+from math import isclose, isfinite
 from pathlib import Path
 
 _LOCK = threading.Lock()
 DATA = Path(__file__).resolve().parent.parent / "data"
-GROUPS = {"recsys-ads-search": "quality", "ml-bench": "quality", "performance": "performance"}  # group -> track
+GROUPS = {
+    "recsys-ads-search": "quality",
+    "ml-bench": "quality",
+    "performance": "performance",
+}  # group -> track
 
 GENERATE = """You are the senior ML engineer responsible for the system below. You can run {k} experiments. List the {k} changes you would try, best first: number 1 is the change you expect to improve the stated metric the most.
 
@@ -31,7 +40,7 @@ Reply with JSON only, no other text:
 JUDGE = """You map proposed engineering changes to a list of changes that were tested on a system. You do not judge whether a proposal is good.
 
 For each proposal pick the one tested change it matches, or NONE.
-- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names, parameter values and wording may differ.
+- It matches when carrying out the proposal would make essentially the same change: same mechanism, same part of the system. Names and wording may differ. Parameter values may differ only if they do not distinguish the tested alternatives. When variants differ by a specific setting, match only a proposal with that setting.
 - A shared goal or bottleneck with a different mechanism is not a match.
 - If a proposal names several changes, use only its first one (the title and first sentence).
 - If two tested changes fit, pick the one with the closer mechanism.
@@ -74,20 +83,26 @@ def load_gold():
 
 
 def generate_prompt(case, k=5):
-    return GENERATE.format(k=k, situation=case["situation"], objective=case["objective"],
-                           constraints="\n".join("- " + c for c in case["constraints"]))
+    return GENERATE.format(
+        k=k,
+        situation=case["situation"],
+        objective=case["objective"],
+        constraints="\n".join("- " + c for c in case["constraints"]),
+    )
 
 
 def judge_prompt(case, answer, proposals):
     """The judge sees the tested changes but never their effects or which one won."""
     changes = []
     for x in answer["interventions"]:
-        line = f'{x["id"]}. {x["name"]}. Matches: {x["match"]}'
+        line = f"{x['id']}. {x['name']}. Matches: {x['match']}"
         if x["not_match"]:
-            line += f' Does not match: {x["not_match"]}'
+            line += f" Does not match: {x['not_match']}"
         changes.append(line)
     listed = "\n".join(f"{i}. {p}" for i, p in enumerate(proposals, 1))
-    return JUDGE.format(situation=case["situation"], changes="\n".join(changes), proposals=listed)
+    return JUDGE.format(
+        situation=case["situation"], changes="\n".join(changes), proposals=listed
+    )
 
 
 def extract_json(text):
@@ -117,8 +132,14 @@ def parse_ideas(text, k=5):
     clean = []
     for i in ideas:
         if isinstance(i, dict) and str(i.get("change") or "").strip():
-            clean.append({"title": str(i.get("title") or "").strip(), "change": str(i["change"]).strip(),
-                          "why": str(i.get("why") or "").strip(), "rank": i.get("rank")})
+            clean.append(
+                {
+                    "title": str(i.get("title") or "").strip(),
+                    "change": str(i["change"]).strip(),
+                    "why": str(i.get("why") or "").strip(),
+                    "rank": i.get("rank"),
+                }
+            )
     if all(isinstance(i["rank"], int) for i in clean):
         clean.sort(key=lambda i: i["rank"])
     for n, i in enumerate(clean, 1):
@@ -136,7 +157,9 @@ def parse_matches(text, n, valid):
     for r in rows:
         if isinstance(r, dict) and str(r.get("rank", "")).isdigit():
             label = str(r.get("match", "")).strip().upper().rstrip(".")
-            out[int(r["rank"])] = label if label in valid else "NONE" if label == "NONE" else None
+            out[int(r["rank"])] = (
+                label if label in valid else "NONE" if label == "NONE" else None
+            )
     labels = [out.get(i) for i in range(1, n + 1)]
     return None if None in labels else labels
 
@@ -152,7 +175,15 @@ def majority(votes):
 
 def validate():
     """Structural checks on the dataset. Returns a list of problems."""
-    cases, answers, gold, bad = load_cases(), load_answers(), load_gold(), []
+    case_rows, answer_rows = (
+        read_jsonl(DATA / "cases.jsonl"),
+        read_jsonl(DATA / "answers.jsonl"),
+    )
+    cases = {c["id"]: c for c in case_rows}
+    answers = {a["id"]: a for a in answer_rows}
+    gold, bad = load_gold(), []
+    if len(cases) != len(case_rows) or len(answers) != len(answer_rows):
+        bad.append("Duplicate case or answer identifier")
     if set(cases) != set(answers):
         bad.append("cases.jsonl and answers.jsonl have different ids")
     for cid, c in cases.items():
@@ -161,14 +192,84 @@ def validate():
     for cid, a in answers.items():
         effects = {x["id"]: x["effect"] for x in a["interventions"]}
         known = [e for e in effects.values() if e is not None]
+        if len(effects) < 2 or len(effects) != len(a["interventions"]):
+            bad.append(f"{cid}: expected at least two distinctly labeled alternatives")
         if not a["winners"] or any(w not in effects for w in a["winners"]):
             bad.append(f"{cid}: winner is not one of the interventions")
-        elif max(known) != max(effects[w] for w in a["winners"]) or max(known) <= 0:
-            bad.append(f"{cid}: winner does not have the largest effect")
+        elif (
+            not known
+            or max(known) <= 0
+            or not any(effects[w] == max(known) for w in a["winners"])
+        ):
+            bad.append(f"{cid}: a winner must attain the largest positive effect")
+        elif any(effects[w] is None or effects[w] <= 0 for w in a["winners"]):
+            bad.append(f"{cid}: co-winners require positive effects")
         if not a["source"].get("url") or not a["evidence"]:
             bad.append(f"{cid}: source or evidence missing")
+        try:
+            # Some original papers report a publication month without a day.
+            published = a["source"]["published"]
+            if len(published) == 7 and "metric_direction" not in a:
+                published += "-01"
+            if date.fromisoformat(published).isoformat() != published:
+                raise ValueError("Non-canonical date")
+        except (ValueError, KeyError, TypeError):
+            bad.append(f"{cid}: invalid publication date")
+        variant_direction = a.get("metric_direction")
+        if variant_direction in ("higher", "lower"):
+            for x in a["interventions"]:
+                base, measured, effect = (
+                    a.get("baseline_value"),
+                    x.get("measured_value"),
+                    x.get("effect"),
+                )
+                if not all(
+                    isinstance(v, (float, int))
+                    and not isinstance(v, bool)
+                    and isfinite(v)
+                    for v in (base, measured, effect)
+                ):
+                    bad.append(f"{cid}/{x['id']}: missing or non-finite measurement")
+                    continue
+                expect = (
+                    measured - base
+                    if variant_direction == "higher"
+                    else base - measured
+                )
+                if not isclose(effect, expect, rel_tol=1e-8, abs_tol=1e-10):
+                    bad.append(
+                        f"{cid}/{x['id']}: effect does not agree with the baseline and measurement"
+                    )
+                inferred = (
+                    "positive" if effect > 0 else "negative" if effect < 0 else "none"
+                )
+                if x["direction"] != inferred:
+                    bad.append(
+                        f"{cid}/{x['id']}: effect direction does not agree with its sign"
+                    )
+    items = Counter((g["case_id"], g["item"]) for g in gold)
+    if any(n != 1 for n in items.values()):
+        bad.append("Duplicate calibration item identifier")
     for g in gold:
+        if g["case_id"] not in answers:
+            bad.append(f"{g['case_id']}: calibration item points to an unknown case")
+            continue
         ids = {x["id"] for x in answers[g["case_id"]]["interventions"]} | {"NONE"}
         if g["label"] not in ids:
-            bad.append(f'{g["case_id"]}: gold label {g["label"]} unknown')
+            bad.append(f"{g['case_id']}: gold label {g['label']} unknown")
+        if g["is_winner"] != (g["label"] in answers[g["case_id"]]["winners"]):
+            bad.append(
+                f"{g['case_id']}: calibration item's winner flag is inconsistent with the key"
+            )
+    for cid in cases:
+        fixtures = [g for g in gold if g["case_id"] == cid]
+        # A second measured example can also be a documented co-winner.
+        labels = {g["label"] for g in fixtures}
+        if (
+            len(fixtures) != 3
+            or len(labels) != 3
+            or "NONE" not in labels
+            or not any(g["is_winner"] for g in fixtures)
+        ):
+            bad.append(f"{cid}: incorrect judge calibration coverage")
     return bad

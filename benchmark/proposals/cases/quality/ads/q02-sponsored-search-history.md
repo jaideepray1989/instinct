@@ -59,16 +59,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `M0 +0.46 -0.61`
-- `M3 +1.37 +2.19`
-- `M4 +0.45 +0.28`
-- `M5 +1.11 +1.46`
-- `M6 -4.71 -6.06`
-
-</details>
 
 ## Sources
 
@@ -76,7 +66,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L2) · [Answer key](../../../archive/original/data/answers.jsonl#L2)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

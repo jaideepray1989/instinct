@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 1,
-    "choice": "Combine broad reviewer overlap with separate weights for forward and reverse co-reviews",
-    "why": "A five-product window misses distant co-reviews. Shared reviewers may supply evidence even when a pair never occurred in that window.",
-    "check": "Compare trial 1 with the starter in each family and check whether increasing the relative weight of reviewer overlap in trial 2 helps in both domains."
-  }
-}

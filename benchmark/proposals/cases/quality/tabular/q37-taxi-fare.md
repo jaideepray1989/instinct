@@ -43,15 +43,6 @@ Use ten times or more of the available labelled rows instead of 1 million.
 
 Keep rows with invalid coordinates or passenger counts in training, flag them, and predict such test rows with the model.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `"fable_parent_score": 4.101640504036945, "fable_new_score": 3.9969008344402024`
-- `"fable_parent_score": 4.101640504036945, "fable_new_score": 4.084776707609967`
-- `"fable_parent_score": 4.101640504036945, "fable_new_score": 4.086433447043803`
-- `"kimi_new_score": 4.095013011761264`
-
-</details>
 
 ## Sources
 
@@ -59,7 +50,7 @@ Keep rows with invalid coordinates or passenger counts in training, flag them, a
   - new-york-city-taxi-fare-prediction, solution with score 4.1016
 - [Case prompt](../../../archive/original/data/cases.jsonl#L37) · [Answer key](../../../archive/original/data/answers.jsonl#L37)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
 
 ---
 

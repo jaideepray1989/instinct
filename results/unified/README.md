@@ -10,16 +10,16 @@ The result on written plans depends on the budget. With five slots, uncertainty 
 
 The values below are means over five orders. Discovery uses six edits per task. The fixed-five plan score replaces the fifth draft when a reserve wins. The additive score keeps all five and appends the same reserve if selected.
 
-| Policy | Confirmed per 50 | Rate | Mean points | Fixed 5 per 200 | Additive per 200 |
+| Policy | Confirmed per 50 | Rate | Mean points | Fixed 5 per 175 | Additive per 175 |
 |---|---:|---:|---:|---:|---:|
-| Plain Max | **30.0** | **60.0%** | **11.564** | 125.0 | 125.0 |
-| Evidence gate | 29.8 | 59.6% | 11.375 | 125.8 | 126.8 |
-| Contextual utility | 29.8 | 59.6% | 11.375 | **126.0** | **127.0** |
-| Unified selection | 29.0 | 58.0% | 11.426 | **126.0** | 126.0 |
-| Unified with uncertainty | 29.2 | 58.4% | 11.471 | **126.0** | 126.0 |
-| Unified with exploration | 29.0 | 58.0% | 11.381 | 125.8 | 126.0 |
+| Plain Max | **30.0** | **60.0%** | **11.564** | 119.0 | 119.0 |
+| Evidence gate | 29.8 | 59.6% | 11.375 | 119.8 | 120.8 |
+| Contextual utility | 29.8 | 59.6% | 11.375 | **120.0** | **121.0** |
+| Unified selection | 29.0 | 58.0% | 11.426 | **120.0** | 120.0 |
+| Unified with uncertainty | 29.2 | 58.4% | 11.471 | **120.0** | 120.0 |
+| Unified with exploration | 29.0 | 58.0% | 11.381 | 119.8 | 120.0 |
 
-All policies averaged 10/50 under the stricter supported-improvement rule. The five orders repeat the same 50 tasks and 200 prompts. They test sensitivity to order. There is only one distinct task with discordant confirmations, so this study cannot establish a general performance difference.
+All policies averaged 10/50 under the stricter supported-improvement rule. The five orders repeat the same 50 tasks and 175 prompts. They test sensitivity to order. There is only one distinct task with discordant confirmations, so this study cannot establish a general performance difference.
 
 ## Learning curve
 
@@ -70,19 +70,19 @@ The uncertainty policy beat the displaced idea in 65 of 115 comparable decisions
 
 ## Research plans
 
-We used the same 200 prompts, five locked ideas and two reserves per prompt as the previous study. The [frozen matching labels](../utility/pool.csv) came from two outcome-blind judges who agreed on 1,364 of 1,400 generated proposals. A new independent annotator assigned one mechanism to each fifth draft and each reserve in shuffled order, without policy or outcome information. All arms used the same tags. No plan outcome was used to choose a reserve. Quality plans could use the completed Discovery ledger. Performance plans used paper evidence only.
+The [retained panel](../README.md) has the same 175 prompts, five locked ideas and two reserves per prompt as the previous study. The [frozen matching labels](../utility/pool.csv) came from two outcome-blind judges from the original study. A new independent annotator assigned one mechanism to each fifth draft and each reserve in shuffled order, without policy or outcome information. All arms used the same tags. No plan outcome was used to choose a reserve. Quality plans could use the completed Discovery ledger. Performance plans used paper evidence only.
 
-To isolate selection from timing, **every prompt was eligible for review**. In the previous study the trigger was two consecutive top-choice misses within the same family. Neither recoverable miss triggered review. Applying that restriction to these decisions would leave every policy at 125/200. Both the tags and review schedule changed, so compare arms within this table.
+To isolate selection from timing, **every prompt was eligible for review**. In the previous study the trigger was two consecutive top-choice misses within the same family. Neither recoverable miss triggered review. Applying that restriction to these decisions would leave every policy at 119/175. Both the tags and review schedule changed, so compare arms within this table.
 
-| Policy | Reserves chosen per 200 | Misses recovered | Winners lost if replacing P5 |
+| Policy | Reserves chosen per 175 | Misses recovered | Winners lost if replacing P5 |
 |---|---:|---:|---:|
-| Evidence gate | 136.0 | 1.8 | 1.0 |
-| Contextual utility | 137.0 | 2.0 | 1.0 |
-| Unified | 70.0 | 1.0 | 0 |
-| Uncertainty | 38.2 | 1.0 | 0 |
-| Exploration | 81.2 | 1.0 | 0.2 |
+| Evidence gate | 119.0 | 1.8 | 1.0 |
+| Contextual utility | 119.8 | 2.0 | 1.0 |
+| Unified | 60.6 | 1.0 | 0 |
+| Uncertainty | 33.2 | 1.0 | 0 |
+| Exploration | 70.4 | 1.0 | 0.2 |
 
-The first five drafts covered 125 cases. Only `p10-rollout-kv-pressure` and `oss-q003` had winners among the reserves on the remaining 75. All new policies recovered the dynamic KV admission proposal on the former. Contextual utility also recovered the width-32 GRU on the latter. In `p16-rag-ttft`, replacing the fifth proposal lost the only winner for both older memory controls in all orders and for exploration in one order. Appending preserved that winner.
+The first five drafts covered 119 cases. Only `p10-rollout-kv-pressure` and `oss-q003` had winners among the reserves on the remaining 56. All new policies recovered the dynamic KV admission proposal on the former. Contextual utility also recovered the width-32 GRU on the latter. In `p16-rag-ttft`, replacing the fifth proposal lost the only winner for both older memory controls in all orders and for exploration in one order. Appending preserved that winner.
 
 ## Verification and scope
 

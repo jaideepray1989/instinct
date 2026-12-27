@@ -58,14 +58,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `asynchronous KV fetching alone achieves 1.12$×$ the throughput of upstream SGLang`
-- `alone achieve 1.37$×$ the throughput of the best static split`
-- `KV-reuse-aware routing and eviction contribute the rest`
-
-</details>
 
 ## Sources
 
@@ -73,7 +65,7 @@ These examples do not qualify for the corresponding intervention.
   - Section 6.4, Table D.5
 - [Case prompt](../../../archive/original/data/cases.jsonl#L72) · [Answer key](../../../archive/original/data/answers.jsonl#L72)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

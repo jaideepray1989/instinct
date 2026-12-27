@@ -61,7 +61,7 @@ Simulate 900 standard normal feature rows. Log cost equals 2 + x1 − 0.6 x2 plu
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L1152-L1190) · `tabular.py` · `positive-costs` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L1152-L1190) · `tabular.py` · `positive-costs` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L44)
 - [Case prompt](../../../oss/data/cases.jsonl#L44) · [Answer key](../../../oss/data/answers.jsonl#L44)
 

@@ -1,15 +1,12 @@
 """Read, check and extend a PriorMap-compatible graph without importing target code."""
+
 import hashlib
 import json
 import re
 from collections import defaultdict
 from pathlib import Path
 
-ASSETS = Path(__file__).with_name("assets")
-ORIGINAL = ("hstu", "sasrec", "recbole")
-ADDITIONS = ("colbert", "splade", "pygaggle", "rqvae", "onerec")
-EXAMPLES = ORIGINAL + ADDITIONS  # Frozen corpus for the original benchmark
-CATALOG = EXAMPLES + ("patio",)
+CATALOG = EXAMPLES = ("sequence", "ranking")
 
 
 def digest(data):
@@ -21,8 +18,11 @@ def read_json(path):
 
 
 def load(name):
-    path = ASSETS / (name + ".json") if name in CATALOG else Path(name)
-    graph = json.loads(read_json(path))
+    if name in CATALOG:
+        from .tutorial import catalog
+
+        return catalog(name)
+    graph = json.loads(read_json(name))
     validate(graph)
     return graph
 
@@ -36,12 +36,18 @@ def save(path, data):
 
 
 def examples(name):
-    return json.loads(read_json(ASSETS / f"{name}-queries.json"))
+    from .tutorial import questions
+
+    if name not in CATALOG:
+        raise ValueError(f"No built-in tutorial named {name}")
+    return questions(name)
 
 
 def link(graph, source, target, relation, reason):
     graph["reverse_edge_indices"].setdefault(target, []).append(len(graph["edges"]))
-    graph["edges"].append(dict(source=source, target=target, relation=relation, reason=reason))
+    graph["edges"].append(
+        {"source": source, "target": target, "relation": relation, "reason": reason}
+    )
 
 
 def indexes(graph):
@@ -65,8 +71,11 @@ def validate(g):
             if key != node["id"] or key in ids:
                 raise ValueError(f"Inconsistent or duplicate node ID {key}")
             ids.add(key)
-            fields = {"l1": ("question",), "l2": ("question", "answer", "action", "check"),
-                      "evidence": ("title", "claim", "limit", "spans")}[layer]
+            fields = {
+                "l1": ("question",),
+                "l2": ("question", "answer", "action", "check"),
+                "evidence": ("title", "claim", "limit", "spans"),
+            }[layer]
             if not all(node.get(f) for f in fields):
                 raise ValueError(f"Incomplete {layer} node {key}")
     used = set()
@@ -82,14 +91,24 @@ def validate(g):
             raise ValueError(f"Invalid {rel} edge {edge}")
         used.add(edge["source"])
     parents, refs = indexes(g)
-    if set(parents) != set(g["l2"]) or set(refs) != set(g["l2"]) or not used.issuperset(g["l1"]):
-        raise ValueError("Every L1 must route to L2 and every L2 must have a parent and evidence")
+    if (
+        set(parents) != set(g["l2"])
+        or set(refs) != set(g["l2"])
+        or not used.issuperset(g["l1"])
+    ):
+        raise ValueError(
+            "Every L1 must route to L2 and every L2 must have a parent and evidence"
+        )
     if set().union(*refs.values()) != set(g["evidence"]):
         raise ValueError("Unlinked evidence")
     for card in g["evidence"].values():
         for s in card["spans"]:
-            if (s["first"] < 1 or s["last"] < s["first"] or not s["path"]
-                    or not re.fullmatch("[0-9a-f]{64}", s["span_sha256"])):
+            if (
+                s["first"] < 1
+                or s["last"] < s["first"]
+                or not s["path"]
+                or not re.fullmatch("[0-9a-f]{64}", s["span_sha256"])
+            ):
                 raise ValueError(f"Invalid evidence span in {card['id']}")
 
 
@@ -117,7 +136,7 @@ def verify(g, root):
                 cache[path] = data.decode("utf-8").splitlines()
             lo, hi = span["first"], span["last"]
             lines = cache[path]
-            text = "\n".join(lines[lo - 1:hi])
+            text = "\n".join(lines[lo - 1 : hi])
             if hi > len(lines) or fingerprint(text.encode()) != span["span_sha256"]:
                 raise ValueError(f"Stale citation in {card['id']}")
     return len(cache)
@@ -125,7 +144,14 @@ def verify(g, root):
 
 def union_graph(names=EXAMPLES):
     """Merge scoped graphs for a corpus-wide search, keeping all identifiers distinct."""
-    g = dict(repo="all", l1={}, l2={}, evidence={}, edges=[], reverse_edge_indices={})
+    g = {
+        "repo": "all",
+        "l1": {},
+        "l2": {},
+        "evidence": {},
+        "edges": [],
+        "reverse_edge_indices": {},
+    }
     for name in names:
         if name not in CATALOG:
             raise ValueError(f"Unknown corpus {name}")
@@ -135,10 +161,16 @@ def union_graph(names=EXAMPLES):
                 node_id = f"{name}/{key}"
                 if node_id in g[layer]:
                     raise ValueError(f"Repeated graph {name}")
-                g[layer][node_id] = dict(value, id=node_id, repository=part["repo"],
-                                         revision=part["commit"])
+                g[layer][node_id] = dict(
+                    value, id=node_id, repository=part["repo"], revision=part["commit"]
+                )
         for edge in part["edges"]:
-            link(g, f"{name}/{edge['source']}", f"{name}/{edge['target']}",
-                 edge["relation"], edge.get("reason", ""))
+            link(
+                g,
+                f"{name}/{edge['source']}",
+                f"{name}/{edge['target']}",
+                edge["relation"],
+                edge.get("reason", ""),
+            )
     validate(g)
     return g

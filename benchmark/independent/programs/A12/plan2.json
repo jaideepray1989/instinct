@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": null,
-    "choice": null,
-    "why": "All Instruments families preferred trial 2, while all Music families preferred trial 3. Trial 4 combines those domain priors with separate transition signals. Trial 5 tests a stronger popularity prior and smoothed links on Instruments and a heavier inverse-degree graph weight on Music. Trial 6 emphasizes directed transitions and brand on Instruments and close text matches on Music.",
-    "check": "Compare each new NDCG@10 with the best independent score per task, trial 2 for Instruments and trial 3 for Music. Check whether each change helps across families."
-  }
-}

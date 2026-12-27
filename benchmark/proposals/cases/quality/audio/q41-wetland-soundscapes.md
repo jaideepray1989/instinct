@@ -50,16 +50,6 @@ First round +0.004 on one chain and -0.001 on the other; later rounds lower. The
 
 Collect extra labelled audio from public collections, above all for non-bird or under-represented classes.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `by a wide margin, the single most effective change we made`
-- `0.939 0.939 0.946 0.952 0.944 0.947 0.948 0.949`
-- `10s/2 yes 0.957 0.955`
-- `0.957 0.962 0.955 0.954`
-- `the chain was almost entirely a public-LB phenomenon`
-
-</details>
 
 ## Sources
 
@@ -67,7 +57,7 @@ Collect extra labelled audio from public collections, above all for non-bird or 
   - Tables 2 and 3, Section 4.4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L41) · [Answer key](../../../archive/original/data/answers.jsonl#L41)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

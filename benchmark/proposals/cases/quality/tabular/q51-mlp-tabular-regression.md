@@ -43,14 +43,6 @@ Replace AdamW by Muon or a similar orthogonalised optimizer for the weight matri
 
 Turn regression into classification over bins with softened targets (HL-Gauss and similar).
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `MSE — — +1.50 18 / 19 / 4`
-- `HL-Gaussian +0.78 19 / 19 / 3 +2.34 26 / 11 / 4`
-- `quantile loss +0.67 15 / 23 / 3 +2.18 24 / 13 / 4`
-
-</details>
 
 ## Sources
 
@@ -58,7 +50,7 @@ Turn regression into classification over bins with softened targets (HL-Gauss an
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L51) · [Answer key](../../../archive/original/data/answers.jsonl#L51)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

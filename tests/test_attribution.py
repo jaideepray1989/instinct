@@ -1,14 +1,8 @@
-"""Keep third-party notices aligned with the archived cases and search assets."""
+"""Keep third-party notices aligned with the released research proposal cases."""
 
-import gzip
-import json
 import unittest
-from pathlib import Path
 
 from benchmark.proposals import pages
-
-ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "modelgrove/assets"
 
 
 class AttributionTests(unittest.TestCase):
@@ -25,34 +19,24 @@ class AttributionTests(unittest.TestCase):
                         "[WinningIdeaBench](../../../archive/original/README.md)", text
                     )
                     self.assertIn("adapted", text)
-                    self.assertIn("quotations retain their own terms", text)
+                    self.assertIn("cited studies retain their own terms", text)
                     self.assertEqual(
                         "2026 Autolab AI" in text,
                         "autolab-ai/EV-estimation" in case.key["source"]["url"],
                     )
-                elif case.suite == "archive/slm":
-                    self.assertIn("../../../archive/slm/README.md", text)
-                    self.assertIn("code only", text)
-                    self.assertIn("unconfirmed", text)
+                    self.assertEqual(
+                        case.key["evidence"], [case.key["source"]["locator"]]
+                    )
 
-    def test_search_notices_match_upstream_revisions_and_index_format(self):
-        notice = (ROOT / "THIRD_PARTY.md").read_text(encoding="utf-8")
-        with gzip.open(ASSETS / "source-index.json.gz", "rt", encoding="utf-8") as f:
-            index = json.load(f)
+    def test_only_reviewed_collections_ship(self):
+        archive = pages.ROOT / "archive"
         self.assertEqual(
-            set(index), {"colbert", "onerec", "pygaggle", "rqvae", "splade"}
+            {
+                p.name
+                for p in archive.iterdir()
+                if p.is_dir() and p.name != "__pycache__"
+            },
+            {"original"},
         )
-        for name in [*index, "recbole", "hstu", "sasrec"]:
-            with self.subTest(graph=name):
-                graph = json.loads(
-                    (ASSETS / f"{name}.json").read_text(encoding="utf-8")
-                )
-                self.assertIn(f"{graph['repo']}/blob/{graph['commit']}/", notice)
-        self.assertIn("https://creativecommons.org/licenses/by-nc-sa/4.0/", notice)
-        self.assertEqual(len(index["splade"]["rows"]), 14)
-        rows = [row for group in index.values() for row in group["rows"].values()]
-        self.assertEqual(len(rows), 70)
-        for row in rows:
-            self.assertEqual(set(row), {"bag", "vec"})
-            terms = row["bag"].split()
-            self.assertEqual(terms, sorted(terms))
+        self.assertEqual(list(archive.rglob("*.zip")), [])
+        self.assertEqual(set(pages.SUITES), {"archive/original", "oss"})

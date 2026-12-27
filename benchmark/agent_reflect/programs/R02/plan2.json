@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 4,
-    "choice": "Increase the popularity coefficient while holding other terms fixed at trial 3",
-    "why": "Trial 3 led on all six tasks, but it increased the weight of both popularity and collaborative evidence. A one-parameter change tests whether stronger popularity helps beyond that point.",
-    "check": "Compare trial 4 with trial 3 in each task. Check whether the direction of change agrees across the three families within each domain."
-  }
-}

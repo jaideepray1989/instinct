@@ -53,15 +53,6 @@ Stop Dynamo from tracing into modules that cause graph breaks or guard overhead.
 
 Commit known-good Triton configurations or shrink the autotuning search instead of benchmarking every candidate at start-up.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `+ Dynamic-shape marking 1,944`
-- `+ Skip selected built-in module tracing 1,721`
-- `+ Autotune configuration pruning 700`
-- `+ Mega-Cache 254`
-
-</details>
 
 ## Sources
 
@@ -69,7 +60,7 @@ Commit known-good Triton configurations or shrink the autotuning search instead 
   - Table III
 - [Case prompt](../../../archive/original/data/cases.jsonl#L71) · [Answer key](../../../archive/original/data/answers.jsonl#L71)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

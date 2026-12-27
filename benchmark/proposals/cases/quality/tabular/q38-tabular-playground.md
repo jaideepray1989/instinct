@@ -53,17 +53,6 @@ Average LightGBM with a second boosted-tree model that treats the letters as cat
 
 Train 5 to 10 fold models and average their predictions instead of using one split.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `"fable_parent_score": 0.9769591069406539, "fable_new_score": 0.9914747674610185`
-- `"fable_parent_score": 0.9769591069406539, "fable_new_score": 0.9908872114729192`
-- `"kimi_new_score": 0.9926354037707151`
-- `"fable_new_score": 0.9859068904777227`
-- `"fable_new_score": 0.9784288578073723`
-- `"fable_new_score": 0.9759470132395224`
-
-</details>
 
 ## Sources
 
@@ -71,7 +60,7 @@ Train 5 to 10 fold models and average their predictions instead of using one spl
   - tabular-playground-series-may-2022, baseline with score 0.9770
 - [Case prompt](../../../archive/original/data/cases.jsonl#L38) · [Answer key](../../../archive/original/data/answers.jsonl#L38)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
 
 ---
 

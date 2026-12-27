@@ -1,5 +1,0 @@
-[
-  "Extend the starting hybrid by pooling recent, forward, reverse, same-day and reviewer evidence before log compression. Keep raw neural logits and blend centered text with the original title.",
-  "Favor semantic matches. Use centered titles and descriptions, time decay, and extra weight for uncommon category and brand matches, with bounded neural and collaborative contributions.",
-  "Favor collaborative evidence. Reward agreement between different co-review signals, adjust for item popularity and history length, and use text and scaled neural logits to refine the ordering."
-]

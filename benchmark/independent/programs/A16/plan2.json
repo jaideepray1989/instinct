@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": null,
-    "choice": null,
-    "why": "Trial 1 led in all six tasks. Trial 4 increases the weight of co-review links and reduces the neural and text weights. Trial 5 tests whether recent forward transitions are more useful than symmetric links. Trial 6 rewards strong semantic matches diluted by longer histories and gives a bonus for links observed in both directions.",
-    "check": "Compare each trial with the first-wave winner for each domain and family using validation NDCG@10. Check whether the direction of change is consistent across all three families."
-  }
-}

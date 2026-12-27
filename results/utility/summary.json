@@ -8,8 +8,8 @@
   ],
   "unique_edits": 405,
   "unique_refits": 678,
-  "top1": 79,
-  "top5": 125,
+  "top1": 76,
+  "top5": 119,
   "available_recoveries": [
     "p10-rollout-kv-pressure",
     "oss-q003"
@@ -41,11 +41,11 @@
         0
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
       "reviewed": 0.0,
       "extras": 0.0,
@@ -105,16 +105,16 @@
         86
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
-      "reviewed": 64.0,
-      "extras": 53.8,
+      "reviewed": 47.0,
+      "extras": 38.8,
       "recovered": 0.0,
-      "unmatched": 46.0,
+      "unmatched": 32.0,
       "curve": [
         {
           "end": 10,
@@ -169,16 +169,16 @@
         83
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
-      "reviewed": 64.0,
-      "extras": 53.8,
+      "reviewed": 47.0,
+      "extras": 38.6,
       "recovered": 0.0,
-      "unmatched": 47.6,
+      "unmatched": 33.4,
       "curve": [
         {
           "end": 10,
@@ -233,16 +233,16 @@
         84
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
-      "reviewed": 64.0,
-      "extras": 53.6,
+      "reviewed": 47.0,
+      "extras": 38.4,
       "recovered": 0.0,
-      "unmatched": 47.4,
+      "unmatched": 33.2,
       "curve": [
         {
           "end": 10,
@@ -297,16 +297,16 @@
         84
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
-      "reviewed": 64.0,
-      "extras": 53.6,
+      "reviewed": 47.0,
+      "extras": 38.4,
       "recovered": 0.0,
-      "unmatched": 47.2,
+      "unmatched": 33.0,
       "curve": [
         {
           "end": 10,
@@ -361,16 +361,16 @@
         82
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
-      "reviewed": 64.0,
-      "extras": 54.0,
+      "reviewed": 47.0,
+      "extras": 38.8,
       "recovered": 0.0,
-      "unmatched": 47.4,
+      "unmatched": 33.2,
       "curve": [
         {
           "end": 10,
@@ -403,8 +403,7 @@
   "sha256": {
     "discovery.csv": "eaad5713b63c5211b3ddb52c98e9c77bfdce84154a11ff829b37426aa60f6680",
     "decisions.csv": "7c36a7dc96690da6f1b3f68d4c759e889476d91ce332dd1fe71af04d266a067b",
-    "plans.csv": "11c43fc6a4857bb9b7b274ab08f944c959bf7bb38d7114cd744cdc6badd69271",
-    "pool.csv": "b2c562dcd37a2d92f04fd00ae9dca237f669cb3f5711429d903f553be5ea0951",
-    "judging.json": "c999cc20a842c601e156b7436202bf9987af45d7a7cac9b5e3795a276e736b30"
+    "plans.csv": "82bb14db71c5189dc6b0c51652a273516d73fd2d4a652c8ce0e41daebcb90ca6",
+    "pool.csv": "2b1a8fab8bdf5dadedaf9b1993bf9ffb4bba27d844f6f5d99be88b6e5f94a88d"
   }
 }

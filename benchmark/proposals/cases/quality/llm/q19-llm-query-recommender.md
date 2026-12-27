@@ -57,15 +57,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Full 6.50 8.00 10.25 13.67 4.59 5.07 5.64 6.32`
-- `w/o verification 4.76 6.36 7.98 11.13 3.52 4.03 4.44 5.07`
-- `SFT only 5.08 7.06 8.92 11.44 3.69 4.33 4.80 5.30`
-- `w/o multi-query 5.93 7.45 9.17 11.63 4.26 4.75 5.19 5.68`
-
-</details>
 
 ## Sources
 
@@ -73,7 +64,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L19) · [Answer key](../../../archive/original/data/answers.jsonl#L19)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

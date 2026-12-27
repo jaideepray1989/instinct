@@ -11,11 +11,11 @@ These commands use Bash. Instinct is the project name. The Python package and CL
 
 ## From a downloaded bundle
 
-For the [v0.5.0 benchmark kit](https://github.com/jaideepray1989/instinct/releases/tag/v0.5.0), extract the ZIP and run `python -m scripts.leaderboard --check` from the directory containing `REVISION`. Follow the [training instructions](#train-and-score-a-model) below, skipping the clone and directory change. The kit omits the search assistant and imported proposal cases.
+For the [benchmark kit](kit.md), extract the ZIP and change into the directory containing `REVISION`. Run `python -m scripts.leaderboard --check` with Python 3.10+ for an offline replay. The kit includes all 240 trainable tasks, 178 proposal cases and the assistant source. Skip the clone step below. To install the assistant from the kit run `python -m pip install .`.
 
-### Internal evaluator bundle
+### Offline evaluator bundle
 
-For the full internal bundle, extract the ZIP, open `START.html` for the offline guide and run commands from the directory containing `pyproject.toml`. You can verify the study immediately with `python -m scripts.scorecard`. For the assistant, create a fresh environment and install the included wheel locally.
+For the full evaluator bundle, extract the ZIP, open `START.html` for the offline guide and run commands from the directory containing `pyproject.toml`. You can verify the study immediately with `python -m scripts.scorecard`. For the assistant, create a fresh environment and install the included wheel locally.
 
 ```bash
 python3 -m venv .venv
@@ -36,14 +36,10 @@ source .venv/bin/activate
 python -m pip install 'git+https://github.com/jaideepray1989/Instinct.git@main'
 modelgrove --version
 modelgrove demo
-modelgrove ask recbole "Which optimizer and learning rate control training?" -k 1
+modelgrove ask sequence "How does learning rate warmup work?" -k 1
 ```
 
-The demo proposes a question about generating recommendations. The evaluation finds all required playbooks in the top three for 7 of 14 queries before and after the proposal. **HOLD** means the change failed to improve retrieval. The graph stays unchanged.
-
-The second command returns the `optim` playbook. It identifies Adam and a learning rate of 0.001 in the bundled RecBole configuration. Inspect the evidence in the JSON response to trace that answer back to source.
-
-Run `modelgrove benchmark` to measure retrieval across 181 questions. The bundled hybrid search completes 132 of them. [Search your own repository](assistant.md#harvest-another-repository) · [How retrieval is measured](../EVALUATION.md) · [Record and query experiment outcomes](../MEMORY.md)
+The demo checks whether adding a topic on sequence leakage helps on four held-out tutorial questions. Run `modelgrove benchmark` to exercise both local catalogs. These examples illustrate retrieval and abstention. [Search your own repository](assistant.md#harvest-another-repository) · [Record and query experiments](../MEMORY.md)
 
 ## Train and score a model
 

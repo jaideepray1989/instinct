@@ -1,6 +1,0 @@
-{
-  "*":{"trial":4,"choice":"patio/graph","why":"The graph-heavy third trial improved on the starter, but many coefficients changed. The Patio graph test often lost accuracy. A lower weight could help if the graph duplicates the sequence signals.","check":"Compare trial 4 to trial 3 on Instruments, changing only the graph coefficient from 2.25 to 1.05."},
-  "music/gr":{"trial":4,"choice":"patio/description","why":"All three Music models gained when description similarity was added to the starter. Test whether the better second trial still underweights it.","check":"Compare trial 4 to 2 with the description coefficient raised from 2.5 to 5.0."},
-  "music/slm":{"trial":4,"choice":"patio/description","why":"The title projection did not prevent a gain from adding description similarity to the starter. Test a stronger weight in the second trial.","check":"Compare trial 4 to 2 with the description coefficient raised from 2.5 to 5.0."},
-  "music/dnn":{"trial":4,"choice":"patio/description","why":"The description gain from the first trial motivates testing a stronger weight in the second trial.","check":"Compare trial 4 to 2 with the description coefficient raised from 2.5 to 5.0."}
-}

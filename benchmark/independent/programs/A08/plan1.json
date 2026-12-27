@@ -1,5 +1,0 @@
-[
-  "Combine forward and reverse transitions with shared reviewers, modest semantic support and a popularity prior.",
-  "Emphasize centered titles, descriptions and metadata, shifting title weight toward recent events as the history grows.",
-  "Pool edge counts before taking logs, temper rare pair evidence with item frequency, and reward agreement between text and collaborative signals."
-]

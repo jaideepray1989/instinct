@@ -69,7 +69,7 @@ Each question opens a task with the architecture choices, all eight trials and p
 
 | Task | Architecture question | Metric | Control result |
 |---|---|---|---|
-| `search.dnn.support-search` | [How compact can a code search reranker be on an unseen repository?](perf/dnn/support-search.md) | Log loss ↓ | Improved |
+| `search.dnn.support-search` | [How compact can a code search reranker be under a shift in similarity scales?](perf/dnn/support-search.md) | Log loss ↓ | Improved |
 
 ### Computer vision
 

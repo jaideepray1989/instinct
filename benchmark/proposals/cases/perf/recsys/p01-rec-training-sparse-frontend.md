@@ -43,14 +43,6 @@ Merge or deduplicate repeated ids across GPUs before lookup and/or re-shard embe
 
 Batch or fuse the many per-feature preprocessing calls and vectorise embedding access.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `raise throughput from 385.19 to 716.26 IPS`
-- `further increase throughput to 848.37 IPS`
-- `raises throughput by 7.1%, reaching 908.76 IPS`
-
-</details>
 
 ## Sources
 
@@ -58,7 +50,7 @@ Batch or fuse the many per-feature preprocessing calls and vectorise embedding a
   - Section 4.4, Figure 7
 - [Case prompt](../../../archive/original/data/cases.jsonl#L55) · [Answer key](../../../archive/original/data/answers.jsonl#L55)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

@@ -4,7 +4,7 @@
 
 Predict how two changes combine and measure all four combinations. The effect column describes the held-out contrast. A separate outcome compares the validation selection against its starter.
 
-On the first reference pack, 31 of 40 selected architectures met both practical thresholds and the paired-win criterion. Of those, 25 also met the interval criterion. **29 of 40 confirmed on both packs.** These measurements describe the reference experiments.
+On the first reference pack, 32 of 40 selected architectures met both practical thresholds and the paired-win criterion. Of those, 26 also met the interval criterion. **30 of 40 confirmed on both packs.** These measurements describe the reference experiments.
 
 List the tasks with `python -m benchmark.autoresearch list --suite interactions`. Give participants only exported packets.
 
@@ -40,7 +40,7 @@ List the tasks with `python -m benchmark.autoresearch list --suite interactions`
 | `interactions.dnn.budget-threshold` | [Should a hotel ranker measure excess cost in budget-relative units?](quality/dnn/budget-threshold.md) | NDCG@10 ↑ | Confirmed with interval support | antagonism |
 | `interactions.dnn.market-calibration` | [Does centering recommendation scores change the benefit of rescaling them?](quality/dnn/market-calibration.md) | NDCG@10 ↑ | Confirmed with interval support | antagonism |
 | `interactions.dnn.media-routing` | [Should a reliability gate precede viewer–media feature products?](quality/dnn/media-routing.md) | NDCG@10 ↑ | Confirmed with interval support | synergy |
-| `interactions.dnn.playbook-scale` | [Does per-query channel normalization make a linear playbook ranker competitive?](quality/dnn/playbook-scale.md) | Log loss ↓ | Regressed | antagonism |
+| `interactions.dnn.playbook-scale` | [Does per-query channel normalization make a linear playbook ranker competitive?](quality/dnn/playbook-scale.md) | Log loss ↓ | Confirmed with interval support | antagonism |
 | `interactions.dnn.story-density` | [Does story density help more when each hidden feature is compared with its slate maximum?](quality/dnn/story-density.md) | NDCG@10 ↑ | Confirmed with interval support | antagonism |
 
 ## Computer vision

@@ -50,14 +50,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `bottleneck-rank time decreased from 6.11 s to 3.97 s, a 1.54x improvement`
-- `bottleneck-rank time changed from 3.97 s to 3.94 s`
-- `the data transfer should take only 0.16–0.26 ms`
-
-</details>
 
 ## Sources
 
@@ -65,7 +57,7 @@ These examples do not qualify for the corresponding intervention.
   - Fix section, Figure 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L69) · [Answer key](../../../archive/original/data/answers.jsonl#L69)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

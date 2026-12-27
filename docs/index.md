@@ -2,7 +2,7 @@
 
 Instinct evaluates ML research decisions. Choose a task, collect validation feedback under a fixed budget, then score the locked choice. The same tools support a human researcher, a scripted control or an agent.
 
-[Technical report](technical-report.md) · [Leaderboard](../LEADERBOARD.md) · [Architecture example](architecture-example.md) · [Download v0.5.0](https://github.com/jaideepray1989/instinct/releases/tag/v0.5.0)
+[Technical report](technical-report.md) · [Leaderboard](../LEADERBOARD.md) · [Architecture example](architecture-example.md) · [Benchmark kit](kit.md)
 
 ## Get started
 

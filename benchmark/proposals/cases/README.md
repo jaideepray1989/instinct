@@ -1,12 +1,12 @@
 # Research Proposals
 
-Browse **205 cases** by track and model family, or search this page for a case ID. Select a count to open that folder. Cases that span architectures are grouped by workload.
+Browse **178 cases** by track and model family, or search this page for a case ID. Select a count to open that folder. Cases that span architectures are grouped by workload.
 
-**These pages reveal the answers.** For blind evaluations, use the [original](../archive/original/data/cases.jsonl), [small model](../archive/slm/data/cases.jsonl) or [OSS](../oss/data/cases.jsonl) prompts alone.
+**These pages reveal the answers.** For blind evaluations, use the [original](../archive/original/data/cases.jsonl) or [OSS](../oss/data/cases.jsonl) prompts alone.
 
-| Model family or workload | [Quality (155)](quality/README.md) | [Performance (50)](perf/README.md) |
+| Model family or workload | [Quality (141)](quality/README.md) | [Performance (37)](perf/README.md) |
 |---|---:|---:|
-| Small language models (SLM) | [15](quality/slm/README.md) | [17](perf/slm/README.md) |
+| Small language models (SLM) | [1](quality/slm/README.md) | [4](perf/slm/README.md) |
 | Generative retrieval and recommendation (GR) | [10](quality/gr/README.md) | [2](perf/gr/README.md) |
 | Deep neural network rankers (DNN) | [3](quality/dnn/README.md) | — |
 | Large language models (LLM) | [6](quality/llm/README.md) | [2](perf/llm/README.md) |
@@ -31,20 +31,6 @@ The archived studies report results under their own protocols. The OSS experimen
 
 | Case ID | Question | Metric |
 |---|---|---|
-| `slm-q01` | [How can a 500M decoder use more weights with little extra work per token?](quality/slm/slm-q01.md) | unweighted mean across 11 downstream tasks (%) |
-| `slm-q02` | [Which training strategy lowers loss at a 1B decoder’s inference budget?](quality/slm/slm-q02.md) | final held-out next-token loss (bits per byte) |
-| `slm-q03` | [How should a narrow 48-layer decoder normalize its residual stream?](quality/slm/slm-q03.md) | lowest final validation perplexity among three seeds at the layout's selected peak learning rate |
-| `slm-q04` | [How should a 142M decoder spend an extra vocabulary table’s worth of weights?](quality/slm/slm-q04.md) | final held-out next-token negative log-likelihood (nats per token) |
-| `slm-q05` | [How can grouped-query attention improve accuracy with just two KV heads?](quality/slm/slm-q05.md) | mean zero-shot accuracy across eight multiple-choice tasks (%) |
-| `slm-q06` | [Which recurrent mixer lowers perplexity on a blend of web text and Python?](quality/slm/slm-q06.md) | five-seed mean overall held-out Web+Python next-token perplexity |
-| `slm-q07` | [Which recurrent state update improves zero-shot language understanding?](quality/slm/slm-q07.md) | average zero-shot accuracy (%) across nine language and commonsense tasks, using normalized accuracy where specified |
-| `slm-q08` | [How should a router choose four of 32 experts to lower next-token loss?](quality/slm/slm-q08.md) | FineWeb next-token validation loss at 3,000 steps (nats) |
-| `slm-q09` | [Which sparse decoder design lowers loss on 32K sequences at fixed compute?](quality/slm/slm-q09.md) | language-model validation loss on held-out FineWeb-Edu shards at 10^20 training FLOPs |
-| `slm-q10` | [How should a 12-block decoder distribute expert capacity across layers?](quality/slm/slm-q10.md) | held-out language-modeling validation loss after the 20B-token pretraining run |
-| `slm-q11` | [How should a 665M decoder handle positions and attention across 32K tokens?](quality/slm/slm-q11.md) | overall RULER score across 13 tasks at 32K (0–100) |
-| `slm-q12` | [How can a recurrent model recall facts after reading a million tokens?](quality/slm/slm-q12.md) | mean RULER needle retrieval accuracy across six tasks at 1M tokens (%) |
-| `slm-q13` | [How can a vision-language model judge spatial relations without labeled examples?](quality/slm/slm-q13.md) | CV-Bench Relation answer-letter accuracy on held-out folds (%) |
-| `slm-q14` | [How should four item prediction slots learn to rank the next product?](quality/slm/slm-q14.md) | Toys test NDCG@10 ×100 |
 | `oss-q004` | [How should a movie ranker combine title embeddings with viewing history?](quality/slm/oss-q004.md) | NDCG@10 |
 
 [Back to the index](#research-proposals)
@@ -283,19 +269,6 @@ The archived studies report results under their own protocols. The OSS experimen
 | `p07-nanogpt-speedrun` | [How can NanoGPT reach its target validation loss faster on eight H100 GPUs?](perf/slm/p07-nanogpt-speedrun.md) | seconds to target |
 | `p10-rollout-kv-pressure` | [How can long reinforcement learning rollouts stay fast as the KV cache fills?](perf/slm/p10-rollout-kv-pressure.md) | tokens/s/GPU |
 | `p11-activation-swapping` | [How can GPT-2 XL train faster with half the memory needed for activations?](perf/slm/p11-activation-swapping.md) | % of unlimited-memory throughput |
-| `slm-p01` | [How can eight H100s train a causal decoder faster on 64K-token sequences?](perf/slm/slm-p01.md) | measured training throughput (thousand original input tokens per second) |
-| `slm-p02` | [How can one H100 train a two-pass decoder with a shared core faster?](perf/slm/slm-p02.md) | single-H100 training throughput (thousand input tokens/s) |
-| `slm-p03` | [Which sequence mixer trains a 350M decoder fastest on four GH200s?](perf/slm/slm-p03.md) | training throughput as a percentage of the fastest measured run in the sweep |
-| `slm-p04` | [How can a phone decode faster at 4K context while meeting a quality floor?](perf/slm/slm-p04.md) | measured phone CPU decode rate at the 4K context setting (generated tokens/s) |
-| `slm-p05` | [How can a ternary model process a 512-token prompt faster on an M1 Pro?](perf/slm/slm-p05.md) | measured whole-model prefill throughput (prompt tokens/s), median across repetitions then sessions |
-| `slm-p06` | [How can a four-pass decoder commit more tokens per second on a Snapdragon?](perf/slm/slm-p06.md) | measured decode throughput (committed tokens/s) under four-round greedy CopyLoop on GSM8K |
-| `slm-p07` | [How can a 1.7B assistant decode faster without changing its greedy output?](perf/slm/slm-p07.md) | mean wall-clock speedup ratio over autoregressive decoding across six SpecBench tasks |
-| `slm-p08` | [How should a speculative decoder allocate its 64 draft tree nodes?](perf/slm/slm-p08.md) | measured decoding throughput in output tokens per second |
-| `slm-p09` | [How can a hybrid decoder process a 512K-token prompt faster on an H200?](perf/slm/slm-p09.md) | whole-model wall-clock prefill latency (seconds) for a nominal 512K-token prompt |
-| `slm-p10` | [Which paged KV cache policy improves throughput for 64 long generations?](perf/slm/slm-p10.md) | aggregate input-plus-output throughput (tokens/s), rounded as reported |
-| `slm-p11` | [Which weight format speeds up decoding while preserving tool-use quality?](perf/slm/slm-p11.md) | mean single-stream generation throughput (output tokens/s) for 128 tokens from empty context |
-| `slm-p12` | [How can pruning about 20% of a decoder’s weights cut GPU latency?](perf/slm/slm-p12.md) | median eager decode latency (milliseconds per generated token), batch 1, 512-token prompt and 128 timed steps |
-| `slm-p13` | [How can faster math rollouts raise training throughput per GPU?](perf/slm/slm-p13.md) | End-to-end training throughput (tokens/s/GPU) |
 
 [Back to the index](#research-proposals)
 

@@ -61,7 +61,7 @@ Synthetic simulation with paired NumPy seeds (38, 430, 1957, 2004, 6619). 100 ma
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/ranking.py#L889-L921) · `ranking.py` · `trend` · 2026-12-26
+- [Experiment code](../../../oss/experiments/ranking.py#L950-L982) · `ranking.py` · `trend` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L14)
 - [Case prompt](../../../oss/data/cases.jsonl#L14) · [Answer key](../../../oss/data/answers.jsonl#L14)
 

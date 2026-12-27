@@ -8,7 +8,7 @@ import sys
 
 REPO = "jaideepray1989/instinct"
 DESCRIPTION = (
-    "Benchmark autonomous ML research agents on 240 architecture tasks and 205 research proposals. "
+    "Benchmark autonomous ML research agents on 240 architecture tasks and 178 research proposals. "
     "Compare experiments, memory policies and held-out results."
 )
 REPORTING = "/private-vulnerability-reporting"

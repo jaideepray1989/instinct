@@ -1,8 +1,0 @@
-{
-    "*": {
-        "trial": 1,
-        "choice": "Pool co-review counts before taking the logarithm",
-        "why": "The same reviewer can contribute to several edge types. Pooling should keep a single shared reviewer from dominating the text and popularity signals.",
-        "check": "Compare validation NDCG@10 with the starter for each task and check whether the pooled blend beats the stronger additive graph in trial 2."
-    }
-}

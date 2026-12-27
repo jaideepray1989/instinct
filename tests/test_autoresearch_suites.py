@@ -51,51 +51,36 @@ class NamedSuites(unittest.TestCase):
             __main__.cli()
         return buf.getvalue()
 
-    def test_kit_without_retrieval_assets(self):
+    def test_all_tasks_available_without_retrieval_assets(self):
         with mock.patch.object(Path, "is_file", return_value=False):
-            listing = self.cli("list")
-            self.assertEqual(listing.count("[requires full search assets]"), 2)
+            self.assertEqual(len(self.cli("list").splitlines()), 240)
             for task in (
                 "search.dnn.support-search",
                 "interactions.dnn.playbook-scale",
             ):
-                with self.subTest(task=task), self.assertRaises(SystemExit):
-                    self.cli("show", task)
+                with self.subTest(task=task):
+                    spec = json.loads(self.cli("show", task))
+                    self.assertEqual(spec["train_shape"], [1536, 14, 5])
+                    self.assertTrue(spec["source"].startswith("Simulated "))
             with mock.patch.object(judge, "provision") as provision:
-                self.assertIn(
-                    "Skipping interactions.dnn.playbook-scale",
-                    self.cli("provision", "private", "--suite", "interactions"),
-                )
+                self.cli("provision", "private", "--suite", "interactions")
                 selected = provision.call_args.args[1]
-                self.assertEqual(len(selected), 39)
-                self.assertNotIn(
+                self.assertEqual(len(selected), 40)
+                self.assertIn(
                     "interactions.dnn.playbook-scale", [t.id for t in selected]
                 )
 
-    def test_incomplete_suite_stops_before_writing_or_training(self):
-        from benchmark.autoresearch import baselines, control, validate_research
-
-        commands = [
-            (baselines, ["--suite", "search"]),
-            (control, ["--suite", "search"]),
-            (validate_research, ["--pack", "one", "--replication-pack", "two"]),
-        ]
-        for module, options in commands:
-            with (
-                self.subTest(module=module.__name__),
-                tempfile.TemporaryDirectory() as d,
-            ):
-                output = Path(d) / "run"
-                args = [module.__name__, "--out", str(output), *options]
-                with (
-                    mock.patch.object(Path, "is_file", return_value=False),
-                    mock.patch.object(sys, "argv", args),
-                    redirect_stderr(io.StringIO()) as errors,
-                    self.assertRaises(SystemExit),
-                ):
-                    module.main()
-                self.assertIn("requires the full checkout", errors.getvalue())
-                self.assertFalse(output.exists())
+    def test_repository_based_search_sessions_are_retired(self):
+        old_protocols = {
+            "search.dnn.support-search": "e73a982dad000326d0cea3f990d19ef8f0c6e2a46500a00c989d1efa8be792cb",
+            "interactions.dnn.playbook-scale": "aa6edbba21ec9cd6d3d112956e833500adaf0efb875c52322d62bc9d48b7704f",
+        }
+        for task_id, previous in old_protocols.items():
+            with self.subTest(task=task_id):
+                task = engine.TASKS[task_id]
+                run = {"task": task_id, "protocol": previous, "trials": []}
+                with self.assertRaisesRegex(ValueError, "protocol changed"):
+                    study.attempt(run, {"config": task.baseline}, "Use prior workload")
 
     def test_prediction_commands_persist_before_trial(self):
         for name, task, flag, choice in [

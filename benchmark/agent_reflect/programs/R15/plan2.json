@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 4,
-    "choice": "Reduce the standardized neural weight in the balanced hybrid",
-    "why": "Trial 1 won every cell, but the magnitude of the gains varied by family. Trial 3 relied more on the network and content and lost ground, especially on Music. Test a smaller network term while retaining the trial 1 edge weights and adjusting the popularity and content terms by domain.",
-    "check": "Compare trial 4 to trial 1 within each family and check for a consistent gain within each domain. Other terms also change, so a gain supports the blend as a whole."
-  }
-}

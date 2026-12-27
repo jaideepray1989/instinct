@@ -68,7 +68,7 @@ def scores():
         p = data["plans"]["policies"][policy]
         rows.append(
             f"<tr><td>{label}</td><td>{d['confirmed']}/50</td>"
-            f"<td>{d['points']:.2f}</td><td>{p['expanded']}/200</td></tr>"
+            f"<td>{d['points']:.2f}</td><td>{p['expanded']}/175</td></tr>"
         )
     return "".join(rows)
 

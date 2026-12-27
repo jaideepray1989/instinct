@@ -43,14 +43,6 @@ Use both: the raw prediction and, with a separate weight, how far the candidate 
 
 Add the prediction as it is, with a tuned weight.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `+1.286%* +0.695%* +1.650%* +0.359%* +0.948%*`
-- `a multi-signal value model should keep the raw prediction and add the incremental part as a separately weighted term`
-- `the two-term arm beats both single-term arms at production weights on point estimates in 11 of 13 judged (term, metric) pairs`
-
-</details>
 
 ## Sources
 
@@ -58,7 +50,7 @@ Add the prediction as it is, with a tuned weight.
   - Table 5, first term
 - [Case prompt](../../../archive/original/data/cases.jsonl#L30) · [Answer key](../../../archive/original/data/answers.jsonl#L30)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

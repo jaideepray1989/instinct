@@ -1,19 +1,17 @@
 # Changelog
 
-## 0.5.0 · 2026-12-27
+## 0.6.0
 
-* Added a [CPU walkthrough](docs/architecture-example.md) of a model that reduced error on two held-out workloads. Read the [technical report](docs/technical-report.md) and [compare policies](LEADERBOARD.md) across three studies.
-* Added a [benchmark kit](docs/release.md#build-the-benchmark-kit) with 240 task definitions (238 runnable), measurements for 106 OSS cases, historical scorecards and a checksum manifest. It excludes imported archives and search assets.
-* Documented [third-party terms](THIRD_PARTY.md) and added per-case credits for the 72 original cases. The 27 imported SLM cases still need a data grant.
+* All [240 architecture tasks](benchmark/README.md) run on CPU without a retrieval archive. Two ranking problems now use simulated inputs, with fresh control measurements and new protocol fingerprints. The other 238 task fingerprints are unchanged.
+* [Research Proposals](benchmark/proposals/README.md) contains 72 attributed original cases and 106 OSS experiments. The three [published comparisons](results/README.md) use the 175 retained prompts with recorded decisions. Hard Discovery uses all 50 tasks.
+* [The assistant](docs/assistant.md) builds its two tutorial catalogs and synthetic validation records locally. Previous repositories, imported issue titles, vector caches and per-user evaluation arrays are excluded.
+* The [verification command](scripts/verify_architectures.py) trains all starters, checks all packet exports and evaluates a locked run from every suite. The bundle includes source, tests, case pages and the [updated report](docs/technical-report.md).
 
-* Added [unified selection](results/unified/README.md) with direct scoring, an uncertainty margin and seeded exploration. The scorecard compares six policies over five orders and reports both fixed and additive plan budgets.
-* Added [optional utility ranking](benchmark/combined/UTILITY.md) for architecture experiments and additive research plans. Existing selection defaults are unchanged.
-* Added the [six-policy comparison](results/utility/README.md), a learning curve over five task orders, per-decision evidence and an offline verifier. Run `python -m scripts.utility_scorecard` from the checkout.
+## 0.5.0
+
+* Introduced the unified selection and utility ranking comparisons and a reproducible leaderboard.
+* Added a [CPU architecture example](docs/architecture-example.md), case attribution and a downloadable evaluation kit.
 
 ## 0.4.0
 
-* Added complementary generation for architecture experiments and additive research plans. The [comparison](results/complementary/README.md) includes per-seed measurements, plan matches, paired confidence intervals and offline score verification.
-* Added `python -m benchmark.autoresearch demo` and help that works before training dependencies are installed. The [guide](docs/quickstart.md) covers a real CPU run from hypothesis through scoring.
-* Added an [evaluator walkthrough](docs/evaluation.md), searchable offline documentation and distribution checks in isolated environments.
-* Added `modelgrove --version` and Apache-2.0 metadata. The Python package, CLI and existing ledger format remain compatible. Training suites and their data remain in the source checkout.
-* The original detailed assistant walkthrough now lives in the [assistant guide](docs/assistant.md).
+* Introduced complementary generation, a CPU walkthrough, the [evaluator guide](docs/evaluation.md) and offline documentation.

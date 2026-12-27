@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": null,
-    "choice": null,
-    "why": "The first wave favored the reviewer-heavy third trial in four tasks, while the two GR tasks had different winners. Trial 4 partially restores the candidate count factor in normalized links. Trial 5 shifts weight to reviewer overlap and adds a bonus for strong text matches. Trial 6 tests more directional, recent transitions. All use small standardized network terms to reduce duplication of the popularity prior.",
-    "check": "For each task compare all three NDCG@10 results with the independent first-round winner. Use trial 1 for instruments/gr, trial 2 for music/gr and trial 3 for all SLM and DNN tasks. Report which proposals improve each domain and preserve the previous winner when none do."
-  }
-}

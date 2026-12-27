@@ -3,17 +3,14 @@
 import argparse
 import hashlib
 import io
-import posixpath
 import re
 import subprocess
 import tarfile
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from scripts.check_docs import LINK, ROOT
+from scripts.check_docs import ROOT
 
-GITHUB = "https://github.com/jaideepray1989/instinct"
 SUITES = {
     "search": 20,
     "transfer": 50,
@@ -23,48 +20,130 @@ SUITES = {
     "interactions": 40,
 }
 
-# No recursive copies. The only variable paths are the six sets of task pages.
+# Explicit paths for code and data. Generated case pages are counted separately.
 INCLUDE = {
-    "": "CITATION.cff CITATION.bib LICENSE THIRD_PARTY.md SECURITY.md LEADERBOARD.md",
-    "docs/": "kit.md architecture-example.md evaluation.md technical-report.md instinct-report.pdf report/build.py",
-    "examples/": "architecture_example.py",
-    "scripts/": """
-        scorecard.py utility_scorecard.py unified_scorecard.py leaderboard.py
-        check_docs.py validate_oss.py
+    "": """
+        .gitignore CHANGELOG.md CITATION.bib CITATION.cff CONTRIBUTING.md EVALUATION.md
+        LEADERBOARD.md LICENSE MANIFEST.in MEMORY.md README.md REFLECT.md SECURITY.md
+        THIRD_PARTY.md pyproject.toml
     """,
-    "modelgrove/": "graph.py memory/records.py memory/selective.py memory/utility_ranker.py",
+    ".github/": "pull_request_template.md",
+    ".github/ISSUE_TEMPLATE/": "benchmark.md bug_report.md",
+    ".github/workflows/": "autoresearch.yml release.yml test.yml",
+    "benchmark/": ".gitignore README.md",
     "benchmark/autoresearch/": """
-        README.md BASELINES.md DISCOVERY.md PROTOCOL.md RESEARCH.md SCORING.md
-        __init__.py __main__.py baselines.py challenge.py compare.py control.py
-        diagnosis.py discovery.py discovery_replay.py discovery_report.py engine.py
-        example.py incumbents.py interactions.py judge.py language.py participant.py
-        plateau.py plateau_perception.py plateau_sequence.py plateau_structured.py
-        recsys.py report.py requirements.txt research.py research_report.py resources.py
-        scoring.py screening.py spec.py structured.py study.py validate_research.py
-        vision.py discovery/candidates.jsonl discovery/proposals.jsonl
+        BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
+        __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
+        discovery_replay.py discovery_report.py engine.py example.py experience.py
+        incumbents.py interactions.py judge.py language.py participant.py plateau.py
+        plateau_perception.py plateau_sequence.py plateau_structured.py recsys.py report.py
+        requirements.txt research.py research_report.py resources.py scoring.py screening.py
+        spec.py structured.py study.py validate_research.py vision.py
     """,
     "benchmark/autoresearch/configs/": """
         README.md discovery.json protocol.json scoring.json suites.json
-        examples/plateau.slm.operator.json examples/plateau.slm.statement.json
-        examples/search.dnn.ad-fields.json examples/transfer.gr.cross-store.json
     """,
+    "benchmark/autoresearch/configs/examples/": """
+        plateau.slm.operator.json plateau.slm.statement.json search.dnn.ad-fields.json
+        transfer.gr.cross-store.json
+    """,
+    "benchmark/autoresearch/diagnosis/": "README.md",
+    "benchmark/autoresearch/discovery/": "README.md candidates.jsonl proposals.jsonl",
+    "benchmark/autoresearch/interactions/": "README.md",
+    "benchmark/autoresearch/plateau/": "README.md",
     "benchmark/autoresearch/results/": """
-        diagnosis-ablations.jsonl discovery-hard/receipts.json discovery-hard/refits.jsonl
-        discovery-hard/sessions.jsonl discovery-hard/summary.json discovery-incumbents.jsonl
-        legacy-protocols.json plateau-probes.jsonl plateaus.jsonl refits.jsonl
-        research-receipts.json research-refits.jsonl research-replication.jsonl
-        research-search.jsonl search.jsonl
+        diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json plateau-probes.jsonl plateaus.jsonl refits.jsonl research-receipts.json research-refits.jsonl
+        research-replication.jsonl research-search.jsonl search.jsonl
     """,
-    "benchmark/proposals/oss/": """
-        README.md requirements.txt catalog.md data/cases.jsonl data/answers.jsonl
-        data/measurements.jsonl data/judge_gold.jsonl data/release.json
+    "benchmark/autoresearch/results/compression-pilot/": """
+        plan.json refits.jsonl search.jsonl summary.json
     """,
+    "benchmark/autoresearch/results/discovery-hard/": """
+        receipts.json refits.jsonl sessions.jsonl summary.json
+    """,
+    "benchmark/autoresearch/search/": "README.md",
+    "benchmark/autoresearch/transfer/": "README.md",
+    "benchmark/combined/": """
+        COMPLEMENTARY.md EVIDENCE.md EXPERIENCE.md README.md RESEARCHER.md RESULTS.md
+        SELECTIVE.md UTILITY.md __init__.py analysis.py complementary.py discovery.py
+        evaluate.py evidence.py experiment.py history.py inspect_case.py plan.json protocol.py
+        rank.py report.py researcher.py reserve.py selective.py unified.py utility_ranking.py
+    """,
+    "benchmark/combined/results/": """
+        pack1.jsonl pack2.jsonl receipts.json sessions.jsonl summary.json
+    """,
+    "benchmark/paper_memory/": """
+        PAPERS.md README.md RESULTS.md __init__.py analysis.py evaluate.py experiment.py
+        papers.jsonl plan.json report.py retrieval.py submit.py worker.txt
+    """,
+    "benchmark/paper_memory/graphs/": """
+        dnn.json gr.json sets.json slm.json tabular.json temporal.json vision.json
+    """,
+    "benchmark/paper_memory/results/": """
+        pack1.jsonl pack2.jsonl receipts.json sessions.jsonl summary.json
+    """,
+    "benchmark/proposals/": "README.md case_guide.json pages.py",
+    "benchmark/proposals/archive/": "README.md SHA256SUMS verify.py",
+    "benchmark/proposals/archive/original/": ".gitignore LICENSE README.md",
+    "benchmark/proposals/archive/original/data/": "answers.jsonl cases.jsonl judge_gold.jsonl",
+    "benchmark/proposals/archive/original/tests/": "test_winidea.py",
+    "benchmark/proposals/archive/original/winidea/": """
+        __init__.py __main__.py core.py providers.py scoring.py
+    """,
+    "benchmark/proposals/oss/": "README.md bench.py build.py catalog.md requirements.txt",
+    "benchmark/proposals/oss/data/": """
+        answers.jsonl cases.jsonl judge_gold.jsonl measurements.jsonl release.json
+    """,
+    "benchmark/proposals/oss/experiments/": """
+        code.py ranking.py runtime.py storage.py tabular.py vision.py
+    """,
+    "docs/": """
+        architecture-example.md assistant.md evaluation.md github-settings.md index.md
+        instinct-report.pdf kit.md quickstart.md release.md requirements.txt results.md
+        technical-report.md
+    """,
+    "docs/manual/": "home.html manual.css manual.js page.html",
+    "docs/report/": "build.py",
+    "examples/": "agent_memory.py architecture_example.py audit.py",
+    "modelgrove/": """
+        __init__.py __main__.py autoresearch.py cli.py combined.py critique.py graph.py grow.py
+        harvest.py impact.py reflection.py search.py taxonomy.py tutorial.py
+    """,
+    "modelgrove/memory/": """
+        __init__.py analysis.py cli.py complementary.py coverage.py evidence.py experience.py
+        projection.py records.py selective.py store.py transfer.py unified.py utility.py
+        utility_ranker.py
+    """,
+    "results/": "README.md",
     "results/complementary/": "README.md discovery.csv plans.csv summary.json",
-    "results/utility/": """
-        README.md discovery.csv plans.csv summary.json decisions.csv
-        learning-curve.svg judging.json pool.csv
+    "results/unified/": """
+        README.md decisions.csv discovery.csv learning-curve.svg plans.csv summary.json
     """,
-    "results/unified/": "README.md discovery.csv plans.csv summary.json decisions.csv learning-curve.svg",
+    "results/utility/": """
+        README.md decisions.csv discovery.csv learning-curve.svg plans.csv pool.csv
+        summary.json
+    """,
+    "scripts/": """
+        build_manual.py bundle.py check_distribution.py check_docs.py check_public.py
+        configure_github.py leaderboard.py release_kit.py render_docs.py scorecard.py
+        unified_scorecard.py utility_scorecard.py validate_oss.py verify_architectures.py
+    """,
+    "tests/": """
+        test_architecture_example.py test_attribution.py test_autoresearch.py
+        test_autoresearch_baselines.py test_autoresearch_challenge.py
+        test_autoresearch_combined.py test_autoresearch_complementary.py
+        test_autoresearch_evidence.py test_autoresearch_experience.py
+        test_autoresearch_models.py test_autoresearch_paper_memory.py
+        test_autoresearch_pilot.py test_autoresearch_plateau.py test_autoresearch_quickstart.py
+        test_autoresearch_research.py test_autoresearch_researcher.py
+        test_autoresearch_resources.py test_autoresearch_scoring.py
+        test_autoresearch_selective.py test_autoresearch_suites.py test_autoresearch_unified.py
+        test_autoresearch_utility_ranking.py test_complementary.py test_configure_github.py
+        test_critique.py test_docs.py test_expansion.py test_experience.py test_leaderboard.py
+        test_memory.py test_modelgrove.py test_proposals.py test_proposals_pages.py
+        test_reflection.py test_release_kit.py test_render_docs.py test_scorecard.py
+        test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py
+    """,
 }
 
 
@@ -85,6 +164,17 @@ def selected_paths(tracked):
                 f"Expected {count} task pages for {suite}, found {len(tasks)}"
             )
         files.update(tasks)
+    if "benchmark/proposals/" in INCLUDE:
+        page = re.compile(
+            r"benchmark/proposals/cases/(?:(?:quality|perf)/(?:[a-z0-9-]+/)?)?(?:README|oss-[qp][0-9]+|[qp][0-9]+-[a-z0-9-]+)\.md"
+        )
+        proposals = set(filter(page.fullmatch, tracked))
+        indexes = sum(p.endswith("/README.md") for p in proposals)
+        if indexes != 23 or len(proposals) - indexes != 178:
+            raise ValueError(
+                f"Expected 178 proposal pages and 23 indexes, found {len(proposals) - indexes} and {indexes}"
+            )
+        files.update(proposals)
     missing = files - tracked
     if missing:
         raise ValueError("Missing committed files: " + ", ".join(sorted(missing)))
@@ -112,65 +202,6 @@ def snapshot(root):
     return revision, files
 
 
-def document(name, body, files, version):
-    """Keep local links relative, including when moving docs/kit.md to README.md."""
-    text = body.decode("utf-8")
-    source = "docs/kit.md" if name == "README.md" else name
-    if name in {
-        "benchmark/autoresearch/README.md",
-        "benchmark/autoresearch/BASELINES.md",
-        "benchmark/autoresearch/DISCOVERY.md",
-        "benchmark/autoresearch/RESEARCH.md",
-    }:
-        title, _, rest = text.partition("\n")
-        text = (
-            title
-            + "\n\n**Benchmark kit.** Developer tests and batch runs that include "
-            "either retrieval task require the full checkout. "
-            "See the [kit guide](../../README.md#train-and-score-a-model).\n" + rest
-        )
-    if name == "docs/evaluation.md":
-        text = text.replace("git rev-parse HEAD", "cat REVISION")
-        text = text.replace(
-            "python benchmark/proposals/oss/bench.py validate",
-            "python -m scripts.validate_oss",
-        )
-        text = text.replace(
-            "For a live test,",
-            "**The live commands below require the full research checkout.** For a live test,",
-        )
-    if name == "benchmark/proposals/oss/README.md":
-        text = text.split("## Verify the saved snapshot")[0] + (
-            "## Verify the saved snapshot\n\n"
-            "From the kit root run `python -m scripts.validate_oss`. Add `--catalog` to print the winners. "
-            "The full checkout includes instructions for [rebuilding the experiments]"
-            f"({GITHUB}/blob/v{version}/{name}#reproduce-the-experiments).\n\n"
-            "## Run a new evaluation\n\n"
-            "The [model-backed proposer and judge]"
-            f"({GITHUB}/blob/v{version}/{name}#run-a-new-evaluation) require the full checkout.\n"
-        )
-
-    def link(match):
-        raw = match["destination"].strip("<>")
-        parts = urlsplit(raw)
-        if parts.scheme or parts.netloc or not parts.path:
-            return match[0]
-        path = posixpath.normpath(
-            posixpath.join(posixpath.dirname(source), unquote(parts.path))
-        )
-        suffix = raw[len(parts.path) :]
-        if path == "docs/quickstart.md" and parts.fragment == "train-and-score-a-model":
-            path = "README.md"
-        if path in files:
-            target = posixpath.relpath(path, posixpath.dirname(name) or ".")
-        else:
-            kind = "tree" if not posixpath.splitext(path)[1] else "blob"
-            target = f"{GITHUB}/{kind}/v{version}/{path}"
-        return f"[{match['label']}]({target}{suffix})"
-
-    return LINK.sub(link, text).encode("utf-8")
-
-
 def build(output, root=ROOT):
     revision, files = snapshot(root)
     version = re.search(
@@ -180,15 +211,6 @@ def build(output, root=ROOT):
         raise ValueError("Expected a release version in CITATION.cff")
     version = version[1].decode()
     prefix = f"Instinct-{version}"
-    files["README.md"] = files.pop("docs/kit.md")
-    # Isolate the scoring helpers from any installed modeling assistant.
-    for package in ("modelgrove", "modelgrove/memory"):
-        files[f"{package}/__init__.py"] = (
-            b'"""Scoring helpers for the Instinct benchmark kit."""\n'
-        )
-    for name, content in files.items():
-        if name.endswith(".md"):
-            files[name] = document(name, content, files, version)
     files["REVISION"] = f"{revision}\n".encode()
     files["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(files[name]).hexdigest()}  {name}\n" for name in sorted(files)

@@ -43,15 +43,6 @@ Repeat the preference-tuning step on the already tuned model.
 
 Score the generator's own outputs with the relevance model, build better/worse pairs and train with DPO or a similar preference or reward method.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `QGDPO T5-base SFT + DPO +8.07% -49.87% 5.0`
-- `QGDPO2 T5-base SFT + DPO + DPO +7.78% -50.40% 5.2`
-- `T5-base SFT +1.49% -15.15% 5.8`
-- `T5-base SFT + DPO +9.63% -64.48% 4.9`
-
-</details>
 
 ## Sources
 
@@ -59,7 +50,7 @@ Score the generator's own outputs with the relevance model, build better/worse p
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L29) · [Answer key](../../../archive/original/data/answers.jsonl#L29)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

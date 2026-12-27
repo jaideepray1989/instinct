@@ -1,1 +1,0 @@
-{"*":{"trial":4,"choice":"Increase shared-reviewer weight within the co-review model","why":"The graph-heavy mix led all six cells in wave one. Reviewer overlap can capture associations even when date order varies across users.","check":"Compare trial 4 with trial 1 in each cell and with the more directional trial 6. The change is most promising if it holds across families."}}

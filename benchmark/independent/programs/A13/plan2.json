@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": null,
-    "choice": null,
-    "why": "The first wave favored pooled evidence for instruments and separate edge scores for music. Trial 4 retains those structures and raises the popularity prior to compensate for normalized counts. Trial 5 favors reviewer overlap with inverse reviewer degree weighting. Trial 6 pools the two forward windows and uses reviewer overlap as a separate vote.",
-    "check": "For each family compare every proposal with instrument trial 3 or music trial 1 on validation NDCG@10. Check whether gains persist across the three networks."
-  }
-}

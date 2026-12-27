@@ -52,17 +52,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `AsymRec 0.0645 0.0940 0.0452 0.0547`
-- `IDM (full) 0.1094 0.0590`
-- `CMM (full) 0.1069 0.0592`
-- `Top-1 item 0.1041 0.0548`
-- `Uniform-smoothed item 0.1038 0.0548`
-- `HSTU 0.0469 0.0704 0.0314 0.0389`
-
-</details>
 
 ## Sources
 
@@ -70,7 +59,7 @@ These examples do not qualify for the corresponding intervention.
   - Tables 2 and 3, Beauty
 - [Case prompt](../../../archive/original/data/cases.jsonl#L27) · [Answer key](../../../archive/original/data/answers.jsonl#L27)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

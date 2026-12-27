@@ -1,10 +1,12 @@
 # Instinct leaderboard
 
-Which policy finds better architectures in six edits? Each study compares GPT-6.3 Astra Max policies on **50 Hard Discovery tasks**. The last three columns show how often each policy identified a documented winner across **200 research plans** and how many extra ideas it used.
+Which policy finds better architectures in six edits? Each study compares GPT-6.3 Astra Max policies on **50 Hard Discovery tasks**. The last three columns show how often each policy identified a documented winner across **175 research plans** and how many extra ideas it used.
 
 [Unified selection](#unified-selection) · [Utility ranking](#utility-ranking) · [Complementary generation](#complementary-generation) · [Read the columns](#read-the-columns) · [Verify the tables](#verify-the-tables) · [Contribute a comparison](#contribute-a-comparison)
 
 **Compare policies within each table.** The studies used different test workloads, and some used different proposal generators. Rank depends only on confirmed improvements. Equal counts share a rank. Points and plan coverage show how the same policy performed on other measures.
+
+**Coverage in 0.6.0.** We recomputed all proposal scores on the 175 cases shared by the historical studies and the 178-case release. The tables preserve the recorded choices and omit 25 cases outside this distribution. Discovery uses all 50 tasks. [Cohort and limits](results/README.md)
 
 ## Unified selection
 
@@ -12,18 +14,18 @@ Should a policy replace a draft with a suggestion from memory? Plain Max led on 
 
 <!-- unified -->
 
-| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points | Five / 200 | Up to six / 200 | Extras / 200 |
+| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points | Five / 175 | Up to six / 175 | Extras / 175 |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | Plain Max | 30 | 10 | 11.564 | 125 | 125 | 0 |
-| 2 | Evidence gate | 29.8 | 10 | 11.375 | 125.8 | 126.8 | 136 |
-| 2 | Contextual utility | 29.8 | 10 | 11.375 | 126 | 127 | 137 |
-| 4 | Unified with uncertainty | 29.2 | 10 | 11.471 | 126 | 126 | 38.2 |
-| 5 | Unified selection | 29 | 10 | 11.426 | 126 | 126 | 70 |
-| 5 | Unified with exploration | 29 | 10 | 11.381 | 125.8 | 126 | 81.2 |
+| 1 | Plain Max | 30 | 10 | 11.564 | 119 | 119 | 0 |
+| 2 | Evidence gate | 29.8 | 10 | 11.375 | 119.8 | 120.8 | 119 |
+| 2 | Contextual utility | 29.8 | 10 | 11.375 | 120 | 121 | 119.8 |
+| 4 | Unified with uncertainty | 29.2 | 10 | 11.471 | 120 | 120 | 33.2 |
+| 5 | Unified selection | 29 | 10 | 11.426 | 120 | 120 | 60.6 |
+| 5 | Unified with exploration | 29 | 10 | 11.381 | 119.8 | 120 | 70.4 |
 
 <!-- /unified -->
 
-Each row averages five runs with the same 50 tasks in different orders. This tests how prior experience affects decisions. A score of 29.2 means 146 confirmations across five passes through 50 distinct tasks. Each run used the same 200 plans. Every plan was eligible for review. With five slots, a selected alternative replaced the fifth idea.
+Each row averages five runs with the same 50 tasks in different orders. This tests how prior experience affects decisions. A score of 29.2 means 146 confirmations across five passes through 50 distinct tasks. Each run used the same 175 plans. Every plan was eligible for review. With five slots, a selected alternative replaced the fifth idea.
 
 [Study and limitations](results/unified/README.md) · [Task scores](results/unified/discovery.csv) · [Plan matches](results/unified/plans.csv) · [Decisions](results/unified/decisions.csv)
 
@@ -33,14 +35,14 @@ Does learning from earlier edits help choose the next one? All four utility vari
 
 <!-- utility -->
 
-| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points | Five / 200 | Up to six / 200 | Extras / 200 |
+| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points | Five / 175 | Up to six / 175 | Extras / 175 |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | Plain Max | 28 | 11 | 10.086 | 125 | 125 | 0 |
-| 2 | Evidence gate | 27.8 | 11 | 9.884 | 125 | 125 | 53.8 |
-| 3 | Global utility | 27.6 | 11 | 9.871 | 125 | 125 | 53.8 |
-| 3 | Contextual utility | 27.6 | 11 | 9.873 | 125 | 125 | 53.6 |
-| 3 | Contextual with exploration | 27.6 | 11 | 9.875 | 125 | 125 | 53.6 |
-| 3 | Shuffled utility | 27.6 | 11 | 9.851 | 125 | 125 | 54 |
+| 1 | Plain Max | 28 | 11 | 10.086 | 119 | 119 | 0 |
+| 2 | Evidence gate | 27.8 | 11 | 9.884 | 119 | 119 | 38.8 |
+| 3 | Global utility | 27.6 | 11 | 9.871 | 119 | 119 | 38.6 |
+| 3 | Contextual utility | 27.6 | 11 | 9.873 | 119 | 119 | 38.4 |
+| 3 | Contextual with exploration | 27.6 | 11 | 9.875 | 119 | 119 | 38.4 |
+| 3 | Shuffled utility | 27.6 | 11 | 9.851 | 119 | 119 | 38.8 |
 
 <!-- /utility -->
 
@@ -54,12 +56,12 @@ Can a second idea rescue a stalled search? The evidence gate confirmed the most 
 
 <!-- complementary -->
 
-| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points | Five / 200 | Up to six / 200 | Extras / 200 |
+| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points | Five / 175 | Up to six / 175 | Extras / 175 |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | Evidence gate | 29 | 11 | 15.178 | 146 | 147 | 35 |
-| 2 | Independent generation | 28 | 12 | 16.557 | 146 | 146 | 200 |
-| 3 | Complementary generation | 27 | 11 | 15.898 | 146 | 146 | 198 |
-| 4 | Plain Max | 25 | 10 | 14.437 | 146 | 146 | 0 |
+| 1 | Evidence gate | 29 | 11 | 15.178 | 141 | 142 | 24 |
+| 2 | Independent generation | 28 | 12 | 16.557 | 141 | 141 | 175 |
+| 3 | Complementary generation | 27 | 11 | 15.898 | 141 | 141 | 173 |
+| 4 | Plain Max | 25 | 10 | 14.437 | 141 | 141 | 0 |
 
 <!-- /complementary -->
 

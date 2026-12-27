@@ -3,15 +3,13 @@
 import gzip
 import json
 import zlib
-from pathlib import Path
 
 import numpy as np
 from scipy import sparse
 from sklearn.datasets import load_digits
 from sklearn.feature_extraction.text import CountVectorizer
 
-_ROOT = Path(__file__).resolve().parents[4] / "modelgrove/assets"
-ASSETS = tuple(_ROOT / p for p in ("source-index.json.gz", "memory-grid.jsonl.gz", "minilm.json.gz"))
+ASSETS = ("source-index.json.gz", "memory-grid.jsonl.gz", "minilm.json.gz")
 
 
 def arrays(a):
@@ -71,7 +69,9 @@ def vocab(words):
 
 
 def traces(records):
-    rows = [json.dumps(r, sort_keys=True, separators=(",", ":")).encode() for r in records]
+    rows = [
+        json.dumps(r, sort_keys=True, separators=(",", ":")).encode() for r in records
+    ]
     plain = b"\n".join(rows)
     frames = [zlib.compress(r, 6) for r in rows]
     whole = zlib.compress(plain, 6)
@@ -85,7 +85,9 @@ def floats(x):
     shuffled = x.view("u1").reshape(-1, 4).T.tobytes()
     payload = zlib.compress(shuffled, 6)
     direct = zlib.compress(raw, 6)
-    restored = np.frombuffer(zlib.decompress(payload), dtype="u1").reshape(4, -1).T.tobytes()
+    restored = (
+        np.frombuffer(zlib.decompress(payload), dtype="u1").reshape(4, -1).T.tobytes()
+    )
     if not restored == raw == zlib.decompress(direct):
         raise ValueError("embedding round trip")
     return [len(raw), len(direct), len(payload)]
@@ -113,18 +115,30 @@ def padded(seqs):
     ]
 
 
-def generate():
-    with gzip.open(ASSETS[0], "rt") as f:
-        groups = list(json.load(f).values())
-    with gzip.open(ASSETS[1], "rt") as f:
-        logs = list(map(json.loads, f))
-    with gzip.open(ASSETS[2], "rt") as f:
-        vectors = np.array(list(json.load(f).values()), dtype="<f4")
+def generate(assets=None):
     digits = load_digits().data
-    bags = [r["bag"] for g in groups for r in g["rows"].values()]
-    matrix = CountVectorizer(dtype=np.int32).fit_transform(bags).toarray()
+    if assets is not None:
+        with gzip.open(assets / ASSETS[0], "rt") as f:
+            groups = list(json.load(f).values())
+        with gzip.open(assets / ASSETS[1], "rt") as f:
+            logs = list(map(json.loads, f))
+        with gzip.open(assets / ASSETS[2], "rt") as f:
+            vectors = np.array(list(json.load(f).values()), dtype="<f4")
+        bags = [r["bag"] for g in groups for r in g["rows"].values()]
+        matrix = CountVectorizer(dtype=np.int32).fit_transform(bags).toarray()
 
-    def case(slug, domain, situation, constraint, protocol, readings, base, variants, miss, notes):
+    def case(
+        slug,
+        domain,
+        situation,
+        constraint,
+        protocol,
+        readings,
+        base,
+        variants,
+        miss,
+        notes,
+    ):
         scores = np.asarray(readings).T
         # Vary display order independently of measured values.
         if slug in {"terms", "vocabulary", "embeddings"}:
@@ -149,31 +163,32 @@ def generate():
             "notes": notes,
         }
 
-    yield case(
-        "terms",
-        "Lexical index memory",
-        "A search service holds a document by term matrix of mostly zero word counts as dense signed 32-bit integers. Each document covers only a small part of the vocabulary.",
-        "Use standard uncompressed SciPy sparse or NumPy dense buffers with 32-bit indices and counts.",
-        "Build a CountVectorizer matrix from all code bags in source-index.json.gz.",
-        [arrays(matrix[i::3]) for i in range(3)],
-        "Dense count matrix",
-        [
-            (
-                "Coordinate format",
-                "Use row, column and value arrays for the nonzeros.",
-                "Compressed columns.",
-                "Store one triplet of integers per nonzero count.",
-            ),
-            (
-                "Compressed rows",
-                "Use CSR with offsets, column indices and nonzero counts.",
-                "A row ID per entry.",
-                "Replace repeated row numbers with a row-pointer array and retain nonzero values and their columns.",
-            ),
-        ],
-        "Store only term presence using one bit per entry.",
-        "Each sparse payload includes all indexing arrays. Vocabulary storage is shared.",
-    )
+    if assets is not None:
+        yield case(
+            "terms",
+            "Lexical index memory",
+            "A search service holds a document by term matrix of mostly zero word counts as dense signed 32-bit integers. Each document covers only a small part of the vocabulary.",
+            "Use standard uncompressed SciPy sparse or NumPy dense buffers with 32-bit indices and counts.",
+            "Build a CountVectorizer matrix from all code bags in source-index.json.gz.",
+            [arrays(matrix[i::3]) for i in range(3)],
+            "Dense count matrix",
+            [
+                (
+                    "Coordinate format",
+                    "Use row, column and value arrays for the nonzeros.",
+                    "Compressed columns.",
+                    "Store one triplet of integers per nonzero count.",
+                ),
+                (
+                    "Compressed rows",
+                    "Use CSR with offsets, column indices and nonzero counts.",
+                    "A row ID per entry.",
+                    "Replace repeated row numbers with a row-pointer array and retain nonzero values and their columns.",
+                ),
+            ],
+            "Store only term presence using one bit per entry.",
+            "Each sparse payload includes all indexing arrays. Vocabulary storage is shared.",
+        )
 
     yield case(
         "mask",
@@ -227,13 +242,19 @@ def generate():
         "Both changes use one byte per pixel. The palette itself accounts for the size gap.",
     )
 
+    if assets is None:
+        return
+
     yield case(
         "vocabulary",
         "Vocabulary serialization",
         "A tokenizer stores its sorted identifier vocabulary as fixed-width byte strings sized to the longest entry. Many terms share beginnings and vary substantially in length.",
         "Preserve order and all UTF-8 bytes. Null bytes do not occur inside tokens. Sequential decoding is acceptable.",
         "Sort the distinct whitespace-delimited terms in the source-index bags.",
-        [vocab(sorted({w.encode() for b in bags for w in b.split()})[i::3]) for i in range(3)],
+        [
+            vocab(sorted({w.encode() for b in bags for w in b.split()})[i::3])
+            for i in range(3)
+        ],
         "Fixed-width byte strings",
         [
             (

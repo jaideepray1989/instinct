@@ -1,9 +1,9 @@
 """First-class experimental memory for Instinct."""
+
 import gzip
 import json
 from pathlib import Path
 
-from ..graph import ASSETS
 from .analysis import compare, search, stats, trajectory
 from .experience import experience
 from .projection import project
@@ -11,8 +11,7 @@ from .records import Sources, Trial, encode, permalink
 from .store import Ledger, outcome
 
 __all__ = ["ExperimentMemory", "Sources", "Trial"]
-ARCHIVE = ("pilot", "grid", "native")
-STUDIES = ARCHIVE + ("patio",)
+STUDIES = ("tutorial",)
 
 
 def read_trials(path):
@@ -37,9 +36,9 @@ class ExperimentMemory(Ledger):
     def seed(self, study=None, *, source=None):
         if study is not None and study not in STUDIES:
             raise ValueError(f"Expected one of {STUDIES}")
-        names = [study] if study else ARCHIVE
-        return self.ingest((row for name in names for row in
-                            read_trials(ASSETS / f"memory-{name}.jsonl.gz")), source=source)
+        from ..tutorial import trials
+
+        return self.ingest(trials(), source=source)
 
     def import_file(self, path, *, source=None):
         return self.ingest(read_trials(path), source=source)
@@ -58,7 +57,12 @@ class ExperimentMemory(Ledger):
             for t in self.records(as_of=filters["as_of"]):
                 if t.id in keep:
                     fp.write(encode(t.record()) + "\n")
-        return dict(path=str(target), selected=selected, exported=len(keep), snapshot=filters["as_of"])
+        return {
+            "path": str(target),
+            "selected": selected,
+            "exported": len(keep),
+            "snapshot": filters["as_of"],
+        }
 
     def trace(self, run, target=None, *, as_of=None):
         return trajectory(list(self.records(run=run, as_of=as_of)), target)
@@ -66,5 +70,9 @@ class ExperimentMemory(Ledger):
     def show(self, trial_id):
         t = self.get(trial_id)
         b = self.get(t.baseline) if t.baseline else None
-        return dict(t.record(), sources=[permalink(s) for s in t.sources], outcome=outcome(t, b),
-                    reference_score=b.score if b else None)
+        return dict(
+            t.record(),
+            sources=[permalink(s) for s in t.sources],
+            outcome=outcome(t, b),
+            reference_score=b.score if b else None,
+        )

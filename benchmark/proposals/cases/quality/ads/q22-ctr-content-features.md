@@ -56,17 +56,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `LEARN-style embedding (Jia et al., 2025) +0.05 +0.04 +0.14 +0.09 +0.18`
-- `RQ-VAE SID (Singh et al., 2024) +0.12`
-- `COINS (Zhao et al., 2026) +0.16`
-- `PRECTR (Chen et al., 2025) +0.10`
-- `Joint relevance + CTR (Chen et al., 2026) +0.04`
-- `FineSID (Ours) +0.25 +0.26 +0.38 +0.34 +0.75`
-
-</details>
 
 ## Sources
 
@@ -74,7 +63,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L22) · [Answer key](../../../archive/original/data/answers.jsonl#L22)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

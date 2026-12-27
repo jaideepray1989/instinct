@@ -43,15 +43,6 @@ Predict with several learned interest tokens or heads per user, score items unde
 
 Auxiliary training objectives that link semantic ids and titles or other text, in either direction.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Toys 5.374 5.827 5.888 6.388 5.664 6.535`
-- `Residual quantization, 4 codes 4.992 OPQ, 32 codes 6.535`
-- `One slot, code CE 5.664`
-- `Four slots, mixture loss 6.535`
-
-</details>
 
 ## Sources
 
@@ -59,7 +50,7 @@ Auxiliary training objectives that link semantic ids and titles or other text, i
   - Table 2, Toys
 - [Case prompt](../../../archive/original/data/cases.jsonl#L34) · [Answer key](../../../archive/original/data/answers.jsonl#L34)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

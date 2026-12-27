@@ -46,17 +46,6 @@ One pass each, 0.58 seconds. With four passes of the first model the blend gains
 
 Serve a single pass of the second model instead.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Kumo-1 1874.2 0.075 0.148`
-- `Kumo-8 1992.6 0.223 0.490`
-- `LimiX-2-1016 (first pipeline only) 1922.1 0.344 0.362`
-- `Kumo-1 + one LimiX pipeline 2020.9 0.430 0.581`
-- `Kumo-4 + one LimiX pipeline 2063.8 0.483 0.673`
-- `Kumo-16 (GH200 timing) 1995.7 0.335 0.793`
-
-</details>
 
 ## Sources
 
@@ -64,7 +53,7 @@ Serve a single pass of the second model instead.
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L54) · [Answer key](../../../archive/original/data/answers.jsonl#L54)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

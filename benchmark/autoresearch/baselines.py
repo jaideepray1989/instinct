@@ -12,7 +12,7 @@ from scipy.special import ndtr
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF
 
-from . import engine, judge, plateau, require_task_assets, study
+from . import engine, judge, plateau, study
 from .spec import canonical_name
 
 SUITES = ("search", "transfer", "plateau")
@@ -230,7 +230,6 @@ def main():
     tasks = args.task or [
         k for k in engine.task_ids() if engine.TASKS[k].suite == args.suite
     ]
-    require_task_assets(parser, tasks)
     seeds = list(range(args.seed, args.seed + args.repeats))
     try:
         report = benchmark(

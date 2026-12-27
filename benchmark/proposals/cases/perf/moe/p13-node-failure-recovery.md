@@ -42,14 +42,6 @@ Hold prewarmed standby nodes with runtime and communicators ready to swap in.
 
 Snapshot state to host memory and peers and restore from there instead of from disk.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `715 s (+459 s)`
-- `377 s (+121 s)`
-- `322 s (+66 s)`
-
-</details>
 
 ## Sources
 
@@ -57,7 +49,7 @@ Snapshot state to host memory and peers and restore from there instead of from d
   - Table 4, fail-stop ablations
 - [Case prompt](../../../archive/original/data/cases.jsonl#L67) · [Answer key](../../../archive/original/data/answers.jsonl#L67)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

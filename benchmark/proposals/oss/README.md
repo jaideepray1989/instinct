@@ -17,7 +17,7 @@
 
 In [oss-q084](data/cases.jsonl#L84) an editor must complete a name after two characters. Its baseline suggests the most common matching identifier in the training files. On three held-out groups of Python files, the baseline averaged 43.8% accuracy. The most frequent eligible name earlier in the same file reached 60.4%. The most recent one reached **65.0%** and led in all three groups. [See the observations](data/measurements.jsonl#L84) and [matching rules](data/answers.jsonl#L84).
 
-Each JSONL row joins by `id` or `case_id`. The `base` array and lettered intervention arrays are paired by index. The protocol describes the inputs, ordering, split or repetition. Source links point to the committed experiment code at its original path. New snapshots use the current directory at the revision they record. Search for the experiment slug in the linked module. The source date records this snapshot, with no claim about a model's knowledge cutoff.
+Each JSONL row joins by `id` or `case_id`. The `base` array and lettered intervention arrays are paired by index. The protocol describes the inputs, ordering, split or repetition. Relative source links open the included experiment code. The key records the original revision separately. The release record retains both original and updated module hashes. Search for the experiment slug in the linked module. The source date records this snapshot, with no claim about a model's knowledge cutoff.
 
 ## What validation establishes
 
@@ -39,11 +39,11 @@ python bench.py validate
 python bench.py catalog
 ```
 
-The validator recalculates the effects from raw observations, checks scope and calibration coverage, and verifies hashes for the data files, experiment modules and repository inputs. The catalog command prints Markdown including answers.
+The validator recalculates the effects from raw observations, checks scope and calibration coverage, and verifies hashes for the saved data files and included experiment modules. It does not load the original retrieval corpus or training ledgers. The catalog command prints Markdown including answers.
 
 ## Reproduce the experiments
 
-Use the full repository checkout. Python 3.12 and the pinned packages reproduce the recorded environment. The run itself uses local data and needs no external service or paid model.
+From this directory, use Python 3.12 and the pinned CPU packages. After installation the runner works locally without an API key.
 
 ```bash
 python3.12 -m venv .venv
@@ -51,15 +51,23 @@ python3.12 -m venv .venv
 .venv/bin/python build.py
 ```
 
-The default run leaves saved files alone. It compares input hashes, parameters recorded in the code, prompts, calibration fixtures and winners. It checks deterministic readings with absolute tolerance 1e-8 and relative tolerance 1e-7. CPU cases must reproduce the winning implementation and pass the repeated-measurement criterion. Different machines can disagree. To capture a separate snapshot, commit the experiment definitions first, then use `python build.py --out path/to/new-directory`. The destination must be new.
+The default run validates all 106 recorded comparisons and reruns **86 experiments** from scratch. These include 13 ranking simulations, 24 tabular tasks, 27 vision tasks, 10 code tasks, 10 runtime tests and two storage tests. Case identifiers stay fixed. The runner checks the installed inputs, prompt text, calibration examples, winners and deterministic measurements. CPU timings can vary by machine. On Linux x86-64 with AVX2 and FMA, it defaults to the OpenBLAS Haswell kernel because near-ties in the cosine ranking for `oss-q024` can change order on other kernels. It also disables the NumPy AVX-512 sort path when available to reproduce tied pixel-distance ranks in `oss-q077`. Explicit `OPENBLAS_CORETYPE` and `NPY_DISABLE_CPU_FEATURES` settings take precedence.
+
+The remaining **20 comparisons** used external inputs. Cases `oss-q001` through `oss-q013` used recorded training ledgers and a retrieval corpus. Cases `oss-p001`, `oss-p006`, `oss-p013` and `oss-p016` through `oss-p019` used cached vectors, the source index or trial logs. The [saved observations](data/measurements.jsonl) support scoring and winner verification without those inputs. If you already have an authorized copy of the original assets, supply the directory containing the files named in [the input manifest](data/release.json). The runner checks the hashes before starting.
+
+```bash
+python build.py --assets /path/to/authorized/assets
+```
+
+To capture a new complete snapshot, first commit the experiment definitions, then add `--out path/to/new-directory` to that command. Existing directories and incomplete inputs are rejected.
 
 ### Data and software
 
-The implementation uses [NumPy](https://numpy.org/), [SciPy](https://scipy.org/), [scikit-learn 1.8.0](https://github.com/scikit-learn/scikit-learn/tree/1.8.0/sklearn) and Python's standard library. The [bundled dataset descriptions](https://scikit-learn.org/1.8/datasets/toy_dataset.html) credit the individual data sources. The runner reads installed files in place. Existing [Instinct assets](../../../modelgrove/assets) provide code search examples, MiniLM vectors and outcome ledgers. See the [retrieval comparison](../../../results/README.md) and [memory guide](../../../MEMORY.md) for provenance. The original archived programs retain their [Apache 2.0 license](../archive/slm/LICENSE).
+The implementation uses [NumPy](https://numpy.org/), [SciPy](https://scipy.org/), [scikit-learn 1.8.0](https://github.com/scikit-learn/scikit-learn/tree/1.8.0/sklearn) and Python's standard library. The [bundled dataset descriptions](https://scikit-learn.org/1.8/datasets/toy_dataset.html) credit the individual data sources. The runner reads installed files in place. The [evaluation code](../archive/original/winidea) is provided under [Apache 2.0](../archive/original/LICENSE). See the [source and dataset notes](../../../THIRD_PARTY.md) for reuse terms.
 
 ## Run a new evaluation
 
-The wrapper reuses the archived SLM suite's proposal, matching and scoring code with its data directory set to this edition. For a blind run, restrict the proposer to the generated prompt and keep the judge in a separate session. Model-backed commands send inputs to your configured provider and may incur costs. Use a fresh output path for each setting.
+The wrapper reuses the WinningIdeaBench proposal, matching and scoring code with its data directory set to this edition. For a blind run, restrict the proposer to the generated prompt and keep the judge in a separate session. Model-backed commands send inputs to your configured provider and may incur costs. Use a fresh output path for each setting.
 
 ```bash
 python bench.py run --model "$PROPOSER" --case oss-q084 --out runs/ideas.jsonl

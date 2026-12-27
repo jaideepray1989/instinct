@@ -50,17 +50,6 @@ Best of six LLM methods; the others gain 0.021 to 0.055.
 
 SMOTE-style: pick or interpolate neighbours of minority examples in sentence-embedding space and add the corresponding texts.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `0.990±0.001* 0.182±0.010`
-- `0.989±0.001 0.292±0.001`
-- `0.990±0.001* 0.284±0.006*`
-- `0.991±0.001* 0.277±0.006`
-- `0.991±0.001* 0.257±0.011`
-- `none of the six LLM-based methods`
-
-</details>
 
 ## Sources
 
@@ -68,7 +57,7 @@ SMOTE-style: pick or interpolate neighbours of minority examples in sentence-emb
   - Table 4, GoEmotions-28
 - [Case prompt](../../../archive/original/data/cases.jsonl#L53) · [Answer key](../../../archive/original/data/answers.jsonl#L53)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

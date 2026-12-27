@@ -59,7 +59,7 @@ Read the ModelGrove MiniLM archive and materialize little-endian float32 arrays.
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/storage.py#L282-L306) · `storage.py` · `embeddings` · 2026-12-26
+- [Experiment code](../../../oss/experiments/storage.py#L303-L327) · `storage.py` · `embeddings` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L105)
 - [Case prompt](../../../oss/data/cases.jsonl#L105) · [Answer key](../../../oss/data/answers.jsonl#L105)
 

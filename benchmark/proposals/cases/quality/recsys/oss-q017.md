@@ -61,7 +61,7 @@ Synthetic simulation with paired NumPy seeds (38, 430, 1957, 2004, 6619). 360 us
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/ranking.py#L989-L1020) · `ranking.py` · `signals` · 2026-12-26
+- [Experiment code](../../../oss/experiments/ranking.py#L1050-L1081) · `ranking.py` · `signals` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L17)
 - [Case prompt](../../../oss/data/cases.jsonl#L17) · [Answer key](../../../oss/data/answers.jsonl#L17)
 

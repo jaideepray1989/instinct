@@ -2,7 +2,7 @@
 
 **Instinct: A benchmark for ML architecture research agents**
 
-Instinct contributors · Technical report · 27 December 2026 · v0.5.0
+Instinct contributors · Technical report · 27 December 2026 · v0.6.0
 
 [Read the paper (PDF)](instinct-report.pdf) · [Leaderboard](../LEADERBOARD.md) · [BibTeX](../CITATION.bib) · [CITATION.cff](../CITATION.cff)
 
@@ -11,6 +11,8 @@ Instinct contributors · Technical report · 27 December 2026 · v0.5.0
 A replacement can beat a discarded draft and still fail to improve the current model. In the [unified selection study](../results/unified/README.md), the uncertainty policy won 65 of 115 comparable validation decisions against the draft it displaced. None of its 134 replacements beat the leader entering the pair by the required margin with both seeds improving. Plain Astra Max confirmed 30 improvements per 50 tasks. Uncertainty averaged 29.2, with the entire gap attributable to one task.
 
 The report explains the two comparison points, how the evaluator locks a model and why extra plan coverage needs a separate budget. The [worked example](architecture-example.md) follows one successful architecture from the public validation fits to two held-out workloads.
+
+The 0.6.0 report uses [175 retained plans](../results/README.md) from the historical studies. Architecture scores are unchanged. The original routing decisions remain fixed.
 
 ## Trace the evidence
 
@@ -29,7 +31,7 @@ Use the [software citation](../CITATION.bib) and identify the Git commit, task s
 
 ## Typeset the report
 
-The [report source](report/build.py) contains the fixed v0.5.0 tables and figure. Build it in a separate environment on Debian with the `fonts-liberation` package installed.
+The [report source](report/build.py) contains the fixed v0.6.0 tables and figure. Build it in a separate environment on Debian with the `fonts-liberation` package installed.
 
 ```bash
 python -m pip install reportlab==4.4.9

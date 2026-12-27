@@ -48,16 +48,6 @@ Give the model structured covariates that are known in advance for the product a
 
 Add a loss on cumulative or window-level sales next to the daily loss.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `TimeHF 2.0 19.44 18.99`
-- `w/o covariate information 17.34 16.03`
-- `w/o cumulative supervision 17.71 16.50`
-- `w/o regional information 17.88 16.96`
-- `w/o multimodal information 18.02 17.65`
-
-</details>
 
 ## Sources
 
@@ -65,7 +55,7 @@ Add a loss on cumulative or window-level sales next to the daily loss.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L47) · [Answer key](../../../archive/original/data/answers.jsonl#L47)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

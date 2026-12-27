@@ -1,5 +1,0 @@
-[
-  "Prioritize the shared-reviewer graph, with separate bonuses for forward, recent, reverse and same-day links plus a modest neural and semantic prior.",
-  "Pool edge strengths before taking the log so correlated links have diminishing returns. Favor popular items and use the neural residual after removing its popularity trend.",
-  "Emphasize centered title and description matches, recent titles, and partial brand or category matches. Strengthen text evidence when both fields agree."
-]

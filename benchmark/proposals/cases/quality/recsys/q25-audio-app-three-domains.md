@@ -43,15 +43,6 @@ Train the shared representation so that a classifier cannot tell which domain it
 
 Add image, audio or text (multimodal) representations of the items, continuous or as shared semantic codes.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Full CAMAR 0.0376 0.0542 0.0261 0.0314 0.0398 0.0636 0.0259 0.0335 0.2622 0.3308 0.1963 0.2185`
-- `w/o Ortho 0.0359 0.0518 0.0251 0.0303 0.0356 0.0594 0.0232 0.0309 0.2386 0.3010 0.1786 0.1988`
-- `w/o Adv 0.0356 0.0515 0.0248 0.0299 0.0371 0.0610 0.0241 0.0319 0.2438 0.3076 0.1826 0.2032`
-- `w/o Multi-modal 0.0331 0.0477 0.0227 0.0273 0.0318 0.0508 0.0206 0.0266 0.2063 0.2601 0.1523 0.1695`
-
-</details>
 
 ## Sources
 
@@ -59,7 +50,7 @@ Add image, audio or text (multimodal) representations of the items, continuous o
   - Table IV
 - [Case prompt](../../../archive/original/data/cases.jsonl#L25) · [Answer key](../../../archive/original/data/answers.jsonl#L25)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

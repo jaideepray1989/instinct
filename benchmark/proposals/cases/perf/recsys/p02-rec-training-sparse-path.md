@@ -48,14 +48,6 @@ Execute independent per-table work concurrently on threads or streams.
 
 Schedule embedding lookups and communication asynchronously, as early as dependencies allow, so they overlap with dense computation.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Without latency hiding 3 426 12.7%`
-- `Without code generation 4 389 2.9%`
-- `Without aggregation 4 383 1.3%`
-
-</details>
 
 ## Sources
 
@@ -63,7 +55,7 @@ Schedule embedding lookups and communication asynchronously, as early as depende
   - Table 9 and the stage breakdown
 - [Case prompt](../../../archive/original/data/cases.jsonl#L56) · [Answer key](../../../archive/original/data/answers.jsonl#L56)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

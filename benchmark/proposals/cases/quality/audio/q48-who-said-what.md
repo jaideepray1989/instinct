@@ -48,15 +48,6 @@ Give each word to the speaker with the largest time overlap, with a fallback to 
 
 Use diarization instead of voice activity detection to split the audio before transcription.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `reduces tcpMER from 22.78% to 16.40%`
-- `reduces tcpMER from 16.40% to 16.01%`
-- `reduces tcpMER from 16.01% to 15.72%`
-- `reduces tcpMER from 15.72% to 15.41%`
-
-</details>
 
 ## Sources
 
@@ -64,7 +55,7 @@ Use diarization instead of voice activity detection to split the audio before tr
   - Table 1 and Section 4.2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L48) · [Answer key](../../../archive/original/data/answers.jsonl#L48)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

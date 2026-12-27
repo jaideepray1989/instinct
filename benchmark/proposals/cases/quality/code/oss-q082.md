@@ -65,7 +65,7 @@ Use 30 Python modules in scikit-learn 1.8.0. Within each of five packages, hold 
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/code.py#L456-L489) · `code.py` · `split` · 2026-12-26
+- [Experiment code](../../../oss/experiments/code.py#L456-L489) · `code.py` · `split` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L82)
 - [Case prompt](../../../oss/data/cases.jsonl#L82) · [Answer key](../../../oss/data/answers.jsonl#L82)
 

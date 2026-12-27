@@ -10,7 +10,7 @@ from statistics import mean
 
 from modelgrove.memory.utility_ranker import reward
 from scripts import utility_scorecard as utility
-from scripts.scorecard import flag, verify_refits
+from scripts.scorecard import PLAN_COUNT, flag, verify_refits
 from scripts.utility_scorecard import ORDERS, require, verify_pair
 
 ROOT = utility.ROOT.parent / "unified"
@@ -185,9 +185,11 @@ def outcomes(rows, actions, plans, discovery):
 def summarize(verify=False):
     discovery = index("discovery", 50)
     decisions = index("decisions", 100, "step")
-    proposals = index("plans", 200)
+    proposals = index("plans", PLAN_COUNT)
     pool = list(utility.records("pool"))
-    require(len(pool) == len({r["id"] for r in pool}) == 200, "Invalid prompt panel")
+    require(
+        len(pool) == len({r["id"] for r in pool}) == PLAN_COUNT, "Invalid prompt panel"
+    )
     tasks = sorted({r["task"] for r in discovery.values()})
     require(
         len(tasks) == 50 and all(t.startswith("discovery.") for t in tasks),
@@ -286,7 +288,7 @@ def main():
         bins = " ".join(f"{b['rate']:4.0%}" for b in stats["curve"])
         print(
             f"{name:12} {stats['confirmed']:4.1f}/50  {stats['rate']:5.1%}"
-            f"  {stats['points']:7.3f}  {stats['fixed5']:5.1f}/200  {stats['expanded']:5.1f}/200  {bins}"
+            f"  {stats['points']:7.3f}  {stats['fixed5']:5.1f}/{PLAN_COUNT}  {stats['expanded']:5.1f}/{PLAN_COUNT}  {bins}"
         )
 
 

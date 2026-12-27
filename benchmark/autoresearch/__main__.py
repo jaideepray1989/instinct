@@ -8,7 +8,6 @@ from pathlib import Path
 from statistics import mean
 from tempfile import NamedTemporaryFile
 
-from . import needs_search_assets, require_task_assets
 from .spec import CONFIGS, SUITES, canonical_name
 
 INSTALL = "python -m pip install -r benchmark/autoresearch/requirements.txt"
@@ -253,12 +252,7 @@ def cli():
                 getattr(args, k) in (None, getattr(t, k))
                 for k in ("suite", "family", "track")
             ):
-                note = (
-                    " [requires full search assets]"
-                    if needs_search_assets(t.id)
-                    else ""
-                )
-                print(f"{t.id:36} {t.track:8} {t.title}{note}")
+                print(f"{t.id:36} {t.track:8} {t.title}")
         return
     if args.cmd == "provision":
         tasks = [
@@ -266,10 +260,6 @@ def cli():
             for t in TASKS.values()
             if t.policy.private and args.suite in (None, t.suite)
         ]
-        for task in tasks.copy():
-            if needs_search_assets(task.id):
-                print(f"Skipping {task.id} because the full search assets are missing.")
-                tasks.remove(task)
         print("Pack commitment", judge.provision(args.directory, tasks))
         return
     if hasattr(args, "task"):
@@ -277,7 +267,6 @@ def cli():
             parser.error(
                 "Unknown task. Use list to see IDs in suite.family.slug format."
             )
-        require_task_assets(parser, [args.task])
         task = TASKS[args.task]
         if getattr(args, "classic", False) and task.suite != "discovery":
             parser.error("--classic is only available for Discovery")

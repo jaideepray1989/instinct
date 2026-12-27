@@ -53,14 +53,6 @@ Share the torch.compile cache and compiled Triton kernels between servers so not
 
 Store model metadata or inspection results so engine start-up skips that work.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `the cold start becomes 2.6× as long (42.5 s)`
-- `Removing the warm container lengthens the cold start by 109%`
-- `removing model information by 47%`
-
-</details>
 
 ## Sources
 
@@ -68,7 +60,7 @@ Store model metadata or inspection results so engine start-up skips that work.
   - Section 6.4, Figure 8
 - [Case prompt](../../../archive/original/data/cases.jsonl#L66) · [Answer key](../../../archive/original/data/answers.jsonl#L66)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

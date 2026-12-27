@@ -1,6 +1,0 @@
-I used RecBole's prefix and window notes, SASRec's alignment and dropout sections, OneRec's semantic code discussion and ColBERT's projection and similarity notes. All models pool valid history vectors and add learned scores to a fixed item affinity prior. GR decodes semantic groups then group-specific slots. SLM projects frozen titles. DNN uses an MLP over learned collaborative vectors.
-
-Wave 1 compared title cosine squared, symmetric weighted pair counts and mixtures with log popularity. Trial 4's mixture won all nine tasks.
-Wave 2 reduced the scale and varied direction, degree correction and two-hop paths. Trial 7 improved all nine over wave 1 with stronger forward weighting. Two-hop paths did not help consistently and music GR trial 10 exceeded the CPU limit.
-Wave 3 varied forward and recency weights, candidate popularity correction and bias. Stronger degree correction helped music (13). Instruments SLM preferred greater popularity weight (14). ML100K remained close to trial 7.
-Wave 4 used these domain differences and varied graph compression, source popularity normalization and title weighting. A stronger graph with lower title weight (20) won ML100K across families and music GR/DNN. Music SLM peaked at 16. Instruments showed no clear improvement. Scores are single-seed validation estimates.

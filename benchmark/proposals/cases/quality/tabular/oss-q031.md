@@ -67,7 +67,7 @@ scikit-learn Wisconsin diagnostic breast cancer, stratified 70/30 split. Append 
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L430-L475) · `tabular.py` · `noisy-panel` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L430-L475) · `tabular.py` · `noisy-panel` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L31)
 - [Case prompt](../../../oss/data/cases.jsonl#L31) · [Answer key](../../../oss/data/answers.jsonl#L31)
 

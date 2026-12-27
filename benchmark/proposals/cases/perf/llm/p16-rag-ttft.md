@@ -63,14 +63,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `3.4 Tuned (2xTP8) TTFT P90: 304ms`
-- `PD Disaggregated TTFT P90: 501ms`
-- `3.4 Tuned + EPP (2xTP8) TTFT P90: 287ms`
-
-</details>
 
 ## Sources
 
@@ -78,7 +70,7 @@ These examples do not qualify for the corresponding intervention.
   - Results after tuning; TTFT progression
 - [Case prompt](../../../archive/original/data/cases.jsonl#L70) · [Answer key](../../../archive/original/data/answers.jsonl#L70)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

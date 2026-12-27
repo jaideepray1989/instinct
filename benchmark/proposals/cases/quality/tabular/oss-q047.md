@@ -61,7 +61,7 @@ Simulate 240 uniform concentrations on [−3, 3], responses 10 sigmoid(2.5 x) an
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L1312-L1348) · `tabular.py` · `dose-curve` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L1312-L1348) · `tabular.py` · `dose-curve` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L47)
 - [Case prompt](../../../oss/data/cases.jsonl#L47) · [Answer key](../../../oss/data/answers.jsonl#L47)
 

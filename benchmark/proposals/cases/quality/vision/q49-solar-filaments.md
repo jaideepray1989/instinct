@@ -72,18 +72,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `0.439 for our single-family baseline`
-- `graph/collinear fragment reconnection +0.002 [+0.000, +0.007]`
-- `skeleton-recall loss (Kirchhoff et al., 2024) $−$ 0.010`
-- `2048-px fine-tune $−$ 0.005`
-- `Mask R-CNN (He et al., 2017) as 5th fusion member $−$ 0.009`
-- `ConvNeXt-Small U-Net as 5th member $−$ 0.004`
-- `2nd seed of our ConvNeXt-T as 5th member $−$ 0.002`
-
-</details>
 
 ## Sources
 
@@ -91,7 +79,7 @@ These examples do not qualify for the corresponding intervention.
   - Tables 1 and 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L49) · [Answer key](../../../archive/original/data/answers.jsonl#L49)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

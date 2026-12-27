@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 1,
-    "choice": "patio/description",
-    "why": "Centered description similarity improved each Patio model in every reference run. Partial description coverage makes a zero contribution for missing text important here. Keep all starter terms fixed to test transfer.",
-    "check": "Compare trial 1 with the starter by family and domain. Look for consistent gains despite the lower description coverage on Music."
-  }
-}

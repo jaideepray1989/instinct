@@ -29,15 +29,15 @@ class Leaderboard(unittest.TestCase):
 
     def test_plan_budgets_and_averages(self):
         self.assertIn(
-            "| 2 | Evidence gate | 29.8 | 10 | 11.375 | 125.8 | 126.8 | 136 |",
+            "| 2 | Evidence gate | 29.8 | 10 | 11.375 | 119.8 | 120.8 | 119 |",
             self.studies["unified"],
         )
         self.assertIn(
-            "| 2 | Evidence gate | 27.8 | 11 | 9.884 | 125 | 125 | 53.8 |",
+            "| 2 | Evidence gate | 27.8 | 11 | 9.884 | 119 | 119 | 38.8 |",
             self.studies["utility"],
         )
         self.assertIn(
-            "| 1 | Evidence gate | 29 | 11 | 15.178 | 146 | 147 | 35 |",
+            "| 1 | Evidence gate | 29 | 11 | 15.178 | 141 | 142 | 24 |",
             self.studies["complementary"],
         )
 

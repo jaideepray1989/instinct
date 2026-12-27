@@ -96,7 +96,7 @@ With [complementary generation](../benchmark/combined/COMPLEMENTARY.md), draft t
 
 ## Research Proposals
 
-The [205 historical cases](../benchmark/proposals/README.md) evaluate ranked suggestions against recorded interventions. The following commands use the 106-case OSS collection. Verify its measurements and answer keys offline first.
+The [178 historical cases](../benchmark/proposals/README.md) evaluate ranked suggestions against recorded interventions. The following commands use the 106-case OSS collection. Verify its measurements and answer keys offline first.
 
 ```bash
 python benchmark/proposals/oss/bench.py validate
@@ -114,7 +114,7 @@ python "$bench" report "$out/judged.jsonl"
 
 For proposals generated elsewhere, replace the model argument with `--model replay:/path/to/replies.jsonl`. Each line needs `case_id`, `sample` and `text` containing the raw JSON response as a string. The judge still needs its own model. Before scaling up, [check the judge](../benchmark/proposals/oss/README.md#run-a-new-evaluation) against 318 calibration items.
 
-**Win@1** measures how often the first proposal matches the measured winner. **Win@5** allows a match anywhere in the five. **MRR** averages the reciprocal rank of the first winning match, with zero for misses. An unmatched idea may be useful but lacks a measured outcome here. Score any extra memory suggestion separately as a recovery among original misses. Report the exact case IDs and exclusions for a 200-case subset.
+**Win@1** measures how often the first proposal matches the measured winner. **Win@5** allows a match anywhere in the five. **MRR** averages the reciprocal rank of the first winning match, with zero for misses. An unmatched idea may be useful but lacks a measured outcome here. Score any extra memory suggestion separately as a recovery among original misses. Report the exact case IDs and exclusions for any subset.
 
 ## Report a comparison
 
@@ -125,6 +125,6 @@ python -m scripts.scorecard
 python -m scripts.scorecard --verify
 ```
 
-Read the two denominators separately. A policy can improve more architectures while recovering no extra proposal matches. The original five ideas already covered 146 of 200 cases, leaving 54 opportunities for recovery. A reserve that repeats a winning mechanism on an already covered case earns no incremental credit.
+Read the two denominators separately. A policy can improve more architectures while recovering no extra proposal matches. The original five ideas already covered 141 of 175 cases, leaving 34 opportunities for recovery. A reserve that repeats a winning mechanism on an already covered case earns no incremental credit.
 
 For your own report, include the Git revision, dependency versions, model and effort settings, prompts, tools, budgets, task list, failed attempts, pack and lock receipts, and per-task results. Pair agents on the same tasks and show wins, ties and losses. Repeat with independent sessions and group related data sources when estimating uncertainty. Separate historical proposal matches, validation gains and held-out improvements. [Matched search controls](../benchmark/autoresearch/BASELINES.md) · [Published study methods](../benchmark/combined/README.md#design-and-limits)

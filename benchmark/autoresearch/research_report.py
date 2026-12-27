@@ -162,6 +162,37 @@ def audit_ablations(task, run, record):
             require(engine.compare(task, val, models[fixed])["quality_gain"] > 0, t)
 
 
+def verify_receipts(rows, receipts):
+    """Check the original lock digest and each independently replaced workload."""
+    replacements = receipts.get("replacements", {})
+    require(replacements.keys() <= {t.id for t, *_ in rows}, "unknown replacement")
+    original, current = [], []
+    pack_ids = set()
+    for source in (receipts, *replacements.values()):
+        for field in ("first_pack", "second_pack"):
+            require(source[field] not in pack_ids, "repeated research pack")
+            pack_ids.add(source[field])
+    for task, run, first, second in rows:
+        source = replacements.get(task.id, receipts)
+        require(
+            first["pack"] == source["first_pack"]
+            and second["pack"] == source["second_pack"],
+            f"research packs for {task.id}",
+        )
+        lock = run["commitment"]
+        current.append(lock)
+        if task.id in replacements:
+            require(source["prior_lock"] != lock, f"unchanged lock for {task.id}")
+            original.append(source["prior_lock"])
+        else:
+            original.append(lock)
+    require(receipts["locks"] == study.digest(original), "original research locks")
+    if replacements:
+        require(
+            receipts["current_locks"] == study.digest(current), "current research locks"
+        )
+
+
 def verified():
     def load(name):
         path = ROOT / "results" / f"research-{name}.jsonl"
@@ -170,22 +201,9 @@ def verified():
     rows = list(
         zip(tasks(), load("search"), load("refits"), load("replication"), strict=True)
     )
-    first = {r["pack"] for _, _, r, _ in rows}
-    second = {r["pack"] for _, _, _, r in rows}
-    require(
-        len(rows) == 140
-        and len(first) == len(second) == 1
-        and first.isdisjoint(second),
-        "research packs",
-    )
+    require(len(rows) == 140, "research tasks")
     receipts = json.loads((ROOT / "results" / "research-receipts.json").read_text())
-    require(
-        receipts["first_pack"] in first
-        and receipts["second_pack"] in second
-        and receipts["locks"]
-        == study.digest([run["commitment"] for _, run, _, _ in rows]),
-        "research receipts",
-    )
+    verify_receipts(rows, receipts)
     records = (ROOT / "results" / "diagnosis-ablations.jsonl").read_text().splitlines()
     require(len(records) == 50, "diagnosis ablations")
     for i, (task, run, result, replication) in enumerate(rows, 1):

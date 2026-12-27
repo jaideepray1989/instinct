@@ -67,7 +67,7 @@ Real ModelGrove fixtures in modelgrove/assets. 100 issue titles and authored pro
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/ranking.py#L506-L539) · `ranking.py` · `enrich` · 2026-12-26
+- [Experiment code](../../../oss/experiments/ranking.py#L551-L584) · `ranking.py` · `enrich` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L10)
 - [Case prompt](../../../oss/data/cases.jsonl#L10) · [Answer key](../../../oss/data/answers.jsonl#L10)
 

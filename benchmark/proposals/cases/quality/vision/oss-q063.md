@@ -59,7 +59,7 @@ scikit-learn load_digits, intensities divided by 16. StratifiedKFold(3, shuffle=
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/vision.py#L910-L941) · `vision.py` · `palette` · 2026-12-26
+- [Experiment code](../../../oss/experiments/vision.py#L910-L941) · `vision.py` · `palette` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L63)
 - [Case prompt](../../../oss/data/cases.jsonl#L63) · [Answer key](../../../oss/data/answers.jsonl#L63)
 

@@ -10,7 +10,7 @@ from statistics import mean
 
 from modelgrove.memory.selective import consecutive_misses
 from modelgrove.memory.utility_ranker import POLICIES, reward
-from scripts.scorecard import flag, verify_refits
+from scripts.scorecard import PLAN_COUNT, flag, verify_refits
 
 ROOT = Path(__file__).resolve().parents[1] / "results" / "utility"
 ORDERS = (4219, 7039, 12721, 19403, 26003)
@@ -81,9 +81,14 @@ def summarize(verify=False):
     ps = index("plans", ("order", "policy", "position"))
     pool = list(records("pool"))
     require(
-        len(pool) == len({row["id"] for row in pool}) == 200, "Invalid proposal panel"
+        len(pool) == len({row["id"] for row in pool}) == PLAN_COUNT,
+        "Invalid proposal panel",
     )
-    require((len(ds), len(dr), len(ps)) == (1500, 3000, 6000), "Incorrect study size")
+    require(
+        (len(ds), len(dr), len(ps))
+        == (1500, 3000, PLAN_COUNT * len(ORDERS) * len(POLICIES)),
+        "Incorrect study size",
+    )
     summary = {}
     unique = set()
     refits = set()
@@ -148,7 +153,15 @@ def summarize(verify=False):
                     (row["family"], row["id"]) == (family, question["id"]),
                     "Unexpected prompt",
                 )
-                trigger = policy != "plain" and consecutive_misses(prior[family]) >= 2
+                # A filtered family has gaps in its history. Keep its observed
+                # routing decisions and check consistency across orders and arms.
+                reviewed = bool(flag(question, "recorded_review"))
+                if family != "slm":
+                    require(
+                        reviewed == (consecutive_misses(prior[family]) >= 2),
+                        "Review differs from consecutive misses",
+                    )
+                trigger = policy != "plain" and reviewed
                 extra = int(row["extra"])
                 require(
                     trigger == flag(row, "trigger")
@@ -235,13 +248,10 @@ def summarize(verify=False):
         "policies": summary,
         "sha256": {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in [
-                *(
-                    ROOT / (name + ".csv")
-                    for name in ("discovery", "decisions", "plans", "pool")
-                ),
-                ROOT / "judging.json",
-            ]
+            for p in (
+                ROOT / (name + ".csv")
+                for name in ("discovery", "decisions", "plans", "pool")
+            )
         },
     }
 
@@ -267,7 +277,7 @@ def main():
     for name, stats in summary["policies"].items():
         bins = " ".join(f"{b['rate']:5.0%}" for b in stats["curve"])
         print(
-            f"{name:11} {stats['confirmed']:5.1f}/50   {stats['points']:6.3f}  {mean(stats['plans_by_order']):4}/200   {bins}"
+            f"{name:11} {stats['confirmed']:5.1f}/50   {stats['points']:6.3f}  {mean(stats['plans_by_order']):4}/{PLAN_COUNT}   {bins}"
         )
 
 

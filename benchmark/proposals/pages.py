@@ -1,4 +1,4 @@
-"""Build the reader's index and case pages from the three Research Proposals collections."""
+"""Build the reader's index and case pages from the Research Proposals collections."""
 
 import argparse
 import ast
@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parent
 PAGES = ROOT / "cases"
 SUITES = {
     "archive/original": "Original archive",
-    "archive/slm": "SLM archive",
     "oss": "OSS experiments",
 }
 # These folder names also determine the previous/next reading order.
@@ -176,7 +175,7 @@ def indexes(cases):
         "",
         (
             "**These pages reveal the answers.** For blind evaluations, use the "
-            "[original](../archive/original/data/cases.jsonl), [small model](../archive/slm/data/cases.jsonl) "
+            "[original](../archive/original/data/cases.jsonl) "
             "or [OSS](../oss/data/cases.jsonl) prompts alone."
         ),
         "",
@@ -380,17 +379,7 @@ def observations(m):
 
 def evidence(c):
     if not c.samples:
-        if c.suite == "archive/slm":
-            return ["## Study details", "", *["- " + s for s in c.key["evidence"]]]
-        # These are source fragments, sometimes individual table cells. Keep their literal notation.
-        return [
-            "<details>",
-            "<summary>Evidence excerpts from the archive</summary>",
-            "",
-            *[f"- `{s}`" for s in c.key["evidence"]],
-            "",
-            "</details>",
-        ]
+        return []
     m = c.samples
     values = m["values"]
     labels = [x["id"] for x in c.key["interventions"]]
@@ -438,7 +427,7 @@ def sources(c):
         m = c.samples
         location = definitions(m["module"])[m["slug"]]
         lines += [
-            f"- [Experiment code]({src['url']}{location}) · `{m['module']}.py` · `{m['slug']}` · {src['published']}",
+            f"- [Experiment code](../../../oss/experiments/{m['module']}.py{location}) · `{m['module']}.py` · `{m['slug']}` · {src['published']}",
             f"- [Full-precision measurements and protocol]({c.links['measurements']})",
         ]
     else:
@@ -459,8 +448,8 @@ def sources(c):
         credit = (
             "Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data "
             "under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), "
-            "adding a title, a summary and a results table. "
-            "The cited sources and quotations retain their own terms."
+            "adding a title, a summary and a results table. Source locators replace the original excerpts. "
+            "The cited studies retain their own terms."
         )
         if c.id.startswith(("q37-", "q38-", "q39-")):
             credit += (
@@ -469,14 +458,6 @@ def sources(c):
                 "([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI)."
             )
         lines += ["", credit]
-    elif c.suite == "archive/slm":
-        lines += [
-            "",
-            (
-                "The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 "
-                "for code only. Redistribution rights for the case data remain unconfirmed."
-            ),
-        ]
     return lines
 
 

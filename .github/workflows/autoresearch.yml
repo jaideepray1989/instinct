@@ -20,7 +20,7 @@ on:
       - 'modelgrove/search.py'
       - 'modelgrove/graph.py'
       - 'benchmark/proposals/oss/requirements.txt'
-      - 'modelgrove/assets/**'
+      - 'scripts/verify_architectures.py'
       - 'tests/test_autoresearch*.py'
       - '.github/workflows/autoresearch.yml'
   pull_request:
@@ -47,3 +47,5 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_architecture_example.py' -v
       - run: python -m benchmark.autoresearch.report --check
       - run: python -m benchmark.combined.report --check
+      - run: python -m benchmark.paper_memory.report --check
+      - run: python -m scripts.verify_architectures

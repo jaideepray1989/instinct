@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 1,
-    "choice": "patio/description",
-    "why": "Centered description similarity improved all three families on Patio. Richer text may distinguish artists or instrument types when titles are short. Use zero for missing descriptions and give music slightly more weight because album titles can be ambiguous.",
-    "check": "Compare trial 1 with the starter in each domain and family. This isolates the added centered description term."
-  }
-}

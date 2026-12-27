@@ -1,10 +1,10 @@
 # Performance cases
 
-[All cases](../README.md) · 50 cases
+[All cases](../README.md) · 37 cases
 
 | Folder | Model family or workload | Cases |
 |---|---|---:|
-| [slm](slm/README.md) | Small language models (SLM) | 17 |
+| [slm](slm/README.md) | Small language models (SLM) | 4 |
 | [gr](gr/README.md) | Generative retrieval and recommendation (GR) | 2 |
 | [llm](llm/README.md) | Large language models (LLM) | 2 |
 | [moe](moe/README.md) | Mixture of experts (MoE) | 7 |

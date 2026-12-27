@@ -59,17 +59,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `RRF reaches 0.1715`
-- `nDCG@20 spans 0.1706–0.1738`
-- `Context–track only 0.0676 0.1610 0.1832`
-- `Per-retriever only 0.0709 0.1661 0.1869`
-- `Full, without TPD1 0.0761 0.1765 0.1989`
-- `0.0279 for Full minus RRF (95% CI [0.0237, 0.0322])`
-
-</details>
 
 ## Sources
 
@@ -77,7 +66,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 4 and Section 4.2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L23) · [Answer key](../../../archive/original/data/answers.jsonl#L23)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

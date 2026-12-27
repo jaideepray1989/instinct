@@ -1,5 +1,0 @@
-[
-  "Pool forward, reverse, recent and same-day edges before taking the log. Add reviewer overlap, standardized neural scores and domain-specific content evidence.",
-  "Favor strong text and brand matches, emphasizing recent titles on longer prefixes. Use the strongest directional link and moderate reviewer support.",
-  "Prioritize repeated reviewer overlap and agreement across time directions. Discount isolated links and use popularity and neural scores as a prior."
-]

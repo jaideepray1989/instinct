@@ -59,7 +59,7 @@ Real logged validation, no retraining. modelgrove/assets/memory-grid.jsonl.gz, d
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/ranking.py#L95-L122) · `ranking.py` · `starter` · 2026-12-26
+- [Experiment code](../../../oss/experiments/ranking.py#L99-L126) · `ranking.py` · `starter` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L1)
 - [Case prompt](../../../oss/data/cases.jsonl#L1) · [Answer key](../../../oss/data/answers.jsonl#L1)
 

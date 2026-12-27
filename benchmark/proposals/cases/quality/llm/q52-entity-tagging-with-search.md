@@ -48,17 +48,6 @@ First fine-tune the model on supervised examples of its sub-tasks: tagging from 
 
 Let the model write out its reasoning before the final answer.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Base model 51.50 56.53 44.24 39.96 48.06`
-- `w/o RL 87.94 83.46 85.12 77.77 83.57`
-- `w/o MTCI 71.92 67.84 74.63 67.58 70.49`
-- `w/o CoT 89.84 84.73 89.37 80.71 86.16`
-- `88.71 83.68 86.64 79.39 84.61`
-- `NE-R1 (full) 91.05 85.44 91.89 81.70 87.52`
-
-</details>
 
 ## Sources
 
@@ -66,7 +55,7 @@ Let the model write out its reasoning before the final answer.
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L52) · [Answer key](../../../archive/original/data/answers.jsonl#L52)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

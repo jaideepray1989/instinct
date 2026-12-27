@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 6,
-    "choice": "patio/same_day",
-    "why": "Trial 1 won all six tasks. Trial 4 shifts popularity up for Instruments and down for Music because the popularity-heavy trial 2 was more competitive on Instruments. Trial 5 gives shared reviewers more weight and boosts strong text matches. The warning prompted trial 6 to omit the separate same-date term while testing a bounded bonus for forward over reverse evidence.",
-    "check": "Compare each trial with trial 1 for each domain and family. Trial 6 tests several changes together, so a gain or loss cannot isolate the effect of omitting the same-date term."
-  }
-}

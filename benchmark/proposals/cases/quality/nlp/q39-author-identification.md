@@ -58,17 +58,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `"fable_parent_score": 0.4322826399243874, "fable_new_score": 0.3102137121562177`
-- `"fable_new_score": 0.3533031633448225`
-- `"fable_new_score": 0.3562148122015256`
-- `"fable_new_score": 0.3620295139717933`
-- `"fable_new_score": 1.0084026533594723`
-- `"kimi_new_score": 1.0847442954482787`
-
-</details>
 
 ## Sources
 
@@ -76,7 +65,7 @@ These examples do not qualify for the corresponding intervention.
   - spooky-author-identification, baseline with score 0.4323
 - [Case prompt](../../../archive/original/data/cases.jsonl#L39) · [Answer key](../../../archive/original/data/answers.jsonl#L39)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
 
 ---
 

@@ -64,15 +64,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `13.3 36.2 65.6 87.2`
-- `25.3 50.7 78.1 93.9`
-- `PROSPERbid-attention 22.3 51.4 78.7 93.6`
-- `PROSPERmax-pooling 22.6 49.5 78.3 93.6`
-
-</details>
 
 ## Sources
 
@@ -80,7 +71,7 @@ These examples do not qualify for the corresponding intervention.
   - Tables 3 and 4, Figure 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L9) · [Answer key](../../../archive/original/data/answers.jsonl#L9)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

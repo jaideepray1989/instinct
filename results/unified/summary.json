@@ -8,8 +8,8 @@
   ],
   "unique_edits": 419,
   "unique_refits": 708,
-  "top1": 79,
-  "top5": 125,
+  "top1": 76,
+  "top5": 119,
   "available_recoveries": [
     "p10-rollout-kv-pressure",
     "oss-q003"
@@ -45,11 +45,11 @@
         0
       ],
       "plans_by_order": [
-        125,
-        125,
-        125,
-        125,
-        125
+        119,
+        119,
+        119,
+        119,
+        119
       ],
       "extras": 0.0,
       "curve": [
@@ -81,8 +81,8 @@
       ],
       "recovered": 0,
       "displaced": 0,
-      "fixed5": 125,
-      "expanded": 125,
+      "fixed5": 119,
+      "expanded": 119,
       "vs_evidence": [
         1,
         0,
@@ -126,13 +126,13 @@
         86
       ],
       "plans_by_order": [
-        127,
-        126,
-        127,
-        127,
-        127
+        121,
+        120,
+        121,
+        121,
+        121
       ],
-      "extras": 136.0,
+      "extras": 119.0,
       "curve": [
         {
           "end": 10,
@@ -162,8 +162,8 @@
       ],
       "recovered": 1.8,
       "displaced": 1,
-      "fixed5": 125.8,
-      "expanded": 126.8,
+      "fixed5": 119.8,
+      "expanded": 120.8,
       "vs_evidence": [
         0,
         0,
@@ -207,13 +207,13 @@
         84
       ],
       "plans_by_order": [
-        127,
-        127,
-        127,
-        127,
-        127
+        121,
+        121,
+        121,
+        121,
+        121
       ],
-      "extras": 137.0,
+      "extras": 119.8,
       "curve": [
         {
           "end": 10,
@@ -243,8 +243,8 @@
       ],
       "recovered": 2,
       "displaced": 1,
-      "fixed5": 126,
-      "expanded": 127,
+      "fixed5": 120,
+      "expanded": 121,
       "vs_evidence": [
         0,
         0,
@@ -288,13 +288,13 @@
         65
       ],
       "plans_by_order": [
-        126,
-        126,
-        126,
-        126,
-        126
+        120,
+        120,
+        120,
+        120,
+        120
       ],
-      "extras": 70.0,
+      "extras": 60.6,
       "curve": [
         {
           "end": 10,
@@ -324,8 +324,8 @@
       ],
       "recovered": 1,
       "displaced": 0,
-      "fixed5": 126,
-      "expanded": 126,
+      "fixed5": 120,
+      "expanded": 120,
       "vs_evidence": [
         0,
         4,
@@ -369,13 +369,13 @@
         50
       ],
       "plans_by_order": [
-        126,
-        126,
-        126,
-        126,
-        126
+        120,
+        120,
+        120,
+        120,
+        120
       ],
-      "extras": 38.2,
+      "extras": 33.2,
       "curve": [
         {
           "end": 10,
@@ -405,8 +405,8 @@
       ],
       "recovered": 1,
       "displaced": 0,
-      "fixed5": 126,
-      "expanded": 126,
+      "fixed5": 120,
+      "expanded": 120,
       "vs_evidence": [
         0,
         3,
@@ -450,13 +450,13 @@
         67
       ],
       "plans_by_order": [
-        126,
-        126,
-        126,
-        126,
-        126
+        120,
+        120,
+        120,
+        120,
+        120
       ],
-      "extras": 81.2,
+      "extras": 70.4,
       "curve": [
         {
           "end": 10,
@@ -486,8 +486,8 @@
       ],
       "recovered": 1,
       "displaced": 0.2,
-      "fixed5": 125.8,
-      "expanded": 126,
+      "fixed5": 119.8,
+      "expanded": 120,
       "vs_evidence": [
         0,
         4,
@@ -505,7 +505,7 @@
   "sha256": {
     "discovery.csv": "6a3530b09ae54c6be151d88e6a55218a81fc059f17656b546143429876bb19a0",
     "decisions.csv": "f0bb7fabf43bafab2b069aad4dfe9109118ff1cd14870e512830b2afff03d240",
-    "plans.csv": "a4760bdbcf5b509db486fa77610b4f6d4cf7c4b7f1058fa90522de728d750c05",
-    "pool.csv": "b2c562dcd37a2d92f04fd00ae9dca237f669cb3f5711429d903f553be5ea0951"
+    "plans.csv": "0770ce9a2d51670e997ea11f987ab311bd31b8307484f887ff3ca043e2abd30f",
+    "pool.csv": "2b1a8fab8bdf5dadedaf9b1993bf9ffb4bba27d844f6f5d99be88b6e5f94a88d"
   }
 }

@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": null,
-    "choice": null,
-    "why": "Trial 1 led each task. Trial 4 shifts weight from reverse and same-day links to forward transitions. Trial 5 gives recent transitions a larger share and reduces the popularity and text weights. Trial 6 discounts small edge counts inside each logarithm to test whether stronger links deserve a larger advantage. Music uses a smaller popularity weight because the popularity-heavy third trial lost more there.",
-    "check": "Compare each proposal's validation NDCG@10 with trial 1 separately for each domain and family. Keep trial 1 if none improves it."
-  }
-}

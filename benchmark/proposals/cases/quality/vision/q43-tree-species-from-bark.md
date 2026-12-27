@@ -62,16 +62,6 @@ Train end to end in one stage instead of training the patch classifier first.
 
 Not consistent across folds.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `Voting accuracy (%) 87.6±2.8 90.8±2.8 92.5±2.9 94.3±2.2 94.7±2.1`
-- `Single-stage 92.8±2.2 92.7`
-- `ConvNeXt-V2 tiny 28.6 81.6±4.8 91.1±2.9 91.3±2.8`
-- `AMIL accuracy (%) 88.3±2.7 91.5±2.7 93.0±2.6 94.7±1.9 94.9±2.2`
-- `Two-stage 91.5±2.7 91.7`
-
-</details>
 
 ## Sources
 
@@ -79,7 +69,7 @@ Not consistent across folds.
   - Tables 3 and 4, patch-size table, Sections 3.5 and 3.7
 - [Case prompt](../../../archive/original/data/cases.jsonl#L43) · [Answer key](../../../archive/original/data/answers.jsonl#L43)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

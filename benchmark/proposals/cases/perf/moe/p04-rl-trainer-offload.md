@@ -93,15 +93,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `L5 + GPU-resident expert gradients 8,587 +154.0%`
-- `+ parameters resident across micro steps 3,142 +64.0%`
-- `+ torch.compile (token-local blocks) 1,916`
-- `with the GPUs at 7–8% utilization`
-
-</details>
 
 ## Sources
 
@@ -109,7 +100,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 10, Section 3.2.2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L58) · [Answer key](../../../archive/original/data/answers.jsonl#L58)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

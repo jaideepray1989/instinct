@@ -16,7 +16,7 @@ flowchart TD
     S --> K
 ```
 
-Use the two-round adapter when the harness controls proposals and validation. The caller provides a fresh ordered run with a single completed starter in the ledger. Its config includes `signals`, the active input names. Each proposal is a dictionary with `hypothesis` and `config`, including the signals used. For a full example with fixture scores, see [the search tests](tests/test_critique.py). For real model scoring, see [the matched experiment](benchmark/independent/README.md).
+Use the two-round adapter when the harness controls proposals and validation. The caller provides a fresh ordered run with a single completed starter in the ledger. Its config includes `signals`, the active input names. Each proposal is a dictionary with `hypothesis` and `config`, including the signals used. For a full example with fixture scores, see [the search tests](tests/test_critique.py). For real model scoring, see [the matched experiment](benchmark/autoresearch/README.md).
 
 ```python
 from modelgrove.autoresearch import search
@@ -25,15 +25,15 @@ from modelgrove.autoresearch import search
 scope = {
     "available": ["title", "desc", "pop", "graph"],
     "actions": {
-        "patio/description": {"add": "desc", "requires": ["title"]},
-        "patio/no_pop": {"drop": "pop"},
-        "patio/graph": {"add": "graph"},
+        "ranking/description": {"add": "desc", "requires": ["title"]},
+        "ranking/no_pop": {"drop": "pop"},
+        "ranking/graph": {"add": "graph"},
     },
 }
 
 result = search(
     "Improve product ranking using the available catalog and reviewer signals.",
-    memory=db, starter="music/dnn/starter",
+    memory=db, starter="target/dnn/starter",
     propose=coding_agent, evaluate=validate_config,
     scope=scope, baseline={"edit": "mixed"},
 )
@@ -76,7 +76,7 @@ The output includes the local validation gaps, evidence and source links for eac
 
 Use `reflect` to give a coding agent a specific decision. Which piece of evidence applies to this code, and what validation result would change the decision?
 
-In the [paired GPT benchmark](benchmark/incremental/README.md), the Patio expansion displaced all eight retrieved implementation guides and reduced final test NDCG@10 by 4.25%. This API makes the agent review transfer risk before choosing one intervention. The [offline audit](benchmark/reflect/README.md) tests retrieval and feedback. The [two-arm study](benchmark/agent_reflect/README.md) found no reliable test gain from showing Reflect at both rounds.
+Use the [ranking tutorial](modelgrove/tutorial.py) to exercise the decision interface. Its artificial inputs and scores are generated locally. Use a separate ledger with representative measurements to make actual research decisions.
 
 ```mermaid
 flowchart TD
@@ -92,23 +92,32 @@ flowchart TD
 
 ## Two calls from a coding agent
 
-The following example uses a fresh ledger containing only the 108 Patio validation records. The [catalog coverage](benchmark/incremental/results/input_hashes.json) and [model constraints](benchmark/incremental/TASK.md) come from the Digital Music task. Run from the repository root in Bash.
+The following example starts with a fresh [tutorial ledger](MEMORY.md). From the checkout root, obtain a review packet and submit a decision bound to that packet. The example selects the description feature if it is eligible. On your own task, let the agent choose or abstain after reviewing the packet.
 
 ```bash
-python -m modelgrove memory --db .grove/patio-review.db seed --study patio
-review_music() {
-  python -m modelgrove reflect patio \
-    "Can brand affinity or description embeddings improve item ranking?" \
-    --memory .grove/patio-review.db --dataset music --model dnn \
-    --baseline '{"edit":"mixed"}' --conditions '{"epochs":5}' \
-    --context "Digital Music has 3568 items, 2470 descriptions and 429 brands. Keep the network frozen." \
-    -k 3 "$@"
+python -m modelgrove memory --db .grove/tutorial-review.db seed
+review_ranking() {
+  python -m modelgrove reflect ranking "description brand" \
+    --memory .grove/tutorial-review.db --dataset target --model dnn \
+    --baseline '{"edit":"mixed"}' --conditions '{"slates":128,"candidates":20}' -k 3 "$@"
 }
-review_music
-review_music --decision benchmark/reflect/decision.json
+review_ranking > .grove/packet.json
+python - <<'PYTHON' > .grove/choice.json
+import json
+from pathlib import Path
+packet = json.loads(Path(".grove/packet.json").read_text())
+ids = {candidate["id"] for candidate in packet["candidates"]}
+print(json.dumps(dict(
+    packet_id=packet["packet_id"],
+    choice="ranking/description" if "ranking/description" in ids else None,
+    why="Both artificial populations have a second text signal.",
+    check="Compare NDCG on matched target slates with and without that score."
+)))
+PYTHON
+review_ranking --decision .grove/choice.json
 ```
 
-The first call shows a packet and a deterministic fallback labelled `policy`. Give the agent the packet without the fallback decision to avoid steering its judgment. The second call validates a [recorded coding-agent choice](benchmark/reflect/decision.json). It selects the third candidate, description similarity. Brand coverage is limited. Removing titles hurt all three external DNN seeds. The agent keeps the title signal and proposes a local test of centered descriptions.
+The first call includes a deterministic fallback labelled `policy`. Give an agent a copy without the fallback decision to avoid steering its judgment. The second call checks the packet ID and eligibility. It runs no training.
 
 For a new task, ask the agent to inspect the actual scoring path, available inputs, failure modes and budget. Have it read `instructions`, `task`, `progress`, `candidates` and `blocked`. It can ask a narrower question if important evidence is missing. Submit the decision with the same arguments using `--decision file.json` or `--decision -` for stdin.
 
@@ -130,10 +139,10 @@ from modelgrove import ExperimentMemory, reflect
 def choose_edit(memory, coding_agent, run=None):
     report = reflect(
         "Which extra product signals could improve ranking beyond titles?",
-        dataset="music", model="dnn", metric="ndcg@10", direction="max",
+        dataset="target", model="dnn", metric="ndcg@10", direction="max",
         graph="all", memory=memory, run=run,
-        baseline={"edit": "mixed"}, conditions={"epochs": 5},
-        context="Frozen network. Missing descriptions have zero vectors.",
+        baseline={"edit": "mixed"}, conditions={"slates": 128, "candidates": 20},
+        context="Measure both variants on the same simulated slates.",
         k=5, agent=coding_agent,
     )
     return report["decision"]
@@ -160,7 +169,7 @@ def run_trial(db, coding_agent, base_id, trial_id, step, evaluate):
     return choose_edit(db, coding_agent, run=base.run)
 ```
 
-Here the base must match the example's music DNN task, five epochs, mixed config and NDCG@10. Supply a new trial ID and increasing step. The harness implements `evaluate`, records the actual variant and returns a validation score. A raised evaluation error is recorded by `track` and propagated. The next call reads the failure. For multiple hypotheses in a single experiment, log the bundle separately so a gain is not attributed to each component.
+Here the base must match the example's target task, 128 slates of 20 candidates, mixed config and NDCG@10. Supply a new trial ID and increasing step. The harness implements `evaluate`, records the actual variant and returns a validation score. A raised evaluation error is recorded by `track` and propagated. The next call reads the failure. For multiple hypotheses in a single experiment, log the bundle separately so a gain is not attributed to each component.
 
 ## What the packet means
 

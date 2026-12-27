@@ -1,6 +1,0 @@
-{
-  "packet_id": "68c1e2ba8963ce94d183862047a9db9ee362ea729db84f35b6f34c7f3a2a084b",
-  "choice": "patio/description",
-  "why": "Descriptions cover 2470 of 3568 music items. Brands cover only 429. On Patio, descriptions improved all three DNN seeds. Brand results varied and removing titles hurt all three. Text may duplicate title information, so keep the title term as a control.",
-  "check": "Keep the DNN, users and seen-item mask fixed. Compare the starter against one centered description term with zero contribution for missing text. Choose its scale locally. Check validation NDCG@10 overall and by description coverage before a fresh-seed replication."
-}

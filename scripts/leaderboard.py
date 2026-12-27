@@ -39,7 +39,7 @@ def table(discovery, plans):
     lines = [
         (
             "| Rank | Policy | Confirmed / 50 | Supported / 50 | Mean points "
-            "| Five / 200 | Up to six / 200 | Extras / 200 |"
+            "| Five / 175 | Up to six / 175 | Extras / 175 |"
         ),
         "|---:|---|---:|---:|---:|---:|---:|---:|",
     ]

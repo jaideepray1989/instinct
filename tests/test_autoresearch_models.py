@@ -164,13 +164,6 @@ class ArchitectureModels(unittest.TestCase):
                 s: set(language.FILES[s]) | set(modules)
                 for s, modules in plateau_sequence.MODULES.items()
             },
-            {
-                s: {
-                    row.numpy().tobytes()
-                    for row in engine.public_data("search.dnn.support-search", s)[0]
-                }
-                for s in ("train", "val", "test")
-            },
         )
         for partitions in sources:
             self.assertEqual(set(partitions), {"train", "val", "test"})
@@ -179,6 +172,24 @@ class ArchitectureModels(unittest.TestCase):
                     partitions[a].isdisjoint(partitions[b]),
                     f"Overlap between {a} and {b}",
                 )
+
+    def test_simulated_search_calibration_and_private_draws(self):
+        search = engine.TASKS["search.dnn.support-search"]
+        paired = engine.TASKS["interactions.dnn.playbook-scale"]
+        # Hold the random source fixed to isolate the shift in measurement scale.
+        val, targets = engine.draw(search, "val", 217)
+        test, labels = engine.draw(paired, "test", 217)
+        self.assertTrue(torch.equal(targets, labels))
+        self.assertEqual(labels.unique().tolist(), list(range(14)))
+        self.assertEqual(tuple(test.shape), (512, 14, 5))
+        self.assertTrue(torch.allclose(test[..., :3], 0.4 * val[..., :3]))
+        self.assertTrue(torch.allclose(0.6 * test[..., 3:], val[..., 3:]))
+        repeat, repeated_labels = engine.draw(paired, "test", 217)
+        self.assertTrue(torch.equal(test, repeat))
+        self.assertTrue(torch.equal(labels, repeated_labels))
+        fresh, fresh_labels = engine.draw(paired, "test", 218)
+        self.assertFalse(torch.equal(test, fresh))
+        self.assertFalse(torch.equal(labels, fresh_labels))
 
     def test_every_architecture(self):
         with torch.random.fork_rng(devices=[]), torch.no_grad():

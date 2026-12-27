@@ -56,15 +56,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `growing a cross-attention stack from 16 to 28 layers adds only 0.02 percentage points (pt) of AUC`
-- `At comparable forward FLOPs, DNA improves AUC over cross-attention stacks by 0.08 to 0.26pt`
-- `retaining only its FFN loses 0.30pt`
-- `16 +0.288 22 +0.299 28 +0.306`
-
-</details>
 
 ## Sources
 
@@ -72,7 +63,7 @@ These examples do not qualify for the corresponding intervention.
   - Tables 1 and 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L24) · [Answer key](../../../archive/original/data/answers.jsonl#L24)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

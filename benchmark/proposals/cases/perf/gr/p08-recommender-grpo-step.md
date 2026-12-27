@@ -54,13 +54,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `they reduced the training phase by 5.1x (29.5s to 5.8s) and generation by nearly half (20.4s to 11.1s)`
-- `separate rollout and training pools`
-
-</details>
 
 ## Sources
 
@@ -68,8 +61,8 @@ These examples do not qualify for the corresponding intervention.
   - Same-day paired results
 - [Case prompt](../../../archive/original/data/cases.jsonl#L62) · [Answer key](../../../archive/original/data/answers.jsonl#L62)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 
-[← slm-p13](../slm/slm-p13.md) · [All cases](../../README.md) · [p14-constrained-beam-serving →](p14-constrained-beam-serving.md)
+[← p11-activation-swapping](../slm/p11-activation-swapping.md) · [All cases](../../README.md) · [p14-constrained-beam-serving →](p14-constrained-beam-serving.md)

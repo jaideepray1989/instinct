@@ -42,14 +42,6 @@ Make scheduling and speculative-decoding bookkeeping asynchronous or overlapped 
 
 Replace the vendor library's BF16 GEMMs with custom kernels tuned for small batches.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `we saw an 11% end-to-end TPS speedup`
-- `decode throughput improves by roughly 8%`
-- `the end-to-end decoding speedup is approximately 4%`
-
-</details>
 
 ## Sources
 
@@ -57,7 +49,7 @@ Replace the vendor library's BF16 GEMMs with custom kernels tuned for small batc
   - Sections on zero-overhead scheduling, indexer fusion and GEMM kernels
 - [Case prompt](../../../archive/original/data/cases.jsonl#L60) · [Answer key](../../../archive/original/data/answers.jsonl#L60)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

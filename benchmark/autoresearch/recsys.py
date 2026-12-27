@@ -3,14 +3,8 @@
 The GR targets are two-token codes with 8 groups and 8 slots. All 64 outputs
 participate in training and evaluation. Simulations generate independent
 requests, with a shared catalog and a fresh draw of observations per split.
-The support ranker instead uses a fixed split of real repository queries.
+The support ranker uses simulated query and candidate similarities.
 """
-
-import gzip
-import hashlib
-import json
-import re
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -266,13 +260,13 @@ TASKS += [
         "New device and accessory combinations.", ("products", "gaps"),
     ),
     Task(
-        "support-search", "search", "dnn", "How compact can a code search reranker be on an unseen repository?",
+        "support-search", "search", "dnn", "How compact can a code search reranker be under a shift in similarity scales?",
         "A new technical question has fourteen candidate playbooks and one relevant result. "
-        "Each candidate has three lexical overlap scores and two frozen embedding similarities. "
+        "Each candidate has three simulated overlap scores and two semantic similarity scores. "
         "Choose a small network that assigns probabilities over the entire candidate list.",
-        "Instinct modelgrove/assets. 71 single-target questions from five repositories, including "
-        "issue titles and authored probes. Train on ColBERT, OpenOneRec and PyGaggle, validate on RQ-VAE.",
-        "Fourteen SPLADE questions. Small sample, no repository overlap with training.", "nll",
+        "Simulated search slates. Five noisy channels measure lexical and semantic matches. "
+        "Channel scales vary across queries. Validation favors lexical scores more than training.",
+        "Fresh queries with stronger semantic scales and weaker lexical scales.", "nll",
         {"features": ("raw", "relative", "standardized"), "width": ("32", "12", "4")}, track="perf",
     ),
     _slate(
@@ -329,48 +323,25 @@ TASKS += [
 ]
 
 
-def _support(split):
-    """Disjoint repositories. Only singly relevant questions enter the softmax."""
-    repos = {"train": ("colbert", "onerec", "pygaggle"), "val": ("rqvae",), "test": ("splade",)}
-    root = Path(__file__).resolve().parents[2] / "modelgrove" / "assets"
-    with gzip.open(root / "minilm.json.gz", "rt", encoding="utf8") as f:
-        vectors = json.load(f)
-    with gzip.open(root / "source-index.json.gz", "rt", encoding="utf8") as f:
-        index = json.load(f)
-
-    def words(text):
-        return set(re.findall(r"[a-z0-9]+", text.lower()))
-
-    def vector(text):
-        return np.array(vectors[hashlib.sha256(text.encode()).hexdigest()])
-
-    features, labels = [], []
-    for repo in repos[split]:
-        path = root / f"{repo}.json"
-        if hashlib.sha256(path.read_bytes()).hexdigest() != index[repo]["graph_digest"]:
-            raise ValueError(f"Stale code features for {repo}")
-        graph = json.loads(path.read_text(encoding="utf8"))
-        ids = sorted(graph["l2"])
-        docs = []
-        for key in ids:
-            book = graph["l2"][key]
-            fields = [book[k] for k in ("question", "answer", "action", "check")]
-            cites = sorted(e["target"] for e in graph["edges"]
-                           if e["source"] == key and e["relation"] == "supported_by")
-            text = " ".join(fields + [graph["evidence"][k]["title"] for k in cites])
-            code = index[repo]["rows"][key]
-            docs.append((words(fields[0]), words(text), words(code["bag"]), vector(text), code["vec"]))
-        for row in json.loads((root / f"{repo}-queries.json").read_text(encoding="utf8")):
-            if len(row["required"]) != 1:
-                continue
-            terms, q = words(row["query"]), vector(row["query"])
-            slate = []
-            for title, book, code, book_vec, code_vec in docs:
-                overlap = [len(terms & d) / len(terms | d) for d in (title, book, code)]
-                slate.append([*overlap, q @ book_vec, q @ code_vec])
-            features.append(slate)
-            labels.append(ids.index(row["required"][0]))
-    return np.array(features), np.array(labels)
+def _support(rng, n, split):
+    """One relevant candidate per query with split-specific score calibration."""
+    # Exact identifier matches and conceptual similarity are different signals.
+    # A distractor may be strong on either. Candidate order is exchangeable.
+    lexical, semantic = rng.normal(size=(2, n, 14))
+    utility = lexical + semantic + 0.5 * np.minimum(lexical, semantic)
+    target = (utility + rng.gumbel(scale=0.55, size=utility.shape)).argmax(axis=1)
+    latent = np.stack(
+        [lexical, 0.7 * lexical + 0.3 * semantic, lexical, semantic, semantic],
+        axis=-1,
+    )
+    noisy = latent + rng.normal(size=latent.shape) * [0.6, 0.8, 0.9, 0.5, 0.7]
+    scores = 1 / (1 + np.exp(-noisy))
+    # A scale applies to all candidates for a query. Only score calibration
+    # changes across splits. Neither the utility nor the label uses the scale.
+    factors = {"train": (0.8, 0.8), "val": (1.0, 0.6), "test": (0.4, 1.0)}
+    word, concept = factors[split]
+    scale = rng.uniform(0.25, 1, size=(n, 1, 5)) * [word, word, word, concept, concept]
+    return scores * scale, target
 
 
 def _clicks(rng, n):
@@ -518,7 +489,7 @@ def data(task, split, seed):
     if task.family == "gr":
         x, y = _sessions(task.slug, rng, n, shift)
     elif task.slug == "support-search":
-        x, y = _support(split)
+        x, y = _support(rng, n, split)
     elif task.slug == "ad-fields":
         x, y = _clicks(rng, n)
     else:

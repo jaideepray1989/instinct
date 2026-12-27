@@ -67,7 +67,7 @@ Simulate a stable standard normal input plus an independent standard normal late
 
 ## Sources
 
-- [Experiment code](https://github.com/jaideepray1989/instinct/blob/0ec1de9353caafc22e0b959652994b767ff682b7/benchmark/idea_bench/oss/experiments/tabular.py#L1470-L1512) · `tabular.py` · `plant-transfer` · 2026-12-26
+- [Experiment code](../../../oss/experiments/tabular.py#L1470-L1512) · `tabular.py` · `plant-transfer` · 2026-12-26
 - [Full-precision measurements and protocol](../../../oss/data/measurements.jsonl#L50)
 - [Case prompt](../../../oss/data/cases.jsonl#L50) · [Answer key](../../../oss/data/answers.jsonl#L50)
 

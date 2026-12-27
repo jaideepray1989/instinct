@@ -64,18 +64,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `OOF 0.94109 → 0.95248; gold-58 0.90922 → 0.93528`
-- `OOF 0.93862 → 0.95957; gold-58 0.91472 → 0.94282`
-- `OOF +0.000477, 95 % CI [+0.000112, +0.000900]`
-- `+0.000119 [−0.000492, +0.000727]`
-- `+0.000169 [−0.000323, +0.000657]`
-- `−0.000036 [−0.000144, +0.000081]`
-- `it scored macro AUC 0.89576`
-
-</details>
 
 ## Sources
 
@@ -83,7 +71,7 @@ These examples do not qualify for the corresponding intervention.
   - Section on the rsna-knee-reader solution
 - [Case prompt](../../../archive/original/data/cases.jsonl#L42) · [Answer key](../../../archive/original/data/answers.jsonl#L42)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

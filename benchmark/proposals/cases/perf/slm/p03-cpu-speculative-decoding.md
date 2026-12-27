@@ -41,14 +41,6 @@ Merge draft and target into a single cached or prebuilt graph, context and threa
 
 Use a more heavily quantised or distilled draft (e.g. ternary) with matching SIMD kernels.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `7.981 ± 0.098`
-- `8.733 ± 0.085`
-- `9.285 ± 0.076`
-
-</details>
 
 ## Sources
 
@@ -56,7 +48,7 @@ Use a more heavily quantised or distilled draft (e.g. ternary) with matching SIM
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L57) · [Answer key](../../../archive/original/data/answers.jsonl#L57)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

@@ -12,10 +12,27 @@ From the repository root, run these commands. No API key, model download or trai
 python -m modelgrove demo
 python -m modelgrove benchmark
 python -m modelgrove impact
-python -m modelgrove ask recbole "Which optimizer and learning rate control training?" -k 1
+python -m modelgrove ask sequence "How does learning rate warmup work?" -k 1
+python -m modelgrove ask ranking "How can I remove popularity bias?" -k 1
 ```
 
-The demo finds a gap around prediction, links five playbooks to a proposed L1, and tests the change. The evaluation set stays at 7 of 14 complete results, so the graph keeps its original five L1 questions. The proposal remains available for review.
+Both catalogs come from [small local functions](../modelgrove/tutorial.py). The assistant computes the index, code references and similarity features when you call it. It ships no external source index, issue archive, encoder weights or experiment logs. Use `sequence` for attention decisions, `ranking` for scorer ablations, or `all` for a joint query.
+
+The demo finds incomplete answers about sequence leakage on four discovery questions. A proposed topic links three checks for causality, padding and context length. The lexical search improves from three to four complete answers on four separate evaluation questions. The other modes keep the original graph because they found only two groups of misses on discovery. All these questions are hand-authored teaching examples. They cannot establish a ranking advantage on new repositories.
+
+### Upgrading an existing installation
+
+Version 0.6 replaces the old repository names with `sequence` and `ranking`. Pass your own graph path to inspect another implementation. The only built-in seed study is `tutorial`. Existing SQLite ledgers stay on your machine and remain readable. Installing the package leaves earlier records untouched. Review any old ledger before sharing it, and use a new database for the tutorial.
+
+## Inspect outcomes with a local ledger
+
+```bash
+python -m modelgrove memory --db .grove/tutorial.db seed
+python -m modelgrove memory --db .grove/tutorial.db compare --model dnn --config '{"edit":"no_pop"}'
+python -m modelgrove reflect ranking "description brand" --dataset target --model dnn --memory .grove/tutorial.db
+```
+
+The [tutorial](../MEMORY.md) runs a synthetic ranking simulation on your machine. Removing the popularity feature improves accuracy on one population and hurts it on another. The [review API](../REFLECT.md) preserves both outcomes. Keep this example database separate from your own measurements.
 
 ## Does reflection help break a plateau?
 
@@ -35,166 +52,39 @@ The demo finds a gap around prediction, links five playbooks to a proposed L1, a
 
 On 30 architecture tasks in three orders, **Astra High with Combined Reflection confirmed 45 of 90 breaks** on the primary workload. Plain High confirmed 44 and literature-only High confirmed 47. Replication yielded 56, 53 and 54 respectively. The small lead over plain High remains uncertain. [Compare all three arms](../benchmark/combined/RESULTS.md) · [Inspect a decision](../benchmark/combined/README.md#inspect-a-decision) · [Original paper-only experiment](../benchmark/paper_memory/README.md)
 
-## Start AutoResearch with independent ideas
-
-The [two-round search adapter](../REFLECT.md) asks the coding agent for three proposals and scores them before querying the KB. Reflect then filters out unavailable inputs, previously tried changes and ideas without replicated support. The agent can ignore all suggestions. A separate warning can motivate a diagnostic. Each follow-up competes with the best local result. [See the matched no-KB evaluation](../benchmark/independent/README.md).
-
-## Let a coding agent choose the next experiment
-
-`reflect` gives the agent a shortlist of implementation evidence, matched validation outcomes and local feedback. The agent selects one idea or abstains. Instinct checks the selection against the current packet and returns the tags to log with the next trial.
-
-```bash
-python -m modelgrove memory --db .grove/patio-review.db seed --study patio
-python -m modelgrove reflect all "description brand" --dataset music --model dnn --memory .grove/patio-review.db
-```
-
-This command shows the offline policy. [Connect your coding agent](../REFLECT.md) with a Python callback or a second CLI call. See the [replay and limitations](../benchmark/reflect/README.md) before using the policy to skip trials.
-
-## Use experimental memory
-
-The offline example includes **4,626 validation trials** across five datasets and three model families. The DNN popularity adjustment improved NDCG@10 on all three MovieLens 1M seeds and reduced it on all three Amazon Patio seeds. The same implementation needs different advice on these datasets.
-
-```bash
-python -m modelgrove memory seed
-python -m modelgrove memory compare --study pilot --model dnn --config '{"edit":"pop"}'
-python -m modelgrove memory search --outcome failure --model gr -k 1
-python -m modelgrove memory trace native/J1/ml100k/gr --target 0.08
-python -m modelgrove ask sasrec "How should I set the learning rate?" --memory .grove/memory.sqlite3 --study grid --model gr -k 1
-```
-
-Use [the memory guide](../MEMORY.md) to record a new run, freeze a history for an agent or export an L1/L2 graph. The [replay audit](../benchmark/memory/audit.json) checks both convergence metrics at 80 checkpoints. The [original GPT study](../benchmark/native/README.md) measured the impact of a smaller set of outcome cards. The full archive contains target validation data. Keep it separate from blind agent evaluations.
-
-## Choose data for Amazon Patio
-
-Adding product description similarity to the pilot mixed score raised mean held-out NDCG@10 from **0.05353 to 0.05889** across GR, SLM and DNN on the 2014 five-core review dataset. [See the experiment and limits](../benchmark/patio/README.md) and [six paper and repository reviews](../benchmark/patio/knowledge/README.md).
-
-```bash
-python -m modelgrove memory seed --study patio
-python -m modelgrove ask patio "Which product description embeddings could help beyond short catalog titles?" --memory .grove/memory.sqlite3 --study patio -k 1
-python -m modelgrove memory compare --study patio --config '{"edit":"description"}'
-python -m modelgrove evaluate patio --mode hybrid
-```
-
-The `patio` graph is also part of `ask all`. Its 108 validation records require explicit loading. The original eight-repository retrieval benchmark and the original archive remain fixed.
-
-## Search eight model repositories
-
-Across 100 new questions, code search found all the required sources in the first three results 66 times. Curated playbooks found them 80 times. An exploratory combination found them **83 times**. The gain was smaller on real issue titles than on authored questions. [Read the comparison and limitations](../results/README.md).
-
-| Name | Scope | Graph |
-|---|---|---|
-| `colbert` | Late interaction, indexing, distillation and recall | [ColBERT](../modelgrove/assets/colbert.json) |
-| `splade` | Sparse search, sparsity control and postings | [SPLADE](../modelgrove/assets/splade.json) |
-| `pygaggle` | MiniLM, MonoT5, DuoT5 and BERT reranking | [PyGaggle](../modelgrove/assets/pygaggle.json) |
-| `rqvae` | Semantic item IDs, quantization and constrained generation | [RQ-VAE Recommender](../modelgrove/assets/rqvae.json) |
-| `onerec` | Ad recommendation examples, semantic IDs and ranking metrics | [OpenOneRec](../modelgrove/assets/onerec.json) |
-| `hstu` | Sequential retrieval | [HSTU](../modelgrove/assets/hstu.json) |
-| `sasrec` | Self-attention for next-item prediction | [SASRec](../modelgrove/assets/sasrec.json) |
-| `recbole` | SASRec and GRU4Rec pipelines | [RecBole](../modelgrove/assets/recbole.json) |
-
-Specify a repository when known. Use `all` to explore across repositories. Every result carries its source links. The following queries work offline.
-
-```bash
-python -m modelgrove ask colbert "How to recall all top_k docs?" --mode combined -k 1
-python -m modelgrove ask all "Which passage scores come from MonoT5?"
-python -m modelgrove impact --json > impact.json
-```
-
-## What grows
-
-A modeling decision can reuse several playbooks. Each playbook carries an answer, an action, a check and one or more source citations.
-
-```mermaid
-flowchart TD
-    A["L1 · How do I produce recommendations?"] --> C["L2 · Score one item or all items?"]
-    A --> D["L2 · How do I load a checkpoint?"]
-    B["L1 · Why did my ranking metrics change?"] --> C
-    B --> E["L2 · Which candidates are excluded?"]
-    C --> F["SASRec and GRU4Rec prediction methods"]
-    D --> G["Trainer checkpoint state"]
-    E --> H["Trainer history mask"]
-    classDef decision fill:#def4ed,stroke:#388675,color:#123b33
-    classDef book fill:#e7efff,stroke:#5481b7,color:#163655
-    classDef source fill:#fff1d9,stroke:#c79c52,color:#4b3719
-    class A,B decision
-    class C,D,E book
-    class F,G,H source
-```
-
-The inference parent in the diagram is a candidate. The [proposal](../modelgrove/assets/inference.json) contains its exact branches and links. See the [RecBole graph](../modelgrove/assets/recbole.json) for the original nodes.
-
 ## Harvest another repository
 
-Install the command, then run it on a local checkout. This example pins the same RecBole revision as the curated demo.
+Run these commands from a source checkout to try the harvester on the local example. You can replace the input directory with a checkout you are authorized to inspect.
 
 ```bash
-python -m pip install .
-git clone https://github.com/RUCAIBox/RecBole.git .grove/RecBole
-git -C .grove/RecBole checkout --detach 2d7158418d1181cd2b9f4fca94923d0aa96bf2ad
-modelgrove harvest .grove/RecBole --repo RUCAIBox/RecBole -o .grove/draft.json
-modelgrove verify .grove/draft.json --source .grove/RecBole
-modelgrove ask .grove/draft.json "How is dropout applied?" -k 2
+mkdir -p .grove/source
+cp modelgrove/tutorial.py .grove/source/model.py
+python -m modelgrove harvest .grove/source -o .grove/draft.json
+python -m modelgrove verify .grove/draft.json --source .grove/source
+python -m modelgrove ask .grove/draft.json "learning rate" -k 2
 ```
 
-Use a clean checkout for verification. At a Git root the harvester reads committed blobs at HEAD, even when the working tree has other changes. In a plain directory it reads local files. Pass the correct GitHub slug to create source permalinks. An output path must be new.
+The harvester reads committed blobs at Git roots and local files in plain directories. Add `--repo OWNER/REPO` at a Git root for commit permalinks. Use the same revision to verify the result. Choose a new output path on every run.
 
-The harvester parses Python syntax and scans simple configuration keys. It uses [15 editable decision templates](../modelgrove/taxonomy.py). It never imports the target project. Each draft card records an identifier, a file path, line numbers and SHA-256 digests. Drafts describe **where** a match occurred. Review model selection, overrides and runtime behavior before making a stronger claim. The bundled playbooks are curated examples with that extra context.
+The harvester parses Python syntax and scans configuration keys using [decision templates](../modelgrove/taxonomy.py). It never imports the target project. Check the effective model, runtime overrides and validation budget before following a draft action. Keep harvested graphs local unless you have rights to share their contents.
 
-## Grow an L1
+## Test a new topic
 
 ```bash
-modelgrove propose recbole --mode routed -o .grove/inference.json
-modelgrove assess recbole .grove/inference.json --mode routed -o .grove/accepted.json
+python -m modelgrove propose sequence --mode lexical -o .grove/leakage.json
+python -m modelgrove assess sequence .grove/leakage.json --mode routed
+python -m modelgrove assess sequence .grove/leakage.json --mode lexical -o .grove/accepted.json
 ```
 
-1. Group incomplete discovery queries by their required L2 playbooks. A query can belong to several groups.
-2. Find repeated gaps. Reuse a matching reviewed template or draft a question from co-occurring playbooks. Review the wording and proposed links.
-3. Compare the original and candidate graphs on the evaluation split using the same ranker and the same questions.
-4. Write a separate graph only when the candidate passes every check. A `hold` returns a report and leaves the output path untouched.
+A graph contains topics, decisions and source cards. Proposals add a topic above existing decisions. The [promotion rules](../modelgrove/grow.py) require at least three decisions, five evidence cards and three groups of discovery misses for one decision. Near-duplicate topics fail. Evaluation must improve the count of questions where all target decisions appear in the top three. At most 1% of evaluation questions may regress. The `--out` option writes a new graph only after promotion.
 
-To add your own questions, copy the [query format](../modelgrove/assets/recbole-queries.json). Use the same graph, mode and query file for both commands. Supply `--queries labels.json` and optionally `--template decision.json` to `propose`. The template contains existing L2 IDs. The output includes clusters even when none qualifies for a draft.
-
-```json
-[
-  {"id": "d1", "query": "How do I score a single movie?", "required": ["predict"], "split": "discovery"},
-  {"id": "e1", "query": "What is removed before top-k?", "required": ["full"], "split": "evaluation"}
-]
-```
-
-This minimal example illustrates the schema. Use more examples for an actual decision. Assign near duplicates a common `group` so they stay on one side. Never use an evaluation split to tune the candidate and then present it as a fresh test.
+For your own graph pass `--queries PATH` to `evaluate`, `propose` or `assess`. Supply a JSON list of objects containing unique `id`, query text in `query` and a list of decision IDs in `required`. Use `split` values `discovery` or `evaluation` and keep related queries in a common `group` on a single split.
 
 ## Search options
 
-| Mode | How it ranks playbooks | Works offline |
-|---|---|---|
-| `lexical` | BM25 across L2, L1 and evidence | Any graph and query |
-| `hybrid` | 40% lexical and 60% MiniLM similarity to L2 and evidence titles | Bundled examples |
-| `routed` | 80% hybrid and 20% best linked L1 similarity | Bundled examples |
+* **Lexical** ranks questions, actions and evidence using BM25. This is the default for `ask`.
+* **Hybrid** mixes lexical and cosine similarity. By default the vectors count words and character trigrams. **Routed** also scores the parent topic.
+* **Code**, **flat** and **combined** compare the tutorial function bodies, decision text and an equal-weight mix of code and hybrid scores. Run `python -m modelgrove impact --json` for paired results on the same decisions.
+* For optional MiniLM features, install `python -m pip install '.[semantic]'` and use `--mode hybrid --encoder online` or `--encoder /path/to/local/model`. The online option downloads the pinned encoder. All queries and documents in a search use the same encoder. The default offline modes require only the standard library.
 
-For the five new repos, `ask` also supports `code`, `flat` and `combined`. They score the same candidate IDs using the pinned source excerpts, the playbook text, or the mean of code and hybrid scores. The output always displays the linked playbook and evidence. The controls change ranking only. The matched source index covers the selected evidence, so use a separate code search for other files.
-
-For new semantic queries, install the optional encoder. The first command below installs dependencies. The second downloads the pinned MiniLM model on first use. Encoding runs locally. For offline use, replace `online` with a directory containing the same model and tokenizer files.
-
-```bash
-python -m pip install '.[semantic]'
-modelgrove ask recbole "How do I protect validation from a random split?" --mode routed --encoder online
-```
-
-## Reproduced results
-
-Complete@3 counts queries for which the top three include every required playbook. Recall@3 averages the fraction found for each query.
-
-| Corpus | Questions | Lexical | Hybrid | Routed |
-|---|---:|---:|---:|---:|
-| HSTU | 24 | 19 | 20 | 20 |
-| SASRec | 27 | 12 | 15 | 15 |
-| RecBole | 30 | 15 | 17 | 17 |
-| ColBERT | 22 | 16 | 19 | 19 |
-| SPLADE | 21 | 16 | 17 | 17 |
-| PyGaggle | 22 | 14 | 16 | 16 |
-| RQ-VAE Recommender | 22 | 13 | 16 | 16 |
-| OpenOneRec | 13 | 10 | 12 | 12 |
-| **Complete@3** | **181** | **115** | **132** | **132** |
-| **Recall@3** | | **70.4%** | **80.4%** | **80.4%** |
-
-Direct L1 embeddings did not increase complete retrieval in this sample. The [evaluation notes](../EVALUATION.md) describe sampling, the six checks for promotion and the limits of these results. The benchmark measures playbook retrieval. It does not train recommenders or measure downstream model quality.
+Try [the audit script](../examples/audit.py) or [the memory example](../examples/agent_memory.py) to inspect these operations in Python.

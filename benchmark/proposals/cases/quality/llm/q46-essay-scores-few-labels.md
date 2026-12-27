@@ -57,14 +57,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `ZS Length Best+cuts Top-3+cuts 0.575 0.688 0.538 0.621`
-- `Top-3+length 0.758`
-- `essay length alone (QWK 0.688) outperforms every LLM`
-
-</details>
 
 ## Sources
 
@@ -72,7 +64,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L46) · [Answer key](../../../archive/original/data/answers.jsonl#L46)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

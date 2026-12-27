@@ -11,28 +11,25 @@ Run from the repository root, or install with `python -m pip install .` and use 
 ```bash
 python -m modelgrove memory seed
 python -m modelgrove memory stats
-python -m modelgrove memory compare --study pilot --model dnn --config '{"edit":"pop"}'
+python -m modelgrove memory compare --study tutorial --model dnn --config '{"edit":"no_pop"}'
 ```
 
-The pilot added `0.6 * log(1 + training item count)` to each inference score. The reference was the same DNN with AdamW at 0.01. The table gives three-seed means on validation.
+The [tutorial simulator](modelgrove/tutorial.py) reruns 60 validation measurements locally. Two synthetic populations reward opposite directions of popularity. Each seed generates 128 slates of 20 candidates with a single relevant item. For every slate the simulator compares five scoring functions on identical candidates. The `dnn` and `gr` labels represent two artificial title-noise settings. No neural networks are trained. These results illustrate how memory handles conflicting evidence.
 
-| Dataset | Reference NDCG@10 | With popularity | Paired change | Seeds improved |
+| Population | Reference NDCG@10 | Without popularity | Paired change | Seeds improved |
 |---|---:|---:|---:|---:|
-| MovieLens 1M subset | 0.02494 | 0.02735 | +0.00241 | 3/3 |
-| Amazon Patio | 0.05024 | 0.04529 | −0.00496 | 0/3 |
+| Synthetic tail | 0.30683 | 0.53255 | +0.22572 | 3/3 |
+| Synthetic head | 0.67511 | 0.51580 | −0.15930 | 0/3 |
 
-An agent deciding whether to add popularity can inspect the [exact scoring change](benchmark/native/pilot.py#L50-L64) and [paired observations](benchmark/native/results/pilot.csv). Keep a matched control on a new dataset. Three seeds give limited evidence about transfer.
+The table uses the `dnn` setting. The shared reference is the noisy title score plus 0.65 times popularity. Scores are computed at runtime using locally generated values. The CLI creates `.grove/memory.sqlite3` by default. Use `memory --db PATH` to isolate the tutorial from real research runs. The script [examples/agent_memory.py](examples/agent_memory.py) uses an in-memory ledger.
 
 ## Retrieve evidence before writing code
 
 ```bash
-python -m modelgrove ask sasrec "How should I set the learning rate?" \
-  --memory .grove/memory.sqlite3 --study grid --dataset music --model slm -k 2
-python -m modelgrove memory search "normalized pairs" --study pilot --model gr -k 1
-python -m modelgrove memory search --study native --status timeout --model gr -k 2
-python -m modelgrove memory search --study grid --outcome regressed --playbook sasrec/dropout
-python -m modelgrove memory show native/Q2/music/gr/7
-python -m modelgrove memory trace native/J1/ml100k/gr --target 0.08
+python -m modelgrove ask ranking "remove popularity bias" --memory .grove/memory.sqlite3 --model dnn -k 2
+python -m modelgrove memory search "description" --study tutorial --model gr -k 1
+python -m modelgrove memory search --outcome regressed --playbook ranking/no_pop
+python -m modelgrove memory show tutorial/synthetic-head/gr/7/no_pop
 ```
 
 `ask --memory` returns the original implementation hits, the ledger snapshot and the experimental evidence. Without the option, `ask` keeps its original output. Experiment search uses BM25 on the proposal, tags, configuration, playbook IDs, outcomes and failure reasons. A matching implementation hit adds 0.15 to the normalized lexical score. The tie breakers are distinct seed count and trial ID. Relevance has no accuracy or confidence interpretation.
@@ -70,7 +67,7 @@ def evaluate(fit, *, run, dataset, split_id, model, seed, source_file):
                               baseline=f"{run}/1" if step == 2 else None,
                               hypothesis=f"Train with AdamW at {lr}",
                               config={"lr": lr}, patterns=["learning-rate"],
-                              playbooks=["sasrec/lr"], sources=[code]) as trial:
+                              playbooks=["sequence/lr"], sources=[code]) as trial:
                 # The trainer calls log(train_loss=..., val=...) after each epoch.
                 score, recall = fit(lr=lr, seed=seed, epochs=5, batch_size=256,
                                     log=trial.log)
@@ -80,14 +77,14 @@ def evaluate(fit, *, run, dataset, split_id, model, seed, source_file):
 
 The tracker measures process CPU time and elapsed wall time in seconds. Child process and GPU usage need separate instrumentation. Supply external measurements through `trial.cost["gpu_seconds"]` or `trial.cost["usd"]`. Call `trial.reject("Exceeded CPU budget", "late")` for an over-budget result. Exceptions are logged with their reason and re-raised. Review exception text before sharing a ledger. A normal exit without a score records an invalid trial and raises an error.
 
-The [agent example](examples/agent_memory.py) includes a reusable adapter. Run `python -m examples.agent_memory` to inspect real evidence without training.
+The [agent example](examples/agent_memory.py) includes a reusable adapter. Run `python -m examples.agent_memory` to recompute the simulated comparisons.
 
 ### Import and export
 
 ```bash
 python -m modelgrove memory --db .grove/team.sqlite3 init
-python -m modelgrove memory export --study pilot -o .grove/pilot.jsonl.gz
-python -m modelgrove memory --db .grove/team.sqlite3 import .grove/pilot.jsonl.gz --source .
+python -m modelgrove memory export --study tutorial -o .grove/tutorial.jsonl.gz
+python -m modelgrove memory --db .grove/team.sqlite3 import .grove/tutorial.jsonl.gz --source .
 python -m modelgrove memory --db .grove/team.sqlite3 verify --source .
 ```
 
@@ -105,8 +102,8 @@ Batches commit atomically. Identical IDs and content are safe to import again. C
 
 ```mermaid
 flowchart TD
-    A["L1 · Improve DNN on Patio"] --> B["L2 · Add popularity"]
-    A --> C["L2 · Use normalized pairs"]
+    A["L1 · Compare synthetic head scores"] --> B["L2 · Remove popularity"]
+    A --> C["L2 · Add description"]
     B --> D["Three regressions"]
     C --> E["Three improvements"]
     B --> F["Matched reference trials"]
@@ -122,50 +119,22 @@ flowchart TD
 ```
 
 ```bash
-python -m modelgrove memory graph --study pilot -o .grove/pilot.json
-python -m modelgrove verify .grove/pilot.json --source .grove
-python -m modelgrove ask .grove/pilot.json "DNN Patio popularity" -k 1
+python -m modelgrove memory graph --study tutorial -o .grove/tutorial.json
+python -m modelgrove verify .grove/tutorial.json --source .grove
+python -m modelgrove ask .grove/tutorial.json "dnn synthetic head popularity" -k 1
 python -m modelgrove memory verify --source .
 ```
 
 Graph verification checks the exported JSONL file and each cited line. Memory verification checks the original files against whole-file and line-range SHA-256 fingerprints. For compressed logs the range uses decompressed lines. `Sources(root, "owner/repo", commit_sha).cite("fit.py", 10, 40)` adds a pinned GitHub link. Supply the appropriate checkout for the original files. Local trials may be uncited. Verification counts them separately.
 
-## Add the Patio feature comparisons
-
-Run `python -m modelgrove memory seed --study patio` to load 108 additional validation scores from [the Patio screen](benchmark/patio/README.md). Plain `memory seed` still loads the original 4,626 records. The new study reuses nine fitted networks for twelve scoring policies each. Its CPU field counts ranking from shared logits. The original log reports fit and logit cost once per model and seed, repeated on each related row. Deduplicate that cost before accounting. Description encoding and feature preparation are excluded.
-
-Use `--study patio` for the screen or `--study pilot --dataset patio` for the earlier design. A standalone `ask patio` retrieves implementation evidence. Adding `--memory PATH` scopes experiment retrieval to the Patio dataset unless you explicitly select another dataset.
-
 ## Keep evaluations independent
 
-The archive is for retrospective analysis. **Do not give the full archive to a blind evaluation agent.** Start with an empty database or provision only prior permitted observations.
+Start blind assessments with an empty ledger or only permitted prior measurements. Keep the tutorial database separate from benchmark and production experiments.
 
 ```bash
-python -m modelgrove memory --db .grove/prior.sqlite3 seed --study pilot
-python -m modelgrove memory --db .grove/prior.sqlite3 stats
-python -m modelgrove memory export --exclude-dataset ml100k -o .grove/transfer.jsonl
+python -m modelgrove memory export --exclude-dataset synthetic-head -o .grove/transfer.jsonl
 ```
 
-Freeze a ledger with `cutoff = memory.snapshot()` and pass `as_of=cutoff` to queries or exports. A cutoff is a local insertion sequence, independent of wall time. Restrict the agent to the resulting approved data in an isolated workspace. Filters alone cannot enforce isolation if it can open the unrestricted ledger, package, links or repository.
+Freeze a ledger with `cutoff = memory.snapshot()` and pass `as_of=cutoff` to queries or exports. A cutoff is a local insertion sequence, independent of wall time. Restrict the agent to the approved data in an isolated workspace. The schema rejects test splits and explicitly named held-out fields. Check free text, exposure metadata and related datasets yourself.
 
-The archive builder takes validation scores only. The schema rejects test splits and explicitly named held-out metric fields. It cannot detect mislabelled scores or inspect free text for leakage. Exclusion uses exact dataset IDs plus declared exposures. Each native agent saw the three target datasets together, so excluding one removes every native session. Related domains can still overlap. Excluding MovieLens 100K leaves the MovieLens 1M subset. For a movie-domain holdout, omit both releases.
-
-## What the archive establishes
-
-| Study | Trials | Comparison and available measurements |
-|---|---:|---|
-| [Pilot](benchmark/native/results/pilot.csv) | 162 | MovieLens 1M subset and Patio. Compare learning rate with the starter, then other changes with the higher rate. Timing exists only for replay batches of nine fits. |
-| [Grid](benchmark/results/validation.csv) | 864 | MovieLens 100K, Instruments and Music. Compare each recipe with recipe zero. Five epoch losses and validation scores, plus wall time. |
-| [Native GPT](benchmark/native/README.md) | 3,600 | Same three targets. Compare each proposal with the starter. 180 ordered searches, CPU costs, losses when available and final validation scores. |
-
-The two fixed designs have no adaptive search order. Only the native study supports search trajectories. Native pattern tags are keyword matches on agent descriptions. Related playbook IDs are pointers to implementation guidance. Check the cited program before attributing an effect to any one pattern.
-
-The [audit](benchmark/memory/audit.json) reproduces 80 mean-best scores and 80 fractions reaching 90% of the best observed improvement across matched arms. The largest absolute difference is below 5 × 10⁻¹¹. That target uses future observations and is only suitable for retrospective analysis. The replay validates the stored history. A prospective test on new tasks is still needed to estimate the value of giving agents this expanded memory.
-
-Rebuild and verify from the pinned benchmark inputs in this checkout.
-
-```bash
-python -m scripts.build_memory
-python -m benchmark.memory.audit
-python -m unittest discover -s tests -v
-```
+The tutorial performs unordered comparisons. Only ordered studies support `memory trace RUN`. The [architecture memory guide](benchmark/combined/EXPERIENCE.md) describes how to learn from measured architecture edits with held-out data kept separate. The local ledger format accepts your own validation experiments through the same API.

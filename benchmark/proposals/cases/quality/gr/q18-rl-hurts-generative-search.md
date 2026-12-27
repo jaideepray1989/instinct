@@ -46,14 +46,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `w/o DHCL 0.2764 0.1830 0.4160`
-- `w/o MSFT 0.2692 0.1741 0.4067`
-- `w/o both 0.2588 0.1691 0.3910`
-
-</details>
 
 ## Sources
 
@@ -61,7 +53,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 3, reinforcement learning rows
 - [Case prompt](../../../archive/original/data/cases.jsonl#L18) · [Answer key](../../../archive/original/data/answers.jsonl#L18)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

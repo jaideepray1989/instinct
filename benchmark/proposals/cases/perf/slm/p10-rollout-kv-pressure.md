@@ -45,15 +45,6 @@ Adjust the number of admitted sequences on the fly from observed KV-cache pressu
 
 Swap the KV of evicted sequences to CPU memory and bring it back instead of recomputing it, at the same concurrency.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `AIMD scheduler 6,362.1`
-- `Offload-256 6,014.9`
-- `Offload-128 5,411.8`
-- `Recompute-256 5,894.9`
-
-</details>
 
 ## Sources
 
@@ -61,7 +52,7 @@ Swap the KV of evicted sequences to CPU memory and bring it back instead of reco
   - Table 2(a)
 - [Case prompt](../../../archive/original/data/cases.jsonl#L64) · [Answer key](../../../archive/original/data/answers.jsonl#L64)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

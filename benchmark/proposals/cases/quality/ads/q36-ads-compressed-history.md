@@ -57,16 +57,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `It scores ads with a dot product between the two tower outputs`
-- `X-split ARGUS 0.7146 +0.814 71.6`
-- `K = 32 0.7149 +0.075`
-- `L = 10 0.7137 +0.245`
-- `Smoothed negatives 0.7155 +0.179`
-
-</details>
 
 ## Sources
 
@@ -74,7 +64,7 @@ These examples do not qualify for the corresponding intervention.
   - Tables 2, 3 and 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L36) · [Answer key](../../../archive/original/data/answers.jsonl#L36)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

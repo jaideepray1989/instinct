@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 4,
-    "choice": "Use a domain-specific interpolation of the balanced and graph-heavy models",
-    "why": "Trial 1 won on all three Instruments models, while trials 1 and 2 split the Music wins. Keep Instruments near trial 1 and use more shared-reviewer evidence on Music.",
-    "check": "Compare trial 4 with each cell's best first-wave result. Check whether Music benefits consistently and whether Instruments preserves the first-wave gains."
-  }
-}

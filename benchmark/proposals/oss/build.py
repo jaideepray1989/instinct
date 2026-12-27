@@ -16,8 +16,29 @@ from pathlib import Path
 
 import bench
 
-for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS"):
+for key in (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "BLIS_NUM_THREADS",
+):
     os.environ[key] = "1"
+
+
+# The historical cosine ranking has near ties. Different OpenBLAS kernels
+# change their order on the first seed. Use the verified kernel only where
+# the CPU supports it, before importing NumPy, and respect an explicit override.
+if platform.machine() == "x86_64" and Path("/proc/cpuinfo").is_file():
+    flags = set(Path("/proc/cpuinfo").read_text().split())
+    if {"avx2", "fma"} <= flags:
+        os.environ.setdefault("OPENBLAS_CORETYPE", "Haswell")
+    # The trustworthiness metric sorts tied pixel distances with np.argsort.
+    # Its AVX-512 implementation breaks exact ties in a different order.
+    if "avx512f" in flags:
+        os.environ.setdefault(
+            "NPY_DISABLE_CPU_FEATURES",
+            "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL",
+        )
 
 
 def snapshot(row, module, number, release):
@@ -44,7 +65,9 @@ def snapshot(row, module, number, release):
     }
     if 2 * support <= n:
         # Do not use unstable leaders as scored questions. Keep the measurements for audit.
-        release["screened_out"].append({**m, "arms": [baseline, *[v[0] for v in variants.values()]]})
+        release["screened_out"].append(
+            {**m, "arms": [baseline, *[v[0] for v in variants.values()]]}
+        )
         return None
     c = {
         "id": cid,
@@ -62,7 +85,11 @@ def snapshot(row, module, number, release):
                 "match": match,
                 "not_match": exclude,
                 "effect": effect,
-                "direction": "positive" if effect > 0 else "negative" if effect < 0 else "none",
+                "direction": "positive"
+                if effect > 0
+                else "negative"
+                if effect < 0
+                else "none",
                 "measured_value": means[k],
                 "source_row": f"measurements.jsonl / {cid} / values.{k}",
             }
@@ -103,7 +130,20 @@ def snapshot(row, module, number, release):
     return c, answer, gold, {"id": cid, **m}
 
 
-def run(revision, date):
+# These historical cases used the private retrieval corpus or trial ledgers.
+EXTERNAL_CASES = {f"oss-q{i:03d}" for i in range(1, 14)} | {
+    f"oss-p{i:03d}" for i in (1, 6, 13, 16, 17, 18, 19)
+}
+
+
+def public_subset(rows):
+    return {
+        key: [r for r in values if r.get("id", r.get("case_id")) not in EXTERNAL_CASES]
+        for key, values in rows.items()
+    }
+
+
+def run(revision, date, assets=None):
     import sklearn
     from threadpoolctl import threadpool_info, threadpool_limits
 
@@ -136,31 +176,57 @@ def run(revision, date):
     }
     rows = {key: [] for key in bench.FILES}
     numbers = Counter()
-    modules = {name: importlib.import_module("experiments." + name) for name in bench.SUITES}
+    if assets is None:
+        # Omitted cases must leave holes in the numbering. Calibration shuffles
+        # and proposal comparisons depend on stable IDs across editions.
+        public_ids = {
+            (m["module"], m["slug"]): int(m["id"][-3:])
+            for m in bench.core.read_jsonl(bench.DATA / "measurements.jsonl")
+            if m["id"] not in EXTERNAL_CASES
+        }
+    modules = {
+        name: importlib.import_module("experiments." + name) for name in bench.SUITES
+    }
     with threadpool_limits(limits=1):
         release["threads"] = [
-            {k: t[k] for k in ("internal_api", "version", "num_threads")} for t in threadpool_info()
+            {k: t[k] for k in ("internal_api", "version", "num_threads")}
+            for t in threadpool_info()
         ]
         for name, module in modules.items():
             release["experiments"][name] = bench.sha(Path(module.__file__))
-            for path in module.ASSETS:
-                root = (
-                    bench.ROOT.parents[2]
-                    if path.is_relative_to(bench.ROOT.parents[2])
-                    else Path(sklearn.__file__).parents[1]
-                )
-                release["inputs"][path.relative_to(root).as_posix()] = bench.sha(path)
+            if name in {"ranking", "runtime", "storage"}:
+                if assets is not None:
+                    for filename in module.ASSETS:
+                        release["inputs"]["modelgrove/assets/" + filename] = bench.sha(
+                            assets / filename
+                        )
+                experiments = module.generate(assets)
+            else:
+                for path in module.ASSETS:
+                    root = Path(sklearn.__file__).parents[1]
+                    release["inputs"][path.relative_to(root).as_posix()] = bench.sha(
+                        path
+                    )
+                experiments = module.generate()
             before = len(rows["cases"])
-            for row in module.generate():
+            for row in experiments:
                 track = bench.SUITES[name]
-                result = snapshot(row, name, numbers[track] + 1, release)
+                number = (
+                    numbers[track] + 1
+                    if assets is not None
+                    else public_ids.get((name, row["slug"]), 0)
+                )
+                result = snapshot(row, name, number, release)
                 if result is not None:
+                    bench.require(
+                        number, f"Previously excluded case passed: {row['slug']}"
+                    )
                     numbers[track] += 1
                     for key, value in zip(bench.FILES, result):
                         rows[key].extend(value if key == "judge_gold" else [value])
             print(f"{name}: {len(rows['cases']) - before} retained", flush=True)
     release["counts"] = bench.counts(rows)
-    bench.verify_rows(rows, release)
+    bench.verify_rows(rows, release, minimum=86 if assets is None else 100)
     return rows, release
 
 
@@ -171,22 +237,38 @@ def write(out, rows, release):
         path = out / (key + ".jsonl")
         path.write_text(
             "".join(
-                json.dumps(r, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
+                json.dumps(
+                    r, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+                )
+                + "\n"
                 for r in records
             ),
             encoding="utf-8",
         )
         release["sha256"][key] = bench.sha(path)
     (out / "release.json").write_text(
-        json.dumps(release, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8"
+        json.dumps(release, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        encoding="utf-8",
     )
     bench.validate(out)
 
 
-def reproduce():
+def reproduce(assets):
     old = bench.validate()
     saved = bench.load(bench.DATA / "release.json")
-    rows, release = run(saved["revision"], saved["date"])
+    if assets is None:
+        old = public_subset(old)
+        saved["inputs"] = {
+            k: v
+            for k, v in saved["inputs"].items()
+            if not k.startswith("modelgrove/assets/")
+        }
+        saved["counts"] = bench.counts(old)
+        print(
+            f"Recomputing {len(old['cases'])} cases. The other {len(EXTERNAL_CASES)} use saved measurements only.",
+            flush=True,
+        )
+    rows, release = run(saved["revision"], saved["date"], assets)
     for field in ("inputs", "experiments", "packages", "counts"):
         bench.require(release[field] == saved[field], f"changed {field}")
     bench.require(
@@ -207,17 +289,40 @@ def reproduce():
             actual = m["values"][label]
             bench.require(
                 len(actual) == len(values)
-                and all(math.isclose(x, y, abs_tol=1e-8, rel_tol=1e-7) for x, y in zip(actual, values)),
+                and all(
+                    math.isclose(x, y, abs_tol=1e-8, rel_tol=1e-7)
+                    for x, y in zip(actual, values)
+                ),
                 f"{cid}/{label}: measurement drift",
             )
-    print("All deterministic measurements and CPU timing winners reproduced.")
+    print(
+        "Deterministic measurements and CPU timing winners reproduced for the selected cases."
+    )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, help="Build a new snapshot in an unused directory instead")
+    parser.add_argument(
+        "--out", type=Path, help="Build a new snapshot in an unused directory instead"
+    )
+    parser.add_argument(
+        "--assets",
+        type=Path,
+        help="Optional directory of authorized original inputs for all cases",
+    )
     args = parser.parse_args()
+    if args.assets is not None:
+        inputs = bench.load(bench.DATA / "release.json")["inputs"]
+        for name, digest in inputs.items():
+            if name.startswith("modelgrove/assets/"):
+                path = args.assets / Path(name).name
+                if not path.is_file() or bench.sha(path) != digest:
+                    parser.error(f"Missing or mismatched input: {path}")
     if args.out:
+        if args.assets is None:
+            parser.error(
+                "--out requires --assets for a complete snapshot. Omit both to check the public subset."
+            )
         if args.out.exists():
             parser.error("Choose a new output directory.")
         revision = subprocess.check_output(
@@ -227,6 +332,9 @@ if __name__ == "__main__":
             ["git", "status", "--porcelain", "--", "experiments"], cwd=bench.ROOT
         ):
             parser.error("Commit the experiment code before citing it.")
-        write(args.out, *run(revision, datetime.now(timezone.utc).date().isoformat()))
+        write(
+            args.out,
+            *run(revision, datetime.now(timezone.utc).date().isoformat(), args.assets),
+        )
     else:
-        reproduce()
+        reproduce(args.assets)

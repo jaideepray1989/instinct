@@ -1,5 +1,0 @@
-[
-  "Extend the original hybrid with shared reviewers, reverse links, centered descriptions and exact metadata matches.",
-  "Prioritize content. Blend recent and centered titles with descriptions, then use a saturating graph bonus and a bounded network score.",
-  "Pool overlapping transition and co-review evidence in count space. Discount low-support edges and combine with a popularity prior and compact content scores."
-]

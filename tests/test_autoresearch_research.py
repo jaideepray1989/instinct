@@ -204,6 +204,40 @@ class ResearchDesign(unittest.TestCase):
         values["AB"] = [0.2, 0.3, 0.4]
         self.assertFalse(research.contrast(loss, values)["supported"])
 
+    def test_replaced_workload_preserves_unaffected_locks(self):
+        task = engine.TASKS["interactions.dnn.playbook-scale"]
+        other = engine.TASKS["interactions.slm.byte-bigrams"]
+        rows = [
+            (task, {"commitment": "new"}, {"pack": "new1"}, {"pack": "new2"}),
+            (other, {"commitment": "same"}, {"pack": "first"}, {"pack": "second"}),
+        ]
+        receipts = {
+            "first_pack": "first",
+            "second_pack": "second",
+            "locks": study.digest(["old", "same"]),
+            "current_locks": study.digest(["new", "same"]),
+            "replacements": {
+                task.id: {
+                    "prior_lock": "old",
+                    "first_pack": "new1",
+                    "second_pack": "new2",
+                }
+            },
+        }
+        research_report.verify_receipts(rows, receipts)
+        for index, key, value in (
+            (1, "commitment", "old"),
+            (2, "pack", "first"),
+            (3, "pack", "new1"),
+        ):
+            bad = deepcopy(rows)
+            bad[0][index][key] = value
+            with self.assertRaises(ValueError):
+                research_report.verify_receipts(bad, receipts)
+        receipts["replacements"][task.id]["prior_lock"] = "changed"
+        with self.assertRaisesRegex(ValueError, "original research locks"):
+            research_report.verify_receipts(rows, receipts)
+
     def test_reject_tampered_paired_scores(self):
         examples = {}
         for _, t, run, r, _, _ in research_report.verified():

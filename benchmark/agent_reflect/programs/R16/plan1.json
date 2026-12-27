@@ -1,8 +1,0 @@
-{
-  "*": {
-    "trial": 1,
-    "choice": "patio/description",
-    "why": "Centered descriptions improved all three Patio models consistently. Album notes may identify performers that short titles omit, so I use a larger weight for Music. Missing descriptions contribute zero.",
-    "check": "Compare trial 1 to the unchanged starter separately for each domain and family. This isolates the description term."
-  }
-}

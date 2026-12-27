@@ -103,22 +103,22 @@ python -m benchmark.autoresearch score "$run" --pack "$pack" \
 
 ## Reference experiments
 
-The original reference experiments use two independently provisioned evaluation packs and one set of locked selections. The Discovery figures below use the classic starter. See [hard Discovery calibration](DISCOVERY.md) for the current benchmark. Each architecture uses two validation seeds and three paired refit seeds per pack. The example models were developed with validation feedback. The Diagnosis control uses the known cause. Discovery locks the operator example even if it loses. Interactions locks the validation leader and uses a constant additive forecast. **These are checks of the task designs. They do not measure any researcher's ability.**
+Each reference experiment uses two independently provisioned workloads and one locked selection. The Discovery figures below use the classic starter. See [hard Discovery calibration](DISCOVERY.md) for the current benchmark. Each architecture uses two validation seeds and three paired refit seeds per pack. The example models were developed with validation feedback. The Diagnosis control uses the known cause. Discovery locks the operator example even if it loses. Interactions locks the validation leader and uses a constant additive forecast. **These are checks of the task designs. They do not measure any researcher's ability.**
 
 | Suite | First pack confirmed | Second pack confirmed | Confirmed on both | Interval support on both |
 |---|---:|---:|---:|---:|
 | Diagnosis | 50/50 | 50/50 | 50/50 | 50/50 |
 | Discovery (classic) | 50/50 | 49/50 | 49/50 | 40/50 |
-| Interactions, locked model vs starter | 31/40 | 30/40 | 29/40 | 23/40 |
-| **Total** | **131/140** | **129/140** | **128/140** | **113/140** |
+| Interactions, locked model vs starter | 32/40 | 30/40 | 30/40 | 24/40 |
+| **Total** | **132/140** | **129/140** | **129/140** | **114/140** |
 
 - **Diagnosis** checks 50 controlled mechanisms across seven family fixtures. For each probe, only the intended adapter separated all 256 independent pairs. Every intended repair beat every alternative in the exhaustive validation audit. The audit is separate from the session budget.
 - **Discovery** includes seven source-code tasks and eight digit tasks, plus 35 simulations. [Letter case](discovery/quality/slm/letter-case.md) regressed on replication. Every reference stays in the record.
-- **Interactions** reuses 20 real or repository-derived inputs and 20 simulated tasks with new factorial designs. The effect category agreed across the two packs on 32/40 cases. Only 13/40 had interval support for the same category in both. The [bigram example](interactions/quality/slm/byte-bigrams.md) shows a positive interaction on both packs.
+- **Interactions** reuses 19 real inputs and 21 simulated tasks with new factorial designs. The effect category agreed across the two packs on 32/40 cases. Only 14/40 had interval support for the same category in both. The [bigram example](interactions/quality/slm/byte-bigrams.md) shows a positive interaction on both packs.
 
-The 140 sessions measure 360 architectures. The exhaustive Diagnosis audit adds 308 alternatives alongside the already measured 100 starters and repairs. That gives **1,336 validation fits and 2,160 held-out fits**. Refit pairs share one workload per pack. Real input partitions can overlap across tasks and packs. In particular, the playbook, cultivar and progression experiments sample 90% of their fixed held-out rows without replacement. Treat related tasks as clustered when comparing researchers. Do not treat these as 140 independent datasets.
+The 140 sessions measure 360 architectures. The exhaustive Diagnosis audit adds 308 alternatives alongside the already measured 100 starters and repairs. That gives **1,336 validation fits and 2,160 held-out fits**. Refit pairs share one workload per pack. Real input partitions can overlap across tasks and packs. In particular, the cultivar and progression experiments sample 90% of their fixed held-out rows without replacement. Treat related tasks as clustered when comparing researchers. Do not treat these as 140 independent datasets.
 
-The two release packs were drawn after an instrumentation pilot and a stricter Diagnosis repair check. No model, intervention or training setting changed between that pilot and the replicated runs. All pilot and reference packs are retired. A new pack changes workload draws and refit seeds. It cannot remove familiarity with public questions or repeated source material.
+The [playbook interaction](interactions/quality/dnn/playbook-scale.md) now uses synthetic query scores. All four models were retrained, locked and evaluated together on two fresh packs. The [receipt file](results/research-receipts.json) records their pack IDs and the new lock digest. The verifier also checks the original digest using the previous lock for this task. The other 139 tasks retain the same controls, workloads and refits. All pilot and reference packs are retired. A new pack changes workload draws and refit seeds. It cannot remove familiarity with public questions or repeated source material.
 
 [Pack and lock receipts](results/research-receipts.json) · [Validation sessions](results/research-search.jsonl) · [All diagnosis arms](results/diagnosis-ablations.jsonl) · [First pack](results/research-refits.jsonl) · [Replication](results/research-replication.jsonl) · [Reproduction code](validate_research.py)
 

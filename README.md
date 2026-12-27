@@ -6,7 +6,7 @@
 
 **Measure how well a research agent improves ML architectures under a fixed experiment budget.** Give it a task and validation feedback. Lock its choice, retrain it against a baseline on matched seeds, and inspect where the change holds up.
 
-[Get the benchmark kit](https://github.com/jaideepray1989/instinct/releases/download/v0.5.0/Instinct-0.5.0-benchmark.zip) · [Leaderboard](LEADERBOARD.md) · [Technical report (PDF)](docs/instinct-report.pdf) · [Documentation](docs/index.md) · [Evaluate your agent](docs/evaluation.md) · [Contribute](CONTRIBUTING.md)
+[Quickstart](docs/quickstart.md) · [Leaderboard](LEADERBOARD.md) · [Technical report (PDF)](docs/instinct-report.pdf) · [Documentation](docs/index.md) · [Evaluate your agent](docs/evaluation.md) · [Contribute](CONTRIBUTING.md)
 
 ## See an agent improve an architecture
 
@@ -21,7 +21,7 @@ On a simulated demand task, an agent replaced a general panel gate with a networ
 
 ## Run your first experiment
 
-If you downloaded the **benchmark kit**, extract it and follow its README. The kit includes all 240 task definitions, measurements for 106 OSS cases and the [recorded results](docs/results.md). You can run 238 tasks with the kit alone after installing CPU dependencies. [Two search tasks](docs/release.md#build-the-benchmark-kit) require the full retrieval assets. The [full checkout](docs/quickstart.md) also contains the modeling assistant and 99 imported cases subject to [separate terms](THIRD_PARTY.md).
+The [benchmark kit](docs/kit.md) and source checkout both support all **240 trainable tasks**. The separate [Research Proposals catalog](benchmark/proposals/cases/README.md) contains 178 historical cases. You can run the examples locally without downloading model weights, issue text or recommendation datasets.
 
 On Linux x86-64 with Python 3.12, run the following in Bash. The demo trains a small neural network on a simulated ad conversion task. It needs a CPU and no model API key.
 
@@ -46,6 +46,8 @@ In this run the change passed the practical threshold. The stricter confidence t
 
 ## Choose an evaluation
 
+The [four research categories](benchmark/README.md) cover architecture search, diagnosis, discovery and interactions. Search has three suites for fresh, shifted and stalled tasks. Run `python -m scripts.verify_architectures` in the CPU environment to check all six suites and train one starter per task.
+
 | Goal | Track | What the agent does |
 |---|---|---|
 | Test a model change on a public split | [Architecture Search](benchmark/autoresearch/search/README.md) · 20 tasks | Propose an edit and train it |
@@ -54,7 +56,7 @@ In this run the change passed the practical threshold. The stricter confidence t
 | Identify a bottleneck | [Diagnosis](benchmark/autoresearch/diagnosis/README.md) · 50 | Commit to a cause and test a repair |
 | Beat a strong incumbent | [Hard Discovery](benchmark/autoresearch/discovery/README.md) · 50 | Use six edits and pass two private workloads |
 | Predict whether changes work together | [Interactions](benchmark/autoresearch/interactions/README.md) · 40 | Predict the effect and test a 2×2 ablation |
-| Rank ideas from historical evidence | [Research Proposals](benchmark/proposals/README.md) · 205 cases | Compare proposals to documented interventions |
+| Rank ideas from historical evidence | [Research Proposals](benchmark/proposals/README.md) · 178 cases | Compare proposals to documented interventions |
 
 The six [AutoResearch suites](benchmark/autoresearch/README.md) contain **240 trainable tasks**. Research Proposals is scored separately. [Browse historical cases](benchmark/proposals/cases/README.md) by quality, performance and architecture family.
 
@@ -62,14 +64,14 @@ The six [AutoResearch suites](benchmark/autoresearch/README.md) contain **240 tr
 
 ## Does memory improve the next experiment?
 
-We compared four GPT-6.3 Astra Max policies on the same 50 Hard Discovery tasks and 200 research plans. Every policy used six edits per task and kept the first five proposals in order.
+We compared four GPT-6.3 Astra Max policies on the same 50 Hard Discovery tasks and [175 retained research plans](results/README.md). Every policy used six edits per task and kept the first five proposals in order.
 
 | Policy | Confirmed improvements | Mean points | Plans with a documented winner |
 |---|---:|---:|---:|
-| Plain Max | 25/50 | 14.44 | 146/200 |
-| Independent generation | 28/50 | **16.56** | 146/200 |
-| Existing evidence-gated memory | **29/50** | 15.18 | **147/200** |
-| Complementary generation | 27/50 | 15.90 | 146/200 |
+| Plain Max | 25/50 | 14.44 | 141/175 |
+| Independent generation | 28/50 | **16.56** | 141/175 |
+| Existing evidence-gated memory | **29/50** | 15.18 | **142/175** |
+| Complementary generation | 27/50 | 15.90 | 141/175 |
 
 Complementary generation beat plain Max on two tasks and lost none. The paired 95% interval for the difference spans 0 to 10 percentage points. The comparison reuses frozen controls and gives the policies different amounts of inference. [Methods, per-case measurements and limitations](results/complementary/README.md)
 
@@ -95,14 +97,14 @@ Use the lightweight package to search implementation evidence, record validation
 python -m pip install 'git+https://github.com/jaideepray1989/Instinct.git@main'
 modelgrove demo
 modelgrove memory seed
-modelgrove memory search --outcome failure --model gr -k 1
+modelgrove memory search --outcome regressed --model gr -k 1
 ```
 
 The assistant runs offline after installation. The training suites and proposal evaluator run from a checkout. For repeatable installs, replace `main` with a full commit SHA. [Assistant guide](docs/assistant.md) · [Python API](MEMORY.md#record-a-new-experiment) · [Connect an agent](REFLECT.md) · [Complementary generation](benchmark/combined/COMPLEMENTARY.md)
 
 ## Cite Instinct
 
-Instinct contributors (2026). *Instinct: A benchmark for ML architecture research agents*, version 0.5.0. [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Technical report and sources](docs/technical-report.md)
+Instinct contributors (2026). *Instinct: A benchmark for ML architecture research agents*, version 0.6.0. [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Technical report and sources](docs/technical-report.md)
 
 Include the Git revision, suite, experiment budget, policy and workload protocol. Distinguish new training runs from replays of archived measurements.
 

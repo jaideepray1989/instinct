@@ -58,14 +58,6 @@ These examples do not qualify for the corresponding intervention.
 
 </details>
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `partial matching 6.82 6.97 6.97 -66.1`
-- `w/ sequential SIDs 7.68 11.37 16.99 -17.3`
-- `w/o popularity calibration 6.47 12.58 18.76 -8.7`
-
-</details>
 
 ## Sources
 
@@ -73,7 +65,7 @@ These examples do not qualify for the corresponding intervention.
   - Table 2, tail rows
 - [Case prompt](../../../archive/original/data/cases.jsonl#L3) · [Answer key](../../../archive/original/data/answers.jsonl#L3)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

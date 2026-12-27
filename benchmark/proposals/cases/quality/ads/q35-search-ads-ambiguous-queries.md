@@ -48,16 +48,6 @@ Produce multiple complementary vectors for one query, search with each and merge
 
 Supervise or distil the model with step-by-step reasoning written by a larger model.
 
-<details>
-<summary>Evidence excerpts from the archive</summary>
-
-- `GRAM-RR 0.6373 0.7457 0.6456 0.0086`
-- `w/o PID 0.5457 0.6566 0.6482 0.0142`
-- `w/o RPA 0.6031 0.7275 0.6368 0.0093`
-- `w/o ICR 0.6162 0.7356 0.6230 0.0125`
-- `w/o CoT Supervision 0.6132 0.7409 0.6387 0.0085`
-
-</details>
 
 ## Sources
 
@@ -65,7 +55,7 @@ Supervise or distil the model with step-by-step reasoning written by a larger mo
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L35) · [Answer key](../../../archive/original/data/answers.jsonl#L35)
 
-Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. Source locators replace the original excerpts. The cited studies retain their own terms.
 
 ---
 

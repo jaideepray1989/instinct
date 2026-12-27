@@ -1,10 +1,10 @@
 # Quality cases
 
-[All cases](../README.md) · 155 cases
+[All cases](../README.md) · 141 cases
 
 | Folder | Model family or workload | Cases |
 |---|---|---:|
-| [slm](slm/README.md) | Small language models (SLM) | 15 |
+| [slm](slm/README.md) | Small language models (SLM) | 1 |
 | [gr](gr/README.md) | Generative retrieval and recommendation (GR) | 10 |
 | [dnn](dnn/README.md) | Deep neural network rankers (DNN) | 3 |
 | [llm](llm/README.md) | Large language models (LLM) | 6 |
