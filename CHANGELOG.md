@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+* Added [optional utility ranking](benchmark/combined/UTILITY.md) for architecture experiments and additive research plans. Existing selection defaults are unchanged.
+* Added the [six-policy comparison](results/utility/README.md), a learning curve over five task orders, per-decision evidence and an offline verifier. Run `python -m scripts.utility_scorecard` from the checkout.
+
 ## 0.4.0
 
 * Added complementary generation for architecture experiments and additive research plans. The [comparison](results/complementary/README.md) includes per-seed measurements, plan matches, paired confidence intervals and offline score verification.

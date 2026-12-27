@@ -6,6 +6,7 @@ Choose the result that matches your decision. A trained architecture, a proposal
 
 | Question | Observed result | Evidence |
 |---|---|---|
+| Does learning from prior applications improve ranking? | Over five orders of 50 tasks the evidence gate averaged 27.8 confirmations and every utility variant averaged 27.6. All six policies covered 125/200 plans with shared drafts. | [Ranking study](../results/utility/README.md) · [Learning curve](../results/utility/learning-curve.svg) |
 | Does memory rescue missed improvements? | In 50 Hard Discovery tasks, existing evidence-gated memory confirmed 29 improvements. Independent generation confirmed 28, complementary generation 27 and plain Max 25. | [Four-policy study](../results/complementary/README.md) · [CSV](../results/complementary/discovery.csv) |
 | Does reflection break a plateau? | Across 30 tasks in three orders, Astra High with combined reflection confirmed 45/90 breaks on the primary pack. Plain High confirmed 44. Literature-only High confirmed 47. | [Paired results and replication](../benchmark/combined/RESULTS.md) |
 | How strong is a simple control? | A historical random search improved 79 of 100 starter models on the original three suites. These pilot labels used earlier rules. | [Control results](../benchmark/autoresearch/README.md#what-the-control-achieved) · [Current baselines](../benchmark/autoresearch/BASELINES.md) |
@@ -24,14 +25,16 @@ Use the repository root or the extracted source bundle. The following commands r
 ```bash
 python -m scripts.scorecard
 python -m scripts.scorecard --json
+python -m scripts.utility_scorecard
 python benchmark/proposals/oss/bench.py validate
 python -m modelgrove impact
 ```
 
-With the [CPU dependencies](quickstart.md#train-and-score-a-model), check every saved validation choice and refit score in the four-policy study, the architecture archive and the three-arm reflection study.
+With the [CPU dependencies](quickstart.md#train-and-score-a-model), check saved validation choices and refit scores in both policy comparisons, the architecture archive and the three-arm reflection study.
 
 ```bash
 python -m scripts.scorecard --verify
+python -m scripts.utility_scorecard --verify
 python -m benchmark.autoresearch.report --check
 python -m benchmark.combined.report --check
 ```

@@ -1,0 +1,410 @@
+{
+  "orders": [
+    4219,
+    7039,
+    12721,
+    19403,
+    26003
+  ],
+  "unique_edits": 405,
+  "unique_refits": 678,
+  "top1": 79,
+  "top5": 125,
+  "available_recoveries": [
+    "p10-rollout-kv-pressure",
+    "oss-q003"
+  ],
+  "policies": {
+    "plain": {
+      "by_order": [
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "confirmed": 28,
+      "supported": 11.0,
+      "points": 10.086213,
+      "vs_gate": [
+        1,
+        0,
+        249
+      ],
+      "different_selections": 39,
+      "applied": 0,
+      "multiple_options": 0,
+      "reranked": 0,
+      "rewards": [
+        0,
+        0,
+        0
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "reviewed": 0.0,
+      "extras": 0.0,
+      "recovered": 0.0,
+      "unmatched": 0.0,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.54,
+          "points": 6.541566
+        },
+        {
+          "end": 20,
+          "rate": 0.6,
+          "points": 11.024141
+        },
+        {
+          "end": 30,
+          "rate": 0.52,
+          "points": 7.919985
+        },
+        {
+          "end": 40,
+          "rate": 0.62,
+          "points": 15.873015
+        },
+        {
+          "end": 50,
+          "rate": 0.52,
+          "points": 9.072357
+        }
+      ]
+    },
+    "evidence": {
+      "by_order": [
+        28,
+        28,
+        28,
+        27,
+        28
+      ],
+      "confirmed": 27.8,
+      "supported": 11.0,
+      "points": 9.884064,
+      "vs_gate": [
+        0,
+        0,
+        250
+      ],
+      "different_selections": 0,
+      "applied": 231,
+      "multiple_options": 127,
+      "reranked": 0,
+      "rewards": [
+        1,
+        144,
+        86
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "reviewed": 64.0,
+      "extras": 53.8,
+      "recovered": 0.0,
+      "unmatched": 46.0,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.54,
+          "points": 6.503956
+        },
+        {
+          "end": 20,
+          "rate": 0.6,
+          "points": 10.837797
+        },
+        {
+          "end": 30,
+          "rate": 0.5,
+          "points": 7.638109
+        },
+        {
+          "end": 40,
+          "rate": 0.62,
+          "points": 15.612688
+        },
+        {
+          "end": 50,
+          "rate": 0.52,
+          "points": 8.827772
+        }
+      ]
+    },
+    "global": {
+      "by_order": [
+        28,
+        27,
+        28,
+        27,
+        28
+      ],
+      "confirmed": 27.6,
+      "supported": 11.0,
+      "points": 9.87117,
+      "vs_gate": [
+        0,
+        1,
+        249
+      ],
+      "different_selections": 7,
+      "applied": 233,
+      "multiple_options": 131,
+      "reranked": 31,
+      "rewards": [
+        1,
+        149,
+        83
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "reviewed": 64.0,
+      "extras": 53.8,
+      "recovered": 0.0,
+      "unmatched": 47.6,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.52,
+          "points": 6.363877
+        },
+        {
+          "end": 20,
+          "rate": 0.6,
+          "points": 10.935191
+        },
+        {
+          "end": 30,
+          "rate": 0.5,
+          "points": 7.604193
+        },
+        {
+          "end": 40,
+          "rate": 0.62,
+          "points": 15.612756
+        },
+        {
+          "end": 50,
+          "rate": 0.52,
+          "points": 8.839836
+        }
+      ]
+    },
+    "contextual": {
+      "by_order": [
+        28,
+        27,
+        28,
+        27,
+        28
+      ],
+      "confirmed": 27.6,
+      "supported": 11.0,
+      "points": 9.873206,
+      "vs_gate": [
+        0,
+        1,
+        249
+      ],
+      "different_selections": 7,
+      "applied": 232,
+      "multiple_options": 131,
+      "reranked": 32,
+      "rewards": [
+        1,
+        147,
+        84
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "reviewed": 64.0,
+      "extras": 53.6,
+      "recovered": 0.0,
+      "unmatched": 47.4,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.52,
+          "points": 6.363877
+        },
+        {
+          "end": 20,
+          "rate": 0.6,
+          "points": 10.935191
+        },
+        {
+          "end": 30,
+          "rate": 0.5,
+          "points": 7.604193
+        },
+        {
+          "end": 40,
+          "rate": 0.62,
+          "points": 15.612688
+        },
+        {
+          "end": 50,
+          "rate": 0.52,
+          "points": 8.850083
+        }
+      ]
+    },
+    "explore": {
+      "by_order": [
+        28,
+        27,
+        28,
+        27,
+        28
+      ],
+      "confirmed": 27.6,
+      "supported": 11.0,
+      "points": 9.87521,
+      "vs_gate": [
+        0,
+        1,
+        249
+      ],
+      "different_selections": 7,
+      "applied": 232,
+      "multiple_options": 129,
+      "reranked": 36,
+      "rewards": [
+        1,
+        147,
+        84
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "reviewed": 64.0,
+      "extras": 53.6,
+      "recovered": 0.0,
+      "unmatched": 47.2,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.52,
+          "points": 6.363877
+        },
+        {
+          "end": 20,
+          "rate": 0.6,
+          "points": 10.955458
+        },
+        {
+          "end": 30,
+          "rate": 0.5,
+          "points": 7.604193
+        },
+        {
+          "end": 40,
+          "rate": 0.62,
+          "points": 15.612688
+        },
+        {
+          "end": 50,
+          "rate": 0.52,
+          "points": 8.839836
+        }
+      ]
+    },
+    "shuffled": {
+      "by_order": [
+        28,
+        27,
+        28,
+        27,
+        28
+      ],
+      "confirmed": 27.6,
+      "supported": 11.0,
+      "points": 9.851269,
+      "vs_gate": [
+        0,
+        1,
+        249
+      ],
+      "different_selections": 4,
+      "applied": 232,
+      "multiple_options": 129,
+      "reranked": 27,
+      "rewards": [
+        1,
+        149,
+        82
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "reviewed": 64.0,
+      "extras": 54.0,
+      "recovered": 0.0,
+      "unmatched": 47.4,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.52,
+          "points": 6.363877
+        },
+        {
+          "end": 20,
+          "rate": 0.6,
+          "points": 10.935191
+        },
+        {
+          "end": 30,
+          "rate": 0.5,
+          "points": 7.496552
+        },
+        {
+          "end": 40,
+          "rate": 0.62,
+          "points": 15.612688
+        },
+        {
+          "end": 50,
+          "rate": 0.52,
+          "points": 8.848039
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "discovery.csv": "eaad5713b63c5211b3ddb52c98e9c77bfdce84154a11ff829b37426aa60f6680",
+    "decisions.csv": "7c36a7dc96690da6f1b3f68d4c759e889476d91ce332dd1fe71af04d266a067b",
+    "plans.csv": "11c43fc6a4857bb9b7b274ab08f944c959bf7bb38d7114cd744cdc6badd69271",
+    "pool.csv": "b2c562dcd37a2d92f04fd00ae9dca237f669cb3f5711429d903f553be5ea0951",
+    "judging.json": "c999cc20a842c601e156b7436202bf9987af45d7a7cac9b5e3795a276e736b30"
+  }
+}

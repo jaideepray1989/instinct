@@ -29,6 +29,8 @@ NAVIGATION = {
         ("Reflection", "REFLECT.html"),
         ("Complementary ideas", "benchmark/combined/COMPLEMENTARY.html"),
         ("Astra Max results", "results/complementary/README.html"),
+        ("Utility ranking", "benchmark/combined/UTILITY.html"),
+        ("Learning curve", "results/utility/README.html"),
     ],
     "Project": [
         ("Documentation", "docs/index.html"),

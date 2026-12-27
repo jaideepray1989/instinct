@@ -62,10 +62,13 @@ We compared four GPT-6.3 Astra Max policies on the same 50 Hard Discovery tasks 
 
 Complementary generation beat plain Max on two tasks and lost none. The paired 95% interval for the difference spans 0 to 10 percentage points. The comparison reuses frozen controls and gives the policies different amounts of inference. [Methods, per-case measurements and limitations](results/complementary/README.md)
 
-Rebuild the comparison from the checkout with Python 3.10+ and no third-party packages.
+A separate [six-policy ranking study](results/utility/README.md) held the Astra Max experiment generators fixed and varied how memory chose the next edit. Across five orders of 50 tasks, plain Max confirmed 56.0%, the evidence gate 55.6% and all four utility variants 55.2%. The [learning curve](results/utility/learning-curve.svg) shows no gain over shuffled utility. [Try the optional ranker](benchmark/combined/UTILITY.md).
+
+Rebuild both comparisons from the checkout with Python 3.10+ and no third-party packages.
 
 ```bash
 python -m scripts.scorecard
+python -m scripts.utility_scorecard
 python benchmark/proposals/oss/bench.py validate
 ```
 
