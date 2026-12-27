@@ -56,6 +56,8 @@ The demo finds a gap around prediction, links five playbooks to a proposed L1, a
 
 [Selective memory](benchmark/combined/SELECTIVE.md) checks for repeated failures. Full selective memory also asks for a new mechanism after two stalled experiment pairs.
 
+[The evidence-gated researcher](benchmark/combined/RESEARCHER.md) tracks the outcomes of earlier hypotheses and designs the next experiment pair from validation feedback.
+
 [Evidence-gated ranking](benchmark/combined/EVIDENCE.md) protects the first choice during a plateau review. A challenger needs comparable measurements or a specific constraint violation to replace it.
 
 [Learn from architecture experiments](benchmark/combined/EXPERIENCE.md) by adding successful and failed validation trials to Combined Reflection. Run `python -m benchmark.combined.discovery` with the CPU dependencies to inspect a plateau review.
