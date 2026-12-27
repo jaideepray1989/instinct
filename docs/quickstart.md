@@ -62,7 +62,7 @@ For the fastest path, run the entire comparison in one command.
 python -m benchmark.autoresearch demo
 ```
 
-Expect trial 2 to win validation and mean test NLL to fall from about 0.8816 to 0.4590. Add `--out .grove/demo-score.json` to save a new score file.
+In one run, trial 2 won validation and reduced mean test NLL from 0.8816 to 0.4590. The raw input model is sensitive to numerical differences across CPUs. Another runner measured 1.3718 for the baseline with the same seeds. Compare models on the same machine and use your own score file to assess the gain. Add `--out .grove/demo-score.json` to save a new score file.
 
 ### Run one controlled comparison
 

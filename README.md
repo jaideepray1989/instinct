@@ -31,7 +31,7 @@ Paired wins: 3/3
 confirmed=True  supported=False
 ```
 
-The change passed the practical threshold. Its effect varied enough across seeds that the stricter confidence test remained inconclusive. Add `--out .grove/score.json` to save the seed scores, or [run each step yourself](docs/quickstart.md#run-one-controlled-comparison).
+In this run the change passed the practical threshold. The stricter confidence test remained inconclusive. Exact losses can vary across CPUs, especially for the raw features. Add `--out .grove/score.json` to save the seed scores, or [run each step yourself](docs/quickstart.md#run-one-controlled-comparison).
 
 ## Choose an evaluation
 
