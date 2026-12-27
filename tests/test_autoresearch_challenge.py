@@ -227,8 +227,12 @@ class DiscoveryArchive(unittest.TestCase):
         stats = discovery_report.summary(rows)
         saved = discovery_report.RESULTS / "summary.json"
         self.assertEqual(stats, json.loads(saved.read_text()))
-        for arm in ("independent", "expanded"):
-            self.assertLess(stats[arm]["confirmed"], stats[arm]["classic"])
+        for arm, count in (("independent", 16), ("expanded", 17)):
+            self.assertEqual(stats[arm]["incumbent_classic_rules"], count)
+            self.assertLess(count, stats[arm]["classic"])
+            for row in rows:
+                if row[arm]["confirmed"]:
+                    self.assertTrue(row[arm]["incumbent_classic_rules"])
 
     def test_default_and_classic_cli(self):
         with tempfile.TemporaryDirectory() as directory:

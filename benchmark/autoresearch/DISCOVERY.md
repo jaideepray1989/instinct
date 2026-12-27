@@ -6,10 +6,12 @@
 
 ## What changed in calibration?
 
-| Frozen workflow | Classic | Hard | Mean hard points |
-|---|---:|---:|---:|
-| Independent | 48/50 | 14/50 | +1.60 |
-| Memory expansion and review | 47/50 | 15/50 | −2.15 |
+| Frozen workflow | Classic | Stronger incumbent only | Hard | Mean hard points |
+|---|---:|---:|---:|---:|
+| Independent | 48/50 | 16/50 | 14/50 | +1.60 |
+| Memory expansion and review | 47/50 | 17/50 | 15/50 | −2.15 |
+
+The stronger opponent accounts for most of the drop. Applying the classic rules to the new incumbent reduced the pass count by 32 for independent generation and 30 for memory expansion. Increasing the margins and adding the regression veto then removed two more passes in each workflow. This breakdown holds the selected designs, data and refit seeds fixed. The estimated effect of each change depends on the order in which it is applied.
 
 Only three pass/fail outcomes differ between workflows under the hard rules. Two favor expansion and one favors independent generation. The observed difference is too small to rank the two strategies reliably. The expanded workflow had an additional severe regression on [image denoising](discovery/quality/vision/salt.md), which reduced its mean points.
 

@@ -8,10 +8,12 @@ Design an original PyTorch model that beats a strong incumbent on validation and
 
 The same frozen Astra High submissions were evaluated against both the original starter and the new incumbent on identical fresh packs. Each workflow submitted two models per task. These are calibration results for existing designs. A participant who sees the stronger starting point and spends all six edits can take a different approach.
 
-| Workflow | Classic successes | Hard successes | Interval support | Severe regressions | Mean points |
-|---|---:|---:|---:|---:|---:|
-| Independent | 48/50 | 14/50 | 4/50 | 1 | +1.60 |
-| Memory expansion and review | 47/50 | 15/50 | 5/50 | 2 | -2.15 |
+| Workflow | Classic | Stronger incumbent only | Hard | Hard with interval support | Severe regressions | Mean hard points |
+|---|---:|---:|---:|---:|---:|---:|
+| Independent | 48/50 | 16/50 | 14/50 | 4/50 | 1 | +1.60 |
+| Memory expansion and review | 47/50 | 17/50 | 15/50 | 5/50 | 2 | -2.15 |
+
+The middle comparison keeps the classic scoring rules and changes only the model to beat. Hard scoring adds larger minimum gains and a veto for severe regressions.
 
 ## Tasks
 

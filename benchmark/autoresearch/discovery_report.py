@@ -69,6 +69,7 @@ def verified(folder=RESULTS):
                 key,
             )
             classic = []
+            incumbent_classic = []
             for n, p in enumerate(packs):
                 require(
                     observed.setdefault(
@@ -86,7 +87,22 @@ def verified(folder=RESULTS):
                     baseline_size=v["parameters"] + v["buffers"],
                 )
                 classic.append(scoring.assess(t, run, original)["confirmed"])
-            row[arm] = {"classic": all(classic), **a}
+                # Change only the opponent, using trial 2 on validation and its
+                # paired refits on test. Keep the original margin and win rule.
+                with_incumbent = scoring.assess(
+                    t,
+                    run,
+                    original,
+                    incumbent=2,
+                    scores=p["incumbent"],
+                    size=p["incumbent_size"],
+                )
+                incumbent_classic.append(with_incumbent["confirmed"])
+            row[arm] = {
+                "classic": all(classic),
+                "incumbent_classic_rules": all(incumbent_classic),
+                **a,
+            }
         yield row
 
 
@@ -95,6 +111,7 @@ def totals(rows, arm):
     return {
         "tasks": len(rows),
         "classic": sum(v["classic"] for v in vals),
+        "incumbent_classic_rules": sum(v["incumbent_classic_rules"] for v in vals),
         "validation": sum(
             v["validation"]["delta"] >= v["validation"]["minimum"] - 1e-12 for v in vals
         ),
@@ -138,18 +155,20 @@ def render_index(rows, stats):
         "",
         "The same frozen Astra High submissions were evaluated against both the original starter and the new incumbent on identical fresh packs. Each workflow submitted two models per task. These are calibration results for existing designs. A participant who sees the stronger starting point and spends all six edits can take a different approach.",
         "",
-        "| Workflow | Classic successes | Hard successes | Interval support | Severe regressions | Mean points |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Workflow | Classic | Stronger incumbent only | Hard | Hard with interval support | Severe regressions | Mean hard points |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for name, arm in zip(
         ("Independent", "Memory expansion and review"), ARMS, strict=True
     ):
         d = stats[arm]
         lines.append(
-            f"| {name} | {d['classic']}/50 | {d['confirmed']}/50 | {d['supported']}/50 | {d['severe']} | {d['mean_points']:+.2f} |"
+            f"| {name} | {d['classic']}/50 | {d['incumbent_classic_rules']}/50 | {d['confirmed']}/50 | {d['supported']}/50 | {d['severe']} | {d['mean_points']:+.2f} |"
         )
     lines.extend(
         [
+            "",
+            "The middle comparison keeps the classic scoring rules and changes only the model to beat. Hard scoring adds larger minimum gains and a veto for severe regressions.",
             "",
             "## Tasks",
             "",
