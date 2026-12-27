@@ -60,6 +60,8 @@ Turn execution results into dense supervision: a teacher or self-distillation si
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L12) · [Answer key](../../../archive/original/data/answers.jsonl#L12)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q06-continued-pretraining-flat](q06-continued-pretraining-flat.md) · [All cases](../../README.md) · [q19-llm-query-recommender →](q19-llm-query-recommender.md)

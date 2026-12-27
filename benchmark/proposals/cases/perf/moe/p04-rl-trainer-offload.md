@@ -109,6 +109,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 10, Section 3.2.2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L58) · [Answer key](../../../archive/original/data/answers.jsonl#L58)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p16-rag-ttft](../llm/p16-rag-ttft.md) · [All cases](../../README.md) · [p05-single-user-decode-speed →](p05-single-user-decode-speed.md)

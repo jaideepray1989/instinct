@@ -60,6 +60,8 @@ These examples do not qualify for the corresponding intervention.
   - Section 4.1, Table 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L6) · [Answer key](../../../archive/original/data/answers.jsonl#L6)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← oss-q006](../dnn/oss-q006.md) · [All cases](../../README.md) · [q12-text-to-sql-agent →](q12-text-to-sql-agent.md)

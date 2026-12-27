@@ -68,6 +68,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 14
 - [Case prompt](../../../archive/original/data/cases.jsonl#L14) · [Answer key](../../../archive/original/data/answers.jsonl#L14)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q09-learned-sparse-product-search](q09-learned-sparse-product-search.md) · [All cases](../../README.md) · [q15-legal-reranker-negatives →](q15-legal-reranker-negatives.md)

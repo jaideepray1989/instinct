@@ -53,6 +53,8 @@ Predict which experts the next layer needs and copy them to the GPU during the c
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L63) · [Answer key](../../../archive/original/data/answers.jsonl#L63)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p06-speculative-decode-bubbles](p06-speculative-decode-bubbles.md) · [All cases](../../README.md) · [p13-node-failure-recovery →](p13-node-failure-recovery.md)

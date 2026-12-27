@@ -61,6 +61,8 @@ These examples do not qualify for the corresponding intervention.
   - Section 4.2, Table 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L7) · [Answer key](../../../archive/original/data/answers.jsonl#L7)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← oss-q026](../search/oss-q026.md) · [All cases](../../README.md) · [q37-taxi-fare →](q37-taxi-fare.md)

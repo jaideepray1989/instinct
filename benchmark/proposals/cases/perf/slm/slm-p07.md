@@ -82,6 +82,8 @@ These examples do not qualify for the corresponding intervention.
 - [Publication record](https://zenodo.org/records/20020774)
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L21) · [Answer key](../../../archive/slm/data/answers.jsonl#L21)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p06](slm-p06.md) · [All cases](../../README.md) · [slm-p08 →](slm-p08.md)

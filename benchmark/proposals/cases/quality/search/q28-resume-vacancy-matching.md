@@ -69,6 +69,8 @@ Distil the cross-encoder's class probabilities into the bi-encoder instead of, o
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L28) · [Answer key](../../../archive/original/data/answers.jsonl#L28)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q15-legal-reranker-negatives](q15-legal-reranker-negatives.md) · [All cases](../../README.md) · [q29-product-query-expansion →](q29-product-query-expansion.md)

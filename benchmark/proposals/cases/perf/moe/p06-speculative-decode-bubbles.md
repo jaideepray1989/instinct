@@ -57,6 +57,8 @@ Replace the vendor library's BF16 GEMMs with custom kernels tuned for small batc
   - Sections on zero-overhead scheduling, indexer fusion and GEMM kernels
 - [Case prompt](../../../archive/original/data/cases.jsonl#L60) · [Answer key](../../../archive/original/data/answers.jsonl#L60)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p05-single-user-decode-speed](p05-single-user-decode-speed.md) · [All cases](../../README.md) · [p09-moe-offload-one-gpu →](p09-moe-offload-one-gpu.md)

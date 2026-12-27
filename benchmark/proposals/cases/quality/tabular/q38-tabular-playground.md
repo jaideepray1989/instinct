@@ -71,6 +71,8 @@ Train 5 to 10 fold models and average their predictions instead of using one spl
   - tabular-playground-series-may-2022, baseline with score 0.9770
 - [Case prompt](../../../archive/original/data/cases.jsonl#L38) · [Answer key](../../../archive/original/data/answers.jsonl#L38)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
+
 ---
 
 [← q37-taxi-fare](q37-taxi-fare.md) · [All cases](../../README.md) · [q47-retail-sales-forecast →](q47-retail-sales-forecast.md)

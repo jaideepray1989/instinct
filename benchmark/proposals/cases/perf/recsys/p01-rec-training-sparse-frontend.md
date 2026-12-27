@@ -58,6 +58,8 @@ Batch or fuse the many per-feature preprocessing calls and vectorise embedding a
   - Section 4.4, Figure 7
 - [Case prompt](../../../archive/original/data/cases.jsonl#L55) · [Answer key](../../../archive/original/data/answers.jsonl#L55)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p18-agent-serving-disaggregated](../moe/p18-agent-serving-disaggregated.md) · [All cases](../../README.md) · [p02-rec-training-sparse-path →](p02-rec-training-sparse-path.md)

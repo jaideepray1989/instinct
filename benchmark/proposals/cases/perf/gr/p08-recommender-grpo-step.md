@@ -68,6 +68,8 @@ These examples do not qualify for the corresponding intervention.
   - Same-day paired results
 - [Case prompt](../../../archive/original/data/cases.jsonl#L62) · [Answer key](../../../archive/original/data/answers.jsonl#L62)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← slm-p13](../slm/slm-p13.md) · [All cases](../../README.md) · [p14-constrained-beam-serving →](p14-constrained-beam-serving.md)

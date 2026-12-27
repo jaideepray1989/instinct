@@ -101,6 +101,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L1) · [Answer key](../../../archive/original/data/answers.jsonl#L1)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← oss-q024](../recsys/oss-q024.md) · [All cases](../../README.md) · [q02-sponsored-search-history →](q02-sponsored-search-history.md)

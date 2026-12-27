@@ -51,6 +51,27 @@ class NamedSuites(unittest.TestCase):
             __main__.cli()
         return buf.getvalue()
 
+    def test_kit_without_retrieval_assets(self):
+        with mock.patch.object(Path, "is_file", return_value=False):
+            listing = self.cli("list")
+            self.assertEqual(listing.count("[requires full search assets]"), 2)
+            for task in (
+                "search.dnn.support-search",
+                "interactions.dnn.playbook-scale",
+            ):
+                with self.subTest(task=task), self.assertRaises(SystemExit):
+                    self.cli("show", task)
+            with mock.patch.object(judge, "provision") as provision:
+                self.assertIn(
+                    "Skipping interactions.dnn.playbook-scale",
+                    self.cli("provision", "private", "--suite", "interactions"),
+                )
+                selected = provision.call_args.args[1]
+                self.assertEqual(len(selected), 39)
+                self.assertNotIn(
+                    "interactions.dnn.playbook-scale", [t.id for t in selected]
+                )
+
     def test_prediction_commands_persist_before_trial(self):
         for name, task, flag, choice in [
             ("diagnose", "diagnosis.dnn.probe-244f47", "--cause", "E"),

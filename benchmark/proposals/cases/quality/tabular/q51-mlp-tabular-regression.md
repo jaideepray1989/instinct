@@ -58,6 +58,8 @@ Turn regression into classification over bins with softened targets (HL-Gauss an
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L51) · [Answer key](../../../archive/original/data/answers.jsonl#L51)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q47-retail-sales-forecast](q47-retail-sales-forecast.md) · [All cases](../../README.md) · [q54-tabular-models-latency →](q54-tabular-models-latency.md)

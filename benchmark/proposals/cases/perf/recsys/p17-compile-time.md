@@ -69,6 +69,8 @@ Commit known-good Triton configurations or shrink the autotuning search instead 
   - Table III
 - [Case prompt](../../../archive/original/data/cases.jsonl#L71) · [Answer key](../../../archive/original/data/answers.jsonl#L71)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p02-rec-training-sparse-path](p02-rec-training-sparse-path.md) · [All cases](../../README.md) · [oss-p001 →](../runtime/oss-p001.md)

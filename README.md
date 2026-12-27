@@ -2,15 +2,26 @@
 
 [![Tests and packaging](https://github.com/jaideepray1989/Instinct/actions/workflows/test.yml/badge.svg)](https://github.com/jaideepray1989/Instinct/actions/workflows/test.yml)
 [![CPU experiments](https://github.com/jaideepray1989/Instinct/actions/workflows/autoresearch.yml/badge.svg)](https://github.com/jaideepray1989/Instinct/actions/workflows/autoresearch.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Code license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **Measure how well a research agent improves ML architectures under a fixed experiment budget.** Give it a task and validation feedback. Lock its choice, retrain it against a baseline on matched seeds, and inspect where the change holds up.
 
-[Quickstart](docs/quickstart.md) · [Documentation](docs/index.md) · [Evaluate your agent](docs/evaluation.md) · [Results](docs/results.md) · [Contribute](CONTRIBUTING.md)
+[Get the benchmark kit](https://github.com/jaideepray1989/instinct/releases/download/v0.5.0/Instinct-0.5.0-benchmark.zip) · [Leaderboard](LEADERBOARD.md) · [Technical report (PDF)](docs/instinct-report.pdf) · [Documentation](docs/index.md) · [Evaluate your agent](docs/evaluation.md) · [Contribute](CONTRIBUTING.md)
+
+## See an agent improve an architecture
+
+On a simulated demand task, an agent replaced a general panel gate with a network that multiplies demand features by learned functions of reciprocal capacity. It cut error on both held-out workloads, winning **six of six paired refits**.
+
+| Workload | Incumbent RMSE | Proposed RMSE | Reduction |
+|---|---:|---:|---:|
+| First shift sample | 0.086880 | 0.055956 | **35.59%** |
+| Second shift sample | 0.080982 | 0.057729 | **28.71%** |
+
+[Inspect the model and rerun validation](docs/architecture-example.md). This selected example comes from a two-proposal Astra High calibration. The [six-edit Astra Max comparisons](LEADERBOARD.md) cover all 50 Hard Discovery tasks.
 
 ## Run your first experiment
 
-Using a downloaded bundle? Extract it, open `START.html` and follow the [local installation steps](docs/quickstart.md#from-a-downloaded-bundle).
+If you downloaded the **benchmark kit**, extract it and follow its README. The kit includes all 240 task definitions, measurements for 106 OSS cases and the [recorded results](docs/results.md). You can run 238 tasks with the kit alone after installing CPU dependencies. [Two search tasks](docs/release.md#build-the-benchmark-kit) require the full retrieval assets. The [full checkout](docs/quickstart.md) also contains the modeling assistant and 99 imported cases subject to [separate terms](THIRD_PARTY.md).
 
 On Linux x86-64 with Python 3.12, run the following in Bash. The demo trains a small neural network on a simulated ad conversion task. It needs a CPU and no model API key.
 
@@ -66,9 +77,10 @@ A separate [six-policy ranking study](results/utility/README.md) held the Astra 
 
 In the [unified selection comparison](results/unified/README.md), we scored the draft and its replacement together. The uncertainty rule averaged 29.2 confirmations per 50 tasks against 30 for plain Max on two fresh test workloads. A single outlier-rejection task accounted for the difference. The [learning curve](results/unified/learning-curve.svg) shows how the gap varied as the ledger grew.
 
-Rebuild all three comparisons from the checkout with Python 3.10+ and no third-party packages.
+Recompute the [leaderboard](LEADERBOARD.md) from recorded measurements with Python 3.10+ and no third-party packages. These commands make no model calls.
 
 ```bash
+python -m scripts.leaderboard --check
 python -m scripts.scorecard
 python -m scripts.utility_scorecard
 python -m scripts.unified_scorecard
@@ -88,6 +100,12 @@ modelgrove memory search --outcome failure --model gr -k 1
 
 The assistant runs offline after installation. The training suites and proposal evaluator run from a checkout. For repeatable installs, replace `main` with a full commit SHA. [Assistant guide](docs/assistant.md) · [Python API](MEMORY.md#record-a-new-experiment) · [Connect an agent](REFLECT.md) · [Complementary generation](benchmark/combined/COMPLEMENTARY.md)
 
+## Cite Instinct
+
+Instinct contributors (2026). *Instinct: A benchmark for ML architecture research agents*, version 0.5.0. [BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [Technical report and sources](docs/technical-report.md)
+
+Include the Git revision, suite, experiment budget, policy and workload protocol. Distinguish new training runs from replays of archived measurements.
+
 ## Project
 
-[Development and tests](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Citation](CITATION.cff) · [Apache-2.0](LICENSE) · [Third-party sources](THIRD_PARTY.md)
+[Development and tests](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Citation](CITATION.cff) · [Code license (Apache-2.0)](LICENSE) · [Third-party sources](THIRD_PARTY.md)

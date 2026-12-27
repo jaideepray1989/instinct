@@ -56,6 +56,8 @@ Swap the tensors that are expensive to recompute per byte and recompute the chea
   - Table 3, GPT-2 XL at 50%
 - [Case prompt](../../../archive/original/data/cases.jsonl#L65) · [Answer key](../../../archive/original/data/answers.jsonl#L65)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p10-rollout-kv-pressure](p10-rollout-kv-pressure.md) · [All cases](../../README.md) · [slm-p01 →](slm-p01.md)

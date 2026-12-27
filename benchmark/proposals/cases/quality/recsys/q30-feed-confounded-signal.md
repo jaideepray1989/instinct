@@ -58,6 +58,8 @@ Add the prediction as it is, with a tuned weight.
   - Table 5, first term
 - [Case prompt](../../../archive/original/data/cases.jsonl#L30) · [Answer key](../../../archive/original/data/answers.jsonl#L30)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q25-audio-app-three-domains](q25-audio-app-three-domains.md) · [All cases](../../README.md) · [q31-million-item-negatives →](q31-million-item-negatives.md)

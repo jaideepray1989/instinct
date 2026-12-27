@@ -56,6 +56,8 @@ Use a more heavily quantised or distilled draft (e.g. ternary) with matching SIM
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L57) · [Answer key](../../../archive/original/data/answers.jsonl#L57)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← oss-q087](../../quality/code/oss-q087.md) · [All cases](../../README.md) · [p07-nanogpt-speedrun →](p07-nanogpt-speedrun.md)

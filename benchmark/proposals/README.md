@@ -15,7 +15,13 @@ Start with [quality](cases/quality/README.md) or [performance](cases/perf/README
 | [OSS experiments](oss/README.md) | 87 | 19 | 106 | 318 |
 | Total | 155 | 50 | 205 | 615 |
 
-**For a blind evaluation**, send one prompt at a time from the [original](archive/original/data/cases.jsonl), [SLM](archive/slm/data/cases.jsonl) or [OSS](oss/data/cases.jsonl) suite. Keep the case pages, catalogs, answer keys, code, measurements and calibration items separate from proposers.
+**For a blind evaluation**, use one authorized prompt at a time from the [original](archive/original/data/cases.jsonl), [SLM](archive/slm/data/cases.jsonl) or [OSS](oss/data/cases.jsonl) suite. Keep the case pages, catalogs, answer keys, code, measurements and calibration items separate from proposers.
+
+## Data licenses
+
+* **WinningIdeaBench (72 cases).** The [original license statement](archive/original/README.md#licence) covers the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under [Apache 2.0](archive/original/LICENSE). Instinct grouped the cases by topic, added titles and summaries and formatted the measurements as tables. Keep the credit, source link, license link and description of changes with any reuse. The underlying studies and quoted passages retain their own terms. The measurements for q37–q39 come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) under the [MIT license](../../THIRD_PARTY.md#mit-notices).
+* **SLM IdeaBench (27 cases).** The [SLM README](archive/slm/README.md) specifies [Apache 2.0](archive/slm/LICENSE) for code only. Rights to redistribute the data, generated case pages and related records remain unconfirmed. Confirm permission before sharing these materials, including copies in the release ZIPs.
+* **OSS experiments (106 cases).** The [experiment guide](oss/README.md) describes the inputs and measurements. Check the [terms for the underlying assets](../../THIRD_PARTY.md) before redistributing them.
 
 The [complete import](archive/README.md) preserves all 485 files from `idea-bench-complete.zip` including its six release archives, reports, source references, drafts, licenses, and checksums. The uploaded ZIP's SHA-256 is `a6a2f3da9da149d8fcb833ef5c0707472300031af0bfd85db46f014d01c5c164`. The counts above exclude duplicate editions, authoring drafts, rejudgments, and four OSS candidates that missed the repeatability criterion. Existing model scores apply only to their recorded cohorts.
 

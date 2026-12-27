@@ -75,6 +75,8 @@ Self-alignment: match the ranker's outputs or hidden states between compressed a
   - Tables 5 and C2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L26) · [Answer key](../../../archive/original/data/answers.jsonl#L26)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q19-llm-query-recommender](q19-llm-query-recommender.md) · [All cases](../../README.md) · [q46-essay-scores-few-labels →](q46-essay-scores-few-labels.md)

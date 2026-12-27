@@ -76,6 +76,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L2) · [Answer key](../../../archive/original/data/answers.jsonl#L2)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q01-ads-cvr-mixed-features](q01-ads-cvr-mixed-features.md) · [All cases](../../README.md) · [q05-ctr-saturated-architecture →](q05-ctr-saturated-architecture.md)

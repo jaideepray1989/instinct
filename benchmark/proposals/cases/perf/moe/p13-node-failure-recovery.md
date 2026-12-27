@@ -57,6 +57,8 @@ Snapshot state to host memory and peers and restore from there instead of from d
   - Table 4, fail-stop ablations
 - [Case prompt](../../../archive/original/data/cases.jsonl#L67) · [Answer key](../../../archive/original/data/answers.jsonl#L67)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p09-moe-offload-one-gpu](p09-moe-offload-one-gpu.md) · [All cases](../../README.md) · [p15-all-reduce-suspect →](p15-all-reduce-suspect.md)

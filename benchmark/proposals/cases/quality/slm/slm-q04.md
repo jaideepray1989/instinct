@@ -90,6 +90,8 @@ These examples do not qualify for the corresponding intervention.
 - [Publication record](https://arxiv.org/abs/2611.10556)
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L5) · [Answer key](../../../archive/slm/data/answers.jsonl#L5)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-q03](slm-q03.md) · [All cases](../../README.md) · [slm-q05 →](slm-q05.md)

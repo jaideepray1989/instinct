@@ -59,9 +59,12 @@ def assemble(directory, revision):
         env = {
             k: v for k, v in os.environ.items() if k not in {"PYTHONPATH", "PYTHONHOME"}
         }
-        for module in ("scripts.scorecard", "scripts.build_manual"):
+        for command in (["scripts.leaderboard", "--check"], ["scripts.build_manual"]):
             subprocess.run(
-                [sys.executable, "-B", "-m", module], cwd=source, env=env, check=True
+                [sys.executable, "-B", "-m", *command],
+                cwd=source,
+                env=env,
+                check=True,
             )
         (source / "REVISION").write_text(revision + "\n", encoding="ascii")
         files = sorted(p for p in source.rglob("*") if p.is_file())

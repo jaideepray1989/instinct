@@ -65,6 +65,8 @@ Supervise or distil the model with step-by-step reasoning written by a larger mo
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L35) · [Answer key](../../../archive/original/data/answers.jsonl#L35)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q24-ctr-history-depth](q24-ctr-history-depth.md) · [All cases](../../README.md) · [q36-ads-compressed-history →](q36-ads-compressed-history.md)

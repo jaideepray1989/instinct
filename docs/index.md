@@ -2,11 +2,14 @@
 
 Instinct evaluates ML research decisions. Choose a task, collect validation feedback under a fixed budget, then score the locked choice. The same tools support a human researcher, a scripted control or an agent.
 
+[Technical report](technical-report.md) · [Leaderboard](../LEADERBOARD.md) · [Architecture example](architecture-example.md) · [Download v0.5.0](https://github.com/jaideepray1989/instinct/releases/tag/v0.5.0)
+
 ## Get started
 
 | I want to… | Start here | Output |
 |---|---|---|
 | Train one model locally | [CPU quickstart](quickstart.md#train-and-score-a-model) | A score with three paired refits |
+| Reproduce a successful edit | [Demand and capacity example](architecture-example.md) | Four trained models and two archived comparisons |
 | Test my own agent | [Blind Transfer tutorial](evaluation.md#run-a-blind-transfer-trial) | A participant packet, locked choice and private assessment |
 | Reproduce reported numbers | [Results and verification](results.md) | Counts, effect sizes and paired comparisons |
 | Compare proposals without training | [Research Proposals](../benchmark/proposals/README.md) | Ranked matches against historical experiments |
@@ -29,4 +32,4 @@ Instinct evaluates ML research decisions. Choose a task, collect validation feed
 
 ## Reference
 
-[CLI troubleshooting](quickstart.md#troubleshooting) · [Source and dataset terms](../THIRD_PARTY.md) · [Changes](../CHANGELOG.md) · [Release checks](release.md) · [Citation](../CITATION.cff)
+[CLI troubleshooting](quickstart.md#troubleshooting) · [Source and dataset terms](../THIRD_PARTY.md) · [Changes](../CHANGELOG.md) · [Release checks](release.md) · [GitHub settings](github-settings.md) · [Citation](../CITATION.cff)

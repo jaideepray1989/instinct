@@ -60,6 +60,8 @@ These examples do not qualify for the corresponding intervention.
   - Results section
 - [Case prompt](../../../archive/original/data/cases.jsonl#L68) · [Answer key](../../../archive/original/data/answers.jsonl#L68)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p08-recommender-grpo-step](p08-recommender-grpo-step.md) · [All cases](../../README.md) · [p12-serverless-cold-start →](../llm/p12-serverless-cold-start.md)

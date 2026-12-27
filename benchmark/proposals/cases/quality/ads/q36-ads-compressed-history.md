@@ -74,6 +74,8 @@ These examples do not qualify for the corresponding intervention.
   - Tables 2, 3 and 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L36) · [Answer key](../../../archive/original/data/answers.jsonl#L36)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q35-search-ads-ambiguous-queries](q35-search-ads-ambiguous-queries.md) · [All cases](../../README.md) · [oss-q018 →](oss-q018.md)

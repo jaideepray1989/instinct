@@ -59,6 +59,8 @@ These examples do not qualify for the corresponding intervention.
   - §4.3 and Table 2(b), Toys, 100× NDCG@10, seed 42.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L15) · [Answer key](../../../archive/slm/data/answers.jsonl#L15)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-q13](slm-q13.md) · [All cases](../../README.md) · [oss-q004 →](oss-q004.md)

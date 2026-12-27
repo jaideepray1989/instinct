@@ -64,6 +64,8 @@ Use diarization instead of voice activity detection to split the audio before tr
   - Table 1 and Section 4.2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L48) · [Answer key](../../../archive/original/data/answers.jsonl#L48)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q44-bat-calls-few-labels](q44-bat-calls-few-labels.md) · [All cases](../../README.md) · [q39-author-identification →](../nlp/q39-author-identification.md)

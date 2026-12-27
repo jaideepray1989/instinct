@@ -61,6 +61,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 3, reinforcement learning rows
 - [Case prompt](../../../archive/original/data/cases.jsonl#L18) · [Answer key](../../../archive/original/data/answers.jsonl#L18)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q13-ecommerce-generative-search](q13-ecommerce-generative-search.md) · [All cases](../../README.md) · [q20-personalised-search-generation →](q20-personalised-search-generation.md)

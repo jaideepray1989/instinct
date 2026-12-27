@@ -2,7 +2,7 @@
 
 ## Reporting an issue
 
-If available, use **Report a vulnerability** on the repository's [Security page](https://github.com/jaideepray1989/Instinct/security). Otherwise ask a maintainer for a private reporting channel through a generic issue. Keep exploit details, keys, private datasets and test workloads out of public issues. In private, include the affected revision, environment, impact and a minimal example with synthetic inputs.
+When available, use [Report a vulnerability](https://github.com/jaideepray1989/instinct/security/advisories/new). GitHub offers this route on public repositories with private vulnerability reporting enabled. If the form is unavailable, ask a maintainer for a confidential channel through a [generic issue](https://github.com/jaideepray1989/instinct/issues/new). Include only a request for contact. Keep exploit details, keys, private datasets and test workloads out of public issues. In private, include the affected revision, environment, impact and a minimal example with synthetic inputs.
 
 For a scoring defect that does not reveal hidden data or create a security risk, use a reproducible bug report. Distinguish the original session, selection receipt and evaluation result.
 

@@ -76,6 +76,8 @@ These examples do not qualify for the corresponding intervention.
   - spooky-author-identification, baseline with score 0.4323
 - [Case prompt](../../../archive/original/data/cases.jsonl#L39) · [Answer key](../../../archive/original/data/answers.jsonl#L39)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
+
 ---
 
 [← q48-who-said-what](../audio/q48-who-said-what.md) · [All cases](../../README.md) · [q53-emotion-text-rare-classes →](q53-emotion-text-rare-classes.md)

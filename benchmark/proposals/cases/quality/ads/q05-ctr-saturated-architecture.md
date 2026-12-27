@@ -67,6 +67,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L5) · [Answer key](../../../archive/original/data/answers.jsonl#L5)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q02-sponsored-search-history](q02-sponsored-search-history.md) · [All cases](../../README.md) · [q08-delayed-conversions →](q08-delayed-conversions.md)

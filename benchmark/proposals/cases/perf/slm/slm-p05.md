@@ -73,6 +73,8 @@ These examples do not qualify for the corresponding intervention.
 - [Study data](https://github.com/oadtq/reglut/blob/5f2bc5351fb02aecdb2807e70358ff0adb47f38c/results/m1/share_summary.json)
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L19) · [Answer key](../../../archive/slm/data/answers.jsonl#L19)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p04](slm-p04.md) · [All cases](../../README.md) · [slm-p06 →](slm-p06.md)

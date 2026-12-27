@@ -65,6 +65,8 @@ These examples do not qualify for the corresponding intervention.
   - ArXiv v1; §§3.2–3.4 for operator designs; §5.1 Table 1, OnePlus 15; §§5.2–5.4, Table 2 Decode column at + Joint attention, + RoundKV and + StepPack; Fig. 7 for operator timing.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L20) · [Answer key](../../../archive/slm/data/answers.jsonl#L20)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p05](slm-p05.md) · [All cases](../../README.md) · [slm-p07 →](slm-p07.md)

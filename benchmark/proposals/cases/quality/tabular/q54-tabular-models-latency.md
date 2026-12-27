@@ -64,6 +64,8 @@ Serve a single pass of the second model instead.
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L54) · [Answer key](../../../archive/original/data/answers.jsonl#L54)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q51-mlp-tabular-regression](q51-mlp-tabular-regression.md) · [All cases](../../README.md) · [oss-q027 →](oss-q027.md)

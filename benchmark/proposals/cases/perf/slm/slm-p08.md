@@ -83,6 +83,8 @@ These examples do not qualify for the corresponding intervention.
 - [Publication record](https://arxiv.org/abs/2611.12356v2)
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L22) · [Answer key](../../../archive/slm/data/answers.jsonl#L22)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p07](slm-p07.md) · [All cases](../../README.md) · [slm-p09 →](slm-p09.md)

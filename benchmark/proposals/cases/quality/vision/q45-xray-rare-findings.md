@@ -59,6 +59,8 @@ Graph network, transformer or other module over labels that captures co-occurren
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L45) · [Answer key](../../../archive/original/data/answers.jsonl#L45)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q43-tree-species-from-bark](q43-tree-species-from-bark.md) · [All cases](../../README.md) · [q49-solar-filaments →](q49-solar-filaments.md)

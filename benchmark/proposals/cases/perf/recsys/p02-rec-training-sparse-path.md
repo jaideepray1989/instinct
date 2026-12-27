@@ -63,6 +63,8 @@ Schedule embedding lookups and communication asynchronously, as early as depende
   - Table 9 and the stage breakdown
 - [Case prompt](../../../archive/original/data/cases.jsonl#L56) · [Answer key](../../../archive/original/data/answers.jsonl#L56)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p01-rec-training-sparse-frontend](p01-rec-training-sparse-frontend.md) · [All cases](../../README.md) · [p17-compile-time →](p17-compile-time.md)

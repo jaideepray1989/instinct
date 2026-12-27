@@ -66,6 +66,8 @@ Let the model write out its reasoning before the final answer.
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L52) · [Answer key](../../../archive/original/data/answers.jsonl#L52)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q46-essay-scores-few-labels](q46-essay-scores-few-labels.md) · [All cases](../../README.md) · [q11-behaviour-sequence-encoder →](../recsys/q11-behaviour-sequence-encoder.md)

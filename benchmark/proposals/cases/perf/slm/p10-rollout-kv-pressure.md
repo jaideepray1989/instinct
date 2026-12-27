@@ -61,6 +61,8 @@ Swap the KV of evicted sequences to CPU memory and bring it back instead of reco
   - Table 2(a)
 - [Case prompt](../../../archive/original/data/cases.jsonl#L64) · [Answer key](../../../archive/original/data/answers.jsonl#L64)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p07-nanogpt-speedrun](p07-nanogpt-speedrun.md) · [All cases](../../README.md) · [p11-activation-swapping →](p11-activation-swapping.md)

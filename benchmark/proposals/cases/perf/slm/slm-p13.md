@@ -71,6 +71,8 @@ These examples do not qualify for the corresponding intervention.
   - arXiv v1; §§6.1–6.2, Table 1, Qwen3-1.7B grouped rows, Throughput; Appendix C.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L27) · [Answer key](../../../archive/slm/data/answers.jsonl#L27)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p12](slm-p12.md) · [All cases](../../README.md) · [p08-recommender-grpo-step →](../gr/p08-recommender-grpo-step.md)

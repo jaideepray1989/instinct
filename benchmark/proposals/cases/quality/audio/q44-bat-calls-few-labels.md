@@ -72,6 +72,8 @@ Pretrain an autoencoder or masked autoencoder on the unlabelled spectrograms, th
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L44) · [Answer key](../../../archive/original/data/answers.jsonl#L44)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q41-wetland-soundscapes](q41-wetland-soundscapes.md) · [All cases](../../README.md) · [q48-who-said-what →](q48-who-said-what.md)

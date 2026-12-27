@@ -73,6 +73,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 2, tail rows
 - [Case prompt](../../../archive/original/data/cases.jsonl#L3) · [Answer key](../../../archive/original/data/answers.jsonl#L3)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← oss-q004](../slm/oss-q004.md) · [All cases](../../README.md) · [q10-discovery-generative-retrieval →](q10-discovery-generative-retrieval.md)

@@ -59,6 +59,8 @@ Add image, audio or text (multimodal) representations of the items, continuous o
   - Table IV
 - [Case prompt](../../../archive/original/data/cases.jsonl#L25) · [Answer key](../../../archive/original/data/answers.jsonl#L25)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q23-conversational-music-fusion](q23-conversational-music-fusion.md) · [All cases](../../README.md) · [q30-feed-confounded-signal →](q30-feed-confounded-signal.md)

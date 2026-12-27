@@ -67,6 +67,8 @@ Collect extra labelled audio from public collections, above all for non-bird or 
   - Tables 2 and 3, Section 4.4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L41) · [Answer key](../../../archive/original/data/answers.jsonl#L41)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← oss-q077](../embeddings/oss-q077.md) · [All cases](../../README.md) · [q44-bat-calls-few-labels →](q44-bat-calls-few-labels.md)

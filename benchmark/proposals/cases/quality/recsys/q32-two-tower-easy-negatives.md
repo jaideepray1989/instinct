@@ -69,6 +69,8 @@ ANCE-style: use a periodically rebuilt nearest-neighbour index to pick each quer
   - Table 1, HR@50
 - [Case prompt](../../../archive/original/data/cases.jsonl#L32) · [Answer key](../../../archive/original/data/answers.jsonl#L32)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q31-million-item-negatives](q31-million-item-negatives.md) · [All cases](../../README.md) · [oss-q014 →](oss-q014.md)

@@ -65,6 +65,8 @@ These examples do not qualify for the corresponding intervention.
   - Fix section, Figure 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L69) · [Answer key](../../../archive/original/data/answers.jsonl#L69)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← p13-node-failure-recovery](p13-node-failure-recovery.md) · [All cases](../../README.md) · [p18-agent-serving-disaggregated →](p18-agent-serving-disaggregated.md)

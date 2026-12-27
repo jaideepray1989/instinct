@@ -80,6 +80,8 @@ These examples do not qualify for the corresponding intervention.
   - Tables 3 and 4, Figure 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L9) · [Answer key](../../../archive/original/data/answers.jsonl#L9)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q04-reranker-distillation](q04-reranker-distillation.md) · [All cases](../../README.md) · [q14-pointwise-reranker-objective →](q14-pointwise-reranker-objective.md)

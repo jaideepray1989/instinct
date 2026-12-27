@@ -73,6 +73,8 @@ These examples do not qualify for the corresponding intervention.
   - Table III, CSAID rows
 - [Case prompt](../../../archive/original/data/cases.jsonl#L15) · [Answer key](../../../archive/original/data/answers.jsonl#L15)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q14-pointwise-reranker-objective](q14-pointwise-reranker-objective.md) · [All cases](../../README.md) · [q28-resume-vacancy-matching →](q28-resume-vacancy-matching.md)

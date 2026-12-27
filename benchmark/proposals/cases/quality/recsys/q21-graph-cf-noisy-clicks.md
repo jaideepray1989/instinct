@@ -74,6 +74,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L21) · [Answer key](../../../archive/original/data/answers.jsonl#L21)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q11-behaviour-sequence-encoder](q11-behaviour-sequence-encoder.md) · [All cases](../../README.md) · [q23-conversational-music-fusion →](q23-conversational-music-fusion.md)

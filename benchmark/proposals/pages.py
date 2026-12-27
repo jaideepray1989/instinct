@@ -98,7 +98,9 @@ class Case:
 def read_rows(suite, file):
     path = f"{suite}/data/{file}.jsonl"
     rows = {}
-    for line, text in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
+    for line, text in enumerate(
+        (ROOT / path).read_text(encoding="utf-8").splitlines(), 1
+    ):
         if text.strip():
             row = json.loads(text, parse_float=Decimal)
             uid = row["id"]
@@ -124,13 +126,25 @@ def load_cases():
         for uid in ids:
             rows = {k: v[uid][0] for k, v in data.items()}
             links = {k: v[uid][1] for k, v in data.items()}
-            c = Case(suite, rows["cases"], rows["answers"], guide[uid], links, rows.get("measurements"))
+            c = Case(
+                suite,
+                rows["cases"],
+                rows["answers"],
+                guide[uid],
+                links,
+                rows.get("measurements"),
+            )
             if not c.samples and not c.guide.get("finding"):
                 raise ValueError(f"Missing finding for {uid}")
             groups[posixpath.dirname(c.path)].append(c)
     if seen != guide.keys():
         raise ValueError("Unused editorial entries in case_guide.json")
-    return [c for track in TRACKS.values() for family in FAMILIES for c in groups.get(f"{track}/{family}", [])]
+    return [
+        c
+        for track in TRACKS.values()
+        for family in FAMILIES
+        for c in groups.get(f"{track}/{family}", [])
+    ]
 
 
 def case_table(entries, local=False):
@@ -148,7 +162,10 @@ def indexes(cases):
     for c in cases:
         folders[c.prompt["track"], c.guide["family"]].append(c)
     counts = {track: sum(c.prompt["track"] == track for c in cases) for track in TRACKS}
-    headings = [f"[{track.title()} ({counts[track]})]({folder}/README.md)" for track, folder in TRACKS.items()]
+    headings = [
+        f"[{track.title()} ({counts[track]})]({folder}/README.md)"
+        for track, folder in TRACKS.items()
+    ]
     main = [
         "# Research Proposals",
         "",
@@ -170,14 +187,18 @@ def indexes(cases):
         row = [label]
         for track, folder in TRACKS.items():
             cases_in_family = folders.get((track, family))
-            row.append(f"[{len(cases_in_family)}]({folder}/{family}/README.md)" if cases_in_family else "—")
+            row.append(
+                f"[{len(cases_in_family)}]({folder}/{family}/README.md)"
+                if cases_in_family
+                else "—"
+            )
         main.append("| " + " | ".join(row) + " |")
     main += [
         "",
         (
             "The archived studies report results under their own protocols. "
             "The OSS experiments include paired observations. Compare changes within each case. "
-            "[Verification and scope](../README.md)"
+            "[Verification and data licenses](../README.md)"
         ),
     ]
     files = {}
@@ -196,7 +217,9 @@ def indexes(cases):
             entries = folders.get((track, family))
             if not entries:
                 continue
-            overview.append(f"| [{family}]({family}/README.md) | {label} | {len(entries)} |")
+            overview.append(
+                f"| [{family}]({family}/README.md) | {label} | {len(entries)} |"
+            )
             family_index = f"{folder}/{family}/README.md"
             main += [
                 "",
@@ -238,9 +261,10 @@ def results(c):
         best = next(x for x in a["interventions"] if x["id"] in a["winners"])
         direction = "higher" if a["metric_direction"] == "higher" else "lower"
         n = len(c.samples["values"]["base"])
-        metric = {"CPU microseconds per call": "CPU time per call", "payload bytes": "payload size"}.get(
-            a["metric"], a["metric"]
-        )
+        metric = {
+            "CPU microseconds per call": "CPU time per call",
+            "payload bytes": "payload size",
+        }.get(a["metric"], a["metric"])
         unit = {"runtime": " µs", "storage": " bytes"}.get(c.samples["module"], "")
         # Round the summary to five significant digits, with exact effects below.
         before, after = (
@@ -308,7 +332,11 @@ def interventions(a):
             lines += [x["note"], ""]
         if x.get("source_row") and not x["source_row"].startswith("measurements.jsonl"):
             lines += [f"*Source row* · {x['source_row']}", ""]
-    exclusions = [f"- **{x['id']}** · {x['not_match']}" for x in a["interventions"] if x["not_match"]]
+    exclusions = [
+        f"- **{x['id']}** · {x['not_match']}"
+        for x in a["interventions"]
+        if x["not_match"]
+    ]
     if exclusions or a.get("match_policy"):
         lines += [
             "<details>",
@@ -339,7 +367,9 @@ def observations(m):
     if m["module"] == "code":
         return "Fold (f)", range(n)
     if protocol.startswith("Real ModelGrove"):
-        return "Repository", protocol.split(" from ")[1].split(", in order")[0].split(", ")
+        return "Repository", protocol.split(" from ")[1].split(", in order")[0].split(
+            ", "
+        )
     if m["module"] == "vision" and protocol.startswith("scikit-learn"):
         return "Fold", range(1, n + 1)
     seed_spec = re.search(r"seeds [(]?([0-9, and]+)", protocol)
@@ -412,11 +442,41 @@ def sources(c):
             f"- [Full-precision measurements and protocol]({c.links['measurements']})",
         ]
     else:
-        lines += [f"- [{src['title']}]({src['url']}) · {src['published']}", f"  - {src['locator']}"]
-        for k, label in (("artifact_url", "Study data"), ("publication_date_url", "Publication record")):
+        lines += [
+            f"- [{src['title']}]({src['url']}) · {src['published']}",
+            f"  - {src['locator']}",
+        ]
+        for k, label in (
+            ("artifact_url", "Study data"),
+            ("publication_date_url", "Publication record"),
+        ):
             if k in src and src[k] != src["url"]:
                 lines.append(f"- [{label}]({src[k]})")
-    lines += [f"- [Case prompt]({c.links['cases']}) · [Answer key]({c.links['answers']})"]
+    lines += [
+        f"- [Case prompt]({c.links['cases']}) · [Answer key]({c.links['answers']})"
+    ]
+    if c.suite == "archive/original":
+        credit = (
+            "Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data "
+            "under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), "
+            "adding a title, a summary and a results table. "
+            "The cited sources and quotations retain their own terms."
+        )
+        if c.id.startswith(("q37-", "q38-", "q39-")):
+            credit += (
+                " Measurements come from [autolab-ai/EV-estimation]"
+                "(https://github.com/autolab-ai/EV-estimation) "
+                "([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI)."
+            )
+        lines += ["", credit]
+    elif c.suite == "archive/slm":
+        lines += [
+            "",
+            (
+                "The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 "
+                "for code only. Redistribution rights for the case data remain unconfirmed."
+            ),
+        ]
     return lines
 
 
@@ -454,9 +514,13 @@ def page(cases, i):
     folder = posixpath.dirname(c.path)
     nav = ["[All cases](../../README.md)"]
     if i > 0:
-        nav.insert(0, f"[← {cases[i - 1].id}]({posixpath.relpath(cases[i - 1].path, folder)})")
+        nav.insert(
+            0, f"[← {cases[i - 1].id}]({posixpath.relpath(cases[i - 1].path, folder)})"
+        )
     if i + 1 < len(cases):
-        nav.append(f"[{cases[i + 1].id} →]({posixpath.relpath(cases[i + 1].path, folder)})")
+        nav.append(
+            f"[{cases[i + 1].id} →]({posixpath.relpath(cases[i + 1].path, folder)})"
+        )
     return "\n".join([*lines, " · ".join(nav)]) + "\n"
 
 
@@ -467,10 +531,14 @@ def render():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check committed pages without writing")
+    parser.add_argument(
+        "--check", action="store_true", help="Check committed pages without writing"
+    )
     args = parser.parse_args()
     files = render()
-    stale = {p.relative_to(PAGES).as_posix() for p in PAGES.rglob("*.md")} - files.keys()
+    stale = {
+        p.relative_to(PAGES).as_posix() for p in PAGES.rglob("*.md")
+    } - files.keys()
     for name, text in files.items():
         path = PAGES / name
         if path.exists() and path.read_text(encoding="utf-8") == text:
@@ -483,7 +551,9 @@ def main():
     if stale:
         raise SystemExit("Unexpected or stale case pages: " + ", ".join(sorted(stale)))
     n = sum(posixpath.basename(name) == "README.md" for name in files)
-    print(f"{'Verified' if args.check else 'Generated'} {n} indexes and {len(files) - n} case pages.")
+    print(
+        f"{'Verified' if args.check else 'Generated'} {n} indexes and {len(files) - n} case pages."
+    )
 
 
 if __name__ == "__main__":

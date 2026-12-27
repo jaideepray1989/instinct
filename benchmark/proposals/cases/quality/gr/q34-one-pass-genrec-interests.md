@@ -59,6 +59,8 @@ Auxiliary training objectives that link semantic ids and titles or other text, i
   - Table 2, Toys
 - [Case prompt](../../../archive/original/data/cases.jsonl#L34) · [Answer key](../../../archive/original/data/answers.jsonl#L34)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q33-store-search-generator](q33-store-search-generator.md) · [All cases](../../README.md) · [oss-q003 →](oss-q003.md)

@@ -51,7 +51,7 @@ Issues = "https://github.com/jaideepray1989/Instinct/issues"
 modelgrove = "modelgrove.cli:main"
 
 [tool.setuptools]
-packages = ["modelgrove", "modelgrove.memory"]
+packages = ["modelgrove", "modelgrove.memory", "modelgrove.assets"]
 
 [tool.setuptools.dynamic]
 version = {attr = "modelgrove.__version__"}

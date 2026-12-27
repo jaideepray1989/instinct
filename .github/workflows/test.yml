@@ -21,6 +21,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate proposal measurements and exercise the reserve example
         run: |
+          python -m scripts.leaderboard --check
+          python benchmark/proposals/pages.py --check
           python benchmark/proposals/oss/bench.py validate
           python -m benchmark.combined.reserve --demo
 
@@ -59,10 +61,19 @@ jobs:
           cd "$RUNNER_TEMP"/preview/Instinct-*
           sha256sum --quiet -c SHA256SUMS
           python -m scripts.scorecard
-      - name: Attach verified Python packages and evaluator bundle
+      - name: Verify the curated benchmark kit
+        if: matrix.python == '3.12'
+        run: |
+          python -m scripts.release_kit --output dist/kit
+          unzip -q dist/kit/Instinct-*-benchmark.zip -d "$RUNNER_TEMP/kit"
+          cd "$RUNNER_TEMP"/kit/Instinct-*
+          sha256sum --quiet -c SHA256SUMS
+          python -m scripts.leaderboard --check
+          python -m scripts.validate_oss
+      - name: Attach the verified benchmark kit only
         if: matrix.python == '3.12'
         uses: actions/upload-artifact@v4
         with:
-          name: modelgrove-distributions
-          path: dist/
+          name: instinct-benchmark-kit
+          path: dist/kit/Instinct-*-benchmark.zip
           if-no-files-found: error

@@ -76,6 +76,8 @@ These examples do not qualify for the corresponding intervention.
   - ArXiv v1 cover; §§3.1–3.2 mechanism, §5.3 and Fig. 5 training throughput; App. C timing protocol and App. D Table 9, 537M non-embedding parameters, 64k column, MHA 1×/2×/4×/8× rows; §5.1 Table 2 and §6 for separate quality scope.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L3) · [Answer key](../../../archive/slm/data/answers.jsonl#L3)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← p11-activation-swapping](p11-activation-swapping.md) · [All cases](../../README.md) · [slm-p02 →](slm-p02.md)

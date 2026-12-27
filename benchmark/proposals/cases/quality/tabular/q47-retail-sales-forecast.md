@@ -65,6 +65,8 @@ Add a loss on cumulative or window-level sales next to the daily loss.
   - Table 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L47) · [Answer key](../../../archive/original/data/answers.jsonl#L47)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q38-tabular-playground](q38-tabular-playground.md) · [All cases](../../README.md) · [q51-mlp-tabular-regression →](q51-mlp-tabular-regression.md)

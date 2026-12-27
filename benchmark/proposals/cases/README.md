@@ -23,7 +23,7 @@ Browse **205 cases** by track and model family, or search this page for a case I
 | CPU kernels and inference | — | [12](perf/runtime/README.md) |
 | Storage and compression | — | [7](perf/storage/README.md) |
 
-The archived studies report results under their own protocols. The OSS experiments include paired observations. Compare changes within each case. [Verification and scope](../README.md)
+The archived studies report results under their own protocols. The OSS experiments include paired observations. Compare changes within each case. [Verification and data licenses](../README.md)
 
 ## Quality
 

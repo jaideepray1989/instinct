@@ -64,6 +64,8 @@ Use not-yet-mature clicks by training several heads or targets, one per time-sin
   - Table 1, Criteo columns
 - [Case prompt](../../../archive/original/data/cases.jsonl#L8) · [Answer key](../../../archive/original/data/answers.jsonl#L8)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q05-ctr-saturated-architecture](q05-ctr-saturated-architecture.md) · [All cases](../../README.md) · [q16-noisy-conversion-labels →](q16-noisy-conversion-labels.md)

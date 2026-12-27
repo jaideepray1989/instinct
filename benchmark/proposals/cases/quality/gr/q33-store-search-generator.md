@@ -82,6 +82,8 @@ Replay general-domain text, code or maths during training.
   - Tables 1, 3, 6, 8, 9 and 11
 - [Case prompt](../../../archive/original/data/cases.jsonl#L33) · [Answer key](../../../archive/original/data/answers.jsonl#L33)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q27-one-pass-codes-hard-labels](q27-one-pass-codes-hard-labels.md) · [All cases](../../README.md) · [q34-one-pass-genrec-interests →](q34-one-pass-genrec-interests.md)

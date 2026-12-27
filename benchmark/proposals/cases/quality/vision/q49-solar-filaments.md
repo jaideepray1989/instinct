@@ -91,6 +91,8 @@ These examples do not qualify for the corresponding intervention.
   - Tables 1 and 2
 - [Case prompt](../../../archive/original/data/cases.jsonl#L49) · [Answer key](../../../archive/original/data/answers.jsonl#L49)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q45-xray-rare-findings](q45-xray-rare-findings.md) · [All cases](../../README.md) · [q50-drone-small-objects →](q50-drone-small-objects.md)

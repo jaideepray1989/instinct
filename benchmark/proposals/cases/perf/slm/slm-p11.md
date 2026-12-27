@@ -65,6 +65,8 @@ These examples do not qualify for the corresponding intervention.
   - Results, quality-gate table and 'Generation, 128 tokens' chart, BF16/Q6_K/Q8_0; How we ran it and Limits for protocols.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L25) · [Answer key](../../../archive/slm/data/answers.jsonl#L25)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p10](slm-p10.md) · [All cases](../../README.md) · [slm-p12 →](slm-p12.md)

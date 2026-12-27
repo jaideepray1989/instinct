@@ -80,6 +80,8 @@ Fuse predictions across photos of the same plot taken on different dates.
   - Table 2 and abstract
 - [Case prompt](../../../archive/original/data/cases.jsonl#L40) · [Answer key](../../../archive/original/data/answers.jsonl#L40)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q17-detector-few-labels](q17-detector-few-labels.md) · [All cases](../../README.md) · [q42-knee-mri-report-labels →](q42-knee-mri-report-labels.md)

@@ -15,6 +15,9 @@ NAVIGATION = {
         ("Overview", "../../START.html"),
         ("Quickstart", "docs/quickstart.html"),
         ("Evaluate an agent", "docs/evaluation.html"),
+        ("Architecture example", "docs/architecture-example.html"),
+        ("Leaderboard", "LEADERBOARD.html"),
+        ("Technical report", "docs/technical-report.html"),
         ("Results", "docs/results.html"),
     ],
     "Benchmarks": [

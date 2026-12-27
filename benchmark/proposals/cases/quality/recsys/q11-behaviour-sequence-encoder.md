@@ -86,6 +86,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 3
 - [Case prompt](../../../archive/original/data/cases.jsonl#L11) · [Answer key](../../../archive/original/data/answers.jsonl#L11)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q52-entity-tagging-with-search](../llm/q52-entity-tagging-with-search.md) · [All cases](../../README.md) · [q21-graph-cf-noisy-clicks →](q21-graph-cf-noisy-clicks.md)

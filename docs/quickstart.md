@@ -11,7 +11,11 @@ These commands use Bash. Instinct is the project name. The Python package and CL
 
 ## From a downloaded bundle
 
-Extract the ZIP, open `START.html` for the offline guide and run commands from the directory containing `pyproject.toml`. You can verify the study immediately with `python -m scripts.scorecard`. For the assistant, create a fresh environment and install the included wheel locally.
+For the [v0.5.0 benchmark kit](https://github.com/jaideepray1989/instinct/releases/tag/v0.5.0), extract the ZIP and run `python -m scripts.leaderboard --check` from the directory containing `REVISION`. Follow the [training instructions](#train-and-score-a-model) below, skipping the clone and directory change. The kit omits the search assistant and imported proposal cases.
+
+### Internal evaluator bundle
+
+For the full internal bundle, extract the ZIP, open `START.html` for the offline guide and run commands from the directory containing `pyproject.toml`. You can verify the study immediately with `python -m scripts.scorecard`. For the assistant, create a fresh environment and install the included wheel locally.
 
 ```bash
 python3 -m venv .venv

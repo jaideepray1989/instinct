@@ -59,6 +59,8 @@ Keep rows with invalid coordinates or passenger counts in training, flag them, a
   - new-york-city-taxi-fare-prediction, solution with score 4.1016
 - [Case prompt](../../../archive/original/data/cases.jsonl#L37) · [Answer key](../../../archive/original/data/answers.jsonl#L37)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms. Measurements come from [autolab-ai/EV-estimation](https://github.com/autolab-ai/EV-estimation) ([MIT](../../../../../THIRD_PARTY.md), © 2026 Autolab AI).
+
 ---
 
 [← q07-tabular-foundation-regression](q07-tabular-foundation-regression.md) · [All cases](../../README.md) · [q38-tabular-playground →](q38-tabular-playground.md)

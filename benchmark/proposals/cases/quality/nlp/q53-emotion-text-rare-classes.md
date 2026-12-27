@@ -68,6 +68,8 @@ SMOTE-style: pick or interpolate neighbours of minority examples in sentence-emb
   - Table 4, GoEmotions-28
 - [Case prompt](../../../archive/original/data/cases.jsonl#L53) · [Answer key](../../../archive/original/data/answers.jsonl#L53)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q39-author-identification](q39-author-identification.md) · [All cases](../../README.md) · [oss-q078 →](../code/oss-q078.md)

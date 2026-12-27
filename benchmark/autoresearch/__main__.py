@@ -13,6 +13,15 @@ from .spec import CONFIGS, SUITES, canonical_name
 INSTALL = "python -m pip install -r benchmark/autoresearch/requirements.txt"
 
 
+def needs_search_assets(task_id):
+    if task_id not in {"search.dnn.support-search", "interactions.dnn.playbook-scale"}:
+        return False
+    root = Path(__file__).resolve().parents[2] / "modelgrove" / "assets"
+    return not all(
+        (root / name).is_file() for name in ("minilm.json.gz", "source-index.json.gz")
+    )
+
+
 def dump(obj):
     return json.dumps(obj, indent=2, allow_nan=False) + "\n"
 
@@ -252,7 +261,12 @@ def cli():
                 getattr(args, k) in (None, getattr(t, k))
                 for k in ("suite", "family", "track")
             ):
-                print(f"{t.id:36} {t.track:8} {t.title}")
+                note = (
+                    " [requires full search assets]"
+                    if needs_search_assets(t.id)
+                    else ""
+                )
+                print(f"{t.id:36} {t.track:8} {t.title}{note}")
         return
     if args.cmd == "provision":
         tasks = [
@@ -260,12 +274,21 @@ def cli():
             for t in TASKS.values()
             if t.policy.private and args.suite in (None, t.suite)
         ]
+        for task in tasks.copy():
+            if needs_search_assets(task.id):
+                print(f"Skipping {task.id} because the full search assets are missing.")
+                tasks.remove(task)
         print("Pack commitment", judge.provision(args.directory, tasks))
         return
     if hasattr(args, "task"):
         if args.task not in TASKS:
             parser.error(
                 "Unknown task. Use list to see IDs in suite.family.slug format."
+            )
+        if needs_search_assets(args.task):
+            parser.error(
+                f"{args.task} requires the full checkout with modelgrove/assets. "
+                "The benchmark kit excludes retrieval data. See THIRD_PARTY.md."
             )
         task = TASKS[args.task]
         if getattr(args, "classic", False) and task.suite != "discovery":

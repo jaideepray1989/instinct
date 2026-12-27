@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 · 2026-12-27
+
+* Added a [CPU walkthrough](docs/architecture-example.md) of a model that reduced error on two held-out workloads. Read the [technical report](docs/technical-report.md) and [compare policies](LEADERBOARD.md) across three studies.
+* Added a [benchmark kit](docs/release.md#build-the-benchmark-kit) with 240 task definitions (238 runnable), measurements for 106 OSS cases, historical scorecards and a checksum manifest. It excludes imported archives and search assets.
+* Documented [third-party terms](THIRD_PARTY.md) and added per-case credits for the 72 original cases. The 27 imported SLM cases still need a data grant.
 
 * Added [unified selection](results/unified/README.md) with direct scoring, an uncertainty margin and seeded exploration. The scorecard compares six policies over five orders and reports both fixed and additive plan budgets.
 * Added [optional utility ranking](benchmark/combined/UTILITY.md) for architecture experiments and additive research plans. Existing selection defaults are unchanged.

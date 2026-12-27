@@ -83,6 +83,8 @@ These examples do not qualify for the corresponding intervention.
   - Section on the rsna-knee-reader solution
 - [Case prompt](../../../archive/original/data/cases.jsonl#L42) · [Answer key](../../../archive/original/data/answers.jsonl#L42)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q40-plants-in-plot-photos](q40-plants-in-plot-photos.md) · [All cases](../../README.md) · [q43-tree-species-from-bark →](q43-tree-species-from-bark.md)

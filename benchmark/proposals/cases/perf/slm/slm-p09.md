@@ -73,6 +73,8 @@ These examples do not qualify for the corresponding intervention.
   - Appendix F.4, Table 25, Prefill (s) column, dense and selected sparse rows; §§3–4 and Appendices B–C for mechanisms, schedules and timing protocol.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L23) · [Answer key](../../../archive/slm/data/answers.jsonl#L23)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-p08](slm-p08.md) · [All cases](../../README.md) · [slm-p10 →](slm-p10.md)

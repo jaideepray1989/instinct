@@ -81,6 +81,8 @@ These examples do not qualify for the corresponding intervention.
   - ArXiv v1 cover; Sections 2–3 and 4.3; Table 1, Standard Transformer 1.3B, shallower (17) and carved; Appendix D validation protocol; Appendix G, Table 12, Compute 1.00 rows; Appendix I, Table 15, seed caveat.
 - [Case prompt](../../../archive/slm/data/cases.jsonl#L2) · [Answer key](../../../archive/slm/data/answers.jsonl#L2)
 
+The [SLM IdeaBench README](../../../archive/slm/README.md) specifies Apache 2.0 for code only. Redistribution rights for the case data remain unconfirmed.
+
 ---
 
 [← slm-q01](slm-q01.md) · [All cases](../../README.md) · [slm-q03 →](slm-q03.md)

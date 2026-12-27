@@ -74,6 +74,8 @@ These examples do not qualify for the corresponding intervention.
   - Table 4
 - [Case prompt](../../../archive/original/data/cases.jsonl#L20) · [Answer key](../../../archive/original/data/answers.jsonl#L20)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q18-rl-hurts-generative-search](q18-rl-hurts-generative-search.md) · [All cases](../../README.md) · [q27-one-pass-codes-hard-labels →](q27-one-pass-codes-hard-labels.md)

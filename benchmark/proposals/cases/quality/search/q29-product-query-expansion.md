@@ -59,6 +59,8 @@ Score the generator's own outputs with the relevance model, build better/worse p
   - Table 1
 - [Case prompt](../../../archive/original/data/cases.jsonl#L29) · [Answer key](../../../archive/original/data/answers.jsonl#L29)
 
+Instinct adapted the [WinningIdeaBench](../../../archive/original/README.md) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adding a title, a summary and a results table. The cited sources and quotations retain their own terms.
+
 ---
 
 [← q28-resume-vacancy-matching](q28-resume-vacancy-matching.md) · [All cases](../../README.md) · [oss-q007 →](oss-q007.md)
