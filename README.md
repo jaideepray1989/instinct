@@ -54,6 +54,8 @@ The demo finds a gap around prediction, links five playbooks to a proposed L1, a
 
 [Combined Reflection](benchmark/combined/README.md) uses [30 arXiv papers](benchmark/paper_memory/PAPERS.md), the current validation history and 544 comparisons from related tasks. It suggests up to two feasible changes and updates them after three new trials.
 
+[Selective memory](benchmark/combined/SELECTIVE.md) checks for repeated failures. Full selective memory also asks for a new mechanism after two stalled experiment pairs.
+
 [Learn from architecture experiments](benchmark/combined/EXPERIENCE.md) by adding successful and failed validation trials to Combined Reflection. Run `python -m benchmark.combined.discovery` with the CPU dependencies to inspect a plateau review.
 
 On 30 architecture tasks in three orders, **Astra High with Combined Reflection confirmed 45 of 90 breaks** on the primary workload. Plain High confirmed 44 and literature-only High confirmed 47. Replication yielded 56, 53 and 54 respectively. The small lead over plain High remains uncertain. [Compare all three arms](benchmark/combined/RESULTS.md) · [Inspect a decision](benchmark/combined/README.md#inspect-a-decision) · [Original paper-only experiment](benchmark/paper_memory/README.md)

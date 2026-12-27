@@ -8,6 +8,17 @@ from .analysis import groups
 from .records import number, text
 
 
+def paired_outcome(gains, minimum, *, expected, distinct_seeds):
+    """Classify a direction-adjusted batch without letting partial fits vote."""
+    if distinct_seeds < 2 or len(gains) != expected or distinct_seeds != expected:
+        return "incomplete"
+    if min(gains) > 0 and mean(gains) >= minimum:
+        return "win"
+    if max(gains) < 0:
+        return "regression"
+    return "mixed"
+
+
 def _comparison(pairs):
     """One vote per measured change. Never infer a regression from a crash."""
     trial, base = pairs[0]
@@ -23,14 +34,9 @@ def _comparison(pairs):
         sign = 1 if candidate.direction == "max" else -1
         gains.append(sign * (candidate.score - reference.score))
     seeds = {row.seed for row, _ in pairs}
-    if len(seeds) < 2 or len(gains) != len(pairs) or len(seeds) != len(pairs):
-        outcome = "incomplete"
-    elif min(gains) > 0 and mean(gains) >= minimum:
-        outcome = "win"
-    elif max(gains) < 0:
-        outcome = "regression"
-    else:
-        outcome = "mixed"
+    outcome = paired_outcome(
+        gains, minimum, expected=len(pairs), distinct_seeds=len(seeds)
+    )
     return {
         "dataset": trial.dataset,
         "metric": trial.metric,
