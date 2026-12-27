@@ -1,6 +1,6 @@
 # Combined Reflection for ML architecture search
 
-[Three-arm scorecard](RESULTS.md) · [30 arXiv sources](../paper_memory/PAPERS.md) · [Study plan](plan.json) · [API guide](../../REFLECT.md#combined-reflection)
+[Discovery experiment memory](EXPERIENCE.md) · [Three-arm scorecard](RESULTS.md) · [30 arXiv sources](../paper_memory/PAPERS.md) · [Study plan](plan.json) · [API guide](../../REFLECT.md#combined-reflection)
 
 Can an agent break a plateau more often if it reads a paper insight alongside its own failed experiments and validation results from other tasks?
 

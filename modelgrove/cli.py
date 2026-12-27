@@ -70,6 +70,7 @@ def parser():
     review.add_argument("--metric", default="ndcg@10")
     review.add_argument("--direction", choices=("min", "max"), default="max")
     review.add_argument("--memory", help="existing SQLite experiment ledger")
+    review.add_argument("--experience-study", help="study to use with --mode combined and --memory")
     review.add_argument("--run", help="explicit target validation run for feedback")
     review.add_argument("--as-of", type=int, help="inclusive ledger snapshot")
     review.add_argument("--baseline", type=json.loads, help="required reference config fields as JSON")
@@ -125,6 +126,10 @@ def run(args):
         options = vars(args).copy()
         options.pop("command")
         path = options.pop("memory")
+        if args.experience_study is None:
+            options.pop("experience_study")
+        elif args.mode != "combined":
+            raise ValueError("--experience-study requires --mode combined")
         if args.decision is not None:
             value = json.load(sys.stdin) if args.decision == "-" else json.loads(read_json(args.decision))
             if not isinstance(value, dict):

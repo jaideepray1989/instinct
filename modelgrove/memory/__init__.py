@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ..graph import ASSETS
 from .analysis import compare, search, stats, trajectory
+from .experience import experience
 from .projection import project
 from .records import Sources, Trial, encode, permalink
 from .store import Ledger, outcome
@@ -28,6 +29,7 @@ class ExperimentMemory(Ledger):
     """Use a path for a durable ledger or omit it for a temporary in-memory database."""
 
     compare = compare
+    experience = experience
     search = search
     stats = stats
     graph = project
