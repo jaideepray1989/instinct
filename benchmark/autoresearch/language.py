@@ -40,52 +40,52 @@ FILES = {
 }
 CODE = {
     "byte": (
-        2,
+        "public",
         129,
         "How should a small decoder predict the next source byte?",
         "Predict the next byte from the last 24 bytes of Python source, including comments and whitespace. "
         "Bytes above 127 share one symbol. Compare recurrent, convolutional and attention layers.",
     ),
     "token-kind": (
-        2,
+        "public",
         6,
         "What context predicts the next Python token category?",
         "Given 24 observed token categories, predict the next category among name, keyword, literal, opening "
         "delimiter, closing delimiter and other operator. Preserve the coarse vocabulary and ignore comments.",
     ),
     "indent": (
-        2,
+        "public",
         3,
         "Can a compact head anticipate indentation changes?",
         "Read the last 24 bytes of one nonempty line. Predict whether indentation decreases, holds or "
         "increases on the next nonempty line. All three classes have equal weight in the supplied sample.",
     ),
     "call": (
-        3,
+        "transfer",
         2,
         "Can local syntax distinguish a call from a bare reference?",
         "At the end of a non-keyword identifier, predict whether the next significant token is an opening "
         "parenthesis. Use up to 24 bytes of this line through the name, left padded with zeros. The sample balances the two classes.",
     ),
     "suffix": (
-        3,
+        "transfer",
         26,
         "Can a small decoder transfer identifier morphology across packages?",
         "Predict the next lowercase letter within an identifier after observing at least three characters. "
         "Encode only its prefix, truncated on the left to 24 bytes and padded on the left with zeros.",
     ),
     "delimiter": (
-        3,
+        "transfer",
         3,
         "Which representation predicts how an expression closes?",
         "Given up to 24 bytes on this line before a closing delimiter, left padded with zeros, predict round, square or curly. "
         "Contexts end before the symbol. Each type contributes equally to the sample.",
     ),
 }
-# (version, number of answers, question, task, shift)
+# (suite, number of answers, question, task, shift)
 MEMORY = {
     "lag": (
-        2,
+        "public",
         8,
         "Can a mixer recover a fixed-lag token?",
         "Predict the token six positions before the last one in a random sequence. Repetitions are allowed. "
@@ -93,7 +93,7 @@ MEMORY = {
         "Independent symbol streams.",
     ),
     "marked": (
-        2,
+        "public",
         8,
         "How can a decoder copy the value following a marker?",
         "A single marker appears at a varying position among distractors. Recover the symbol immediately "
@@ -101,7 +101,7 @@ MEMORY = {
         "Fresh markers and independent distractors.",
     ),
     "motif": (
-        2,
+        "public",
         2,
         "Can a short motif be detected anywhere in a stream?",
         "Decide whether the adjacent symbols 8 then 9 occur together. Both markers are always present. "
@@ -109,7 +109,7 @@ MEMORY = {
         "Independent streams and motif positions.",
     ),
     "register": (
-        3,
+        "transfer",
         8,
         "Which update should a stateful reader retain?",
         "Each write marker stores the following token in a single register. Predict the last stored value "
@@ -117,7 +117,7 @@ MEMORY = {
         "More writes compete for the same register.",
     ),
     "binding": (
-        3,
+        "transfer",
         8,
         "Can a decoder look up a value by its key?",
         "A stream contains distinct keys, each followed by one random value. The last token repeats a key. "
@@ -125,7 +125,7 @@ MEMORY = {
         "More distinct key-value pairs precede the query.",
     ),
     "induction": (
-        3,
+        "transfer",
         8,
         "Can a prefix model continue an earlier subsequence?",
         "The final two symbols reproduce a unique adjacent pair from earlier in the stream. Predict the "
@@ -133,7 +133,7 @@ MEMORY = {
         "The copied pair comes from further back.",
     ),
     "first-last": (
-        3,
+        "transfer",
         2,
         "Does a compact model retain both endpoints?",
         "Determine whether the first and last tokens match. The classes are balanced and interior "
@@ -141,7 +141,7 @@ MEMORY = {
         "Interior tokens repeat the first endpoint more often.",
     ),
     "order": (
-        3,
+        "transfer",
         2,
         "Can a model recover event order without a fixed timestamp?",
         "Two distinct markers each occur exactly once. Predict which came first. Each marker has the same "
@@ -149,7 +149,7 @@ MEMORY = {
         "The two events are much closer together.",
     ),
     "consensus": (
-        3,
+        "transfer",
         2,
         "Which pooling strategy estimates a weak global consensus?",
         "A sequence contains votes for one of two outcomes plus irrelevant tokens. Predict the majority. "
@@ -157,7 +157,7 @@ MEMORY = {
         "The winning side has a narrower margin.",
     ),
     "routing": (
-        3,
+        "transfer",
         4,
         "Can a small decoder switch rules based on an instruction?",
         "An instruction in the first slot chooses which of three registers at the end of the prompt to "
@@ -165,7 +165,7 @@ MEMORY = {
         "The least common instruction during training becomes the most common.",
     ),
     "frequency": (
-        3,
+        "transfer",
         4,
         "Can a tiny model identify the most frequent symbol?",
         "Find the modal symbol among four tokens. Train on shuffled count profiles with one unique "
@@ -173,7 +173,7 @@ MEMORY = {
         "Symbols cluster into runs, with occasional displaced tokens.",
     ),
     "repair": (
-        3,
+        "transfer",
         8,
         "Can a decoder restore a missing token in a repeated phrase?",
         "Two copies of the same short random phrase appear in a longer stream. One token in the second "
@@ -181,7 +181,7 @@ MEMORY = {
         "A longer gap separates the two copies.",
     ),
     "switch": (
-        3,
+        "transfer",
         2,
         "Can a hidden state count transitions instead of token totals?",
         "Classify a binary stream by whether it changes state frequently or rarely. Runs are generated "
@@ -189,7 +189,7 @@ MEMORY = {
         "The two transition rates become more similar.",
     ),
     "relative": (
-        3,
+        "transfer",
         8,
         "Can a decoder follow a relative pointer?",
         "The last token points to one of the preceding four positions. Return the referenced value. "
@@ -200,7 +200,7 @@ MEMORY = {
 TASKS = []
 
 
-def _task(slug, version, title, problem, source, shift, metric):
+def _task(slug, suite, title, problem, source, shift, metric):
     small = slug in {"indent", "lag", "call", "frequency", "switch"}
     choices = {
         "mixer": ("gru", "conv", "attention", "ffn"),
@@ -229,7 +229,7 @@ def _task(slug, version, title, problem, source, shift, metric):
         choices["readout"] = ("last", "mean", "gated", "product")
     return Task(
         slug,
-        version,
+        suite,
         "slm",
         title,
         problem,
@@ -243,11 +243,11 @@ def _task(slug, version, title, problem, source, shift, metric):
     )
 
 
-for _slug, (_v, _n, _title, _problem) in CODE.items():
+for _slug, (_suite, _n, _title, _problem) in CODE.items():
     TASKS.append(
         _task(
             _slug,
-            _v,
+            _suite,
             _title,
             _problem,
             "Python sources from 12 modules in scikit-learn 1.8.0. File lists are in language.py.",
@@ -255,11 +255,11 @@ for _slug, (_v, _n, _title, _problem) in CODE.items():
             "accuracy" if _n <= 3 else "nll",
         )
     )
-for _slug, (_v, _n, _title, _problem, _shift) in MEMORY.items():
+for _slug, (_suite, _n, _title, _problem, _shift) in MEMORY.items():
     TASKS.append(
         _task(
             _slug,
-            _v,
+            _suite,
             _title,
             _problem,
             "Simulated 16-token contexts with a known prediction rule.",
@@ -445,7 +445,7 @@ def data(task, split, seed):
             task.slug,
             rng,
             4096 if split == "train" else 768,
-            split == "test" and task.version == 3,
+            split == "test" and task.suite == "transfer",
         )
     return torch.tensor(x, dtype=torch.long), torch.tensor(y, dtype=torch.long)
 

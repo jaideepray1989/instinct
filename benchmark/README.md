@@ -1,4 +1,12 @@
-# Does ModelGrove help develop recommender models?
+# Instinct benchmarks
+
+| Goal | Where to start |
+|---|---|
+| Propose a change based on a historical experiment | [IdeaBench · 205 cases](idea_bench/README.md) |
+| Train an architecture and measure its performance | [AutoResearch · 100 tasks](autoresearch/README.md) |
+| Choose a task and configure a run | [Public](autoresearch/public/README.md) · [Transfer](autoresearch/transfer/README.md) · [Plateau](autoresearch/plateau/README.md) · [Configuration files](autoresearch/README.md#configuration-files) |
+
+## Does ModelGrove help develop recommender models?
 
 **In this benchmark the KB slowed search and reduced held-out ranking quality.** After eight trials, models selected with the KB achieved 0.04512 test NDCG@10, compared with 0.04588 without it. The relative difference was **−1.64%**. Most of the loss came from generative retrieval. At 16 trials, the relative gap narrowed to −0.15%.
 

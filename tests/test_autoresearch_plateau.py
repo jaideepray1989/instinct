@@ -1,4 +1,4 @@
-"""Regression tests for order-independent choices and V4 continuation scoring."""
+"""Regression tests for order-independent choices and plateau continuation scoring."""
 
 import json
 import tempfile
@@ -27,11 +27,11 @@ class PlateauResearch(unittest.TestCase):
         first = row("a", 0.01, 100)
         second = row("b", 0.02, 100)
         small = row("c", 0.01, 90)
-        perf = engine.TASKS["v4-tabular-dual-gauge"]
-        quality = engine.TASKS["v4-slm-operator"]
+        perf = engine.TASKS["plateau.tabular.dual-gauge"]
+        quality = engine.TASKS["plateau.slm.operator"]
         for pair in ([first, second], [second, first]):
             self.assertIs(study.best_trial(perf, pair), second)
-            for legacy in ("v2-tabular-cultivar", "v3-vision-grain"):
+            for legacy in ("public.tabular.cultivar", "transfer.vision.grain"):
                 self.assertIs(study.best_trial(engine.TASKS[legacy], pair), pair[0])
         for pair in ([first, small], [small, first]):
             self.assertIs(study.best_trial(quality, pair), small)
@@ -43,7 +43,7 @@ class PlateauResearch(unittest.TestCase):
         )
 
     def test_screen_requires_unused_headroom(self):
-        task = engine.TASKS["v4-slm-operator"]
+        task = engine.TASKS["plateau.slm.operator"]
         measurements = [
             {"score": 1.0, "parameters": 10, "buffers": 0}
             for _ in range(plateau.SCREEN)
@@ -59,9 +59,9 @@ class PlateauResearch(unittest.TestCase):
 
     def test_resume_budget_and_explicit_choice(self):
         with self.assertRaises(ValueError):
-            plateau.resume(engine.TASKS["v3-vision-grain"])
+            plateau.resume(engine.TASKS["transfer.vision.grain"])
         for task in engine.TASKS.values():
-            if task.version != 4:
+            if not task.policy.plateau:
                 continue
             with self.subTest(task=task.id):
                 run = plateau.resume(task)
@@ -89,7 +89,7 @@ class PlateauResearch(unittest.TestCase):
                 self.assertEqual(study.check_lock(run), task)
 
     def test_incumbent_refit_delta(self):
-        task = engine.TASKS["v4-slm-operator"]
+        task = engine.TASKS["plateau.slm.operator"]
         run = plateau.resume(task)
         n = plateau.record(task)["lock"]["selected"]
         self.assertEqual(n, 2)
@@ -134,14 +134,14 @@ class PlateauResearch(unittest.TestCase):
             plateau.score_delta(run, result, "held-out", engine.REFITS)
 
     def test_retained_incumbent_and_private_export(self):
-        task = engine.TASKS["v4-tabular-dual-gauge"]
+        task = engine.TASKS["plateau.tabular.dual-gauge"]
         run = plateau.resume(task)
         study.lock(run)
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp) / "participant"
             participant.export(task, directory)
             info = json.loads((directory / "task.json").read_text())
-            self.assertEqual(info["version"], 4)
+            self.assertEqual(info["suite"], "plateau")
             self.assertNotIn("shift", info)
             self.assertNotIn("plateau", info)
             model = (directory / "model.py").read_text()
@@ -169,7 +169,7 @@ class PlateauResearch(unittest.TestCase):
             self.assertFalse(result["plateau"]["confirmed"])
 
     def test_modified_history_fails_before_refit(self):
-        task = engine.TASKS["v4-gr-household"]
+        task = engine.TASKS["plateau.gr.household"]
         run = plateau.resume(task)
         run["trials"][1]["hypothesis"] = "Changed the shared starting point."
         study.lock(run)
@@ -183,7 +183,7 @@ class PlateauResearch(unittest.TestCase):
 
         def score(value, track="quality"):
             return {
-                "task": "v4-slm-operator" if track == "quality" else "v4-slm-dialogue",
+                "task": "plateau.slm.operator" if track == "quality" else "plateau.slm.dialogue",
                 "metric": "nll",
                 "track": track,
                 "pack": "shared",

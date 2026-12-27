@@ -7,7 +7,8 @@ from pathlib import Path
 from statistics import mean
 
 from . import plateau, screening
-from .engine import BUDGET, OWNERS, REFITS, TASKS, VALIDATION, compare
+from .engine import BATCH, BUDGET, OWNERS, REFITS, TASKS, VALIDATION, compare, task_ids
+from .spec import CONFIGS, SUITES
 from .study import check_lock
 
 ROOT = Path(__file__).parent
@@ -42,9 +43,9 @@ def verified():
 
     runs, tests = load("search.jsonl"), load("refits.jsonl")
     require(len(TASKS) == len(runs) == len(tests) == 100, "suite")
-    packs = {3: set(), 4: set()}
+    packs = {name: set() for name, policy in SUITES.items() if policy.private}
     for line, (key, run, test) in enumerate(
-        zip(sorted(TASKS), runs, tests, strict=True), 1
+        zip(task_ids(), runs, tests, strict=True), 1
     ):
         task = check_lock(run)
         require(
@@ -98,10 +99,12 @@ def verified():
             key,
         )
         require(
-            test["examples"] > 0 and (test["pack"] is None) == (task.version == 2), key
+            test["examples"] > 0
+            and (test["pack"] is None) == (not task.policy.private),
+            key,
         )
-        if task.version >= 3:
-            packs[task.version].add(test["pack"])
+        if task.policy.private:
+            packs[task.suite].add(test["pack"])
         yield line, task, run, test
     require(all(len(ids) == 1 for ids in packs.values()), "pilot pack")
 
@@ -140,7 +143,7 @@ def card(t, run, test, line, remaining):
     lines = [
         f"# {t.title}",
         "",
-        f"[Instinct](../../../README.md) › [V{t.version}](../../README.md) › {title} · {t.track} · `{t.id}`",
+        f"[Instinct](../../../README.md) › [{t.policy.title}](../../README.md) › {title} · {t.track} · `{t.id}`",
         "",
         "## Experiment",
         "",
@@ -153,9 +156,9 @@ def card(t, run, test, line, remaining):
         f"**Held-out workload** · {t.shift}",
         "",
         (
-            f"Each fit uses {t.steps} AdamW steps at {t.lr:g}, batches of 64 and one CPU thread. "
+            f"Each fit uses {t.steps} AdamW steps at {t.lr:g}, batches of {BATCH} and one CPU thread. "
             "Keep the family, training data and prediction interface fixed. "
-            "The budget is eight trials including the starter. [Full protocol](../../../PROTOCOL.md)"
+            f"The budget is {BUDGET} trials including the starter. [Full protocol](../../../PROTOCOL.md)"
         ),
         "",
         "| Architecture choice | Starter | Other settings |",
@@ -167,7 +170,16 @@ def card(t, run, test, line, remaining):
             + ", ".join(f"`{v}`" for v in options[1:])
             + " |"
         )
-    if t.version == 4:
+    example = CONFIGS / "examples" / f"{t.id}.json"
+    if example.is_file():
+        lines += [
+            "",
+            (
+                f"[Example architecture](../../../configs/examples/{example.name}) · "
+                "[How to submit a JSON configuration](../../../configs/README.md#propose-a-model)"
+            ),
+        ]
+    if t.policy.plateau:
         record = plateau.record(t)
         history = record["trials"]
         lines += [
@@ -177,7 +189,7 @@ def card(t, run, test, line, remaining):
             (
                 f"This grid has {len(list(t.grid()))} configurations. The last two trials in the optional "
                 "four-trial history did not improve the incumbent. "
-                f"Of the 32 configurations [screened on validation](../../../PROTOCOL.md#v4-plateau-starts), "
+                f"Of the {plateau.SCREEN} configurations [screened on validation](../../../PROTOCOL.md#plateau-starts), "
                 f"{remaining} untried {'choice beat' if remaining == 1 else 'choices beat'} the incumbent. "
                 "Test whether your improvement survives retraining on new seeds."
             ),
@@ -210,7 +222,7 @@ def card(t, run, test, line, remaining):
         "The selected row maximized eligible validation gain over two seeds. "
         + (
             "Earlier trials break ties."
-            if t.version < 4
+            if t.policy.tie_break == "first"
             else "Equal savings favor better quality. Equal quality on quality tasks favors the smaller model."
         ),
         "",
@@ -277,12 +289,14 @@ def render():
     records = list(verified())
     remaining = screening.verified()
     files = {}
-    for version, title in ((2, "AutoResearch"), (3, "Discovery"), (4, "Plateau")):
-        subset = [row for row in records if row[1].version == version]
+    for suite, policy in SUITES.items():
+        subset = [row for row in records if row[1].suite == suite]
         lines = [
-            f"# V{version} · {title}",
+            f"# {policy.title} · AutoResearch",
             "",
-            f"[All experiments](../README.md) · [Protocol](../PROTOCOL.md) · {len(subset)} tasks",
+            f"[All experiments](../README.md) · [Protocol](../PROTOCOL.md) · [Suite settings](../configs/suites.json) · {len(subset)} tasks",
+            "",
+            f"List this suite with `python -m benchmark.autoresearch list --suite {suite}`.",
             "",
             (
                 "Each question opens a task with the architecture choices, all eight trials and paired refits. "
@@ -290,7 +304,7 @@ def render():
             ),
             "",
         ]
-        if version == 4:
+        if policy.plateau:
             lines += [
                 "## Two ways to run each task",
                 "",
@@ -303,7 +317,7 @@ def render():
                 (
                     "For a blind handoff, use `export TASK DIRECTORY --plateau`. The evaluator runs "
                     "`start TASK RUN --plateau` and keeps the test pack private. "
-                    "[Walkthrough](../README.md#resume-a-stalled-search) · [Screening rules](../PROTOCOL.md#v4-plateau-starts) · "
+                    "[Walkthrough](../README.md#resume-a-stalled-search) · [Screening rules](../PROTOCOL.md#plateau-starts) · "
                     "[Compare researchers](../README.md#compare-two-plateau-runs)"
                 ),
                 "",
@@ -331,11 +345,11 @@ def render():
                     lines.append(
                         f"| `{t.id}` | [{t.title}]({filename}) | {METRICS[t.metric]} | {outcome(test)} |"
                     )
-                    files[f"v{version}/{filename}"] = card(
+                    files[f"{suite}/{filename}"] = card(
                         t, run, test, line, remaining.get(t.id)
                     )
                 lines.append("")
-        files[f"v{version}/README.md"] = "\n".join(lines)
+        files[f"{suite}/README.md"] = "\n".join(lines)
     return files
 
 
@@ -346,8 +360,8 @@ def main():
     files = render()
     stale = {
         p.relative_to(ROOT).as_posix()
-        for v in ("v2", "v3", "v4")
-        for p in (ROOT / v).rglob("*.md")
+        for suite in SUITES
+        for p in (ROOT / suite).rglob("*.md")
     } - files.keys()
     for name, text in files.items():
         path = ROOT / name

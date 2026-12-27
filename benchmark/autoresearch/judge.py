@@ -8,7 +8,16 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .engine import REFITS, TASKS, VALIDATION, compare, draw, evaluate, public_data
+from .engine import (
+    REFITS,
+    TASKS,
+    VALIDATION,
+    archive_id,
+    compare,
+    draw,
+    evaluate,
+    public_data,
+)
 from .study import check_lock, digest, fingerprint
 
 
@@ -24,7 +33,7 @@ def provision(folder, tasks=None):
     folder.mkdir(parents=True, exist_ok=False, mode=0o700)
     manifest = {}
     for task in TASKS.values() if tasks is None else tasks:
-        if task.version < 3:
+        if not task.policy.private:
             continue
         seed = secrets.randbits(32)
         seeds = set()
@@ -50,13 +59,15 @@ def provision(folder, tasks=None):
 
 def private_data(task, folder):
     if not folder:
-        raise ValueError(f"V{task.version} scoring requires a private pack")
+        raise ValueError(f"The {task.suite} suite requires a private pack")
     folder = Path(folder)
     manifest = json.loads((folder / "manifest.json").read_text())
-    if task.id not in manifest:
+    # Keep old evaluator-owned packs readable without renaming or modifying them.
+    key = task.id if task.id in manifest else archive_id(task)
+    if key not in manifest:
         raise ValueError(f"Private pack has no workload for {task.id}")
-    info = manifest[task.id]
-    path = folder / (task.id + ".npz")
+    info = manifest[key]
+    path = folder / (key + ".npz")
     if info["protocol"] != fingerprint(task) or sha(path) != info["sha256"]:
         raise ValueError("Pack does not match this task or has been modified")
     with np.load(path, allow_pickle=False) as inputs:
@@ -76,7 +87,7 @@ def score(run, folder=None, reviewed=False):
         raise ValueError(
             "Only evaluator-reviewed Python can run in the scoring environment"
         )
-    if task.version >= 3:
+    if task.policy.private:
         test, seeds, pack = private_data(task, folder)
     else:
         test, seeds, pack = public_data(task.id, "test"), REFITS, None

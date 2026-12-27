@@ -1,14 +1,14 @@
 # IdeaBench in Instinct
 
-This is the V1 proposal benchmark. For executable neural architecture experiments, see [V2, V3 and V4](../autoresearch/README.md).
+IdeaBench scores proposed model changes against measured outcomes. To run architecture experiments and retrain a model, use [AutoResearch](../autoresearch/README.md).
 
 [**Browse the 205 case pages**](cases/README.md) by model family, question or case ID. Each page includes the problem, constraints, intervention details, results and source links.
 
-Start with [quality](cases/quality/README.md) or [performance](cases/perf/README.md). Each folder groups cases by model family or workload across the three editions. For example, [quality/gr](cases/quality/gr/README.md) covers the relevance of generated recommendations and search results, while [perf/gr](cases/perf/gr/README.md) covers training and serving costs.
+Start with [quality](cases/quality/README.md) or [performance](cases/perf/README.md). Each folder groups cases by model family or workload across the three collections. For example, [quality/gr](cases/quality/gr/README.md) covers the relevance of generated recommendations and search results, while [perf/gr](cases/perf/gr/README.md) covers training and serving costs.
 
 Can an agent propose a change that beat the alternatives when someone tried it? Give the agent one situation, an objective, and constraints. A separate judge maps its proposals to tested changes. The measured effects determine credit.
 
-| Edition | Quality | Performance | Cases | Calibration items |
+| Collection | Quality | Performance | Cases | Calibration items |
 |---|---:|---:|---:|---:|
 | [Original archive](archive/original/README.md) | 54 | 18 | 72 | 216 |
 | [Archived SLM suite](archive/slm/README.md) | 14 | 13 | 27 | 81 |

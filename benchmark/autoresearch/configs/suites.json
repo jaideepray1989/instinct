@@ -1,0 +1,20 @@
+{
+  "public": {
+    "title": "Public",
+    "private": false,
+    "plateau": false,
+    "tie_break": "first"
+  },
+  "transfer": {
+    "title": "Transfer",
+    "private": true,
+    "plateau": false,
+    "tie_break": "first"
+  },
+  "plateau": {
+    "title": "Plateau",
+    "private": true,
+    "plateau": true,
+    "tie_break": "secondary_metric"
+  }
+}

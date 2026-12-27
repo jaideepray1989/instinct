@@ -1,4 +1,4 @@
-"""Reproduce or verify the V4 validation screen without using a held-out pack."""
+"""Reproduce or verify the plateau validation screen without using a held-out pack."""
 
 import argparse
 import json
@@ -49,12 +49,12 @@ def verified():
         rows = (plateau.ROOT / name).read_text().splitlines()
         return [json.loads(row) for row in rows]
 
-    tasks = sorted(k for k, t in engine.TASKS.items() if t.version == 4)
+    tasks = sorted(k for k, t in engine.TASKS.items() if t.policy.plateau)
     controls = {r["task"]: r for r in load("search.jsonl")}
-    probes = load("v4-probes.jsonl")
+    probes = load("plateau-probes.jsonl")
     for records in [probes, load("plateaus.jsonl")]:
         if [r["task"] for r in records] != tasks:
-            raise ValueError("Missing, reordered or duplicate V4 screens")
+            raise ValueError("Missing, reordered or duplicate plateau screens")
     return {
         row["task"]: audit(
             engine.TASKS[row["task"]], controls[row["task"]], row["validation"]
@@ -68,7 +68,7 @@ def main():
     parser.add_argument(
         "--refit",
         metavar="TASK",
-        help="Refit 32 choices on two validation seeds for one V4 task",
+        help="Refit 32 choices on two validation seeds for one plateau task",
     )
     args = parser.parse_args()
     counts = verified()
@@ -77,15 +77,15 @@ def main():
             print(f"{task_id:36} {n} unused validation improvements")
         return
     if args.refit not in counts:
-        parser.error("Expected a V4 task ID")
+        parser.error("Expected a plateau task ID")
     task = engine.TASKS[args.refit]
     rows = plateau.panel(task)
     recorded = {}
-    for name in ("search.jsonl", "v4-probes.jsonl"):
+    for name in ("search.jsonl", "plateau-probes.jsonl"):
         lines = (plateau.ROOT / name).read_text().splitlines()
         recorded[name] = next(r for r in map(json.loads, lines) if r["task"] == task.id)
     saved = [r["validation"] for r in recorded["search.jsonl"]["trials"]]
-    saved.extend(recorded["v4-probes.jsonl"]["validation"])
+    saved.extend(recorded["plateau-probes.jsonl"]["validation"])
     for config, expected in zip(rows, saved, strict=True):
         actual = engine.evaluate(
             task,

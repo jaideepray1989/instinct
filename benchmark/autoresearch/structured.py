@@ -18,7 +18,7 @@ from .spec import Task
 TASKS = [
     Task(
         "cultivar",
-        2,
+        "public",
         "tabular",
         "How small can a wine classifier be with thirteen chemical measurements?",
         "An instrument must classify samples into three cultivars from standardized assays. "
@@ -32,7 +32,7 @@ TASKS = [
     ),
     Task(
         "progression",
-        2,
+        "public",
         "tabular",
         "What kind of nonlinear correction helps predict progression in a small cohort?",
         "Predict a standardized one-year progression score from ten baseline measurements. "
@@ -49,7 +49,7 @@ TASKS = [
     ),
     Task(
         "panel-outage",
-        3,
+        "transfer",
         "tabular",
         "How can a classifier handle an entire block of missing measurements?",
         "Predict the specimen class from thirty standardized measurements in three blocks "
@@ -63,7 +63,7 @@ TASKS = [
     ),
     Task(
         "load-coupling",
-        3,
+        "transfer",
         "tabular",
         "Which feature interactions predict failures under heavier loads?",
         "Sixteen normalized measurements describe an industrial inspection. The effect "
@@ -76,7 +76,7 @@ TASKS = [
     ),
     Task(
         "material-grades",
-        3,
+        "transfer",
         "tabular",
         "How much of a strength predictor should different materials share?",
         "Estimate strength from eight process readings and one of three known material grades. "
@@ -90,7 +90,7 @@ TASKS = [
     ),
     Task(
         "demand-cycle",
-        2,
+        "public",
         "temporal",
         "Can a compact model forecast several points of the next demand cycle?",
         "From three consecutive eight-sample cycles forecast the next four demand readings. "
@@ -108,7 +108,7 @@ TASKS = [
     ),
     Task(
         "pulse-direction",
-        3,
+        "transfer",
         "temporal",
         "How can a detector recognize a pulse regardless of when it arrives?",
         "Classify the direction of a short bipolar pulse inside 32 noisy readings. "
@@ -120,7 +120,7 @@ TASKS = [
     ),
     Task(
         "trend",
-        3,
+        "transfer",
         "temporal",
         "How can a forecaster cope with changes in sensor scale and offset?",
         "A sensor records a short trend with a weak oscillation and measurement noise. "
@@ -133,7 +133,7 @@ TASKS = [
     ),
     Task(
         "irregular",
-        3,
+        "transfer",
         "temporal",
         "How should a runoff forecast represent irregularly spaced rainfall?",
         "Estimate the current runoff response from the last twelve rainfall events. "
@@ -146,7 +146,7 @@ TASKS = [
     ),
     Task(
         "lead-lag",
-        3,
+        "transfer",
         "temporal",
         "Which instrument leads when two noisy signals track the same process?",
         "Two synchronized channels record 24 samples each. One channel responds a few "
@@ -162,7 +162,7 @@ TASKS = [
     ),
     Task(
         "batch-defect",
-        2,
+        "public",
         "sets",
         "Which pooling rule can flag a single bad part in an unordered batch?",
         "A batch contains twelve pieces with four inspection readings each. Only the "
@@ -175,7 +175,7 @@ TASKS = [
     ),
     Task(
         "freight",
-        3,
+        "transfer",
         "sets",
         "How should a parcel model estimate energy for larger shipments?",
         "Predict total handling energy from unordered packages with weight, volume and "
@@ -188,7 +188,7 @@ TASKS = [
     ),
     Task(
         "geometry",
-        3,
+        "transfer",
         "sets",
         "How can a point-cloud classifier identify elongated shapes in a new frame?",
         "A camera returns 24 unordered planar detections from one object. Distinguish "
@@ -201,7 +201,7 @@ TASKS = [
     ),
     Task(
         "contaminated",
-        3,
+        "transfer",
         "sets",
         "How should a sensor network estimate position when some nodes malfunction?",
         "Estimate a two-dimensional location from seventeen unordered, noisy sensor readings. "
@@ -214,7 +214,7 @@ TASKS = [
     ),
     Task(
         "duplicate",
-        3,
+        "transfer",
         "sets",
         "How can a batch inspector detect repeated samples without record IDs?",
         "Each unordered batch holds ten noisy six-dimensional signatures. Predict whether "
@@ -383,7 +383,7 @@ def data(task, split, seed):
         raise ValueError(split)
     rng = np.random.default_rng(seed)
     n = 1536 if split == "train" else 512
-    shift = task.version == 3 and split == "test"
+    shift = task.suite == "transfer" and split == "test"
     if task.family == "tabular":
         x, y = _table(task.slug, rng, n, split, shift)
     elif task.family == "temporal":

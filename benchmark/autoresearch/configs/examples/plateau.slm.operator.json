@@ -1,0 +1,7 @@
+{
+  "mixer": "attention",
+  "readout": "query",
+  "width": "16",
+  "position": "learned",
+  "head": "linear"
+}

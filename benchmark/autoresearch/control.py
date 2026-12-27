@@ -4,8 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
-from .engine import TASKS
+from .engine import TASKS, task_ids
 from .judge import score
+from .spec import SUITES
 from .study import control
 
 
@@ -19,16 +20,15 @@ def save(path, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--pack", type=Path, required=True)
-    parser.add_argument("--version", type=int, choices=[2, 3, 4])
+    parser.add_argument("--pack", type=Path, help="Required for private test workloads")
+    parser.add_argument("--suite", choices=SUITES, help="Run one suite (default all)")
     args = parser.parse_args()
+    tasks = [TASKS[key] for key in task_ids() if args.suite in (None, TASKS[key].suite)]
+    if args.pack is None and any(t.policy.private for t in tasks):
+        parser.error("Supply --pack for private tests or use --suite public")
     args.out.mkdir(parents=True, exist_ok=False)
     print("Searching on validation only")
-    runs = [
-        control(TASKS[key])
-        for key in sorted(TASKS)
-        if args.version in (None, TASKS[key].version)
-    ]
+    runs = [control(t) for t in tasks]
     save(args.out / "search.jsonl", runs)
     print(f"Refitting after all {len(runs)} selections are frozen")
     save(args.out / "refits.jsonl", (score(r, args.pack) for r in runs))

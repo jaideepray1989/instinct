@@ -6,21 +6,21 @@ The Python package and command remain `modelgrove`. Historical studies use the o
 
 Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
-## Can an agent improve a neural architecture?
+## Choose a benchmark
 
-[**Instinct AutoResearch**](benchmark/autoresearch/README.md) now has **100 executable tasks**. Each gives an agent eight trials to improve a trainable PyTorch model. The agent can change an architecture, observe validation scores and freeze a final submission for paired evaluation on new seeds.
+Use [**AutoResearch**](benchmark/autoresearch/README.md) to train models in 100 architecture experiments. Use [**IdeaBench**](benchmark/idea_bench/README.md) to score proposed changes against 205 historical outcomes.
 
-| Edition | Tasks | What the agent does |
-|---|---:|---|
-| [V2 · AutoResearch](benchmark/autoresearch/v2/README.md) | 20 | Develop an architecture on a reproducible CPU workload with a public test split. |
-| [V3 · Discovery](benchmark/autoresearch/v3/README.md) | 50 | Design for transfer to an evaluator-held dataset or shifted workload. |
-| [V4 · Plateau](benchmark/autoresearch/v4/README.md) | 30 | Resume a stalled search after four trials or start from scratch. Choose among 108 or 144 configurations, then check the result after retraining. |
+| AutoResearch suite | Tasks | When to use it | Example task ID |
+|---|---:|---|---|
+| [Public](benchmark/autoresearch/public/README.md) | 20 | Run a reproducible CPU experiment with a public test split. | [`public.dnn.ad-fields`](benchmark/autoresearch/public/quality/dnn/ad-fields.md) |
+| [Transfer](benchmark/autoresearch/transfer/README.md) | 50 | Check whether a change works on a private dataset or a shifted workload. | [`transfer.gr.cross-store`](benchmark/autoresearch/transfer/quality/gr/cross-store.md) |
+| [Plateau](benchmark/autoresearch/plateau/README.md) | 30 | Resume a stalled search with four trials left, or start from scratch. | [`plateau.slm.statement`](benchmark/autoresearch/plateau/quality/slm/statement.md) |
 
-[Resume a stalled search](benchmark/autoresearch/README.md#resume-a-stalled-search) on [operator prediction](benchmark/autoresearch/v4/quality/slm/operator.md), [negative recommendation feedback](benchmark/autoresearch/v4/quality/gr/dislikes.md) or [compact microscopy decoding](benchmark/autoresearch/v4/perf/vision/dye-unmixing.md).
+Each AutoResearch task gives the agent eight trials including the starter model. The evaluator retrains the final selection and the starter on the same three new seeds.
 
-Start with [mixed-scale ad features](benchmark/autoresearch/v2/quality/dnn/ad-fields.md), [compact GR decoding](benchmark/autoresearch/v2/perf/gr/basket-compression.md) or [memory for key-value retrieval](benchmark/autoresearch/v3/quality/slm/binding.md). [Run the benchmark](benchmark/autoresearch/README.md#run-an-experiment) or inspect the [evaluation protocol](benchmark/autoresearch/PROTOCOL.md).
+[Run an experiment](benchmark/autoresearch/README.md#run-an-experiment) · [Resume a stalled search](benchmark/autoresearch/README.md#resume-a-stalled-search) · [Configuration files](benchmark/autoresearch/README.md#configuration-files) · [Evaluation protocol](benchmark/autoresearch/PROTOCOL.md)
 
-## V1 · Can an agent suggest the change that won?
+## IdeaBench proposal cases
 
 [**Browse all 205 IdeaBench cases**](benchmark/idea_bench/cases/README.md) by [quality](benchmark/idea_bench/cases/quality/README.md) or [performance](benchmark/idea_bench/cases/perf/README.md), then by model family or workload. Each page explains the problem, constraints, tested changes, measured results and sources.
 
@@ -28,7 +28,7 @@ Start with [ad conversion prediction](benchmark/idea_bench/cases/quality/ads/q01
 
 For example, a Python editor completed identifiers correctly 43.8% of the time using a training dictionary. Preferring the most recent matching name in the current file raised accuracy to 65.0% across three held-out file splits. [Check the three measurements](benchmark/idea_bench/oss/data/measurements.jsonl#L84).
 
-Verify the new keys and raw scores offline with the Python standard library.
+Verify the OSS answer keys and raw scores offline with the Python standard library.
 
 ```bash
 python benchmark/idea_bench/oss/bench.py validate

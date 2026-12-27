@@ -1,0 +1,7 @@
+{
+  "mixer": "dilated",
+  "readout": "query",
+  "width": "24",
+  "position": "learned",
+  "head": "residual"
+}

@@ -10,7 +10,7 @@ HAS_ML = all(find_spec(name) is not None for name in ("torch", "numpy", "scipy",
 if HAS_ML:
     import torch
 
-    from benchmark.autoresearch import engine, language, sequence4, structured, vision
+    from benchmark.autoresearch import engine, language, plateau_sequence, structured, vision
 
 
 @unittest.skipUnless(HAS_ML, "Install benchmark/autoresearch/requirements.txt for model tests")
@@ -22,8 +22,8 @@ class ArchitectureModels(unittest.TestCase):
         self.assertEqual(len(engine.TASKS), len(tasks))
         self.assertEqual(set(engine.TASKS), set(engine.OWNERS))
         expected = {
-            2: {"slm": 6, "gr": 3, "dnn": 3, "tabular": 2, "temporal": 1, "sets": 1, "vision": 4},
-            3: {
+            "public": {"slm": 6, "gr": 3, "dnn": 3, "tabular": 2, "temporal": 1, "sets": 1, "vision": 4},
+            "transfer": {
                 "slm": 14,
                 "gr": 7,
                 "dnn": 7,
@@ -32,13 +32,13 @@ class ArchitectureModels(unittest.TestCase):
                 "sets": 4,
                 "vision": 11,
             },
-            4: {"slm": 5, "gr": 5, "dnn": 5, "tabular": 3, "temporal": 4, "sets": 3, "vision": 5},
+            "plateau": {"slm": 5, "gr": 5, "dnn": 5, "tabular": 3, "temporal": 4, "sets": 3, "vision": 5},
         }
-        for version, counts in expected.items():
-            self.assertEqual(Counter(t.family for t in tasks if t.version == version), counts)
+        for suite, counts in expected.items():
+            self.assertEqual(Counter(t.family for t in tasks if t.suite == suite), counts)
         for t in tasks:
             with self.subTest(task=t.id):
-                self.assertEqual(t.id, f"v{t.version}-{t.family}-{t.slug}")
+                self.assertEqual(t.id, f"{t.suite}.{t.family}.{t.slug}")
                 self.assertIs(engine.TASKS[t.id], t)
                 self.assertIn(t.track, ("quality", "perf"))
                 self.assertIn(t.metric, ("accuracy", "ndcg@10", "nll", "rmse"))
@@ -47,7 +47,7 @@ class ArchitectureModels(unittest.TestCase):
                 self.assertGreaterEqual(len(grid), engine.BUDGET)
                 self.assertEqual(len(grid), len({tuple(sorted(c.items())) for c in grid}))
                 self.assertEqual(grid[0], t.baseline)
-                if t.version == 4:
+                if t.policy.plateau:
                     self.assertGreaterEqual(len(grid), 108)
                     self.assertIn(t.metric, ("rmse", "ndcg@10", "nll"))
 
@@ -55,7 +55,7 @@ class ArchitectureModels(unittest.TestCase):
         for t in engine.TASKS.values():
             for split in ("train", "val", "test"):
                 with self.subTest(task=t.id, split=split):
-                    if t.version >= 3 and split == "test":
+                    if t.policy.private and split == "test":
                         # Exercise the generator directly. No pack or evaluator seed is used.
                         with self.assertRaises(ValueError):
                             engine.public_data(t.id, split)
@@ -94,11 +94,11 @@ class ArchitectureModels(unittest.TestCase):
         self.assertEqual(sum(len(x) for x, _ in scans.values()), 1797)
         sources = (
             {s: {image.tobytes() for image in x} for s, (x, _) in scans.items()},
-            {s: set(language.FILES[s]) | set(modules) for s, modules in sequence4.MODULES.items()},
+            {s: set(language.FILES[s]) | set(modules) for s, modules in plateau_sequence.MODULES.items()},
             {
                 s: {
                     row.numpy().tobytes()
-                    for row in engine.public_data("v2-dnn-support-search", s)[0]
+                    for row in engine.public_data("public.dnn.support-search", s)[0]
                 }
                 for s in ("train", "val", "test")
             },

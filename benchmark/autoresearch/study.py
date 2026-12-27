@@ -12,13 +12,14 @@ from statistics import mean
 from .engine import (
     BUDGET,
     OWNERS,
-    TASKS,
     VALIDATION,
     compare,
     evaluate,
     public_data,
     public_seed,
+    recorded_task,
 )
+from .spec import PROTOCOL
 
 
 def digest(value):
@@ -30,8 +31,8 @@ def digest(value):
 
 @lru_cache(maxsize=1)
 def _legacy_receipts():
-    # Exact aliases only for the unchanged V2/V3 protocols at the V4 registry
-    # migration. A later edit to any fingerprinted source invalidates the alias.
+    # A protocol keeps its original identifier only for the exact source and
+    # settings verified during the namespace migration.
     path = Path(__file__).with_name("results") / "legacy-protocols.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -42,15 +43,22 @@ def fingerprint(task):
         folder / name for name in ("engine.py", "spec.py", "study.py", "judge.py")
     ]
     sources.append(Path(OWNERS[task.id].__file__))
-    if task.version == 4:
+    if task.policy.plateau:
         sources.append(folder / "plateau.py")
         # The camera, bag and assay tasks reuse original source partitions.
         if task.family == "vision" or task.slug == "digit-share":
             sources.append(folder / "vision.py")
         if task.slug == "assay-alcohol":
             sources.append(folder / "structured.py")
-    key = digest([asdict(task), *[p.read_text(encoding="utf8") for p in sources]])
-    return _legacy_receipts().get(key, key) if task.version < 4 else key
+    key = digest(
+        [
+            asdict(task),
+            asdict(task.policy),
+            asdict(PROTOCOL),
+            *[p.read_text(encoding="utf8") for p in sources],
+        ]
+    )
+    return _legacy_receipts().get(key, key)
 
 
 def new_session(task):
@@ -65,7 +73,7 @@ def attempt(run, candidate, hypothesis):
     history = run["trials"]
     if len(history) >= BUDGET:
         raise ValueError("Trial budget exhausted")
-    task = TASKS[run["task"]]
+    task = recorded_task(run["task"])
     if fingerprint(task) != run["protocol"]:
         raise ValueError("Task or protocol changed")
     candidate = deepcopy(candidate)
@@ -93,10 +101,10 @@ def attempt(run, candidate, hypothesis):
 
 
 def best_trial(task, history):
-    """Keep historical ordering for V2/V3. V4 ties use evidence, then a stable ID."""
+    """Apply the suite's tie rule to eligible validation results."""
 
     def priority(row):
-        if task.version < 4:
+        if task.policy.tie_break == "first":
             return (row["gain"],)
         size = row["validation"]["parameters"] + row["validation"]["buffers"]
         secondary = row["quality_gain"] if task.track == "perf" else -size
@@ -110,7 +118,7 @@ def lock(run, pick=None):
         raise ValueError("Already locked")
     history = run["trials"]
     eligible = [r for r in history if r.get("eligible")]
-    best = best_trial(TASKS[run["task"]], eligible)
+    best = best_trial(recorded_task(run["task"]), eligible)
     chosen = best["trial"] if pick is None else pick
     if chosen not in {r["trial"] for r in eligible}:
         raise ValueError("Choose a valid, eligible trial")
@@ -138,7 +146,7 @@ def check_lock(run):
         raise ValueError("Missing lock or modified session")
     if not 1 <= len(run["trials"]) <= BUDGET:
         raise ValueError("Invalid trial count")
-    task = TASKS[run["task"]]
+    task = recorded_task(run["task"])
     if run["protocol"] != fingerprint(task) or run["trials"][0]["candidate"] != {
         "config": task.baseline
     }:

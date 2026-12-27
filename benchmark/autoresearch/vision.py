@@ -18,7 +18,7 @@ _WIDTHS = ("16", "12", "8")
 TASKS = [
     Task(
         "digit-pooling",
-        2,
+        "public",
         "vision",
         "How small can a digit CNN be while preserving accuracy?",
         "Read a centered 8×8 gray scan as one of ten digits. Choose channel width, the first "
@@ -32,7 +32,7 @@ TASKS = [
     ),
     Task(
         "patch-positions",
-        2,
+        "public",
         "vision",
         "How should an attention model encode tiny handwriting patches?",
         "A digit reader sees sixteen patches of an 8×8 image. Choose whether neighboring patches "
@@ -49,7 +49,7 @@ TASKS = [
     ),
     Task(
         "scan-pairs",
-        2,
+        "public",
         "vision",
         "How should two scans be compared to verify a digit match?",
         "Given two distinct handwritten scans, decide whether they represent the same digit. "
@@ -66,7 +66,7 @@ TASKS = [
     ),
     Task(
         "thumbnail",
-        2,
+        "public",
         "vision",
         "How can a compact decoder restore an 8×8 scan from 16 pixels?",
         "A scanner transmits the mean intensity in each nonoverlapping 2×2 block. Choose an "
@@ -80,7 +80,7 @@ TASKS = [
     ),
     Task(
         "canvas",
-        3,
+        "transfer",
         "vision",
         "Can a digit reader handle shifts beyond the training crop?",
         "An 8×8 digit appears near the middle of a 12×12 canvas. Choose how the CNN reduces "
@@ -97,7 +97,7 @@ TASKS = [
     ),
     Task(
         "exposure",
-        3,
+        "transfer",
         "vision",
         "How should a digit MLP respond to a change in scanner exposure?",
         "A fully connected reader classifies 8×8 grayscale digits. Each scan has its own "
@@ -114,7 +114,7 @@ TASKS = [
     ),
     Task(
         "ink-tint",
-        3,
+        "transfer",
         "vision",
         "Will a digit classifier work when ink colors change?",
         "In a collection of RGB scans, ink tint correlates with the digit class. The deployment "
@@ -127,7 +127,7 @@ TASKS = [
     ),
     Task(
         "sensor-gap",
-        3,
+        "transfer",
         "vision",
         "Which spatial context helps fill wider sensor gaps?",
         "A digit sensor loses a strip of rows or columns. Missing pixels read zero, and the "
@@ -140,7 +140,7 @@ TASKS = [
     ),
     Task(
         "grain",
-        3,
+        "transfer",
         "vision",
         "Can a small image denoiser handle stronger sensor noise?",
         "Restore clean digit intensities from noisy grayscale scans. Choose how many local "
@@ -154,7 +154,7 @@ TASKS = [
     ),
     Task(
         "fabric",
-        3,
+        "transfer",
         "vision",
         "How should a CNN recognize the direction of a finer weave?",
         "Classify the wave direction in a noisy 12×12 sinusoidal texture into four orientations. "
@@ -167,7 +167,7 @@ TASKS = [
     ),
     Task(
         "beacon",
-        3,
+        "transfer",
         "vision",
         "How can a camera localize a light beyond the central calibration area?",
         "Estimate the two continuous coordinates of a single bright spot on a noisy 10×10 "
@@ -180,7 +180,7 @@ TASKS = [
     ),
     Task(
         "particle-count",
-        3,
+        "transfer",
         "vision",
         "How can a particle counter generalize to denser fields?",
         "Count bright particles in noisy 12×12 microscopy frames. Only the frame count is "
@@ -193,7 +193,7 @@ TASKS = [
     ),
     Task(
         "rotated-stamps",
-        3,
+        "transfer",
         "vision",
         "Which encoder recognizes stamps inserted at new angles?",
         "Recognize four distinct stamp designs in noisy images. Each design retains its "
@@ -206,7 +206,7 @@ TASKS = [
     ),
     Task(
         "marker-order",
-        3,
+        "transfer",
         "vision",
         "Can a reader compare markers on different scan lines?",
         "Each of two image channels shows one bright marker. Predict whether the first marker "
@@ -223,7 +223,7 @@ TASKS = [
     ),
     Task(
         "disk-mask",
-        3,
+        "transfer",
         "vision",
         "How compact can a model be when filling larger circular outlines?",
         "An inspection camera captures the noisy outline of a circular part. Predict a soft "

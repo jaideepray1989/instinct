@@ -13,17 +13,57 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from . import language, perception4, recsys, sequence4, structured, structured4, vision
+from . import (
+    language,
+    plateau_perception,
+    plateau_sequence,
+    plateau_structured,
+    recsys,
+    structured,
+    vision,
+)
+from .spec import PROTOCOL, SUITES
 
-MODULES = (language, recsys, structured, vision, perception4, sequence4, structured4)
+MODULES = (
+    language,
+    recsys,
+    structured,
+    vision,
+    plateau_perception,
+    plateau_sequence,
+    plateau_structured,
+)
 TASKS = {t.id: t for m in MODULES for t in m.TASKS}
 OWNERS = {t.id: m for m in MODULES for t in m.TASKS}
-BUDGET = 8
-BATCH = 64
-MAX_PARAMETERS = 200_000
-MAX_SECONDS = 6
-VALIDATION = (209, 331)
-REFITS = (1103, 1301, 1453)
+BUDGET = PROTOCOL.trials
+BATCH = PROTOCOL.batch_size
+MAX_PARAMETERS = PROTOCOL.max_elements
+MAX_SECONDS = PROTOCOL.cpu_seconds_per_fit
+VALIDATION = PROTOCOL.validation_seeds
+REFITS = PROTOCOL.public_refit_seeds
+
+
+def task_ids():
+    """Use the configured suite order in listings, records and generated pages."""
+    order = {name: index for index, name in enumerate(SUITES)}
+    return sorted(TASKS, key=lambda key: (order[TASKS[key].suite], key))
+
+
+def archive_id(task):
+    """Stable key used in the original seed derivation, sessions and private packs."""
+    number = {"public": 2, "transfer": 3, "plateau": 4}.get(task.suite)
+    if number is None:
+        return task.id
+    return f"v{number}-{task.family}-{task.slug}"
+
+
+_ARCHIVED = {archive_id(t): t for t in TASKS.values()}
+
+
+def recorded_task(key):
+    """Accept previously saved sessions without advertising obsolete identifiers."""
+    return TASKS[key] if key in TASKS else _ARCHIVED[key]
+
 
 torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
@@ -31,7 +71,8 @@ torch.use_deterministic_algorithms(True)
 
 def public_seed(task, split):
     return int.from_bytes(
-        hashlib.sha256(f"instinct-1/{task.id}/{split}".encode()).digest()[:4], "big"
+        hashlib.sha256(f"instinct-1/{archive_id(task)}/{split}".encode()).digest()[:4],
+        "big",
     )
 
 
@@ -55,8 +96,8 @@ def draw(task, split, seed):
 @lru_cache(maxsize=9)
 def public_data(task_id, split):
     t = TASKS[task_id]
-    if split not in ("train", "val") and not (split == "test" and t.version == 2):
-        raise ValueError("Use an evaluator-owned pack for V3 and V4 testing")
+    if split not in ("train", "val") and not (split == "test" and not t.policy.private):
+        raise ValueError("Private test data require an evaluator-owned pack")
     return draw(t, split, public_seed(t, split))
 
 

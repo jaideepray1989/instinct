@@ -1,4 +1,4 @@
-"""Pair V4 plateau scores from two researchers on the same tasks and test pack."""
+"""Pair plateau scores from two researchers on the same tasks and test pack."""
 
 import argparse
 import json
@@ -6,6 +6,7 @@ from collections import Counter
 from math import isfinite
 from pathlib import Path
 
+from .engine import recorded_task
 from .plateau import EPS
 
 
@@ -14,12 +15,13 @@ def load(path):
     files = sorted(path.glob("*.json")) if path.is_dir() else [path]
     for file in files:
         row = json.loads(file.read_text(encoding="utf-8"))
-        task = row["task"]
-        if not task.startswith("v4-") or "plateau" not in row or not row["pack"]:
-            raise ValueError(f"Expected a V4 plateau score in {file}")
-        if task in scores:
-            raise ValueError(f"Duplicate score for {task}")
-        scores[task] = row
+        task = recorded_task(row["task"])
+        if not task.policy.plateau or "plateau" not in row or not row["pack"]:
+            raise ValueError(f"Expected a plateau score in {file}")
+        if task.id in scores:
+            raise ValueError(f"Duplicate score for {task.id}")
+        row["task"] = task.id
+        scores[task.id] = row
     if not scores:
         raise ValueError(f"No scores in {path}")
     return scores

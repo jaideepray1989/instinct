@@ -1,0 +1,8 @@
+{
+  "trials": 8,
+  "batch_size": 64,
+  "max_elements": 200000,
+  "cpu_seconds_per_fit": 6,
+  "validation_seeds": [209, 331],
+  "public_refit_seeds": [1103, 1301, 1453]
+}

@@ -19,9 +19,9 @@ from torch import nn
 from .spec import Task
 
 
-def _gr(slug, version, title, problem, source, shift, reductions, perf=False):
+def _gr(slug, suite, title, problem, source, shift, reductions, perf=False):
     return Task(
-        slug, version, "gr", title,
+        slug, suite, "gr", title,
         problem + " Predict one group token and one conditional slot from twelve events. "
         "Keep the 64-item catalog and use full-catalog scoring.",
         "Simulated sessions. " + source, shift, "ndcg@10",
@@ -33,70 +33,70 @@ def _gr(slug, version, title, problem, source, shift, reductions, perf=False):
 
 TASKS = [
     _gr(
-        "session-turn", 2, "How quickly should a music decoder adapt to a new listening session?",
+        "session-turn", "public", "How quickly should a music decoder adapt to a new listening session?",
         "A listener changes playlists mid-session. Some songs are exploratory plays. "
         "Decide how much earlier listening to retain when predicting the next genre and artist.",
         "Two consecutive noisy preference regimes per user, with a late switch.",
         "Fresh listeners with the same switch pattern.", ("last-three", "attention"),
     ),
     _gr(
-        "lessons", 2, "How should a course recommender learn which lesson comes next?",
+        "lessons", "public", "How should a course recommender learn which lesson comes next?",
         "Learners move through numbered lessons in one subject. They also review previous material. "
         "Compare sequence summaries for predicting the next subject and lesson number.",
         "A progression through an eight-lesson cycle interrupted by review events.",
         "New students following the same curriculum.", ("last", "recurrent"),
     ),
     _gr(
-        "basket-compression", 2, "How small can a decoder for repeat grocery orders be?",
+        "basket-compression", "public", "How small can a decoder for repeat grocery orders be?",
         "A grocery customer orders different products but tends to favor a department and pack size. "
         "Choose a compact history representation and decide whether to share size predictors across departments.",
         "Department and pack preferences with occasional independent substitutions.",
         "Independent orders from the same preference distribution.", ("last", "attention"), True,
     ),
     _gr(
-        "weekly", 3, "Which past orders predict demand on a particular weekday?",
+        "weekly", "transfer", "Which past orders predict demand on a particular weekday?",
         "Each household follows a weekly routine. A request includes its weekday and the weekday "
         "of every past order. Compare ways of aggregating purchases across days.",
         "Household-specific weekday preferences with substitutions and skipped shopping days.",
         "Changed shopping frequency alters the spacing of comparable orders.", ("calendar", "last-three"),
     ),
     _gr(
-        "intent-strength", 3, "Can a feed separate deliberate saves from casual views?",
+        "intent-strength", "transfer", "Can a feed separate deliberate saves from casual views?",
         "A user browses widely but saves a smaller set of posts. Each event includes its action type. "
         "Choose how that information should enter the prediction of the next saved post.",
         "Saves and views from a mixture of lasting preferences and unrelated browsing.",
         "An increase in casual browsing changes the mix of events.", ("action", "attention"),
     ),
     _gr(
-        "query-history", 3, "How should a product decoder use a shopper’s category query?",
+        "query-history", "transfer", "How should a product decoder use a shopper’s category query?",
         "A search specifies a category. The shopper tends to buy a different brand within each category. "
         "Use the request and their past purchases to predict the next category and brand.",
         "One preferred brand per user and category with intermittent alternative purchases.",
         "More categories compete for space in the history.", ("query", "attention"),
     ),
     _gr(
-        "tail-sizes", 3, "How should a fashion decoder generalize to uncommon size combinations?",
+        "tail-sizes", "transfer", "How should a fashion decoder generalize to uncommon size combinations?",
         "A customer’s history signals both garment type and size. Many garment types have only a few "
         "common sizes in the training catalog. Compare how much information to share across item codes.",
         "Correlated garment and size choices observed through noisy purchase histories.",
         "Previously rare garment and size combinations make up more orders.", ("last-three", "recurrent"),
     ),
     _gr(
-        "uneven-time", 3, "Can a compact decoder handle long gaps between store visits?",
+        "uneven-time", "transfer", "Can a compact decoder handle long gaps between store visits?",
         "The last twelve visits may span days or months. The current shopping need is temporary. "
         "Each event includes its age in days. Choose a small decoder that retains ranking quality.",
         "Independent inter-visit gaps and a short-lived shopping need superimposed on older activity.",
         "The distribution of time between visits changes.", ("elapsed", "last-three"), True,
     ),
     _gr(
-        "cross-store", 3, "How can one decoder use two stores with different item codes?",
+        "cross-store", "transfer", "How can one decoder use two stores with different item codes?",
         "Two storefronts sell related products under separate numbering conventions. "
         "A store tag is available for every interaction. Recommend for the first storefront.",
         "The other store reverses the within-category item numbering. Customers use both stores.",
         "The secondary store contributes a larger share of the history.", ("store", "attention"),
     ),
     _gr(
-        "replay", 3, "Which recent podcast is a listener likely to replay?",
+        "replay", "transfer", "Which recent podcast is a listener likely to replay?",
         "Listeners often revisit a particular episode among otherwise varied plays. "
         "Past episodes remain eligible for recommendation. Choose how to summarize repeated listens.",
         "One favorite episode recurs at random positions among exploratory plays.",
@@ -238,9 +238,9 @@ class Catalog(nn.Module):
         return (coarse[:, :, None] + conditional.log_softmax(-1)).flatten(1)
 
 
-def _slate(slug, version, title, problem, source, shift, features, perf=False):
+def _slate(slug, suite, title, problem, source, shift, features, perf=False):
     return Task(
-        slug, version, "dnn", title,
+        slug, suite, "dnn", title,
         problem + " Score the same sixteen candidates with a shared neural network.",
         "Simulated choice data. " + source, shift, "ndcg@10",
         {"features": ("raw", *features), "width": ("32", "16", "8")},
@@ -250,7 +250,7 @@ def _slate(slug, version, title, problem, source, shift, features, perf=False):
 
 TASKS += [
     Task(
-        "ad-fields", 2, "dnn", "How should a conversion model combine dense fields at different scales?",
+        "ad-fields", "public", "dnn", "How should a conversion model combine dense fields at different scales?",
         "A single ad model predicts conversion after a click. Five numeric fields span several "
         "orders of magnitude alongside two continuous engagement features and a one-hot campaign. "
         "Compare input transforms without using batch statistics at serving time.",
@@ -259,14 +259,14 @@ TASKS += [
         {"features": ("raw", "log", "bounded"), "width": ("32", "16", "8")},
     ),
     _slate(
-        "bundle", 2, "Which interactions help a store recommend compatible accessories?",
+        "bundle", "public", "Which interactions help a store recommend compatible accessories?",
         "A shopper has selected a device. Both devices and accessories have six compatibility "
         "coordinates. Choose how to represent the relationship between each pair.",
         "Device and accessory features with choice probabilities driven by compatibility.",
         "New device and accessory combinations.", ("products", "gaps"),
     ),
     Task(
-        "support-search", 2, "dnn", "How compact can a code search reranker be on an unseen repository?",
+        "support-search", "public", "dnn", "How compact can a code search reranker be on an unseen repository?",
         "A new technical question has fourteen candidate playbooks and one relevant result. "
         "Each candidate has three lexical overlap scores and two frozen embedding similarities. "
         "Choose a small network that assigns probabilities over the entire candidate list.",
@@ -276,35 +276,35 @@ TASKS += [
         {"features": ("raw", "relative", "standardized"), "width": ("32", "12", "4")}, track="perf",
     ),
     _slate(
-        "price-band", 3, "How should a ranker represent an offer relative to a shopper’s budget?",
+        "price-band", "transfer", "How should a ranker represent an offer relative to a shopper’s budget?",
         "Travelers choose among hotel offers. Each option has a price and a quality estimate. "
         "The shopper’s usual nightly spend accompanies every offer. Price sensitivity can differ above and below that amount.",
         "Noisy utility with asymmetric price mismatch penalties and continuous quality scores.",
         "A market with higher prices and budgets.", ("price-gap", "over-budget"),
     ),
     _slate(
-        "creative", 3, "Can a feed ranker handle unreliable image or caption embeddings?",
+        "creative", "transfer", "Can a feed ranker handle unreliable image or caption embeddings?",
         "A viewer profile, image and caption each supply four coordinates. An ingestion flag "
         "marks which source passed review. Choose a way to combine the two modalities.",
         "One informative modality and one noisy modality per candidate with an observed reliability flag.",
         "The distribution of reliable modalities changes.", ("two-scores", "routed"),
     ),
     _slate(
-        "slate-scale", 3, "How can a small ranker compare scores from different markets?",
+        "slate-scale", "transfer", "How can a small ranker compare scores from different markets?",
         "Two upstream recommenders score each product. Their offsets and scales vary with the "
         "request, and their outputs have different predictive strength. Choose a compact slate scorer.",
         "Two noisy recommendation channels with market-dependent affine calibration.",
         "Larger between-market differences in the scale of each signal.", ("relative", "standardized"), True,
     ),
     _slate(
-        "novelty", 3, "How should a news ranker handle near-duplicate stories?",
+        "novelty", "transfer", "How should a news ranker handle near-duplicate stories?",
         "Each story has a three-dimensional topic vector and a personal relevance estimate. "
         "The slate may include several stories covering one event. Readers value distinct coverage.",
         "A mixture of independent stories and noisy versions of one event with diminishing novelty.",
         "More stories originate from the same event.", ("centroid", "neighbors"),
     ),
     _slate(
-        "promotion", 3, "How can a product ranker generalize beyond a promotional campaign?",
+        "promotion", "transfer", "How can a product ranker generalize beyond a promotional campaign?",
         "Two relevance measurements and a promotion score are available for each product. "
         "Campaign targeting favored products the customer already liked during training. "
         "Decide how much access to give the network to this signal.",
@@ -312,7 +312,7 @@ TASKS += [
         "A new promotion policy changes which products receive prominent placement.", ("organic", "drop-promo"),
     ),
     _slate(
-        "complements", 3, "How should a model link a basket to complementary products?",
+        "complements", "transfer", "How should a model link a basket to complementary products?",
         "A shopper’s basket and potential additions have separate four-coordinate descriptions. "
         "An attribute of the basket can make a different attribute of an addition valuable. "
         "Choose how the ranker should combine both sets of attributes.",
@@ -320,7 +320,7 @@ TASKS += [
         "Baskets shift toward a different distribution of attributes.", ("products", "outer"),
     ),
     _slate(
-        "feedback", 3, "How compactly can a recommender use both likes and dislikes?",
+        "feedback", "transfer", "How compactly can a recommender use both likes and dislikes?",
         "A profile stores separate four-dimensional averages for likes and dislikes. Each new "
         "video is in the same space. Compare ways of combining the two sources of feedback.",
         "Choices favor agreement with likes and penalize similarity to dislikes.",
@@ -514,7 +514,7 @@ class Ranker(nn.Module):
 def data(task, split, seed):
     rng = np.random.default_rng(seed)
     n = 1536 if split == "train" else 512
-    shift = task.version == 3 and split == "test"
+    shift = task.suite == "transfer" and split == "test"
     if task.family == "gr":
         x, y = _sessions(task.slug, rng, n, shift)
     elif task.slug == "support-search":

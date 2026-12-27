@@ -29,7 +29,7 @@ def starter(task):
         "from torch import nn",
         "from torch.nn import functional as F",
     ]
-    if task.version == 4:
+    if task.policy.plateau:
         # Ship the implementation of the architecture without workload generation.
         _, marker, model = inspect.getsource(owner).partition("# Participant model")
         if not marker:
@@ -91,7 +91,7 @@ def export(task, folder, *, include_plateau=False):
         k: getattr(task, k)
         for k in (
             "id",
-            "version",
+            "suite",
             "track",
             "family",
             "slug",

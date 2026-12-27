@@ -9,7 +9,16 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from . import judge, study
-from .engine import BATCH, BUDGET, MAX_PARAMETERS, MAX_SECONDS, TASKS, public_data
+from .engine import (
+    BATCH,
+    BUDGET,
+    MAX_PARAMETERS,
+    MAX_SECONDS,
+    TASKS,
+    public_data,
+    task_ids,
+)
+from .spec import SUITES
 
 
 def dump(obj):
@@ -32,20 +41,25 @@ def save(path, obj):
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="cmd", required=True)
+    commands.add_parser(
+        "suites", help="Show the task counts and evaluation rules for each suite"
+    )
     export = commands.add_parser("export", help="Create a clean participant packet")
     export.add_argument("task")
     export.add_argument("directory", type=Path)
     export.add_argument(
-        "--plateau", action="store_true", help="Include the four V4 development trials"
+        "--plateau",
+        action="store_true",
+        help="Include the four recorded trials of a stalled search",
     )
     listing = commands.add_parser("list", help="List architecture questions")
-    listing.add_argument("--version", type=int, choices=[2, 3, 4])
-    listing.add_argument("--family")
+    listing.add_argument("--suite", choices=SUITES)
+    listing.add_argument("--family", choices=sorted({t.family for t in TASKS.values()}))
     listing.add_argument("--track", choices=["quality", "perf"])
     for action, help_text in (
         ("show", "Print the input contract and search space"),
         ("start", "Fit the baseline in a new session"),
-        ("control", "Run and lock a random eight-trial control"),
+        ("control", "Run and lock a random search on one task"),
     ):
         p = commands.add_parser(action, help=help_text)
         p.add_argument("task")
@@ -55,7 +69,7 @@ def cli():
             p.add_argument(
                 "--plateau",
                 action="store_true",
-                help="Resume a V4 history with four trials left",
+                help="Resume a stalled search in the plateau suite",
             )
     trial = commands.add_parser(
         "trial", help="Fit one proposed architecture and record validation"
@@ -64,6 +78,12 @@ def cli():
     choice = trial.add_mutually_exclusive_group(required=True)
     choice.add_argument(
         "--config", type=json.loads, help="JSON object, including unchanged axes"
+    )
+    choice.add_argument(
+        "--config-file",
+        type=Path,
+        metavar="PATH",
+        help="Read the same architecture choices from a JSON file",
     )
     choice.add_argument(
         "--reviewed-model",
@@ -79,24 +99,23 @@ def cli():
         "--pick", type=int, help="Defaults to the best eligible validation trial"
     )
     private = commands.add_parser(
-        "provision", help="Evaluator only. Draw private V3 and V4 workloads"
+        "provision", help="Evaluator only. Draw private test workloads"
     )
     private.add_argument("directory", type=Path)
     private.add_argument(
-        "--version",
-        type=int,
-        choices=[3, 4],
-        help="Provision only one edition (default both)",
+        "--suite",
+        choices=[name for name, policy in SUITES.items() if policy.private],
+        help="Provision a single suite (default all private suites)",
     )
     score = commands.add_parser(
         "score", help="Evaluator only. Refit a frozen architecture"
     )
     score.add_argument("run", type=Path)
-    score.add_argument("--pack", type=Path, help="Private V3 or V4 folder")
+    score.add_argument("--pack", type=Path, help="Evaluator's private test folder")
     score.add_argument("--out", type=Path, required=True)
     score.add_argument(
         "--commitment",
-        help="Receipt recorded by the evaluator when locking (required in V3 and V4)",
+        help="Receipt recorded when locking (required for private test workloads)",
     )
     score.add_argument(
         "--allow-reviewed-code",
@@ -104,22 +123,39 @@ def cli():
         help="Execute a reviewed custom model in this process",
     )
     args = parser.parse_args()
+    if args.cmd == "suites":
+        for name, policy in SUITES.items():
+            count = sum(t.suite == name for t in TASKS.values())
+            evaluation = "private test pack" if policy.private else "public test split"
+            if policy.plateau:
+                evaluation += ", optional stalled search"
+            print(f"{name:10} {count:3} tasks   {policy.title} ({evaluation})")
+        return
     if args.cmd == "list":
-        for t in sorted(TASKS.values(), key=lambda t: t.id):
+        for key in task_ids():
+            t = TASKS[key]
             if all(
                 getattr(args, k) in (None, getattr(t, k))
-                for k in ("version", "family", "track")
+                for k in ("suite", "family", "track")
             ):
                 print(f"{t.id:36} {t.track:8} {t.title}")
         return
     if args.cmd == "provision":
-        tasks = [t for t in TASKS.values() if args.version in (None, t.version)]
+        tasks = [
+            t
+            for t in TASKS.values()
+            if t.policy.private and args.suite in (None, t.suite)
+        ]
         print("Pack commitment", judge.provision(args.directory, tasks))
         return
     if hasattr(args, "task"):
         if args.task not in TASKS:
-            parser.error("Unknown task. Use list to see available IDs.")
+            parser.error(
+                "Unknown task. Use list to see IDs in suite.family.slug format."
+            )
         task = TASKS[args.task]
+        if getattr(args, "plateau", False) and not task.policy.plateau:
+            parser.error("--plateau requires a task from the plateau suite")
     if args.cmd == "export":
         from .participant import export as write_packet
 
@@ -168,6 +204,8 @@ def cli():
             return
         run = json.loads(args.run.read_text())
         if args.cmd == "trial":
+            if args.config_file is not None:
+                args.config = json.loads(args.config_file.read_text(encoding="utf-8"))
             candidate = (
                 {"source": args.reviewed_model.read_text()}
                 if args.reviewed_model
@@ -185,9 +223,9 @@ def cli():
             print("Commitment", receipt)
         elif args.cmd == "score":
             task = study.check_lock(run)
-            if task.version >= 3 and not args.commitment:
+            if task.policy.private and not args.commitment:
                 parser.error(
-                    f"V{task.version} requires the lock receipt from the evaluator"
+                    f"The {task.suite} suite requires the lock receipt from the evaluator"
                 )
             if args.commitment and args.commitment != run["commitment"]:
                 parser.error("Run differs from the recorded commitment")

@@ -1,12 +1,14 @@
 # Instinct AutoResearch evaluation protocol
 
-[Overview](README.md) · [V2 tasks](v2/README.md) · [V3 tasks](v3/README.md) · [V4 tasks](v4/README.md)
+[Overview](README.md) · [Public](public/README.md) · [Transfer](transfer/README.md) · [Plateau](plateau/README.md)
 
 ## Unit of evaluation
 
 A task fixes an input contract, a trainable model family, a budget and a target metric. Each session tests one research policy on that task. Record who proposed each architecture, the version of the agent, its reasoning and tool budgets, and all failed trials. Run multiple independent sessions before comparing agents. Keep related tasks together when estimating uncertainty across data sources.
 
-### V2 and V3 model families and data
+Task IDs follow `suite.family.slug`. The [suite configuration](configs/suites.json) defines evaluation access, starting modes and tie rules. The [shared protocol](configs/protocol.json) sets resource limits and seeds.
+
+### Public and Transfer model families and data
 
 | Family | Architectural requirements | Evidence |
 |---|---|---|
@@ -16,30 +18,30 @@ A task fixes an input contract, a trainable model family, a budget and a target 
 | [Vision](vision.py) | Preserve the supplied scan or scene and the output resolution or label vocabulary. | Nine tasks partition the [UCI optical digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) into 999/399/399 rows before processing. Six use procedural scenes. |
 | [Tabular, temporal and sets](structured.py) | Respect the feature and time horizon contracts. A set model must be invariant to element order. | Wine, Diabetes and Breast Cancer come from [scikit-learn datasets](https://scikit-learn.org/stable/datasets/toy_dataset.html). Preprocessing fits on training data. The other twelve tasks use controlled simulations. |
 
-### V4 model families and data
+### Plateau model families and data
 
-The 30 V4 tasks offer 108 or 144 configurations each. Architecture decisions include how to combine signals, which context to retain, how to share parameters and where to spend a limited model size budget.
+The 30 Plateau tasks offer 108 or 144 configurations each. Architecture decisions include how to combine signals, which context to retain, how to share parameters and where to spend a limited model size budget.
 
 | Tasks | Input and transfer conditions |
 |---|---|
-| [5 SLM and 5 GR](sequence4.py) | Two decoders use 12 scikit-learn source files partitioned by module before extracting prefixes. The other three use generated sequences. Five retrieval experiments change the distribution of catalog events and require group and conditional slot predictions. |
-| [5 vision and 5 DNN](perception4.py) | Two image tasks apply new perturbations to the same 999/399/399 digit partition used in earlier editions. Three generate scenes. The five rankers learn from simulated choices and clicks under changes in user behavior or context. |
-| [3 tabular, 4 temporal and 3 sets](structured4.py) | The assay task withholds the target feature from the Wine data. The bag regression task reuses the digit partition. Eight simulations change sensor, process or population conditions. The three set tasks require order-invariant predictions. |
+| [5 SLM and 5 GR](plateau_sequence.py) | Two decoders use 12 scikit-learn source files partitioned by module before extracting prefixes. The other three use generated sequences. Five retrieval experiments change the distribution of catalog events and require group and conditional slot predictions. |
+| [5 vision and 5 DNN](plateau_perception.py) | Two image tasks apply new perturbations to the same 999/399/399 digit partition used in Public and Transfer. Three generate scenes. The five rankers learn from simulated choices and clicks under changes in user behavior or context. |
+| [3 tabular, 4 temporal and 3 sets](plateau_structured.py) | The assay task withholds the target feature from the Wine data. The bag regression task reuses the digit partition. Eight simulations change sensor, process or population conditions. The three set tasks require order-invariant predictions. |
 
-Six V4 tasks use real inputs. The Wine task and all three digit tasks reuse the underlying held-out rows from public V2 splits. A new pack can change a transformation, subsample or initialization while retaining those source rows. Keep tasks that share data together when estimating uncertainty.
+Six Plateau tasks use real inputs. The Wine task and all three digit tasks reuse the underlying held-out rows from the Public suite. A new pack can change a transformation, subsample or initialization while retaining those source rows. Keep tasks that share data together when estimating uncertainty.
 
 The data include shared sources and different levels of difficulty. Synthetic tasks measure specific inductive biases. The supplied rules can favor a particular architecture. Results on these tasks alone cannot establish production gains.
 
 ## Participant and operator roles
 
-1. The operator fixes a checkout, CPU environment and task list, then provisions a single private pack for the round. By default `provision` includes V3 and V4. Use `--version 4` for a V4-only round. Keep its digest independently. Use a fresh pack for each future round. Reusing a public generator still tests generalization to a different draw of those mechanisms.
+1. The operator fixes a checkout, CPU environment and task list. Public uses reproducible test splits. For Transfer and Plateau, provision a fresh private pack before each round and record its digest independently. By default `provision` covers both private suites. Use `--suite transfer` or `--suite plateau` to select one.
 2. Give the agent only the output of `export`. It includes development arrays, a model file, the task specification and submission rules. Keep the generation code, test arrays, results and session files on the operator side. The agent may inspect training data and use validation feedback. Never update weights on validation examples.
 3. Record a hypothesis before every trial. For example, predict which failure mode a gate should address and what would falsify that prediction. Submit a complete set of choices or a reviewed model file. An agent may adapt after each validation result.
 4. Charge every submitted trial, including duplicates and failed fits. A malformed CLI invocation before submission does not start a trial. Trial 1 is the fixed starter. At most seven other submissions are allowed. The operator controls the session log, environment and external task budget.
-5. Commit one eligible model per task before viewing any final scores. Record the lock receipt outside the session file. The default maximizes validation gain. V2 and V3 break ties in favor of the earlier trial. V4 favors a smaller model for equal quality gains and better quality for equal size savings. A stable digest of the candidate breaks remaining ties. A participant may explicitly pick another eligible model or retain the starter.
+5. Commit one eligible model per task before viewing any final scores. Record the lock receipt outside the session file. The default maximizes validation gain. Public and Transfer break ties in favor of the earlier trial. Plateau favors a smaller model for equal quality gains and better quality for equal size savings. A stable digest of the candidate breaks remaining ties. A participant may explicitly pick another eligible model or retain the starter.
 6. The evaluator refits the selected model and baseline on the same three new seeds and the original training data. Reuse the identical fit if the starter is selected. Run the final evaluation once per committed submission after all participants have locked. Record unsuccessful or incomplete sessions in coverage statistics.
 
-## V4 plateau starts
+## Plateau starts
 
 Choose one mode before collecting proposals. A fresh search starts at trial 1. For a continuation, use [`export --plateau` and `start --plateau`](README.md#resume-a-stalled-search). All researchers on the same task receive an identical four-trial history. Trial 2 improved on the starter in every released history. Trials 3 and 4 failed to displace it. A quality gate failure can count as a miss. The researcher has four submissions left. The evaluator checks the exact supplied history before any final fit.
 
@@ -47,7 +49,7 @@ Choose one mode before collecting proposals. A fresh search starts at trial 1. F
 
 **What counts as a breakthrough.** The evaluator refits the incumbent, starter and selected model on the same three seeds. Identical models can share fits. The ordinary `gain` uses the starter. The `plateau` fields compare with the incumbent. For a quality task, use the signed change in the mean metric. For a size task, divide the further reduction in model elements by the original starter size. The original starter defines both quality gates. A failed test gate yields a null `test_delta`. A `confirmed` break requires eligibility and both `validation_delta` and `test_delta` greater than 1e-9. An exact tie never counts as a break.
 
-**How to audit.** Run `python -m benchmark.autoresearch.screening` to replay all 30 histories from the [control](results/search.jsonl), [additional measurements](results/v4-probes.jsonl) and [locked starts](results/plateaus.jsonl). Add `--refit v4-slm-operator` to retrain that panel on both validation seeds. Keep the screen and result pages away from participants. The histories deliberately select problems with remaining validation improvements. They cannot estimate how often a naturally stalled search can recover, and a validation improvement can still regress on transfer.
+**How to audit.** Run `python -m benchmark.autoresearch.screening` to replay all 30 histories from the [control](results/search.jsonl), [additional measurements](results/plateau-probes.jsonl) and [locked starts](results/plateaus.jsonl). Add `--refit plateau.slm.operator` to retrain that panel on both validation seeds. Keep the screen and result pages away from participants. The histories deliberately select problems with remaining validation improvements. They cannot estimate how often a naturally stalled search can recover, and a validation improvement can still regress on transfer.
 
 ## Trust boundary
 
@@ -60,8 +62,8 @@ The JSON architecture path calls only bundled model builders. A custom submissio
 - CPU reference environment uses Linux x86-64, Python 3.12 and the [pinned CPU dependencies](requirements.txt). One PyTorch thread, deterministic algorithms and no accelerators.
 - Use AdamW with a fixed task learning rate, weight decay 0.01, gradient norm clipping at 1 and 64 examples per update, sampled with replacement. Each task uses the same number of updates for all models. Check the task page for the exact count. Classification and ranking minimize cross entropy. Regression minimizes mean squared error.
 - One fit has a six-second process CPU limit, including construction, training and inference. Data preparation runs before this timer. Each architecture has at most 200,000 scalar parameter and registered buffer elements. The model must have trainable parameters. Do not change model size between training and inference.
-- The two validation seeds are 209 and 331. A dedicated sampler generator keeps batches aligned across architectures. For V2, refit seeds are 1103, 1301 and 1453. V3 and V4 draw independent refit seeds and keep them in the private pack.
-- A private pack contains an NPZ test workload per task and a manifest of sample seeds, model seeds, protocol identifiers and file checksums. The V3 and V4 pilots used separate packs. Their hashes are recorded in the results. New draws should differ. The generator families and public source datasets remain discoverable. Private draws alone cannot prevent prior familiarity with the task.
+- The two validation seeds are 209 and 331. A dedicated sampler generator keeps batches aligned across architectures. For Public, refit seeds are 1103, 1301 and 1453. Transfer and Plateau draw independent refit seeds and keep them in the private pack.
+- A private pack contains an NPZ test workload per task and a manifest of sample seeds, model seeds, protocol identifiers and file checksums. The Transfer and Plateau pilots used separate packs. Their hashes are recorded in the results. New draws should differ. The generator families and public source datasets remain discoverable. Private draws alone cannot prevent prior familiarity with the task.
 
 ## Metrics
 
@@ -75,8 +77,10 @@ The study records first-edit gain, the best eligible gain through each trial, me
 
 ## Published reference
 
-The [search records](results/search.jsonl) cover 800 proposals and 1,600 validation fits across the 100 executable tasks. They include model sizes, losses, CPU times, lock summaries and receipts. The [final records](results/refits.jsonl) contain 300 pairs of test scores. The first 70 lines of each file preserve the V2 and V3 control, which trained 1,504 models including refits. V4 appends 30 tasks evaluated on a separate pack. The [protocol aliases](results/legacy-protocols.json) map exact fingerprints for the unchanged V2 and V3 protocols to their original receipts after the registry upgrade. A later edit to a fingerprinted file invalidates the corresponding mapping.
+The [search records](results/search.jsonl) cover 800 proposals and 1,600 validation fits across the 100 executable tasks. They include model sizes, losses, CPU times, lock summaries and receipts. The [final records](results/refits.jsonl) contain 300 pairs of test scores. The Public and Transfer control trained 1,504 models including refits. The 30 Plateau tasks used a separate evaluation pack.
 
-The control starts from scratch and samples seven distinct alternatives uniformly without replacement using a fixed per-task seed. This exhausts the supplied choices on 20 V2 and V3 tasks. V4 has at least 100 untried choices after eight trials. To reproduce just that edition use `python -m benchmark.autoresearch.control --version 4 --pack PACK --out NEW_FOLDER`.
+The namespace change preserved the original task seeds and measurements. Each record now uses `suite.family.slug`. Because the task ID is part of the lock, the published sessions and their corresponding refits carry matching new receipts. Existing session files and private test packs are still readable under their original IDs. [Protocol aliases](results/legacy-protocols.json) preserve compatibility for the exact source and configuration fingerprints verified during migration. Changing training settings or model code invalidates the affected receipts.
+
+The control starts from scratch and samples seven distinct alternatives uniformly without replacement using a fixed per-task seed. This exhausts the supplied choices on 20 tasks across Public and Transfer. Each Plateau task has at least 100 untried choices after eight trials. To reproduce the Plateau control use `python -m benchmark.autoresearch.control --suite plateau --pack PACK --out NEW_FOLDER`.
 
 Compare continuations with policies that share the same four starting trials. The published eight-trial control has a different starting history and cannot serve as that comparison. Model development included validation checks. These controls are descriptive. Use multiple independent rounds, precommit the procedure and report coverage and results by family.

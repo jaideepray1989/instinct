@@ -1,0 +1,33 @@
+# AutoResearch configuration
+
+[Choose a suite](../README.md#choose-a-suite) · [Run an experiment](../README.md#run-an-experiment) · [Scoring rules](../PROTOCOL.md)
+
+## Propose a model
+
+For a trial, copy an [example JSON file](examples/) and edit the architecture choices. Its filename gives the task ID in `suite.family.slug` form. The session determines which choices are valid. Include every axis, using the string values shown by `show`.
+
+For example, try a dilated convolution with query pooling and a residual head on [Python statement prediction](../plateau/quality/slm/statement.md). Run these commands from the repository root after [installing the CPU dependencies](../README.md#run-an-experiment).
+
+```bash
+python -m benchmark.autoresearch show plateau.slm.statement
+python -m benchmark.autoresearch start plateau.slm.statement .grove/statement.json --plateau
+python -m benchmark.autoresearch trial .grove/statement.json \
+  --config-file benchmark/autoresearch/configs/examples/plateau.slm.statement.json \
+  --hypothesis 'Weighting earlier tokens by their relevance to the last token should reduce log loss.'
+```
+
+The supplied history uses four trials. The command above uses a fifth. Omit `--plateau` on `start` to begin with only the starter. The evaluator keeps the private test workload separate.
+
+## Benchmark settings
+
+The evaluator reads these files automatically. Leave them fixed when comparing researchers or verifying published results.
+
+| File | Setting | Meaning |
+|---|---|---|
+| [suites.json](suites.json) | `private` | Final scoring requires a private test pack and a lock receipt. |
+| [suites.json](suites.json) | `plateau` | The suite supports an optional four-trial history on `start` and `export`. |
+| [suites.json](suites.json) | `tie_break` | `first` keeps the earliest validation winner. `secondary_metric` favors better quality for equal size savings and smaller models for equal quality gains. |
+| [protocol.json](protocol.json) | `trials`, `batch_size`, `max_elements`, `cpu_seconds_per_fit` | Shared search budget and training limits. |
+| [protocol.json](protocol.json) | `validation_seeds`, `public_refit_seeds` | Common validation seeds and Public test seeds. Private refit seeds stay in the evaluator's pack. |
+
+Changing a benchmark setting changes the protocol fingerprint. Published histories and receipts require their original settings. Task-specific learning rates, training steps and architecture options appear in `show`.

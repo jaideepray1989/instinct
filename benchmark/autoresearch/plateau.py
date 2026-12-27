@@ -1,4 +1,4 @@
-"""V4 four-trial starts, constructed on validation only and scored against the incumbent."""
+"""Four-trial starts, constructed on validation only and scored against the incumbent."""
 
 import json
 import random
@@ -23,8 +23,8 @@ def panel(task):
 
 
 def record(task):
-    if task.version != 4:
-        raise ValueError("Plateau starts are available only for V4")
+    if not task.policy.plateau:
+        raise ValueError("Plateau starts are available only in the plateau suite")
     path = ROOT / "plateaus.jsonl"
     run = next(
         (
@@ -61,8 +61,8 @@ def resume(task):
 
 def screen(task, measurements):
     """Build a development fixture from a fixed sample. No final data are used."""
-    if task.version != 4 or len(measurements) != SCREEN:
-        raise ValueError("Expected one V4 development panel")
+    if not task.policy.plateau or len(measurements) != SCREEN:
+        raise ValueError("Expected one plateau development panel")
     candidates = []
     for cfg, v in zip(panel(task), measurements, strict=True):
         candidates.append(
@@ -112,7 +112,12 @@ def screen(task, measurements):
 
 def check_prefix(run):
     """Verify the initial history before executing any submitted code."""
-    prefix = record(engine.TASKS[run["task"]])
+    prefix = record(engine.recorded_task(run["task"]))
+    if run["task"] != prefix["task"]:
+        # Recreate the original prefix receipt for a previously locked session.
+        prefix["task"] = run["task"]
+        del prefix["commitment"]
+        prefix["commitment"] = study.digest(prefix)
     if (
         run["plateau"] != prefix["commitment"]
         or run["trials"][:PREFIX] != prefix["trials"]
@@ -123,7 +128,7 @@ def check_prefix(run):
 
 def score_delta(run, result, test, seeds):
     """Report a frozen resume attempt relative to its pre-search incumbent."""
-    task = engine.TASKS[run["task"]]
+    task = engine.recorded_task(run["task"])
     prefix = check_prefix(run)
     n = prefix["lock"]["selected"]
     incumbent = prefix["trials"][n - 1]
