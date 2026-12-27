@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Added [unified selection](results/unified/README.md) with direct scoring, an uncertainty margin and seeded exploration. The scorecard compares six policies over five orders and reports both fixed and additive plan budgets.
 * Added [optional utility ranking](benchmark/combined/UTILITY.md) for architecture experiments and additive research plans. Existing selection defaults are unchanged.
 * Added the [six-policy comparison](results/utility/README.md), a learning curve over five task orders, per-decision evidence and an offline verifier. Run `python -m scripts.utility_scorecard` from the checkout.
 

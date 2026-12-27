@@ -1,0 +1,511 @@
+{
+  "orders": [
+    4219,
+    7039,
+    12721,
+    19403,
+    26003
+  ],
+  "unique_edits": 419,
+  "unique_refits": 708,
+  "top1": 79,
+  "top5": 125,
+  "available_recoveries": [
+    "p10-rollout-kv-pressure",
+    "oss-q003"
+  ],
+  "policies": {
+    "plain": {
+      "by_order": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "confirmed": 30,
+      "supported": 10,
+      "rate": 0.6,
+      "points": 11.563812,
+      "all_rewards": [
+        315,
+        680,
+        505
+      ],
+      "matched_slot_outcomes": [
+        0,
+        0,
+        0
+      ],
+      "applied": 0,
+      "selected": 0,
+      "rewards": [
+        0,
+        0,
+        0
+      ],
+      "plans_by_order": [
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "extras": 0.0,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.66,
+          "points": 8.449401
+        },
+        {
+          "end": 20,
+          "rate": 0.58,
+          "points": 12.418999
+        },
+        {
+          "end": 30,
+          "rate": 0.54,
+          "points": 8.533704
+        },
+        {
+          "end": 40,
+          "rate": 0.68,
+          "points": 17.5369
+        },
+        {
+          "end": 50,
+          "rate": 0.54,
+          "points": 10.880057
+        }
+      ],
+      "recovered": 0,
+      "displaced": 0,
+      "fixed5": 125,
+      "expanded": 125,
+      "vs_evidence": [
+        1,
+        0,
+        249
+      ],
+      "different_vs_evidence": 39,
+      "vs_plain": [
+        0,
+        0,
+        250
+      ],
+      "different_vs_plain": 0
+    },
+    "evidence": {
+      "by_order": [
+        30,
+        30,
+        30,
+        29,
+        30
+      ],
+      "confirmed": 29.8,
+      "supported": 10,
+      "rate": 0.596,
+      "points": 11.374688,
+      "all_rewards": [
+        309,
+        683,
+        508
+      ],
+      "matched_slot_outcomes": [
+        105,
+        0,
+        71
+      ],
+      "applied": 231,
+      "selected": 33,
+      "rewards": [
+        1,
+        144,
+        86
+      ],
+      "plans_by_order": [
+        127,
+        126,
+        127,
+        127,
+        127
+      ],
+      "extras": 136.0,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.66,
+          "points": 8.477922
+        },
+        {
+          "end": 20,
+          "rate": 0.58,
+          "points": 12.18892
+        },
+        {
+          "end": 30,
+          "rate": 0.52,
+          "points": 8.335322
+        },
+        {
+          "end": 40,
+          "rate": 0.68,
+          "points": 17.237695
+        },
+        {
+          "end": 50,
+          "rate": 0.54,
+          "points": 10.633581
+        }
+      ],
+      "recovered": 1.8,
+      "displaced": 1,
+      "fixed5": 125.8,
+      "expanded": 126.8,
+      "vs_evidence": [
+        0,
+        0,
+        250
+      ],
+      "different_vs_evidence": 0,
+      "vs_plain": [
+        0,
+        1,
+        249
+      ],
+      "different_vs_plain": 39
+    },
+    "contextual": {
+      "by_order": [
+        30,
+        30,
+        30,
+        29,
+        30
+      ],
+      "confirmed": 29.8,
+      "supported": 10,
+      "rate": 0.596,
+      "points": 11.374634,
+      "all_rewards": [
+        309,
+        684,
+        507
+      ],
+      "matched_slot_outcomes": [
+        107,
+        0,
+        69
+      ],
+      "applied": 232,
+      "selected": 30,
+      "rewards": [
+        1,
+        147,
+        84
+      ],
+      "plans_by_order": [
+        127,
+        127,
+        127,
+        127,
+        127
+      ],
+      "extras": 137.0,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.66,
+          "points": 8.487403
+        },
+        {
+          "end": 20,
+          "rate": 0.58,
+          "points": 12.244125
+        },
+        {
+          "end": 30,
+          "rate": 0.52,
+          "points": 8.226041
+        },
+        {
+          "end": 40,
+          "rate": 0.68,
+          "points": 17.237695
+        },
+        {
+          "end": 50,
+          "rate": 0.54,
+          "points": 10.677906
+        }
+      ],
+      "recovered": 2,
+      "displaced": 1,
+      "fixed5": 126,
+      "expanded": 127,
+      "vs_evidence": [
+        0,
+        0,
+        250
+      ],
+      "different_vs_evidence": 7,
+      "vs_plain": [
+        0,
+        1,
+        249
+      ],
+      "different_vs_plain": 37
+    },
+    "unified": {
+      "by_order": [
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "confirmed": 29,
+      "supported": 10,
+      "rate": 0.58,
+      "points": 11.425827,
+      "all_rewards": [
+        305,
+        692,
+        503
+      ],
+      "matched_slot_outcomes": [
+        81,
+        0,
+        69
+      ],
+      "applied": 187,
+      "selected": 18,
+      "rewards": [
+        0,
+        122,
+        65
+      ],
+      "plans_by_order": [
+        126,
+        126,
+        126,
+        126,
+        126
+      ],
+      "extras": 70.0,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.66,
+          "points": 8.454748
+        },
+        {
+          "end": 20,
+          "rate": 0.56,
+          "points": 12.311316
+        },
+        {
+          "end": 30,
+          "rate": 0.46,
+          "points": 8.313663
+        },
+        {
+          "end": 40,
+          "rate": 0.68,
+          "points": 17.237695
+        },
+        {
+          "end": 50,
+          "rate": 0.54,
+          "points": 10.811712
+        }
+      ],
+      "recovered": 1,
+      "displaced": 0,
+      "fixed5": 126,
+      "expanded": 126,
+      "vs_evidence": [
+        0,
+        4,
+        246
+      ],
+      "different_vs_evidence": 32,
+      "vs_plain": [
+        0,
+        5,
+        245
+      ],
+      "different_vs_plain": 29
+    },
+    "uncertainty": {
+      "by_order": [
+        29,
+        29,
+        29,
+        29,
+        30
+      ],
+      "confirmed": 29.2,
+      "supported": 10,
+      "rate": 0.584,
+      "points": 11.470568,
+      "all_rewards": [
+        307,
+        693,
+        500
+      ],
+      "matched_slot_outcomes": [
+        65,
+        0,
+        50
+      ],
+      "applied": 134,
+      "selected": 12,
+      "rewards": [
+        0,
+        84,
+        50
+      ],
+      "plans_by_order": [
+        126,
+        126,
+        126,
+        126,
+        126
+      ],
+      "extras": 38.2,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.66,
+          "points": 8.390663
+        },
+        {
+          "end": 20,
+          "rate": 0.58,
+          "points": 12.355525
+        },
+        {
+          "end": 30,
+          "rate": 0.46,
+          "points": 8.340266
+        },
+        {
+          "end": 40,
+          "rate": 0.68,
+          "points": 17.47915
+        },
+        {
+          "end": 50,
+          "rate": 0.54,
+          "points": 10.787239
+        }
+      ],
+      "recovered": 1,
+      "displaced": 0,
+      "fixed5": 126,
+      "expanded": 126,
+      "vs_evidence": [
+        0,
+        3,
+        247
+      ],
+      "different_vs_evidence": 34,
+      "vs_plain": [
+        0,
+        4,
+        246
+      ],
+      "different_vs_plain": 18
+    },
+    "exploration": {
+      "by_order": [
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "confirmed": 29,
+      "supported": 10,
+      "rate": 0.58,
+      "points": 11.381056,
+      "all_rewards": [
+        305,
+        693,
+        502
+      ],
+      "matched_slot_outcomes": [
+        83,
+        0,
+        71
+      ],
+      "applied": 193,
+      "selected": 21,
+      "rewards": [
+        0,
+        126,
+        67
+      ],
+      "plans_by_order": [
+        126,
+        126,
+        126,
+        126,
+        126
+      ],
+      "extras": 81.2,
+      "curve": [
+        {
+          "end": 10,
+          "rate": 0.66,
+          "points": 8.454748
+        },
+        {
+          "end": 20,
+          "rate": 0.56,
+          "points": 12.279198
+        },
+        {
+          "end": 30,
+          "rate": 0.46,
+          "points": 8.177134
+        },
+        {
+          "end": 40,
+          "rate": 0.68,
+          "points": 17.237695
+        },
+        {
+          "end": 50,
+          "rate": 0.54,
+          "points": 10.756507
+        }
+      ],
+      "recovered": 1,
+      "displaced": 0.2,
+      "fixed5": 125.8,
+      "expanded": 126,
+      "vs_evidence": [
+        0,
+        4,
+        246
+      ],
+      "different_vs_evidence": 32,
+      "vs_plain": [
+        0,
+        5,
+        245
+      ],
+      "different_vs_plain": 34
+    }
+  },
+  "sha256": {
+    "discovery.csv": "6a3530b09ae54c6be151d88e6a55218a81fc059f17656b546143429876bb19a0",
+    "decisions.csv": "f0bb7fabf43bafab2b069aad4dfe9109118ff1cd14870e512830b2afff03d240",
+    "plans.csv": "a4760bdbcf5b509db486fa77610b4f6d4cf7c4b7f1058fa90522de728d750c05",
+    "pool.csv": "b2c562dcd37a2d92f04fd00ae9dca237f669cb3f5711429d903f553be5ea0951"
+  }
+}

@@ -4,6 +4,8 @@ Utility ranking is an optional second step after evidence screening. It asks whe
 
 [Six-policy comparison and learning curve](../../results/utility/README.md) · [Ranker](../../modelgrove/memory/utility_ranker.py) · [Discovery and proposal adapter](utility_ranking.py)
 
+To compare the reserve directly with the independent idea it would replace, see the [unified selection results](../../results/unified/README.md). Use the [unified adapter](unified.py) with a separate ledger and pass `credit_all=True` to `snapshot` to learn from each completed edit. The three policy names are `unified`, `uncertainty` and `exploration`. The default ledger still credits only interventions applied through memory.
+
 ## Rank two eligible alternatives
 
 This example needs only Python and the source checkout. Two past tasks tried the same intervention. One regressed and one was inconclusive.

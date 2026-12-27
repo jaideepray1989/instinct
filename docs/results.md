@@ -6,6 +6,7 @@ Choose the result that matches your decision. A trained architecture, a proposal
 
 | Question | Observed result | Evidence |
 |---|---|---|
+| Should a memory idea replace an independent draft? | With a margin for uncertainty, memory replaced 134 drafts across five orders. It confirmed 29.2 improvements per 50 tasks against 30 for plain Max. Only one task differed. | [Unified selection](../results/unified/README.md) · [Decision log](../results/unified/decisions.csv) |
 | Does learning from prior applications improve ranking? | Over five orders of 50 tasks the evidence gate averaged 27.8 confirmations and every utility variant averaged 27.6. All six policies covered 125/200 plans with shared drafts. | [Ranking study](../results/utility/README.md) · [Learning curve](../results/utility/learning-curve.svg) |
 | Does memory rescue missed improvements? | In 50 Hard Discovery tasks, existing evidence-gated memory confirmed 29 improvements. Independent generation confirmed 28, complementary generation 27 and plain Max 25. | [Four-policy study](../results/complementary/README.md) · [CSV](../results/complementary/discovery.csv) |
 | Does reflection break a plateau? | Across 30 tasks in three orders, Astra High with combined reflection confirmed 45/90 breaks on the primary pack. Plain High confirmed 44. Literature-only High confirmed 47. | [Paired results and replication](../benchmark/combined/RESULTS.md) |
@@ -26,15 +27,17 @@ Use the repository root or the extracted source bundle. The following commands r
 python -m scripts.scorecard
 python -m scripts.scorecard --json
 python -m scripts.utility_scorecard
+python -m scripts.unified_scorecard
 python benchmark/proposals/oss/bench.py validate
 python -m modelgrove impact
 ```
 
-With the [CPU dependencies](quickstart.md#train-and-score-a-model), check saved validation choices and refit scores in both policy comparisons, the architecture archive and the three-arm reflection study.
+With the [CPU dependencies](quickstart.md#train-and-score-a-model), check saved validation choices and refit scores in all three policy comparisons, the architecture archive and the three-arm reflection study.
 
 ```bash
 python -m scripts.scorecard --verify
 python -m scripts.utility_scorecard --verify
+python -m scripts.unified_scorecard --verify
 python -m benchmark.autoresearch.report --check
 python -m benchmark.combined.report --check
 ```

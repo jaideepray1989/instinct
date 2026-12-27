@@ -52,8 +52,10 @@ def publish(memory, run, edits, *, study):
     return memory.ingest(trials())["snapshot"]
 
 
-def snapshot(memory, *, study, as_of, dataset=None):
-    """Read past trials only. No credit for retrieval, a crash, or a later edit."""
+def snapshot(memory, *, study, as_of, dataset=None, credit_all=False):
+    """Read released paired trials. Optionally include independent edits in utility."""
+    if type(credit_all) is not bool:
+        raise ValueError("Expected a boolean credit_all")
     if not text(study) or type(as_of) is not int or not 0 <= as_of <= memory.snapshot():
         raise ValueError("Supply the study and a released snapshot")
     filters = {} if dataset is None else {"dataset": dataset}
@@ -79,7 +81,7 @@ def snapshot(memory, *, study, as_of, dataset=None):
         gains = [sign * (t.score - b.score) for t, b in pairs]
         value = reward(gains, trial.config["minimum"])
         tag = trial.config["mechanism"]
-        if trial.config.get("applied"):
+        if credit_all or trial.config.get("applied"):
             events.append(
                 Application(
                     trial.dataset, trial.model, tag, value, tuple(trial.exposure)
@@ -256,7 +258,8 @@ def choose(
     )
 
 
-def discovery(run, edits, slate, knowledge, *, policy, seed):
+def review_context(run, edits):
+    """Return the common plateau trigger and mechanism vetoes before the next pair."""
     through = len(run["trials"])
     if through not in (4, 6) or len(edits) != through - 2:
         raise ValueError("Review only before pair two or three")
@@ -271,6 +274,12 @@ def discovery(run, edits, slate, knowledge, *, policy, seed):
             == -1
         ):
             warnings.add(edits[row["id"] - 3]["mechanism"])
+    return task, bool(stalls), warnings
+
+
+def discovery(run, edits, slate, knowledge, *, policy, seed):
+    task, trigger, warnings = review_context(run, edits)
+    through = len(run["trials"])
     return choose(
         knowledge,
         task=task.id,
@@ -278,7 +287,7 @@ def discovery(run, edits, slate, knowledge, *, policy, seed):
         question=task.problem,
         draft=[r["hypothesis"] for r in slate[:2]],
         choices=slate[2:],
-        trigger=bool(stalls),
+        trigger=trigger,
         policy=policy,
         seed=seed,
         key=f"T{through}",

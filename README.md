@@ -64,11 +64,14 @@ Complementary generation beat plain Max on two tasks and lost none. The paired 9
 
 A separate [six-policy ranking study](results/utility/README.md) held the Astra Max experiment generators fixed and varied how memory chose the next edit. Across five orders of 50 tasks, plain Max confirmed 56.0%, the evidence gate 55.6% and all four utility variants 55.2%. The [learning curve](results/utility/learning-curve.svg) shows no gain over shuffled utility. [Try the optional ranker](benchmark/combined/UTILITY.md).
 
-Rebuild both comparisons from the checkout with Python 3.10+ and no third-party packages.
+In the [unified selection comparison](results/unified/README.md), we scored the draft and its replacement together. The uncertainty rule averaged 29.2 confirmations per 50 tasks against 30 for plain Max on two fresh test workloads. A single outlier-rejection task accounted for the difference. The [learning curve](results/unified/learning-curve.svg) shows how the gap varied as the ledger grew.
+
+Rebuild all three comparisons from the checkout with Python 3.10+ and no third-party packages.
 
 ```bash
 python -m scripts.scorecard
 python -m scripts.utility_scorecard
+python -m scripts.unified_scorecard
 python benchmark/proposals/oss/bench.py validate
 ```
 
