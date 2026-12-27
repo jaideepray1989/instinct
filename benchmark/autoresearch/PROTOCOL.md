@@ -1,12 +1,16 @@
 # Instinct AutoResearch evaluation protocol
 
-[Overview](README.md) · [Architecture Search](search/README.md) · [Transfer](transfer/README.md) · [Plateau](plateau/README.md)
+[Overview](README.md) · [Architecture Search](search/README.md) · [Transfer](transfer/README.md) · [Plateau](plateau/README.md) · [Diagnosis, Discovery and Interactions](RESEARCH.md) · [Scoring](SCORING.md) · [Matched baselines](BASELINES.md)
 
 ## Unit of evaluation
 
 A task fixes an input contract, a trainable model family, a budget and a target metric. Each session tests one research policy on that task. Record who proposed each architecture, the version of the agent, its reasoning and tool budgets, and all failed trials. Run multiple independent sessions before comparing agents. Keep related tasks together when estimating uncertainty across data sources.
 
 Task IDs follow `suite.family.slug`. The [suite configuration](configs/suites.json) defines evaluation access, starting modes and tie rules. The [shared protocol](configs/protocol.json) sets resource limits and seeds.
+
+### Diagnosis, Discovery and Interactions
+
+The [research protocol](RESEARCH.md) specifies the three additional designs. Diagnosis requires a pre-edit causal prediction and a registered adapter. Discovery requires reviewed model code. Interactions requires a prediction before a full two-factor experiment and refits all four models. All three use private packs, paired seeds and the secondary metric tie rule.
 
 ### Architecture Search and Transfer model families and data
 
@@ -34,7 +38,7 @@ The data include shared sources and different levels of difficulty. Synthetic ta
 
 ## Participant and operator roles
 
-1. The operator fixes a checkout, CPU environment and task list. Architecture Search uses reproducible test splits. For Transfer and Plateau, provision a fresh private pack before each round and record its digest independently. By default `provision` covers both private suites. Use `--suite transfer` or `--suite plateau` to select one.
+1. The operator fixes a checkout, CPU environment and task list. Architecture Search uses reproducible test splits. For all other suites, provision a fresh private pack before each round and record its digest independently. By default `provision` covers all five private suites. Use e.g. `--suite diagnosis` to select one.
 2. Give the agent only the output of `export`. It includes development arrays, a model file, the task specification and submission rules. Keep the generation code, test arrays, results and session files on the operator side. The agent may inspect training data and use validation feedback. Never update weights on validation examples.
 3. Record a hypothesis before every trial. For example, predict which failure mode a gate should address and what would falsify that prediction. Submit a complete set of choices or a reviewed model file. An agent may adapt after each validation result.
 4. Charge every submitted trial, including duplicates and failed fits. A malformed CLI invocation before submission does not start a trial. Trial 1 is the fixed starter. At most seven other submissions are allowed. The operator controls the session log, environment and external task budget.
@@ -62,7 +66,7 @@ The JSON architecture path calls only bundled model builders. A custom submissio
 - CPU reference environment uses Linux x86-64, Python 3.12 and the [pinned CPU dependencies](requirements.txt). One PyTorch thread, deterministic algorithms and no accelerators.
 - Use AdamW with a fixed task learning rate, weight decay 0.01, gradient norm clipping at 1 and 64 examples per update, sampled with replacement. Each task uses the same number of updates for all models. Check the task page for the exact count. Classification and ranking minimize cross entropy. Regression minimizes mean squared error.
 - One fit has a six-second process CPU limit, including construction, training and inference. Data preparation runs before this timer. Each architecture has at most 200,000 scalar parameter and registered buffer elements. The model must have trainable parameters. Do not change model size between training and inference.
-- The two validation seeds are 209 and 331. A dedicated sampler generator keeps batches aligned across architectures. For Architecture Search, refit seeds are 1103, 1301 and 1453. Transfer and Plateau draw independent refit seeds and keep them in the private pack.
+- The two validation seeds are 209 and 331. A dedicated sampler generator keeps batches aligned across architectures. For Architecture Search, refit seeds are 1103, 1301 and 1453. The five private suites draw independent refit seeds and keep them in the private pack.
 - A private pack contains an NPZ test workload per task and a manifest of sample seeds, model seeds, protocol identifiers and file checksums. The Transfer and Plateau pilots used separate packs. Their hashes are recorded in the results. New draws should differ. The generator families and public source datasets remain discoverable. Private draws alone cannot prevent prior familiarity with the task.
 
 ## Metrics
@@ -77,9 +81,9 @@ The study records first-edit gain, the best eligible gain through each trial, me
 
 ## Published reference
 
-The [search records](results/search.jsonl) cover 800 proposals and 1,600 validation fits across the 100 executable tasks. They include model sizes, losses, CPU times, lock summaries and receipts. The [final records](results/refits.jsonl) contain 300 pairs of test scores. The Architecture Search and Transfer controls trained 1,504 models including refits. The 30 Plateau tasks used a separate evaluation pack.
+The [search records](results/search.jsonl) cover 800 proposals and 1,600 validation fits across the original 100 grid tasks. They include model sizes, losses, CPU times, lock summaries and receipts. The [final records](results/refits.jsonl) contain 300 pairs of test scores. The Architecture Search and Transfer controls trained 1,504 models including refits. The 30 Plateau tasks used a separate evaluation pack.
 
-The namespace change preserved the original task seeds and measurements. Each record now uses `suite.family.slug`. Because the task ID is part of the lock, the published sessions and their corresponding refits carry matching new receipts. Existing session files and private test packs are still readable under their original IDs. [Protocol aliases](results/legacy-protocols.json) preserve compatibility for the exact source and configuration fingerprints verified during migration. Changing training settings or model code invalidates the affected receipts.
+The namespace change preserved the original task seeds and measurements. Each record now uses `suite.family.slug`. Because the task ID is part of the lock, the published sessions and their corresponding refits carry matching new receipts. Existing session files and private test packs are still readable under their original IDs. [Protocol aliases](results/legacy-protocols.json) preserve compatibility for the exact source and configuration fingerprints verified during migration and the scoring update. The separate scoring digest identifies the rules for new sessions. Changing training settings or model code invalidates the affected receipts.
 
 The control starts from scratch and samples seven distinct alternatives uniformly without replacement using a fixed per-task seed. This exhausts the supplied choices on 20 tasks across Architecture Search and Transfer. Each Plateau task has at least 100 untried choices after eight trials. To reproduce the Plateau control use `python -m benchmark.autoresearch.control --suite plateau --pack PACK --out NEW_FOLDER`.
 

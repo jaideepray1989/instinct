@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from statistics import mean
 
+from . import research, scoring
 from .engine import (
     BUDGET,
     OWNERS,
@@ -20,7 +21,6 @@ from .engine import (
     recorded_task,
 )
 from .spec import PROTOCOL
-from . import scoring
 
 
 def digest(value):
@@ -44,6 +44,15 @@ def fingerprint(task):
         folder / name for name in ("engine.py", "spec.py", "study.py", "judge.py")
     ]
     sources.append(Path(OWNERS[task.id].__file__))
+    if task.suite in research.SUITES:
+        sources.append(folder / "research.py")
+        if task.suite in ("discovery", "interactions"):
+            sources.extend(folder / name for name in ("language.py", "vision.py"))
+        if task.suite == "interactions":
+            sources.extend(
+                folder / name
+                for name in ("structured.py", "plateau_structured.py", "recsys.py")
+            )
     if task.policy.plateau:
         sources.append(folder / "plateau.py")
         # The camera, bag and assay tasks reuse original source partitions.
@@ -85,6 +94,8 @@ def attempt(run, candidate, hypothesis):
         or fingerprint(task) != run["protocol"]
     ):
         raise ValueError("Task or protocol changed")
+    if history and task.suite in ("diagnosis", "interactions"):
+        research.validate_prediction(task, run.get("prediction"))
     candidate = deepcopy(candidate)
     row = {"trial": len(history) + 1, "candidate": candidate, "hypothesis": hypothesis}
     try:
@@ -93,6 +104,8 @@ def attempt(run, candidate, hypothesis):
             {"source"},
         ):
             raise ValueError("Submit exactly one configuration or reviewed source file")
+        if history:
+            research.check_trial(task, candidate)
         if not hypothesis.strip():
             raise ValueError("State a hypothesis before fitting")
         if any(r["candidate"] == candidate for r in history):
@@ -138,7 +151,9 @@ def lock(run, pick=None):
         raise ValueError("Scoring policy changed")
     history = run["trials"]
     eligible = [r for r in history if r.get("eligible")]
-    best = best_trial(recorded_task(run["task"]), eligible)
+    task = recorded_task(run["task"])
+    research.check_session(task, run)
+    best = best_trial(task, eligible)
     chosen = best["trial"] if pick is None else pick
     if chosen not in {r["trial"] for r in eligible}:
         raise ValueError("Choose a valid, eligible trial")
@@ -183,6 +198,8 @@ def check_lock(run):
 
 def control(task):
     """Fixed random search without replacement. Each task has its own stable draw."""
+    if task.suite in research.SUITES:
+        raise ValueError("Use validate_research for this suite's experimental design")
     rng = random.Random(public_seed(task, "control"))
     options = list(task.grid())[1:]
     run = new_session(task)

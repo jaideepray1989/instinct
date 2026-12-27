@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from . import research
 from .engine import (
     BATCH,
     BUDGET,
@@ -24,6 +25,8 @@ from .engine import (
 
 def starter(task):
     owner = OWNERS[task.id]
+    if task.suite in research.SUITES:
+        return owner.starter(task)
     code = [
         "import torch",
         "from torch import nn",
@@ -104,6 +107,9 @@ def export(task, folder, *, include_plateau=False):
             "metric",
         )
     }
+    metadata.update(research.instructions(task))
+    if task.suite == "discovery":
+        del metadata["choices"], metadata["baseline"]
     with torch.no_grad():
         shape = OWNERS[task.id].build(task, task.baseline).eval()(tx[:4]).shape
     metadata.update(
@@ -129,6 +135,36 @@ def export(task, folder, *, include_plateau=False):
     if task.track == "perf":
         limit = "0.02 absolute" if objective == "Maximize" else "5% relative"
         target = f"Minimize parameter and buffer elements. The mean {task.metric} may worsen by at most {limit}."
+    proposal = (
+        "Submit either a complete choice dictionary or a self-contained revision of "
+        "`model.py` for operator review."
+    )
+    if task.suite == "diagnosis":
+        proposal = (
+            "Before any edit, use `diagnose --cause KEY --evidence TEXT` with a cause "
+            "from task.json. Inspect the first-batch activations, gradient norms, data and "
+            "starter losses. The evaluator scores diagnosis and repair separately. "
+            "Submit a complete choice dictionary for one registered adapter per edit. "
+            "Solving requires the right cause, the isolating repair and a confirmed gain."
+        )
+    elif task.suite == "discovery":
+        proposal = (
+            "Design a new trainable model. Submit a self-contained revision of `model.py` "
+            "with build(task) for operator review. Architecture edits only."
+        )
+    elif task.suite == "interactions":
+        proposal = (
+            "Before any edit, use `predict --effect LABEL --evidence TEXT`. Choose synergy, "
+            "additive or antagonism for the direction-adjusted contrast AB − A − B + base. "
+            "Measure the three remaining combinations with complete choice dictionaries. "
+            "The evaluator refits all four arms after you lock one selection."
+        )
+    if task.family == "sets":
+        proposal += " Keep predictions invariant to row permutations."
+    if task.family == "gr":
+        proposal += (
+            " Return normalized joint log probabilities over 8 groups and 8 slots."
+        )
     (folder / "TASK.md").write_text(
         f"""# {task.title}
 
@@ -145,8 +181,8 @@ Each trial uses the same two validation seeds. Invalid or duplicate proposals us
 
 Review `task.json`, `model.py` and the train/validation arrays in `data.npz`.
 Before each trial, describe the expected effect and the observation that would change your mind.
-Submit either a complete choice dictionary or a self-contained revision of `model.py`
-for operator review. Preserve the model family and input, output and resource constraints.
+{proposal}
+Preserve the model family and input, output and resource constraints.
 Use only the supplied training data for fitting. Validation labels are for evaluation only.
 No external files, network, answer lookups, simulator rules or changes to the evaluator.
 Choose one eligible trial, including the option to keep the baseline, before the final refit.

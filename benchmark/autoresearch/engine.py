@@ -14,6 +14,9 @@ import torch
 from torch.nn import functional as F
 
 from . import (
+    diagnosis,
+    discovery,
+    interactions,
     language,
     plateau_perception,
     plateau_sequence,
@@ -25,6 +28,9 @@ from . import (
 from .spec import PROTOCOL, SUITES, canonical_name
 
 MODULES = (
+    diagnosis,
+    discovery,
+    interactions,
     language,
     recsys,
     structured,
@@ -182,8 +188,27 @@ def fit(task, candidate, seed, evaluation):
             with torch.random.fork_rng(devices=[]), torch.no_grad():
                 probe = train_x[:4].clone()
                 expected = OWNERS[task.id].build(task, task.baseline).eval()(probe)
-                if net.eval()(probe).shape != expected.shape:
+                actual = net.eval()(probe)
+                if actual.shape != expected.shape:
                     raise ValueError("Candidate must preserve the starter output shape")
+                if task.family == "gr" and not torch.allclose(
+                    actual.exp().sum(1), torch.ones(len(probe)), atol=1e-5
+                ):
+                    raise ValueError(
+                        "GR must produce normalized joint log probabilities"
+                    )
+                if task.family == "sets":
+                    for order in (probe.flip(1), probe.roll(1, 1)):
+                        if not torch.allclose(net(order), actual, rtol=1e-5, atol=1e-5):
+                            raise ValueError(
+                                "Set predictions must be permutation invariant"
+                            )
+                    if (
+                        task.suite == "discovery"
+                        and net(torch.cat([probe, probe[:, :1]], 1)).shape
+                        != expected.shape
+                    ):
+                        raise ValueError("Support variable numbers of elements per set")
         params, buffers = size(net)
         opt = torch.optim.AdamW(net.parameters(), lr=task.lr, weight_decay=0.01)
         curve = []

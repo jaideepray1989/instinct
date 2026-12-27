@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from statistics import mean
 
-from . import plateau, screening
+from . import plateau, research, screening
 from .engine import BATCH, BUDGET, OWNERS, REFITS, TASKS, VALIDATION, compare, task_ids
 from .spec import CONFIGS, SUITES
 from .study import check_lock
@@ -42,11 +42,14 @@ def verified():
         ]
 
     runs, tests = load("search.jsonl"), load("refits.jsonl")
-    require(len(TASKS) == len(runs) == len(tests) == 100, "suite")
-    packs = {name: set() for name, policy in SUITES.items() if policy.private}
-    for line, (key, run, test) in enumerate(
-        zip(task_ids(), runs, tests, strict=True), 1
-    ):
+    keys = [key for key in task_ids() if TASKS[key].suite not in research.SUITES]
+    require(len(keys) == len(runs) == len(tests) == 100, "suite")
+    packs = {
+        name: set()
+        for name, policy in SUITES.items()
+        if policy.private and name not in research.SUITES
+    }
+    for line, (key, run, test) in enumerate(zip(keys, runs, tests, strict=True), 1):
         task = check_lock(run)
         require(
             task.id == key == test["task"] and test["commitment"] == run["commitment"],
@@ -290,6 +293,8 @@ def render():
     remaining = screening.verified()
     files = {}
     for suite, policy in SUITES.items():
+        if suite in research.SUITES:
+            continue
         subset = [row for row in records if row[1].suite == suite]
         lines = [
             f"# {policy.title} · AutoResearch",
@@ -350,6 +355,9 @@ def render():
                     )
                 lines.append("")
         files[f"{suite}/README.md"] = "\n".join(lines)
+    from .research_report import render_research
+
+    files.update(render_research())
     return files
 
 
@@ -375,7 +383,7 @@ def main():
     if stale:
         raise SystemExit(f"Unexpected or stale files {sorted(stale)}")
     print(
-        "Checked 100 locked selections, 800 validation trials, 300 paired refits and 30 plateau histories."
+        "Checked 100 archived controls, 30 plateau histories, 140 research experiments and all 240 case pages."
     )
 
 

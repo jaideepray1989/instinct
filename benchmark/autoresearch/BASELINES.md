@@ -38,3 +38,30 @@ Evolution and Bayesian search use the random policy's opening draws until three 
 - `summary.json` reports confirmed rates and pairwise differences (left minus right). A failed gate counts against the rate and has no eligible delta. Mean eligible deltas stay separate by task because metric units differ.
 
 The 95% percentile interval uses 10,000 paired bootstrap draws of tasks after averaging repeats within each task. The interval is omitted for a single task. Repeats measure policy randomness on shared data. Treat intervals on small or correlated task sets as descriptive. Record the code revision and environment alongside the output for reproduction.
+
+## Compression pilot
+
+The [frozen plan](results/compression-pilot/plan.json) pairs five policies across six Plateau tasks with two search seeds each. All 60 [validation sessions](results/compression-pilot/search.jsonl) were locked before the [test refits](results/compression-pilot/refits.jsonl) on one private pack. Each count below is out of 12 sessions. Supported improvements also passed the paired confidence check.
+
+| Policy | Confirmed | Supported | Failed quality gate |
+| --- | ---: | ---: | ---: |
+| No change | 0 | 0 | 2 |
+| Random | 2 | 1 | 3 |
+| Greedy | 7 | 5 | 2 |
+| Evolution | 6 | 5 | 2 |
+| Bayes | 6 | 6 | 2 |
+
+Keeping the incumbent serves as a negative control. It earned zero improvements. On `plateau.vision.dye-unmixing`, even that incumbent failed the starter quality gate in both repeats. Its mean test RMSE was 0.06285 against the starter's 0.04783, beyond the 5% tolerance. All ten sessions on this task failed the starter gate. The [paired comparisons](results/compression-pilot/summary.json) cover only six tasks with shared refits, so these counts give limited evidence for ranking policies.
+
+To repeat the design, use a fresh pack and a new output directory. The new test draws and training seeds can change the scores. To verify the published locks and recalculate the summary from the recorded measurements offline, run `python -m unittest discover -s tests -p test_autoresearch_pilot.py`.
+
+```bash
+export OMP_NUM_THREADS=1
+pack="$HOME/instinct-compression-pilot"
+python -m benchmark.autoresearch provision "$pack" --suite plateau
+python -m benchmark.autoresearch.baselines --plateau --pack "$pack" \
+  --task plateau.gr.household --task plateau.temporal.motor-inertia \
+  --task plateau.slm.dialogue --task plateau.tabular.dual-gauge \
+  --task plateau.dnn.lesson-fit --task plateau.vision.dye-unmixing \
+  --seed 42 --repeats 2 --out .grove/compression-pilot
+```

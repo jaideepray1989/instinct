@@ -1,11 +1,15 @@
 """Sign, minimum effect, uncertainty and dual-reference compression regressions."""
 
 import unittest
+from importlib.util import find_spec
 from unittest.mock import patch
 
-from benchmark.autoresearch import engine, plateau, scoring, study
+HAS_ML = all(find_spec(package) for package in ("torch", "numpy", "sklearn", "scipy"))
+if HAS_ML:
+    from benchmark.autoresearch import engine, plateau, scoring, study
 
 
+@unittest.skipUnless(HAS_ML, "Requires the optional PyTorch environment")
 class Scoring(unittest.TestCase):
     def assess(self, key, starter, incumbent, val, ref, final):
         task = engine.TASKS[key]

@@ -4,9 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
+from .baselines import SUITES
 from .engine import TASKS, task_ids
 from .judge import score
-from .spec import SUITES, canonical_name
+from .spec import canonical_name
 from .study import control
 
 
@@ -25,10 +26,14 @@ def main():
         "--suite",
         type=canonical_name,
         choices=SUITES,
-        help="Run one suite (default all)",
+        help="Run one suite (default all three grid suites)",
     )
     args = parser.parse_args()
-    tasks = [TASKS[key] for key in task_ids() if args.suite in (None, TASKS[key].suite)]
+    tasks = [
+        TASKS[key]
+        for key in task_ids()
+        if TASKS[key].suite in SUITES and args.suite in (None, TASKS[key].suite)
+    ]
     if args.pack is None and any(t.policy.private for t in tasks):
         parser.error("Supply --pack for private tests or use --suite search")
     args.out.mkdir(parents=True, exist_ok=False)

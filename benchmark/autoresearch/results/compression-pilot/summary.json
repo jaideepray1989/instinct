@@ -1,0 +1,325 @@
+{
+  "tasks": [
+    "plateau.gr.household",
+    "plateau.temporal.motor-inertia",
+    "plateau.slm.dialogue",
+    "plateau.tabular.dual-gauge",
+    "plateau.dnn.lesson-fit",
+    "plateau.vision.dye-unmixing"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "plateau": true,
+  "policies": {
+    "no-change": {
+      "confirmed": 0,
+      "rate": 0.0,
+      "no_credit": 2,
+      "by_task": {
+        "plateau.gr.household": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.temporal.motor-inertia": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.slm.dialogue": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.tabular.dual-gauge": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.dnn.lesson-fit": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.vision.dye-unmixing": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 0,
+          "mean_eligible_delta": null
+        }
+      }
+    },
+    "random": {
+      "confirmed": 2,
+      "rate": 0.16666666666666666,
+      "no_credit": 3,
+      "by_task": {
+        "plateau.gr.household": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.temporal.motor-inertia": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.slm.dialogue": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.tabular.dual-gauge": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 1,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.dnn.lesson-fit": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0436046511627907
+        },
+        "plateau.vision.dye-unmixing": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 0,
+          "mean_eligible_delta": null
+        }
+      }
+    },
+    "greedy": {
+      "confirmed": 7,
+      "rate": 0.5833333333333334,
+      "no_credit": 2,
+      "by_task": {
+        "plateau.gr.household": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.5,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.051418439716312055
+        },
+        "plateau.temporal.motor-inertia": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.slm.dialogue": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.13416815742397137
+        },
+        "plateau.tabular.dual-gauge": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.06233766233766234
+        },
+        "plateau.dnn.lesson-fit": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.058139534883720936
+        },
+        "plateau.vision.dye-unmixing": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 0,
+          "mean_eligible_delta": null
+        }
+      }
+    },
+    "evolution": {
+      "confirmed": 6,
+      "rate": 0.5,
+      "no_credit": 2,
+      "by_task": {
+        "plateau.gr.household": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.temporal.motor-inertia": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.slm.dialogue": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.08273703041144902
+        },
+        "plateau.tabular.dual-gauge": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.1038961038961039
+        },
+        "plateau.dnn.lesson-fit": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.023255813953488372
+        },
+        "plateau.vision.dye-unmixing": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 0,
+          "mean_eligible_delta": null
+        }
+      }
+    },
+    "bayes": {
+      "confirmed": 6,
+      "rate": 0.5,
+      "no_credit": 2,
+      "by_task": {
+        "plateau.gr.household": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.temporal.motor-inertia": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.0
+        },
+        "plateau.slm.dialogue": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.129695885509839
+        },
+        "plateau.tabular.dual-gauge": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.03636363636363636
+        },
+        "plateau.dnn.lesson-fit": {
+          "unit": "size_fraction",
+          "confirmed_rate": 1.0,
+          "eligible_runs": 2,
+          "mean_eligible_delta": 0.023255813953488372
+        },
+        "plateau.vision.dye-unmixing": {
+          "unit": "size_fraction",
+          "confirmed_rate": 0.0,
+          "eligible_runs": 0,
+          "mean_eligible_delta": null
+        }
+      }
+    }
+  },
+  "receipt": "189c64ee0374520ff996a2f8c42b581170575791a4b0f361ab997ca90ae80d5e",
+  "pairs": [
+    {
+      "left": "no-change",
+      "right": "random",
+      "rate_difference": -0.16666666666666666,
+      "task_bootstrap_95": [
+        -0.5,
+        0.0
+      ]
+    },
+    {
+      "left": "no-change",
+      "right": "greedy",
+      "rate_difference": -0.5833333333333334,
+      "task_bootstrap_95": [
+        -0.9166666666666666,
+        -0.25
+      ]
+    },
+    {
+      "left": "no-change",
+      "right": "evolution",
+      "rate_difference": -0.5,
+      "task_bootstrap_95": [
+        -0.8333333333333334,
+        -0.16666666666666666
+      ]
+    },
+    {
+      "left": "no-change",
+      "right": "bayes",
+      "rate_difference": -0.5,
+      "task_bootstrap_95": [
+        -0.8333333333333334,
+        -0.16666666666666666
+      ]
+    },
+    {
+      "left": "random",
+      "right": "greedy",
+      "rate_difference": -0.4166666666666667,
+      "task_bootstrap_95": [
+        -0.75,
+        -0.08333333333333333
+      ]
+    },
+    {
+      "left": "random",
+      "right": "evolution",
+      "rate_difference": -0.3333333333333333,
+      "task_bootstrap_95": [
+        -0.6666666666666666,
+        0.0
+      ]
+    },
+    {
+      "left": "random",
+      "right": "bayes",
+      "rate_difference": -0.3333333333333333,
+      "task_bootstrap_95": [
+        -0.6666666666666666,
+        0.0
+      ]
+    },
+    {
+      "left": "greedy",
+      "right": "evolution",
+      "rate_difference": 0.08333333333333333,
+      "task_bootstrap_95": [
+        0.0,
+        0.25
+      ]
+    },
+    {
+      "left": "greedy",
+      "right": "bayes",
+      "rate_difference": 0.08333333333333333,
+      "task_bootstrap_95": [
+        0.0,
+        0.25
+      ]
+    },
+    {
+      "left": "evolution",
+      "right": "bayes",
+      "rate_difference": 0.0,
+      "task_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

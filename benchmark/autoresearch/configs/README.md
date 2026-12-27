@@ -2,6 +2,8 @@
 
 [Choose a suite](../README.md#choose-a-suite) · [Run an experiment](../README.md#run-an-experiment) · [Scoring rules](../PROTOCOL.md)
 
+[Diagnosis, Discovery and Interactions](../RESEARCH.md) have distinct submission rules. Diagnosis and Interactions require a prediction before any edit. Discovery uses a reviewed PyTorch file instead of a JSON configuration.
+
 ## Propose a model
 
 For a trial, copy an [example JSON file](examples/) and edit the architecture choices. Its filename gives the task ID in `suite.family.slug` form. The session determines which choices are valid. Include every axis, using the string values shown by `show`.
@@ -27,7 +29,8 @@ The evaluator reads these files automatically. Leave them fixed when comparing r
 | [suites.json](suites.json) | `private` | Final scoring requires a private test pack and a lock receipt. |
 | [suites.json](suites.json) | `plateau` | The suite supports an optional four-trial history on `start` and `export`. |
 | [suites.json](suites.json) | `tie_break` | `first` keeps the earliest validation winner. `secondary_metric` favors better quality for equal size savings and smaller models for equal quality gains. |
+| [scoring.json](scoring.json) | Effect thresholds and confidence | Minimum practical improvements and paired interval coverage. [Definitions](../SCORING.md) |
 | [protocol.json](protocol.json) | `trials`, `batch_size`, `max_elements`, `cpu_seconds_per_fit` | Shared search budget and training limits. |
 | [protocol.json](protocol.json) | `validation_seeds`, `public_refit_seeds` | Common validation seeds and test seeds for Architecture Search. Private refit seeds stay in the evaluator's pack. |
 
-Changing a benchmark setting changes the protocol fingerprint. Published histories and receipts require their original settings. Task-specific learning rates, training steps and architecture options appear in `show`.
+Changes to training and suite settings change the protocol fingerprint. Scoring settings have a separate digest. Published histories and receipts require their original settings. Task-specific learning rates, training steps and architecture options appear in `show`.

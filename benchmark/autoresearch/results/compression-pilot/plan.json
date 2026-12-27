@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    "plateau.gr.household",
+    "plateau.temporal.motor-inertia",
+    "plateau.slm.dialogue",
+    "plateau.tabular.dual-gauge",
+    "plateau.dnn.lesson-fit",
+    "plateau.vision.dye-unmixing"
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "plateau": true,
+  "policies": [
+    "no-change",
+    "random",
+    "greedy",
+    "evolution",
+    "bayes"
+  ]
+}

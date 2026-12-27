@@ -16,5 +16,23 @@
     "private": true,
     "plateau": true,
     "tie_break": "secondary_metric"
+  },
+  "diagnosis": {
+    "title": "Diagnosis",
+    "private": true,
+    "plateau": false,
+    "tie_break": "secondary_metric"
+  },
+  "discovery": {
+    "title": "Discovery",
+    "private": true,
+    "plateau": false,
+    "tie_break": "secondary_metric"
+  },
+  "interactions": {
+    "title": "Interactions",
+    "private": true,
+    "plateau": false,
+    "tie_break": "secondary_metric"
   }
 }

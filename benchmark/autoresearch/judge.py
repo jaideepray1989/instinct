@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import scoring
+from . import research, scoring
 from .engine import (
     REFITS,
     TASKS,
@@ -129,9 +129,14 @@ def score(run, folder=None, reviewed=False, *, profile=False):
         result["plateau"] = score_delta(run, result, test, seeds)
     else:
         result["assessment"] = scoring.assess(task, run, result)
+    if task.suite == "diagnosis":
+        result["diagnosis"] = research.diagnosis_result(task, run, result)
+    if task.suite == "interactions":
+        result["interactions"] = research.refit_arms(task, run, result, test, seeds)
     if profile:
-        from . import resources
         from statistics import mean
+
+        from . import resources
 
         ref = result["assessment"]["reference_trial"]
         model = run["trials"][ref - 1]["candidate"]

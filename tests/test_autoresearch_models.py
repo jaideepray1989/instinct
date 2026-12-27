@@ -6,23 +6,68 @@ from collections import Counter
 from importlib.util import find_spec
 from itertools import combinations
 
-HAS_ML = all(find_spec(name) is not None for name in ("torch", "numpy", "scipy", "sklearn"))
+HAS_ML = all(
+    find_spec(name) is not None for name in ("torch", "numpy", "scipy", "sklearn")
+)
 if HAS_ML:
     import torch
 
-    from benchmark.autoresearch import engine, language, plateau_sequence, structured, vision
+    from benchmark.autoresearch import (
+        engine,
+        language,
+        plateau_sequence,
+        structured,
+        vision,
+    )
 
 
-@unittest.skipUnless(HAS_ML, "Install benchmark/autoresearch/requirements.txt for model tests")
+@unittest.skipUnless(
+    HAS_ML, "Install benchmark/autoresearch/requirements.txt for model tests"
+)
 class ArchitectureModels(unittest.TestCase):
     def test_task_catalog(self):
         # Check source lists as well as the index so a duplicate ID cannot disappear silently.
         tasks = [t for module in engine.MODULES for t in module.TASKS]
-        self.assertEqual(len(tasks), 100)
+        self.assertEqual(len(tasks), 240)
         self.assertEqual(len(engine.TASKS), len(tasks))
         self.assertEqual(set(engine.TASKS), set(engine.OWNERS))
         expected = {
-            "search": {"slm": 6, "gr": 3, "dnn": 3, "tabular": 2, "temporal": 1, "sets": 1, "vision": 4},
+            "diagnosis": {
+                "slm": 8,
+                "gr": 7,
+                "dnn": 7,
+                "tabular": 7,
+                "temporal": 7,
+                "sets": 7,
+                "vision": 7,
+            },
+            "discovery": {
+                "slm": 7,
+                "gr": 7,
+                "dnn": 7,
+                "tabular": 7,
+                "temporal": 7,
+                "sets": 7,
+                "vision": 8,
+            },
+            "interactions": {
+                "slm": 8,
+                "gr": 6,
+                "dnn": 6,
+                "tabular": 4,
+                "temporal": 4,
+                "sets": 4,
+                "vision": 8,
+            },
+            "search": {
+                "slm": 6,
+                "gr": 3,
+                "dnn": 3,
+                "tabular": 2,
+                "temporal": 1,
+                "sets": 1,
+                "vision": 4,
+            },
             "transfer": {
                 "slm": 14,
                 "gr": 7,
@@ -32,20 +77,40 @@ class ArchitectureModels(unittest.TestCase):
                 "sets": 4,
                 "vision": 11,
             },
-            "plateau": {"slm": 5, "gr": 5, "dnn": 5, "tabular": 3, "temporal": 4, "sets": 3, "vision": 5},
+            "plateau": {
+                "slm": 5,
+                "gr": 5,
+                "dnn": 5,
+                "tabular": 3,
+                "temporal": 4,
+                "sets": 3,
+                "vision": 5,
+            },
         }
         for suite, counts in expected.items():
-            self.assertEqual(Counter(t.family for t in tasks if t.suite == suite), counts)
+            self.assertEqual(
+                Counter(t.family for t in tasks if t.suite == suite), counts
+            )
         for t in tasks:
             with self.subTest(task=t.id):
                 self.assertEqual(t.id, f"{t.suite}.{t.family}.{t.slug}")
                 self.assertIs(engine.TASKS[t.id], t)
                 self.assertIn(t.track, ("quality", "perf"))
                 self.assertIn(t.metric, ("accuracy", "ndcg@10", "nll", "rmse"))
-                self.assertTrue(all(s.strip() for s in (t.problem, t.title, t.source, t.shift)))
+                self.assertTrue(
+                    all(s.strip() for s in (t.problem, t.title, t.source, t.shift))
+                )
                 grid = list(t.grid())
-                self.assertGreaterEqual(len(grid), engine.BUDGET)
-                self.assertEqual(len(grid), len({tuple(sorted(c.items())) for c in grid}))
+                if t.suite == "discovery":
+                    self.assertEqual(grid, [{}])
+                elif t.suite == "interactions":
+                    self.assertEqual([len(v) for v in t.choices.values()], [2, 2])
+                    self.assertEqual(len(grid), 4)
+                else:
+                    self.assertGreaterEqual(len(grid), engine.BUDGET)
+                self.assertEqual(
+                    len(grid), len({tuple(sorted(c.items())) for c in grid})
+                )
                 self.assertEqual(grid[0], t.baseline)
                 if t.policy.plateau:
                     self.assertGreaterEqual(len(grid), 108)
@@ -85,7 +150,8 @@ class ArchitectureModels(unittest.TestCase):
                 x, _, partitions = structured._real(slug)
                 self.assertEqual(set(partitions), {"train", "val", "test"})
                 self.assertEqual(
-                    sorted(i for rows in partitions.values() for i in rows), list(range(len(x)))
+                    sorted(i for rows in partitions.values() for i in rows),
+                    list(range(len(x))),
                 )
 
         # Compare scans before any task-specific transformations, and source files
@@ -94,7 +160,10 @@ class ArchitectureModels(unittest.TestCase):
         self.assertEqual(sum(len(x) for x, _ in scans.values()), 1797)
         sources = (
             {s: {image.tobytes() for image in x} for s, (x, _) in scans.items()},
-            {s: set(language.FILES[s]) | set(modules) for s, modules in plateau_sequence.MODULES.items()},
+            {
+                s: set(language.FILES[s]) | set(modules)
+                for s, modules in plateau_sequence.MODULES.items()
+            },
             {
                 s: {
                     row.numpy().tobytes()
@@ -107,7 +176,8 @@ class ArchitectureModels(unittest.TestCase):
             self.assertEqual(set(partitions), {"train", "val", "test"})
             for a, b in combinations(partitions, 2):
                 self.assertTrue(
-                    partitions[a].isdisjoint(partitions[b]), f"Overlap between {a} and {b}"
+                    partitions[a].isdisjoint(partitions[b]),
+                    f"Overlap between {a} and {b}",
                 )
 
     def test_every_architecture(self):
@@ -137,9 +207,13 @@ class ArchitectureModels(unittest.TestCase):
                             self.assertGreater(out.shape[1], labels.max().item())
                         if t.family == "gr":
                             self.assertEqual(out.shape, (len(x), 64))
-                            torch.testing.assert_close(out.exp().sum(1), torch.ones(len(x)))
+                            torch.testing.assert_close(
+                                out.exp().sum(1), torch.ones(len(x))
+                            )
                         if t.family == "sets":
-                            torch.testing.assert_close(net(x.flip(1)), out, rtol=1e-5, atol=1e-5)
+                            torch.testing.assert_close(
+                                net(x.flip(1)), out, rtol=1e-5, atol=1e-5
+                            )
 
     def test_reproducible_trainable_starters(self):
         with torch.random.fork_rng(devices=[]):

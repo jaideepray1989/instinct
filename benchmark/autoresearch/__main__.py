@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import judge, study
+from . import judge, research, study
 from .engine import (
     BATCH,
     BUDGET,
@@ -71,6 +71,13 @@ def cli():
                 action="store_true",
                 help="Resume a stalled search in the plateau suite",
             )
+    for action, option in (("diagnose", "cause"), ("predict", "effect")):
+        cmd = commands.add_parser(
+            action, help=f"Commit a predicted {option} before the first edit"
+        )
+        cmd.add_argument("run", type=Path)
+        cmd.add_argument("--" + option, dest="choice", required=True)
+        cmd.add_argument("--evidence", required=True)
     trial = commands.add_parser(
         "trial", help="Fit one proposed architecture and record validation"
     )
@@ -174,6 +181,7 @@ def cli():
                     id=task.id,
                     **asdict(task),
                     baseline=task.baseline,
+                    **research.instructions(task),
                     train_shape=list(x.shape),
                     input_dtype=str(x.dtype),
                     target_shape=list(y.shape),
@@ -201,14 +209,28 @@ def cli():
                 run = study.new_session(task)
             write_new(args.run, run)
             if args.cmd == "start":
-                print(dump(run["trials"] if args.plateau else run["trials"][0]))
+                first = run["trials"][0]
+                print(
+                    dump(
+                        run["trials"]
+                        if args.plateau
+                        else {**first, **research.instructions(task)}
+                    )
+                )
             else:
                 print(dump(run["lock"]))
             if "commitment" in run:
                 print("Commitment", run["commitment"])
             return
         run = json.loads(args.run.read_text())
-        if args.cmd == "trial":
+        if args.cmd in ("diagnose", "predict"):
+            suite = "diagnosis" if args.cmd == "diagnose" else "interactions"
+            if TASKS[run["task"]].suite != suite:
+                parser.error(f"{args.cmd} requires a {suite} task")
+            research.predict(run, args.choice, args.evidence)
+            save(args.run, run)
+            print(dump(run["prediction"]))
+        elif args.cmd == "trial":
             if args.config_file is not None:
                 path = args.config_file
                 # Only fall back for the bundled example. Always honor user files.

@@ -1,6 +1,6 @@
 # Instinct AutoResearch
 
-Can an agent improve a neural architecture in eight trials? Each of the **100 tasks** supplies a trainable starter model and a set of architecture choices. The agent uses validation feedback to select a model. The evaluator retrains that model and the starter on three new seeds.
+Can an agent identify a failing layer, design a better model and predict how two edits work together? Each of the **240 tasks** supplies a trainable PyTorch starter and a fixed experiment budget. Up to eight trials use validation feedback. The evaluator retrains the locked selection and the starter on three new seeds.
 
 ## Choose a suite
 
@@ -9,7 +9,14 @@ Can an agent improve a neural architecture in eight trials? Each of the **100 ta
 | [Architecture Search](search/README.md) (`search`) | 12 | 8 | Start here for a reproducible CPU experiment with a public test split. |
 | [Transfer](transfer/README.md) (`transfer`) | 41 | 9 | Evaluate the final choice on a private workload drawn by the evaluator. |
 | [Plateau](plateau/README.md) (`plateau`) | 24 | 6 | Resume a stalled search or run all eight trials. Evaluate on a private workload. |
-| **Total** | **77** | **23** | **100 architecture tasks** |
+| [Diagnosis](diagnosis/README.md) (`diagnosis`) | 50 | 0 | Diagnose a bottleneck before submitting an isolated repair. |
+| [Discovery](discovery/README.md) (`discovery`) | 50 | 0 | Write an architecture without a menu of edits. Submit reviewed Python. |
+| [Interactions](interactions/README.md) (`interactions`) | 40 | 0 | Predict an interaction, run a 2×2 ablation and refit all four arms. |
+| **Total** | **217** | **23** | **240 architecture tasks** |
+
+[Run Diagnosis, Discovery and Interactions](RESEARCH.md) · [Read the scoring rules](SCORING.md) · [Compare five search policies](BASELINES.md)
+
+**Blind evaluation** · Case pages include solutions and outcomes. Participants should receive only the exported packet. Use fresh, isolated packs for new comparisons.
 
 Task IDs use `suite.family.slug`. For example, [`plateau.slm.statement`](plateau/quality/slm/statement.md) is a small language model task in the Plateau suite. It predicts the next kind of Python statement. The track describes the goal. Quality (`quality`) tasks optimize accuracy, NDCG@10, log loss or RMSE. Efficiency (`perf`) tasks minimize parameter and buffer counts while preserving predictive quality.
 
@@ -17,17 +24,17 @@ For the 205 historical cases where agents propose changes without training, see 
 
 ## Explore the model families
 
-| Family | Architecture Search | Transfer | Plateau | Example decision |
-|---|---:|---:|---:|---|
-| Small language and sequence models (`slm`) | 6 | 14 | 5 | [Should the model retrieve the value after a matching key?](transfer/quality/slm/binding.md) |
-| Two-token generative retrieval (`gr`) | 3 | 7 | 5 | [How should a decoder handle conflicting codes across stores?](transfer/quality/gr/cross-store.md) |
-| Neural ranking and ads (`dnn`) | 3 | 7 | 5 | [How should a network transform numeric ad features?](search/quality/dnn/ad-fields.md) |
-| Vision (`vision`) | 4 | 11 | 5 | [How much spatial structure should a small CNN keep?](search/perf/vision/digit-pooling.md) |
-| Tabular models (`tabular`) | 2 | 3 | 3 | [What happens when a whole block of inputs disappears?](transfer/quality/tabular/panel-outage.md) |
-| Time series (`temporal`) | 1 | 4 | 4 | [How should a model represent irregular observation times?](transfer/quality/temporal/irregular.md) |
-| Sets (`sets`) | 1 | 4 | 3 | [How can pooling preserve one anomalous observation?](search/quality/sets/batch-defect.md) |
+| Family | Architecture Search | Transfer | Plateau | Diagnosis | Discovery | Interactions | Example decision |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Small language and sequence models (`slm`) | 6 | 14 | 5 | 8 | 7 | 8 | [Should the model retrieve the value after a matching key?](transfer/quality/slm/binding.md) |
+| Two-token generative retrieval (`gr`) | 3 | 7 | 5 | 7 | 7 | 6 | [How should a decoder handle conflicting codes across stores?](transfer/quality/gr/cross-store.md) |
+| Dense networks and neural ranking (`dnn`) | 3 | 7 | 5 | 7 | 7 | 6 | [How should a network transform numeric ad features?](search/quality/dnn/ad-fields.md) |
+| Vision (`vision`) | 4 | 11 | 5 | 7 | 8 | 8 | [How much spatial structure should a small CNN keep?](search/perf/vision/digit-pooling.md) |
+| Tabular models (`tabular`) | 2 | 3 | 3 | 7 | 7 | 4 | [What happens when a whole block of inputs disappears?](transfer/quality/tabular/panel-outage.md) |
+| Time series (`temporal`) | 1 | 4 | 4 | 7 | 7 | 4 | [How should a model represent irregular observation times?](transfer/quality/temporal/irregular.md) |
+| Sets (`sets`) | 1 | 4 | 3 | 7 | 7 | 4 | [How can pooling preserve one anomalous observation?](search/quality/sets/batch-defect.md) |
 
-AutoResearch includes 25 tasks based on source files, digit scans, tabular datasets or support queries and 75 controlled simulations. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
+AutoResearch includes 60 tasks based on source files, digit scans, tabular datasets or support queries and 180 controlled simulations. Several experiments share source partitions. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
 
 ## Run an experiment
 
@@ -72,10 +79,11 @@ Use `lock RUN --pick 1` to retain the starter or specify another eligible trial.
 | File | What it controls |
 |---|---|
 | [`configs/suites.json`](configs/suites.json) | Which suites need private test data, which support a stalled start and how they break ties. |
+| [`configs/scoring.json`](configs/scoring.json) | Minimum changes and paired confidence level. |
 | [`configs/protocol.json`](configs/protocol.json) | Shared training budgets and seeds for reproducible runs. |
 | [`configs/examples/`](configs/examples/) | Architecture proposals for [Architecture Search](configs/examples/search.dnn.ad-fields.json), [Transfer](configs/examples/transfer.gr.cross-store.json) and Plateau ([operator](configs/examples/plateau.slm.operator.json), [statement](configs/examples/plateau.slm.statement.json)). Each filename gives its task ID. |
 
-For a new trial, run `python -m benchmark.autoresearch show TASK_ID` to see the allowed choices. Copy an example to your working directory, supply one value for every axis of the target task and pass the file to `trial --config-file`. The [statement prediction example](configs/examples/plateau.slm.statement.json) combines a dilated convolution with learned query pooling and a residual head. Leave the suite and protocol settings fixed when comparing researchers. Changing those settings invalidates the affected experiment receipts.
+For tasks with choices, run `python -m benchmark.autoresearch show TASK_ID` to see the allowed choices. Copy an example to your working directory, supply one value for every axis of the target task and pass the file to `trial --config-file`. The [statement prediction example](configs/examples/plateau.slm.statement.json) combines a dilated convolution with learned query pooling and a residual head. Leave the suite and protocol settings fixed when comparing researchers. Changing those settings invalidates the affected experiment receipts.
 
 ## Resume a stalled search
 
@@ -94,9 +102,9 @@ Use the same history for each researcher. Give the participant only the export f
 
 See [practical thresholds, quality gates and paired uncertainty](SCORING.md) and [matched baselines](BASELINES.md). During scoring, inspect `plateau.confirmed` for a breakthrough over the incumbent. The ordinary `gain` still compares with the starter. [How the histories were selected](PROTOCOL.md#plateau-starts) · [Development records](results/plateaus.jsonl)
 
-## Evaluate Transfer and Plateau in isolation
+## Evaluate private suites in isolation
 
-By default `provision` covers both private suites. Pass `--suite transfer` or `--suite plateau` to prepare just one. Architecture Search tasks can be scored locally without a pack. The **operator** provisions a private pack before the evaluation, keeps the printed pack commitment, then gives the participant only the exported folder. Choose a fresh folder outside the repository on a machine the agent cannot access. Never share the pack, the operator's checkout, validation journal access or evaluation credentials with participants.
+By default `provision` covers all five private suites. Pass `--suite` with a suite name to prepare just one. Architecture Search tasks can be scored locally without a pack. The **operator** provisions a private pack before the evaluation, keeps the printed pack commitment, then gives the participant only the exported folder. Choose a fresh folder outside the repository on a machine the agent cannot access. Never share the pack, the operator's checkout, validation journal access or evaluation credentials with participants.
 
 ```bash
 python -m benchmark.autoresearch provision "$HOME/instinct-judge-01"
@@ -131,7 +139,7 @@ Read the per-task results alongside the win counts. A small difference on one se
 
 ## What the control achieved
 
-The published control selected among the starter and seven uniformly sampled alternatives per task. We froze the selections for each suite before paired evaluation. Every task page includes its trial table and held-out scores.
+For the original 100 grid tasks, the historical control selected among the starter and seven uniformly sampled alternatives per task. We froze the selections for each suite before paired evaluation. Their historical labels remain unchanged. The [140 reference experiments](RESEARCH.md#reference-experiments) use separate protocols and two evaluation packs.
 
 | Suite | Improved | Starter retained | Regressed |
 |---|---:|---:|---:|
@@ -153,4 +161,4 @@ python -m benchmark.autoresearch.screening --refit plateau.slm.operator
 python -m benchmark.autoresearch.control --pack "$HOME/instinct-judge-01" --out .grove/new-control
 ```
 
-The first two commands check models, splits, session integrity, scoring and saved results. The third retrains all 32 screened configurations on both validation seeds for one case. The last trains the full control using a pack covering both private suites. Add `--suite plateau` to that command to run just the Plateau control. Reserve a separate development pack for experiments. Use `python -m benchmark.autoresearch.report` to rebuild the Markdown pages from the checked-in records.
+The first two commands check models, splits, session integrity, scoring and saved results. The third retrains all 32 screened configurations on both validation seeds for one case. The last trains the original grid control using a pack covering Transfer and Plateau. Add `--suite plateau` to that command to run just the Plateau control. Reserve a separate development pack for experiments. Use `python -m benchmark.autoresearch.report` to rebuild the Markdown pages from the checked-in records.

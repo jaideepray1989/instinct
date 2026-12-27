@@ -8,15 +8,18 @@ Python 3.10+ · Zero runtime dependencies for the demo · Optional MiniLM search
 
 ## Choose a benchmark
 
-In [**Research Proposals**](benchmark/proposals/README.md), an agent suggests changes and earns credit based on 205 recorded experiments. In [**AutoResearch**](benchmark/autoresearch/README.md), an agent trains and evaluates models on 100 tasks across three suites.
+In [**Research Proposals**](benchmark/proposals/README.md), an agent suggests changes and earns credit based on 205 recorded experiments. In [**AutoResearch**](benchmark/autoresearch/README.md), an agent trains and evaluates models on **240 ML architecture tasks** across six suites.
 
 | AutoResearch suite | Tasks | When to use it | Example task ID |
 |---|---:|---|---|
 | [Architecture Search](benchmark/autoresearch/search/README.md) | 20 | Run a reproducible CPU experiment with a public test split. | [`search.dnn.ad-fields`](benchmark/autoresearch/search/quality/dnn/ad-fields.md) |
 | [Transfer](benchmark/autoresearch/transfer/README.md) | 50 | Check whether a change works on a private dataset or a shifted workload. | [`transfer.gr.cross-store`](benchmark/autoresearch/transfer/quality/gr/cross-store.md) |
 | [Plateau](benchmark/autoresearch/plateau/README.md) | 30 | Resume a stalled search with four trials left, or start from scratch. | [`plateau.slm.statement`](benchmark/autoresearch/plateau/quality/slm/statement.md) |
+| [Diagnosis](benchmark/autoresearch/diagnosis/README.md) | 50 | Identify a representation bottleneck before testing one-branch repairs. | [`diagnosis.dnn.probe-244f47`](benchmark/autoresearch/diagnosis/quality/dnn/probe-244f47.md) |
+| [Discovery](benchmark/autoresearch/discovery/README.md) | 50 | Implement a new architecture from a trainable starter. | [`discovery.sets.peak-load`](benchmark/autoresearch/discovery/quality/sets/peak-load.md) |
+| [Interactions](benchmark/autoresearch/interactions/README.md) | 40 | Predict whether two architectural changes reinforce or interfere with each other. | [`interactions.slm.byte-bigrams`](benchmark/autoresearch/interactions/quality/slm/byte-bigrams.md) |
 
-Each AutoResearch task gives the agent eight trials including the starter model. The evaluator retrains the final selection and the starter on the same three new seeds.
+Each session allows up to eight trials including the starter. The evaluator retrains the locked selection and the starter on the same three new seeds. Interactions also refits the remaining combinations. [Scoring and uncertainty](benchmark/autoresearch/SCORING.md) · [Matched search baselines](benchmark/autoresearch/BASELINES.md) · [Research protocols](benchmark/autoresearch/RESEARCH.md)
 
 [Run an experiment](benchmark/autoresearch/README.md#run-an-experiment) · [Resume a stalled search](benchmark/autoresearch/README.md#resume-a-stalled-search) · [Configuration files](benchmark/autoresearch/README.md#configuration-files) · [Evaluation protocol](benchmark/autoresearch/PROTOCOL.md)
 

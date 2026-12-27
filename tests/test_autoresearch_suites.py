@@ -20,7 +20,10 @@ if HAS_ML:
 
 class Settings(unittest.TestCase):
     def test_settings(self):
-        self.assertEqual(list(spec.SUITES), ["search", "transfer", "plateau"])
+        self.assertEqual(
+            list(spec.SUITES),
+            ["search", "transfer", "plateau", "diagnosis", "discovery", "interactions"],
+        )
         self.assertFalse(spec.SUITES["search"].private)
         self.assertTrue(spec.SUITES["transfer"].private)
         self.assertTrue(spec.SUITES["plateau"].plateau)
@@ -48,11 +51,43 @@ class NamedSuites(unittest.TestCase):
             __main__.cli()
         return buf.getvalue()
 
+    def test_prediction_commands_persist_before_trial(self):
+        for name, task, flag, choice in [
+            ("diagnose", "diagnosis.dnn.probe-244f47", "--cause", "E"),
+            ("predict", "interactions.slm.byte-bigrams", "--effect", "synergy"),
+        ]:
+            with self.subTest(task=task), tempfile.TemporaryDirectory() as folder:
+                run = Path(folder) / "run.json"
+                row = json.loads(self.cli("start", task, run))
+                self.assertIn("validation", row)
+                self.assertIn("causes" if name == "diagnose" else "effects", row)
+                prediction = json.loads(
+                    self.cli(
+                        name,
+                        run,
+                        flag,
+                        choice,
+                        "--evidence",
+                        "Compare the starter representations.",
+                    )
+                )
+                self.assertEqual(prediction["choice"], choice)
+                self.assertEqual(json.loads(run.read_text())["prediction"], prediction)
+                with self.assertRaises(ValueError):
+                    self.cli(name, run, flag, choice, "--evidence", "Try again")
+
     def test_discovery_and_filters(self):
         listing = self.cli("suites").splitlines()
         self.assertEqual(
             [r.split()[:2] for r in listing],
-            [["search", "20"], ["transfer", "50"], ["plateau", "30"]],
+            [
+                ["search", "20"],
+                ["transfer", "50"],
+                ["plateau", "30"],
+                ["diagnosis", "50"],
+                ["discovery", "50"],
+                ["interactions", "40"],
+            ],
         )
         self.assertEqual(
             [r.split()[0] for r in self.cli("list").splitlines()], engine.task_ids()
@@ -130,7 +165,7 @@ class NamedSuites(unittest.TestCase):
                 )
                 self.assertIn("validation", result)
                 self.assertEqual(json.loads(run.read_text())["task"], task.id)
-        self.assertEqual(covered, set(spec.SUITES))
+        self.assertEqual(covered, {"search", "transfer", "plateau"})
 
     def test_settings_affect_protocol(self):
         task = engine.TASKS["plateau.slm.statement"]
