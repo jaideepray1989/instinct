@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="428" viewBox="0 0 800 428"
+     font-family="Liberation Sans, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Who sees what in a blind Transfer trial</title>
+  <desc id="desc">The evaluator sends the agent a packet and the starter’s validation score. For up to seven more trials the agent returns a choice and a hypothesis and receives validation feedback. The evaluator locks every choice before scoring with the private pack. Test data and refit seeds stay private.</desc>
+  <rect width="800" height="428" rx="16" fill="#f4f8f8"/>
+  <rect x="32" y="24" width="196" height="54" rx="10" fill="#006b61"/>
+  <rect x="572" y="24" width="196" height="54" rx="10" fill="#173746"/>
+  <g text-anchor="middle" font-size="26" font-weight="700" fill="white">
+    <text x="130" y="60">Evaluator</text>
+    <text x="670" y="60">Agent</text>
+  </g>
+
+  <rect x="32" y="157" width="736" height="156" rx="12" fill="#e0efed"/>
+  <path d="M130 78V340M670 78V299" stroke="#a0babe" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <g stroke-width="3" stroke-linejoin="round">
+    <path d="M130 132H667M654 123l13 9-13 9" fill="none" stroke="#006b61"/>
+    <path d="M670 234H133M146 225l-13 9 13 9" fill="none" stroke="#173746"/>
+    <path d="M130 292H667M654 283l13 9-13 9" fill="none" stroke="#006b61"/>
+  </g>
+  <circle cx="130" cy="132" r="6" fill="#006b61"/>
+  <circle cx="670" cy="234" r="6" fill="#173746"/>
+  <circle cx="130" cy="292" r="6" fill="#006b61"/>
+  <g text-anchor="middle" font-size="22" font-weight="700" fill="#006b61">
+    <text x="400" y="118">Packet + starter validation score</text>
+    <text x="400" y="184" font-size="19" fill="#455f6d">Repeat for up to seven more trials</text>
+    <text x="400" y="221" fill="#173746">choice.json + hypothesis.txt</text>
+    <text x="400" y="279">Validation feedback</text>
+  </g>
+
+  <!-- The private pack never enters the exchange above. -->
+  <rect x="32" y="336" width="736" height="70" rx="12" fill="#fde9d8"/>
+  <g transform="translate(60 353)" stroke="#984222" stroke-width="3" fill="none">
+    <path d="M6 16V9a9 9 0 0 1 18 0v7"/>
+    <rect y="14" width="30" height="23" rx="4"/>
+    <path d="M15 22v7"/>
+  </g>
+  <text x="112" y="364" font-size="22" fill="#89391e" font-weight="700">Lock all choices, then score with the private pack.</text>
+  <text x="112" y="391" font-size="20" fill="#623a2c">Only the evaluator sees the test data and refit seeds.</text>
+</svg>

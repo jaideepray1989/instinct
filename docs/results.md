@@ -22,6 +22,14 @@ The [Hard Discovery rules](../benchmark/autoresearch/SCORING.md#hard-discovery) 
 
 These are small CPU experiments. They don't predict accuracy, latency or training cost in production.
 
+### Which tasks changed the result?
+
+In the [four-policy study](../results/complementary/README.md#where-outcomes-changed), the evidence gate confirmed four more improvements than plain Max. The chart shows which tasks accounted for the differences across all four policies.
+
+[![The policies agreed on 44 tasks. On the other six, plain Max confirmed substitutes. Complementary generation also confirmed letter case and occluded digits. The evidence gate confirmed those three plus call or index and member access. Independent generation confirmed letter case, occluded digits, call or index and burst count.](figures/policy-comparison.svg)](figures/policy-comparison.svg)
+
+Only the evidence gate confirmed **member access**, and only independent generation confirmed **burst count**. Each policy had six edits per task, but inference costs differed. You can check each outcome in the [task scores](../results/complementary/discovery.csv) under `confirmed`.
+
 ## Research plans and retrieval
 
 - **Plans.** On 175 of the [178 proposal cases](../benchmark/proposals/cases/README.md), the first five ideas covered 141 documented winners. Evidence-gated memory added one. [Plan outcomes](../results/complementary/plans.csv) show which prompts changed. The archive can't say whether an untested idea would work.

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="494" viewBox="0 0 800 494"
+     font-family="Liberation Sans, Arial, sans-serif" font-size="21" fill="#172c37"
+     role="img" aria-labelledby="title desc">
+  <title id="title">How proposal F predicts load</title>
+  <desc id="desc">Each panel has four readings and five summaries. Two linear layers project demand summaries and 20 reciprocal capacity features to 48 values each. Multiply them element by element. A separate layer with SiLU learns 24 features from all ten summaries. Concatenate the 48 products and 24 joint features for a linear prediction.</desc>
+  <rect width="800" height="494" rx="16" fill="#f4f8f8"/>
+  <text x="32" y="46" font-size="28" font-weight="700">How proposal F predicts load</text>
+
+  <!-- The top block contains the first two panels of the input row. -->
+  <rect x="32" y="72" width="464" height="99" rx="12" fill="#173746"/>
+  <path d="M264 85V158" stroke="#6c8993" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <g font-size="23" font-weight="700">
+      <text x="142" y="101" fill="#9cebd7">Demand</text>
+      <text x="386" y="101" fill="#ffc184">Capacity</text>
+    </g>
+    <g fill="#ffffff">
+      <text x="142" y="130">4 readings<tspan x="142" dy="25">5 summaries</tspan></text>
+      <text x="386" y="130">4 readings<tspan x="386" dy="25">5 summaries</tspan></text>
+    </g>
+
+    <!-- Both panels feed the joint path before the reciprocal transform. -->
+    <g stroke="#455f6d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M496 121H654V185m-8-10 8 10 8-10"/>
+      <path d="M142 171V212m-8-10 8 10 8-10M386 171V212m-8-10 8 10 8-10"/>
+      <path d="M142 284V319H386V284"/>
+      <path d="M264 337V356m-8-10 8 10 8-10M654 284V356m-8-10 8 10 8-10"/>
+      <path d="M264 402V420M654 402V420"/>
+    </g>
+    <text x="598" y="107" fill="#455f6d">Both panels</text>
+
+    <rect x="32" y="216" width="220" height="68" rx="10" fill="#d5efe9"/>
+    <text x="142" y="243" fill="#005d55">Linear layer<tspan x="142" dy="27" font-weight="700">48 values</tspan></text>
+    <rect x="276" y="216" width="220" height="68" rx="10" fill="#fde9d8"/>
+    <text x="386" y="243" fill="#89391e">20 reciprocals<tspan x="386" dy="27" font-weight="700">Linear → 48 values</tspan></text>
+    <rect x="540" y="189" width="228" height="95" rx="10" fill="#e1eaee"/>
+    <text x="654" y="225">All 10 summaries<tspan x="654" dy="31" font-weight="700">Linear + SiLU</tspan></text>
+
+    <circle cx="264" cy="319" r="20" fill="#173746"/>
+    <path d="M256 311l16 16m0-16-16 16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <g font-size="22" font-weight="700">
+      <rect x="138" y="358" width="252" height="44" rx="10" fill="#d5efe9"/>
+      <text x="264" y="388" fill="#005d55">48 pairwise products</text>
+      <rect x="540" y="358" width="228" height="44" rx="10" fill="#e1eaee"/>
+      <text x="654" y="388">24 joint features</text>
+      <rect x="32" y="420" width="736" height="50" rx="10" fill="#006b61"/>
+      <text x="400" y="453" fill="white">72 features → Linear layer → One prediction</text>
+    </g>
+  </g>
+</svg>

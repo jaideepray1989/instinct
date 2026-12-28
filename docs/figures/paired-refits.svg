@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="456" viewBox="0 0 800 456"
+     role="img" aria-labelledby="title desc" font-family="Liberation Sans, Arial, sans-serif"
+     font-size="20" fill="#172c37">
+  <title id="title">Proposal F lowered RMSE in all six refits</title>
+  <desc id="desc">Each line joins models trained with the same seed and tested on the same
+    workload. Proposal F (circle) lies to the left of the incumbent (square) in all three
+    pairs per pack. Mean RMSE fell by 35.59% on pack 1 and 28.71% on pack 2.</desc>
+  <style>
+    .proposal { fill: #006b61; text-anchor: end; }
+    .incumbent { fill: #aa4527; }
+    .pairs line { stroke: #80999e; stroke-width: 4; }
+    .pairs text { paint-order: stroke; stroke: #f4f8f8; stroke-width: 5; }
+  </style>
+  <rect width="800" height="456" rx="16" fill="#f4f8f8"/>
+  <text x="32" y="46" font-size="28" font-weight="bold">Proposal F lowered RMSE in all six refits</text>
+  <g>
+    <circle cx="41" cy="79" r="8" fill="#006b61"/>
+    <text x="60" y="86">Proposal F</text>
+    <rect x="196" y="71" width="16" height="16" fill="#aa4527"/>
+    <text x="223" y="86">Incumbent</text>
+    <text x="768" y="86" fill="#455f6d" text-anchor="end">← Lower RMSE is better</text>
+  </g>
+
+  <!-- Source: discovery-hard/refits.jsonl, discovery.tabular.normalized-load,
+       arms.expanded.packs in recorded order. x = 210 + (RMSE - 0.04) × 8900.
+       Marker positions use the original scores. Labels round to four decimals. -->
+  <path d="M32 105H768 M32 290H768" stroke="#c6d6d9" stroke-width="1.5"/>
+  <path d="M210 148V430 M299 148V430 M388 148V430 M477 148V430
+           M566 148V430 M655 148V430 M744 148V430" stroke="#d4e1e3"/>
+  <g fill="#455f6d" text-anchor="middle">
+    <text x="32" y="135" text-anchor="start">Workload</text>
+    <text x="153" y="135">Pair</text>
+    <text x="210" y="135">0.04</text>
+    <text x="299" y="135">0.05</text>
+    <text x="388" y="135">0.06</text>
+    <text x="477" y="135">0.07</text>
+    <text x="566" y="135">0.08</text>
+    <text x="655" y="135">0.09</text>
+    <text x="744" y="135">0.10</text>
+    <text x="153" y="176">1</text>
+    <text x="153" y="221">2</text>
+    <text x="153" y="266">3</text>
+    <text x="153" y="329">1</text>
+    <text x="153" y="374">2</text>
+    <text x="153" y="419">3</text>
+  </g>
+
+  <g id="pack-1">
+    <text x="32" y="221" font-size="22" font-weight="bold">Pack 1</text>
+    <g class="pairs">
+      <line x1="296.153" x2="575.268" y1="169" y2="169"/>
+      <line x1="349.815" x2="670.287" y1="214" y2="214"/>
+      <line x1="410.055" x2="636.144" y1="259" y2="259"/>
+      <g class="proposal">
+        <circle cx="296.153" cy="169" r="8"/>
+        <text x="280" y="176">0.0497</text>
+        <circle cx="349.815" cy="214" r="8"/>
+        <text x="334" y="221">0.0557</text>
+        <circle cx="410.055" cy="259" r="8"/>
+        <text x="394" y="266">0.0625</text>
+      </g>
+      <g class="incumbent">
+        <rect x="567.268" y="161" width="16" height="16"/>
+        <text x="591" y="176">0.0810</text>
+        <rect x="662.287" y="206" width="16" height="16"/>
+        <text x="686" y="221">0.0917</text>
+        <rect x="628.144" y="251" width="16" height="16"/>
+        <text x="652" y="266">0.0879</text>
+      </g>
+    </g>
+  </g>
+  <g id="pack-2">
+    <text x="32" y="374" font-size="22" font-weight="bold">Pack 2</text>
+    <g class="pairs">
+      <line x1="388.351" x2="586.513" y1="322" y2="322"/>
+      <line x1="328.351" x2="554.060" y1="367" y2="367"/>
+      <line x1="386.652" x2="583.657" y1="412" y2="412"/>
+      <g class="proposal">
+        <circle cx="388.351" cy="322" r="8"/>
+        <text x="372" y="329">0.0600</text>
+        <circle cx="328.351" cy="367" r="8"/>
+        <text x="312" y="374">0.0533</text>
+        <circle cx="386.652" cy="412" r="8"/>
+        <text x="371" y="419">0.0598</text>
+      </g>
+      <g class="incumbent">
+        <rect x="578.513" y="314" width="16" height="16"/>
+        <text x="603" y="329">0.0823</text>
+        <rect x="546.060" y="359" width="16" height="16"/>
+        <text x="570" y="374">0.0787</text>
+        <rect x="575.657" y="404" width="16" height="16"/>
+        <text x="600" y="419">0.0820</text>
+      </g>
+    </g>
+  </g>
+</svg>

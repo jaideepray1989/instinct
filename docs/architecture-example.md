@@ -10,7 +10,11 @@ Each row holds 16 simulated sensor readings, in four panels of four. The first p
 
 The [incumbent](../benchmark/autoresearch/discovery/candidates.jsonl#L30) is the model to beat. It summarizes all four panels, and a small neural network uses those summaries and their reciprocals to decide how much each panel counts. Its validation RMSE was 0.066034, down from 0.208239 for the original starter.
 
-The agent's **proposal F** gives the first two panels different jobs and ignores the rest. It computes five summaries per panel, including the mean and the root mean square (RMS). It turns each capacity summary into four reciprocals, using offsets of 0.15, 0.5, 1 and 2. The last lines of its `forward` method bring the two panels together.
+The agent's **proposal F** gives the first two panels different jobs and ignores the rest. It computes five summaries per panel, including the mean and the root mean square (RMS). It turns each capacity summary into four reciprocals, using offsets of 0.15, 0.5, 1 and 2.
+
+[![Proposal F multiplies 48 demand features by 48 features learned from reciprocal capacity. It joins these products with 24 features learned from both panels and makes one prediction.](figures/proposal-f.svg)](figures/proposal-f.svg)
+
+The last lines of its `forward` method bring the two panels together.
 
 ```python
 scale = stats[:, 1].abs().unsqueeze(2)
@@ -68,7 +72,11 @@ This step runs no model code. The [official scorer](../benchmark/autoresearch/di
 | Pack 1 | 0.086880 | 0.083350 | **0.055956** | 35.59% | 3/3 |
 | Pack 2 | 0.080982 | 0.088772 | **0.057729** | 28.71% | 3/3 |
 
-Each workload has 768 examples and three matched training seeds. To count as a win in [Hard Discovery](../benchmark/autoresearch/SCORING.md#hard-discovery), a model needs:
+Each workload has 768 examples and three matched training seeds. Each line below connects two models trained with the same seed and evaluated on the same workload.
+
+[![Proposal F had lower RMSE than the incumbent in all three pairs on each pack. The largest gap was in the second pair on pack 1.](figures/paired-refits.svg)](figures/paired-refits.svg)
+
+The [Hard Discovery rules](../benchmark/autoresearch/SCORING.md#hard-discovery) require all three conditions for confirmation.
 
 - mean RMSE at least 3% lower on validation and on each workload
 - at least two of three refits won on each workload

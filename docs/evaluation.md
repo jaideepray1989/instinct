@@ -18,6 +18,8 @@ For the first two, set up the [CPU environment](quickstart.md#train-and-score-a-
 
 Two online stores use different product codes. The agent decides how a generative retrieval model should use a shopper's last twelve interactions to recommend one of 64 products. The metric is NDCG@10. It is higher when the correct product ranks closer to the top.
 
+[![The evaluator sends a packet and the starter score. The agent can submit up to seven choices with hypotheses and receive validation feedback. Only the evaluator uses the private pack after all choices are locked.](figures/blind-transfer.svg)](figures/blind-transfer.svg)
+
 ### 1. Prepare the evaluator
 
 Work on an account or machine the agent can't reach. Stay in one shell for all four steps.

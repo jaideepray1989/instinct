@@ -78,7 +78,11 @@ PY
 | `confirmed` | True | The gain passed the practical threshold on validation and test, and most pairs improved |
 | `supported` | False | The lower end of the 95% interval did not pass that threshold |
 
-Why do the last two disagree? One seed improved far more than the others. With only three pairs, the interval for the gain runs from about −0.74 to +1.59. The change looks useful, but three seeds can't rule out luck. The [scoring rules](../benchmark/autoresearch/SCORING.md) explain the limits.
+Why do the last two disagree? All three refits favored the signed log model, but one gain was much larger than the other two. The chart uses the [recorded scores for the same two models](../benchmark/autoresearch/search/quality/dnn/ad-fields.md#held-out-result).
+
+[![The three reductions in test NLL were 0.094, 0.958 and 0.215. Their mean of 0.423 exceeds the 0.009 threshold, but the 95% interval extends from −0.740 to +1.585.](figures/paired-gains.svg)](figures/paired-gains.svg)
+
+For this task, the [scoring rules](../benchmark/autoresearch/SCORING.md) require a 1% reduction in loss. That's about 0.009 on the test set. The mean gain clears that threshold, but the lower end of the 95% interval falls below it. That's why the scorer reports `confirmed=True` and `supported=False`.
 
 **Next:** [evaluate your own agent on private data](evaluation.md), [browse the six suites](../benchmark/autoresearch/README.md) or [follow a larger improvement step by step](architecture-example.md).
 
