@@ -1,0 +1,5299 @@
+{
+  "budget": 192,
+  "inputs": "e67064d59444dd5e633eb3a39c7e33993ef7e2b44c948312ccf5626081f8fd5d",
+  "runs": {
+    "bfcl-arguments": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 3,
+          "iterations": 40,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 2,
+          "iterations": 42,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      }
+    },
+    "bfcl-router": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      }
+    },
+    "bfcl-parallel": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      }
+    },
+    "bfcl-relevance": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 2,
+          "iterations": 42,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 2,
+          "iterations": 42,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 2,
+          "iterations": 42,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 12,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 20,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 28,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 84,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 92,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 100,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 1.0,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 1.0
+            },
+            {
+              "calls": 16,
+              "best_score": 1.0
+            },
+            {
+              "calls": 24,
+              "best_score": 1.0
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
+              "best_score": 1.0
+            },
+            {
+              "calls": 88,
+              "best_score": 1.0
+            },
+            {
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 104,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            },
+            {
+              "calls": 192,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 192
+      }
+    },
+    "api-bank-dialogue": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.75,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 12,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 20,
+              "best_score": 0.75
+            },
+            {
+              "calls": 24,
+              "best_score": 0.75
+            },
+            {
+              "calls": 28,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 0.75
+            },
+            {
+              "calls": 36,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 44,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 52,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 60,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 68,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 76,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 84,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 92,
+              "best_score": 0.75
+            },
+            {
+              "calls": 96,
+              "best_score": 0.75
+            },
+            {
+              "calls": 100,
+              "best_score": 0.75
+            },
+            {
+              "calls": 104,
+              "best_score": 0.75
+            },
+            {
+              "calls": 108,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 116,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 124,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 132,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 140,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 148,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 156,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 172,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 180,
+              "best_score": 0.75
+            },
+            {
+              "calls": 184,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.75,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 12,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 20,
+              "best_score": 0.75
+            },
+            {
+              "calls": 24,
+              "best_score": 0.75
+            },
+            {
+              "calls": 28,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 0.75
+            },
+            {
+              "calls": 36,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 44,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 52,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 60,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 68,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 76,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 84,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 92,
+              "best_score": 0.75
+            },
+            {
+              "calls": 96,
+              "best_score": 0.75
+            },
+            {
+              "calls": 100,
+              "best_score": 0.75
+            },
+            {
+              "calls": 104,
+              "best_score": 0.75
+            },
+            {
+              "calls": 108,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 116,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 124,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 132,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 140,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 148,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 156,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 172,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 180,
+              "best_score": 0.75
+            },
+            {
+              "calls": 184,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.75,
+          "candidates": 1,
+          "iterations": 44,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 12,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 20,
+              "best_score": 0.75
+            },
+            {
+              "calls": 24,
+              "best_score": 0.75
+            },
+            {
+              "calls": 28,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 0.75
+            },
+            {
+              "calls": 36,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 44,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 52,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 60,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 68,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 76,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 84,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 92,
+              "best_score": 0.75
+            },
+            {
+              "calls": 96,
+              "best_score": 0.75
+            },
+            {
+              "calls": 100,
+              "best_score": 0.75
+            },
+            {
+              "calls": 104,
+              "best_score": 0.75
+            },
+            {
+              "calls": 108,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 116,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 124,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 132,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 140,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 148,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 156,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 172,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 180,
+              "best_score": 0.75
+            },
+            {
+              "calls": 184,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 0.75,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 24,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 96,
+              "best_score": 0.75
+            },
+            {
+              "calls": 104,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 184,
+              "best_score": 0.75
+            },
+            {
+              "calls": 192,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 0.75,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 24,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 96,
+              "best_score": 0.75
+            },
+            {
+              "calls": 104,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 184,
+              "best_score": 0.75
+            },
+            {
+              "calls": 192,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 192
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 192,
+          "best_score": 0.75,
+          "iterations": 16,
+          "candidates": 8,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 24,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 96,
+              "best_score": 0.75
+            },
+            {
+              "calls": 104,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 184,
+              "best_score": 0.75
+            },
+            {
+              "calls": 192,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 192
+      }
+    },
+    "when2call-clarify": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Plan for coverage. Decompose the request, preserve every constraint and include relevant optional arguments. Check units, dates and data types.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.75,
+          "candidates": 4,
+          "iterations": 33,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 16,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.75
+            },
+            {
+              "calls": 40,
+              "best_score": 0.75
+            },
+            {
+              "calls": 44,
+              "best_score": 0.75
+            },
+            {
+              "calls": 48,
+              "best_score": 0.75
+            },
+            {
+              "calls": 52,
+              "best_score": 0.75
+            },
+            {
+              "calls": 56,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 76,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 84,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 92,
+              "best_score": 0.75
+            },
+            {
+              "calls": 108,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 116,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 124,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 132,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 140,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 148,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 156,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 172,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 180,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Plan for coverage. Decompose the request, preserve every constraint and include relevant optional arguments. Check units, dates and data types.",
+          "tools": "Ask for clarification on uncertain calls."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.75,
+          "candidates": 6,
+          "iterations": 27,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 16,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 32,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 40,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 48,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 64,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 72,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 80,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 88,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 96,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 116,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 124,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 132,
+              "best_score": 0.75
+            },
+            {
+              "calls": 148,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 156,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 180,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Plan for coverage. Decompose the request, preserve every constraint and include relevant optional arguments. Check units, dates and data types.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.75,
+          "candidates": 3,
+          "iterations": 36,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 16,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 24,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 32,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 40,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 60,
+              "best_score": 0.75
+            },
+            {
+              "calls": 64,
+              "best_score": 0.75
+            },
+            {
+              "calls": 68,
+              "best_score": 0.75
+            },
+            {
+              "calls": 72,
+              "best_score": 0.75
+            },
+            {
+              "calls": 76,
+              "best_score": 0.75
+            },
+            {
+              "calls": 80,
+              "best_score": 0.75
+            },
+            {
+              "calls": 84,
+              "best_score": 0.75
+            },
+            {
+              "calls": 88,
+              "best_score": 0.75
+            },
+            {
+              "calls": 92,
+              "best_score": 0.75
+            },
+            {
+              "calls": 108,
+              "best_score": 0.75
+            },
+            {
+              "calls": 112,
+              "best_score": 0.75
+            },
+            {
+              "calls": 116,
+              "best_score": 0.75
+            },
+            {
+              "calls": 120,
+              "best_score": 0.75
+            },
+            {
+              "calls": 124,
+              "best_score": 0.75
+            },
+            {
+              "calls": 128,
+              "best_score": 0.75
+            },
+            {
+              "calls": 132,
+              "best_score": 0.75
+            },
+            {
+              "calls": 136,
+              "best_score": 0.75
+            },
+            {
+              "calls": 140,
+              "best_score": 0.75
+            },
+            {
+              "calls": 144,
+              "best_score": 0.75
+            },
+            {
+              "calls": 148,
+              "best_score": 0.75
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 156,
+              "best_score": 0.75
+            },
+            {
+              "calls": 160,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 168,
+              "best_score": 0.75
+            },
+            {
+              "calls": 172,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 180,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Plan for coverage. Decompose the request, preserve every constraint and include relevant optional arguments. Check units, dates and data types.",
+          "tools": "Ask for clarification on uncertain calls."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.75,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.75
+            },
+            {
+              "calls": 164,
+              "best_score": 0.75
+            },
+            {
+              "calls": 176,
+              "best_score": 0.75
+            },
+            {
+              "calls": 188,
+              "best_score": 0.75
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.6666666666666666,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 188,
+              "best_score": 0.6666666666666666
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Submit the first response unchanged."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.6666666666666666,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 188,
+              "best_score": 0.6666666666666666
+            }
+          ]
+        },
+        "calls": 188
+      }
+    }
+  },
+  "lock": "d0e114c1cfb60318d8f90192014ca1e4dbe11655897c7257c23ebe30bac6a0df"
+}

@@ -1,6 +1,6 @@
 # Architecture selection study
 
-This earlier study counts architecture problems and allows test-time adaptation. For the six tasks where the researcher optimizes a reusable harness, see [Harness Optimization](../harnesses/README.md) and run `python -m benchmark.harnesses replay`.
+This earlier study counts architecture problems and allows test-time adaptation. For the 12 tasks where the researcher optimizes a reusable harness, see [Harness Optimization](../harnesses/README.md) and run `python -m benchmark.harnesses replay`.
 
 Can a researcher improve the models it selects by changing its **prompt** and **tool calls**, with model weights fixed? This suite compares two ways of spending a limited number of experiments. [GEPA](https://github.com/gepa-ai/gepa) learns a reusable harness from other tasks. [Harness²](https://github.com/google-research/harness2) adapts the harness on the task in front of it and carries lessons to the next task.
 

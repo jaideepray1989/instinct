@@ -34,7 +34,7 @@ def research(suite, task, optimizer, seed):
     No held-out measurements are loaded by this API.
     """
     groups = suite.examples(task)
-    run = evaluation.feedback(suite, task)
+    run = suite.feedback(task)
     calls = 0
     lock = Lock()
 
@@ -59,9 +59,9 @@ def research(suite, task, optimizer, seed):
     return {"artifact": artifact.copy(), "stats": stats, "calls": calls}
 
 
-def _fit_task(name):
-    suite = Suite()
-    task = CATALOG[name]
+def _fit_task(name, *, suite_type):
+    suite = suite_type()
+    task = suite.catalog[name]
     runs = {}
     for method in METHODS:
         for seed in SEEDS:
@@ -114,8 +114,7 @@ def apply(suite, task, candidate):
     """No optimization or access to test outcomes during deployment."""
     task.validate(candidate)
     return {
-        key: evaluation.execute(task, suite.episodes[key], suite.orders[key], candidate)
-        for key in suite.examples(task)["test"]
+        key: suite.execute(task, key, candidate) for key in suite.examples(task)["test"]
     }
 
 
@@ -123,16 +122,16 @@ def decisions(suite, plan):
     runs = plan["runs"]
     if (
         not runs
-        or not set(runs) <= CATALOG.keys()
+        or not set(runs) <= suite.catalog.keys()
         or plan["budget"] != BUDGET
         or plan["inputs"] != suite.fingerprint(list(runs))
     ):
         raise ValueError("Benchmark inputs changed")
     decisions = {}
     for name, records in runs.items():
-        task = CATALOG[name]
+        task = suite.catalog[name]
         groups = suite.examples(task)
-        evaluate = evaluation.feedback(suite, task)
+        evaluate = suite.feedback(task)
         if records.keys() != {f"{m}-{s}" for m in METHODS for s in SEEDS}:
             raise ValueError("Missing fitted harness")
         rows = {"starter": apply(suite, task, task.starter)}
@@ -143,13 +142,25 @@ def decisions(suite, plan):
     return decisions
 
 
-def optimize(folder, names, workers=1):
+def optimize(folder, names, workers=1, *, suite_type=Suite):
     """This step never reads the panel file, including for partial runs."""
-    suite = Suite()
+    suite = suite_type()
+    if (
+        not names
+        or len(set(names)) != len(names)
+        or not set(names) <= suite.catalog.keys()
+    ):
+        raise ValueError("Choose distinct tasks from a single track")
     folder = Path(folder)
     folder.mkdir(exist_ok=False, parents=True)
     with ProcessPoolExecutor(max_workers=min(workers, len(names))) as pool:
-        runs = dict(zip(names, pool.map(_fit_task, names), strict=True))
+        runs = dict(
+            zip(
+                names,
+                pool.map(partial(_fit_task, suite_type=suite_type), names),
+                strict=True,
+            )
+        )
     plan = {"budget": BUDGET, "inputs": suite.fingerprint(names), "runs": runs}
     traces = decisions(suite, plan)
     plan["lock"] = data.digest([plan, traces])

@@ -12,6 +12,12 @@ The ranking tasks generate simulated features. [Tutorials](core/tutorial.py) gen
 
 The [harness suite](benchmark/harnesses/README.md) and [architecture selection study](benchmark/harness/README.md) use separately installed [GEPA](https://github.com/gepa-ai/gepa) (MIT) and [Google Research Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191) (Apache-2.0). The release includes GPT-6 Luna’s rankings of Instinct architecture options. The optimizer packages and model weights are external.
 
+The [OSS tool-use track](benchmark/harnesses/oss/README.md) contains [adapted examples](benchmark/harnesses/oss/examples.jsonl) and new GPT-6 Luna proposals. The following licenses apply to their respective data. Retain this attribution, the licenses and the change descriptions when sharing adaptations. The [source loader](benchmark/harnesses/oss/sources.py) pins the original files and preserves record identifiers.
+
+* **Berkeley Function Calling Leaderboard V4**, Yan et al., Gorilla project. The [data card](https://github.com/ShishirPatil/gorilla/blob/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/README.md) declares [Apache 2.0](LICENSE). Instinct selected 168 examples, flattened the single user turn, joined the possible answers and derived binary relevance decisions for 40 records.
+* **API-Bank**, Li et al., [EMNLP 2023](https://aclanthology.org/2023.emnlp-main.187/). The [Level 1 data](https://huggingface.co/datasets/liminghao1630/API-Bank/tree/12e8158b7628c168f07e8f31fbbe3445e99f44cf) is distributed under the MIT license below. Instinct kept 24 dialogue contexts, converted input schemas to JSON objects and parsed reference requests into typed argument alternatives.
+* **When2Call**, Hayley Ross, Ameya Sunil Mahabaleshwarkar and Yoshi Suhara, NVIDIA, [NAACL 2025](https://aclanthology.org/2025.naacl-long.174/). The [dataset](https://huggingface.co/datasets/nvidia/When2Call/tree/0582f7749df63a96fdc3070932e83e72396ace53) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Instinct selected 48 examples, parsed tool specifications, removed the written answer options and mapped reference labels to three actions. When2Call builds on BFCL V2 Live inputs.
+
 ## Research Proposals
 
 * **WinningIdeaBench** contributes the [original 72 cases](benchmark/proposals/archive/original/README.md#licence). Its code is available under [Apache 2.0](benchmark/proposals/archive/original/LICENSE) and data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Instinct replaced quotation excerpts with source locators, added titles and summaries, grouped cases and rendered the measurements as tables. Preserve this attribution, the data license, the [source references](benchmark/proposals/archive/original/data/answers.jsonl) and descriptions of changes. Cited publications retain their own terms.
@@ -20,6 +26,8 @@ The [harness suite](benchmark/harnesses/README.md) and [architecture selection s
 * The results contain [175 retained historical case IDs](results/README.md) and their measured outcomes. The former 27-case imported collection, its keys, provider responses and copies in earlier releases are outside this distribution.
 
 ## MIT notices
+
+API-Bank Level 1 test data · Li et al. (2023)
 
 EV-estimation · Copyright (c) 2026 Autolab AI
 

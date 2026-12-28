@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-* Added [Harness Optimization](benchmark/harnesses/README.md) with six reusable research harnesses, offline scoring and a comparison of GEPA and supervised Harness². The earlier [architecture selection study](benchmark/harness/README.md) remains available.
+* Added the [OSS tool-use track](benchmark/harnesses/oss/README.md) with six harness tasks derived from BFCL, API-Bank and When2Call.
+* Added [Harness Optimization](benchmark/harnesses/README.md) with six reusable architecture research harnesses, offline scoring and a comparison of GEPA and supervised Harness². The earlier [architecture selection study](benchmark/harness/README.md) remains available.
 
 * Renamed the `modelgrove` command to `instinct`. The `instinct-core` distribution installs the Python package as `instinct_core`. From a checkout, use `import core` or `python -m core`. [Migration notes](docs/assistant.md#upgrading-an-existing-installation)
 * Moved to a single branch, `main`, and removed `stable`. Every file on `stable` is still in the history of `main`. If your clone follows `stable`, switch with these commands. They leave your `.grove/` files alone.

@@ -24,12 +24,12 @@ def aggregate(scores):
     return table, macro
 
 
-def render(scores):
+def render(scores, model="GPT-6 Luna"):
     table, macro = aggregate(scores)
     noun = "task" if len(table) == 1 else "tasks"
     lines = [
         f"{len(table)} harness optimization {noun} · held-out scores out of 100",
-        "GPT-6 Luna cached rankings · Harness² uses supervised training feedback",
+        f"{model} cached responses · Harness² uses supervised training feedback",
         f"{'Harness':<22} {'Examples':>9} {'Starter':>9} {'GEPA':>9} {'Harness²':>9}",
     ]
     for name, row in table.items():

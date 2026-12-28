@@ -19,7 +19,7 @@ From an installed [CPU environment](../docs/quickstart.md#train-and-score-a-mode
 
 ## Additional evaluations
 
-* [Harness Optimization](harnesses/README.md) gives a researcher six starting harnesses. Optimize each prompt and tool policy separately, freeze the result and evaluate it on held-out examples. Run `python -m benchmark.harnesses list`.
+* [Harness Optimization](harnesses/README.md) gives a researcher 12 starting harnesses across architecture research and [OSS tool use](harnesses/oss/README.md). Optimize each prompt and tool policy separately, freeze the result and evaluate it on held-out examples. Run `python -m benchmark.harnesses list`.
 * The earlier [architecture selection study](harness/README.md) compares different test-time probe budgets on 240 problems. It has its own scores.
 * [Research Proposals](proposals/README.md) evaluates written ideas against 178 historical cases, including 106 OSS experiments. Browse the [case index](proposals/cases/README.md) by quality, efficiency or architecture.
 * [Literature memory](paper_memory/README.md) and [combined reflection](combined/README.md) compare research decisions with and without prior evidence. Their paired architecture results remain available for offline replay.

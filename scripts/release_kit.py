@@ -41,6 +41,11 @@ INCLUDE = {
         report.py review.py split.py splits.json suite.py workflows.py
     """,
     "benchmark/harnesses/results/": "panels.json plan.json",
+    "benchmark/harnesses/oss/": """
+        README.md __init__.py examples.jsonl luna.json packets.py policies.py
+        scoring.py sources.py suite.py
+    """,
+    "benchmark/harnesses/oss/results/": "plan.json",
     "benchmark/autoresearch/": """
         BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
         __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
@@ -165,7 +170,7 @@ INCLUDE = {
         test_autoresearch_utility_ranking.py test_complementary.py test_configure_github.py
         test_core.py test_critique.py test_docs.py test_expansion.py test_experience.py
         test_harness.py test_harness_report.py test_harnesses.py
-        test_harnesses_fit.py test_harnesses_review.py
+        test_harnesses_fit.py test_harnesses_review.py test_harnesses_oss.py
         test_leaderboard.py test_memory.py test_proposals.py test_proposals_pages.py
         test_reflection.py test_release_kit.py test_render_docs.py test_scorecard.py
         test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py

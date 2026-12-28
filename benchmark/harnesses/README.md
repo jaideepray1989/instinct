@@ -1,8 +1,13 @@
 # Harness Optimization
 
-**One task is one research harness to improve.** A harness pairs a prompt with a tool policy for a specific ML research job. The researcher starts from a working version, tries edits on training examples and returns a single version selected on development examples. That same version runs unchanged on every test example.
+**One task is one research harness to improve.** A harness pairs a prompt with a tool policy for a specific research or tool-use job. The researcher starts from a working version, tries edits on training examples and returns a single version selected on development examples. That same version runs unchanged on every test example.
 
-There are **six tasks**. The 240 architecture problems provide inputs to these harnesses. Each harness contributes one sixth of the final score.
+There are **12 tasks in two tracks**. Each harness contributes one sixth of its track score. The scores use different metrics and are reported separately.
+
+| Track | Harnesses | Inputs | Command |
+|---|---:|---|---|
+| [Architecture research](#architecture-research) | 6 | 240 ML architecture examples | `python -m benchmark.harnesses replay --track architecture` |
+| [OSS tool use](oss/README.md) | 6 | 240 examples from BFCL, API-Bank and When2Call | `python -m benchmark.harnesses replay --track oss` |
 
 ## Try it offline
 
@@ -14,6 +19,8 @@ python -m benchmark.harnesses show --task plateau-rescue
 python -m benchmark.harnesses replay
 python -m benchmark.harnesses inspect --task plateau-rescue --episode discovery.tabular.load-zone
 ```
+
+## Architecture research
 
 | Task | What the harness must do | Train | Dev | Test | Pilot limit |
 |---|---|---:|---:|---:|---:|
@@ -108,7 +115,7 @@ python -m benchmark.harnesses run --task compression-gate --out "$work/one" --wo
 python -m benchmark.harnesses replay --folder "$work/one"
 ```
 
-Omit `--task` for the full suite. To separate optimization and evaluation, use these commands.
+Omit `--task` for all six architecture harnesses. Use `--track oss` for the separate [tool-use track](oss/README.md), which needs no CPU refits. To separate optimization and evaluation, use these commands.
 
 ```bash
 python -m benchmark.harnesses optimize --out "$work/all" --workers 4

@@ -1,25 +1,56 @@
-"""Optimize ML research harnesses. One reusable prompt and tool policy per task."""
+"""Optimize research and tool-use harnesses. One reusable prompt and tool policy per task."""
 
 import argparse
 import json
+from functools import partial
 from pathlib import Path
 from statistics import mean
 
 from . import experiment as exp
+from .oss import suite as oss
 from .report import render
 from .suite import CATALOG, Suite
 
+TRACKS = {"architecture": Suite, "oss": oss.Suite}
+ALL_TASKS = {**CATALOG, **oss.CATALOG}
 
-def show_tasks():
-    suite = Suite()
-    print(
-        f"{len(CATALOG)} harness optimization tasks, {len(suite.episodes)} underlying architecture examples"
-    )
-    print(f"{'Harness':<23}{'Train':>6}{'Dev':>6}{'Test':>6}{'Pilots':>8}  Objective")
-    for task in CATALOG.values():
+
+def show_tasks(track):
+    suite = TRACKS[track]()
+    print(f"{track} · {len(suite.catalog)} harnesses · {len(suite.episodes)} examples")
+    budget = "Pilots" if track == "architecture" else "LM calls"
+    print(f"{'Harness':<23}{'Train':>6}{'Dev':>6}{'Test':>6}{budget:>10}  Objective")
+    for task in suite.catalog.values():
         folds = suite.examples(task)
         counts = "".join(f"{len(folds[k]):6d}" for k in ("train", "dev", "test"))
-        print(f"{task.id:<23}{counts}{task.pilots:8d}  {task.goal}")
+        limit = (
+            task.pilots
+            if track == "architecture"
+            else task.describe()["model_call_limit"]
+        )
+        print(f"{task.id:<23}{counts}{limit:10d}  {task.goal}")
+
+
+def inspect_tools(suite, task, args, plan, traces):
+    key = args.episode
+    if key not in traces[task.id]["starter"]:
+        raise ValueError("Choose a test ID from show")
+    row = suite.episodes[key]
+    print(row["question"])
+    for i, tool in enumerate(row["tools"], 1):
+        print(f"{i}. {tool['name']}")
+    for label in ("starter", *(f"{m}-{args.seed}" for m in exp.METHODS)):
+        candidate = (
+            task.starter
+            if label == "starter"
+            else plan["runs"][task.id][label]["artifact"]
+        )
+        trace = traces[task.id][label][key]
+        print(f"\n{label}   {suite.score({key: trace})[key]:.0f}/1")
+        print(candidate["prompt"])
+        print(candidate["tools"])
+        print(json.dumps(trace, ensure_ascii=False))
+    print("Reference", json.dumps(row["target"], ensure_ascii=False))
 
 
 def inspect(suite, task, args, plan, traces):
@@ -57,38 +88,87 @@ def inspect(suite, task, args, plan, traces):
 def run(args):
     if getattr(args, "workers", 1) <= 0:
         raise ValueError("Use at least one worker")
+    task_id = getattr(args, "task", None)
+    track = getattr(args, "track", None)
+    if task_id:
+        implied = "oss" if task_id in oss.CATALOG else "architecture"
+        if track and track != implied:
+            raise ValueError("Task does not belong to that track")
+        track = implied
     if args.action == "list":
-        return show_tasks()
+        if not track:
+            print(f"{len(ALL_TASKS)} harness optimization tasks")
+        for key in [track] if track else TRACKS:
+            show_tasks(key)
+        return
+    folder = getattr(args, "folder", None)
+    if args.action == "replay" and folder and not track:
+        runs = json.loads((folder / "plan.json").read_text(encoding="utf-8"))["runs"]
+        track = "oss" if runs.keys() <= oss.CATALOG.keys() else "architecture"
+    cache = getattr(args, "cache", None)
+    if args.action == "headroom":
+        suite = oss.Suite(cache) if cache else oss.Suite()
+        print(
+            f"Development only · {suite.model} · exhaustive diagnostic outside optimizer budgets"
+        )
+        print(
+            f"{'Harness':<22} {'Starter':>8} {'Best':>9} {'Distinct correctness patterns':>31}"
+        )
+        for name, n, start, best, count in oss.headroom(suite):
+            print(f"{name:<22} {start:>5}/{n:<2} {best:>6}/{n:<2} {count:>31}")
+        return
+    if cache and track != "oss":
+        raise ValueError(
+            "Use --track oss or an OSS task for a custom tool response cache"
+        )
+    if args.action == "replay" and not track:
+        print("Architecture research")
+        print(render(exp.replay()))
+        print("\nOSS tool use")
+        print(render(oss.replay()))
+        return
+    track = track or "architecture"
+    is_oss = track == "oss"
+    catalog = TRACKS[track].catalog
+    make_suite = partial(oss.Suite, cache=cache) if cache else TRACKS[track]
+    if not folder:
+        args.folder = oss.RESULTS if is_oss else exp.RESULTS
     if args.action == "show":
-        task = CATALOG[args.task]
+        task = catalog[args.task]
         print(
             json.dumps(
-                {**task.describe(), "examples": Suite().examples(task)}, indent=2
+                {**task.describe(), "examples": make_suite().examples(task)}, indent=2
             )
         )
         return
-    if args.action == "run" and args.out.resolve().is_relative_to(
-        Path(__file__).resolve().parents[2]
+    if (
+        args.action == "run"
+        and not is_oss
+        and args.out.resolve().is_relative_to(Path(__file__).resolve().parents[2])
     ):
         raise ValueError("Use a private output directory outside the checkout")
     if args.action in ("optimize", "run"):
         plan = exp.optimize(
-            args.out, [args.task] if args.task else list(CATALOG), args.workers
+            args.out,
+            [args.task] if args.task else list(catalog),
+            args.workers,
+            suite_type=make_suite,
         )
         print(f"Frozen {len(plan['runs'])} task(s) in {args.out / 'plan.json'}")
         if args.action == "optimize":
             return
         args.folder = args.out
-    if args.action in ("refit", "run"):
+    if args.action in ("refit", "run") and not is_oss:
         exp.measure(args.folder, args.workers)
     if args.action in ("export", "score", "inspect"):
-        task = CATALOG[args.task]
-        suite = Suite()
+        task = catalog[args.task]
+        suite = make_suite()
         plan, traces = exp.frozen(suite, args.folder)
         if task.id not in traces:
             raise ValueError("This study does not include the requested task")
         if args.action == "inspect":
-            return inspect(suite, task, args, plan, traces)
+            inspector = inspect_tools if is_oss else inspect
+            return inspector(suite, task, args, plan, traces)
         if args.action == "export":
             if args.method == "starter":
                 artifact = task.starter
@@ -100,16 +180,22 @@ def run(args):
             return
         artifact = json.loads(args.candidate.read_text(encoding="utf-8"))
         predictions = exp.apply(suite, task, artifact)
-        panels = exp.measurements(suite, args.folder, exp.test_keys(traces))
-        score = mean(exp.score(suite, task, predictions, panels).values())
-        starter = mean(
-            exp.score(suite, task, traces[task.id]["starter"], panels).values()
-        )
+        if is_oss:
+            evaluate = suite.score
+        else:
+            panels = exp.measurements(suite, args.folder, exp.test_keys(traces))
+            evaluate = partial(exp.score, suite, task, panels=panels)
+        score = mean(evaluate(predictions).values())
+        starter = mean(evaluate(traces[task.id]["starter"]).values())
         print(
             f"{task.id}  {len(predictions)} examples   {100 * score:.2f}/100  ({100 * (score - starter):+.2f} vs starter)"
         )
         return
-    print(render(exp.replay(args.folder)))
+    if is_oss:
+        suite = make_suite()
+        print(render(oss.replay(args.folder, suite), model=suite.model))
+    else:
+        print(render(exp.replay(args.folder)))
 
 
 def main():
@@ -119,6 +205,7 @@ def main():
     commands = parser.add_subparsers(required=True, dest="action")
     for name, help_text in [
         ("list", "show the harness tasks and episode counts"),
+        ("headroom", "compare all OSS policies on development examples only"),
         ("show", "print one task's objective, starter, allowed edits and split IDs"),
         ("export", "emit a runnable starter or fitted harness JSON"),
         ("score", "evaluate one JSON artifact on saved test panels"),
@@ -129,16 +216,22 @@ def main():
         ("run", "optimize, refit and compare"),
     ]:
         p = commands.add_parser(name, help=help_text)
+        if name in ("list", "run", "optimize", "replay"):
+            p.add_argument(
+                "--track",
+                choices=TRACKS,
+                help="Defaults to both for list/replay and architecture for run/optimize",
+            )
+        if name not in ("list", "refit", "show"):
+            p.add_argument("--cache", type=Path, help="Alternate OSS response cache")
         if name in ("show", "score", "export", "inspect", "optimize", "run"):
             p.add_argument(
                 "--task",
-                choices=CATALOG,
+                choices=ALL_TASKS,
                 required=name in ("show", "score", "export", "inspect"),
             )
         if name in ("score", "export", "inspect", "replay", "refit"):
-            p.add_argument(
-                "--folder", type=Path, required=name == "refit", default=exp.RESULTS
-            )
+            p.add_argument("--folder", type=Path, required=name == "refit")
         if name in ("optimize", "run"):
             p.add_argument("--out", type=Path, required=True)
         if name in ("optimize", "refit", "run"):

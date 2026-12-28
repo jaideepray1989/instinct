@@ -58,12 +58,12 @@ This is one selected success from a GPT-6.3 Astra High calibration run. [Read ho
 | name the cause of a bottleneck, then repair it? | [Diagnosis](benchmark/autoresearch/diagnosis/README.md) | 50 tasks |
 | beat a strong model within six edits? | [Hard Discovery](benchmark/autoresearch/discovery/README.md) | 50 tasks |
 | predict whether two changes work together? | [Interactions](benchmark/autoresearch/interactions/README.md) | 40 tasks |
-| improve a reusable researcher's prompt and tool calls? | [Harness Optimization](benchmark/harnesses/README.md) | 6 harnesses |
+| improve a reusable prompt and tool policy? | [Harness Optimization](benchmark/harnesses/README.md) | 12 harnesses |
 | rank ideas that were tested in the past? | [Research Proposals](benchmark/proposals/README.md) | 178 cases |
 
 The first six suites contain **240 trainable tasks**, and every model trains on a CPU. Research Proposals trains nothing and is scored separately. You can [browse its cases](benchmark/proposals/cases/README.md) by goal and architecture family.
 
-In **Harness Optimization**, each task gives the researcher a starting harness to improve. GEPA and a supervised adaptation of Harness² each return one prompt and tool policy per harness. The 240 architecture problems supply examples. Run `python -m benchmark.harnesses list` to see the six jobs and `python -m benchmark.harnesses replay` to compare them offline.
+In **Harness Optimization**, each task gives the researcher a starting harness to improve. GEPA and a supervised adaptation of Harness² each return one prompt and tool policy per harness. Six harnesses use the architecture problems. Six [OSS tool-use harnesses](benchmark/harnesses/oss/README.md) use BFCL, API-Bank and When2Call. Run `python -m benchmark.harnesses list` to see all 12 jobs and `python -m benchmark.harnesses replay` to compare policies offline.
 
 To check that everything works on your machine, run `python -m scripts.verify_architectures`. It trains one starter per task and runs a full evaluation for each of the six suites.
 

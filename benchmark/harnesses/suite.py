@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from benchmark.harness import data, ranking
 
-from . import review, split, workflows
+from . import evaluation, review, split, workflows
 
 
 @dataclass(frozen=True)
@@ -123,6 +123,12 @@ CATALOG = {task.id: task for task in TASKS}
 
 
 class Suite:
+    catalog = CATALOG
+    feedback = evaluation.feedback
+
+    def execute(self, task, key, candidate):
+        return evaluation.execute(task, self.episodes[key], self.orders[key], candidate)
+
     def __init__(self):
         self.episodes = data.load_tasks()
         self.orders = ranking.rankings(self.episodes)
