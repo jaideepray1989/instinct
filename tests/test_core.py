@@ -1,10 +1,12 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from importlib.util import find_spec
 from pathlib import Path
+from unittest.mock import patch
 
 # The distribution check also runs this suite outside the checkout against the wheel.
 if find_spec("core") is None:
@@ -172,24 +174,34 @@ class StaticAnalysis(unittest.TestCase):
         self.assertEqual(g["skipped"][0]["path"], "bad.py")
 
     def test_pinned_git_files(self):
+        # Ignore the caller's signing, hook and repository settings.
+        environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
         def git(*args):
             subprocess.run(
-                ["git", *args], check=True, cwd=self.root, capture_output=True
+                [
+                    "git",
+                    "-c",
+                    "user.name=Test",
+                    "-c",
+                    "user.email=test@example.org",
+                    "-c",
+                    "commit.gpgsign=false",
+                    "-c",
+                    "core.hooksPath=.no-hooks",
+                    *args,
+                ],
+                check=True,
+                cwd=self.root,
+                capture_output=True,
             )
 
-        git("init", "-q")
-        git("add", "network.py")
-        git(
-            "-c",
-            "user.name=Test",
-            "-c",
-            "user.email=test@example.org",
-            "commit",
-            "-qm",
-            "test",
-        )
-        self.src.write_text("not valid Python!")
-        g = harvest.harvest(self.root, "example/model")
+        with patch.dict(os.environ, environment, clear=True):
+            git("init", "-q")
+            git("add", "network.py")
+            git("commit", "-qm", "test")
+            self.src.write_text("not valid Python!")
+            g = harvest.harvest(self.root, "example/model")
         self.assertEqual(list(g["source_sha256"]), ["network.py"])
         self.assertIn("inspect_predict", g["l2"])
         url = next(iter(g["evidence"].values()))["spans"][0]["url"]
