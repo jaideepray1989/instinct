@@ -8,15 +8,17 @@ from statistics import mean
 
 from . import experiment as exp
 from .oss import suite as oss
+from .oss.hard import contracts
+from .oss.hard import suite as hard
 from .report import render
 from .suite import CATALOG, Suite
 
-TRACKS = {"architecture": Suite, "oss": oss.Suite}
+TRACKS = ("architecture", "oss")
 ALL_TASKS = {**CATALOG, **oss.CATALOG}
 
 
-def show_tasks(track):
-    suite = TRACKS[track]()
+def show_tasks(track, panel):
+    suite = Suite() if track == "architecture" else panel.Suite()
     print(f"{track} · {len(suite.catalog)} harnesses · {len(suite.episodes)} examples")
     budget = "Pilots" if track == "architecture" else "LM calls"
     print(f"{'Harness':<23}{'Train':>6}{'Dev':>6}{'Test':>6}{budget:>10}  Objective")
@@ -39,6 +41,9 @@ def inspect_tools(suite, task, args, plan, traces):
     print(row["question"])
     for i, tool in enumerate(row["tools"], 1):
         print(f"{i}. {tool['name']}")
+    if isinstance(suite, hard.Suite):
+        print(contracts.RULES[task.id])
+        print(json.dumps(suite.states[key], ensure_ascii=False))
     for label in ("starter", *(f"{m}-{args.seed}" for m in exp.METHODS)):
         candidate = (
             task.starter
@@ -50,6 +55,17 @@ def inspect_tools(suite, task, args, plan, traces):
         print(candidate["prompt"])
         print(candidate["tools"])
         print(json.dumps(trace, ensure_ascii=False))
+        if isinstance(suite, hard.Suite):
+            details = hard.judge.grade(row, suite.states[key], trace)
+            if details["semantic"]:
+                print(
+                    "Expected plan",
+                    contracts.expected(
+                        task.id, suite.states[key], trace["output"]["decision"]
+                    ),
+                )
+            else:
+                print("Incorrect source decision")
     print("Reference", json.dumps(row["target"], ensure_ascii=False))
 
 
@@ -95,11 +111,17 @@ def run(args):
         if track and track != implied:
             raise ValueError("Task does not belong to that track")
         track = implied
+    difficulty = getattr(args, "difficulty", None)
+    panel = oss if difficulty == "standard" else hard
+    if difficulty and track == "architecture":
+        raise ValueError("--difficulty applies to OSS tool use only")
+    if difficulty and not track:
+        track = "oss"
     if args.action == "list":
         if not track:
             print(f"{len(ALL_TASKS)} harness optimization tasks")
         for key in [track] if track else TRACKS:
-            show_tasks(key)
+            show_tasks(key, panel)
         return
     folder = getattr(args, "folder", None)
     if args.action == "replay" and folder and not track:
@@ -107,7 +129,7 @@ def run(args):
         track = "oss" if runs.keys() <= oss.CATALOG.keys() else "architecture"
     cache = getattr(args, "cache", None)
     if args.action == "headroom":
-        suite = oss.Suite(cache) if cache else oss.Suite()
+        suite = panel.Suite(cache) if cache else panel.Suite()
         print(
             f"Development only · {suite.model} · exhaustive diagnostic outside optimizer budgets"
         )
@@ -124,20 +146,28 @@ def run(args):
     if args.action == "replay" and not track:
         print("Architecture research")
         print(render(exp.replay()))
-        print("\nOSS tool use")
-        print(render(oss.replay()))
+        print("\nOSS tool use · hard")
+        suite = hard.Suite()
+        print(render(hard.replay(suite=suite), model=suite.model))
         return
     track = track or "architecture"
     is_oss = track == "oss"
-    catalog = TRACKS[track].catalog
-    make_suite = partial(oss.Suite, cache=cache) if cache else TRACKS[track]
+    suite_type = panel.Suite if is_oss else Suite
+    catalog = suite_type.catalog
+    make_suite = partial(suite_type, cache=cache) if cache else suite_type
     if not folder:
-        args.folder = oss.RESULTS if is_oss else exp.RESULTS
+        args.folder = panel.RESULTS if is_oss else exp.RESULTS
     if args.action == "show":
         task = catalog[args.task]
+        fields = (
+            {"gateway_rule": contracts.RULES[task.id]}
+            if is_oss and panel is hard
+            else {}
+        )
         print(
             json.dumps(
-                {**task.describe(), "examples": make_suite().examples(task)}, indent=2
+                {**task.describe(), **fields, "examples": make_suite().examples(task)},
+                indent=2,
             )
         )
         return
@@ -193,7 +223,7 @@ def run(args):
         return
     if is_oss:
         suite = make_suite()
-        print(render(oss.replay(args.folder, suite), model=suite.model))
+        print(render(panel.replay(args.folder, suite), model=suite.model))
     else:
         print(render(exp.replay(args.folder)))
 
@@ -216,6 +246,12 @@ def main():
         ("run", "optimize, refit and compare"),
     ]:
         p = commands.add_parser(name, help=help_text)
+        if name != "refit":
+            p.add_argument(
+                "--difficulty",
+                choices=("hard", "standard"),
+                help="OSS only. Defaults to hard. Use standard for the original panel.",
+            )
         if name in ("list", "run", "optimize", "replay"):
             p.add_argument(
                 "--track",

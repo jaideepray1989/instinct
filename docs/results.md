@@ -13,7 +13,7 @@ Instinct reports four kinds of result. Keep the scores apart, because they answe
 
 Across [six GPT-6 Luna architecture harnesses](../benchmark/harnesses/README.md), the unchanged starters averaged **70.40/100**, supervised Harness² **69.73** and GEPA **68.01**. Both methods improved replication review and lost ground on plateau rescue. Each harness contributes equally, with one policy frozen per optimizer seed. Run `python -m benchmark.harnesses replay` to recalculate the scores.
 
-The [OSS tool-use track](../benchmark/harnesses/oss/README.md) scores six other harnesses on examples from BFCL, API-Bank and When2Call. The starter and supervised Harness² tied at **90.49/100**. GEPA scored **89.25**. Only When2Call had room for a development gain in the available Luna policies. Run `python -m benchmark.harnesses headroom` to see the limit for each task. These scores use Instinct's splits and grading.
+The [hard OSS calibration run](../benchmark/harnesses/oss/hard/README.md) at low effort scored 44.58 for the starter, 45.62 for GEPA and 53.11 for supervised Harness². Only two of six tasks had development headroom. The [original medium-effort run](../benchmark/harnesses/oss/README.md) used a simpler objective. Replay it with `python -m benchmark.harnesses replay --track oss --difficulty standard`.
 
 ## Architecture experiments
 

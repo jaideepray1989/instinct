@@ -21,7 +21,18 @@ python -m benchmark.harnesses headroom
 | `when2call-clarify` | Call, ask for missing information or decline an unsupported request. | 18 | 12 | 18 |
 | **Total** | | **94** | **52** | **94** |
 
-## Results with GPT-6 Luna
+## Choose a difficulty
+
+**[Hard](hard/README.md) is the default.** It adds a two-part execution plan to each decision. The optimizer can change the prompt and choose how to spend one local helper call. The [hard run](hard/README.md) uses GPT-6 Luna at low effort. Its matched control repeats just the original starter at low effort.
+
+**Standard** reproduces the earlier medium-effort study below. Append `--difficulty standard` to any OSS harness command to use that prompt bank, cache and scorer. The two difficulties share all six jobs and 240 source rows. Their scores measure different objectives.
+
+```bash
+python -m benchmark.harnesses replay --track oss --difficulty standard
+python -m benchmark.harnesses headroom --difficulty standard
+```
+
+## Standard results with GPT-6 Luna
 
 | Held-out accuracy, % | Starter | GEPA | Harness², supervised |
 |---|---:|---:|---:|
@@ -40,15 +51,17 @@ python -m benchmark.harnesses headroom
 ### Inspect a decision
 
 ```bash
-python -m benchmark.harnesses inspect --task when2call-clarify \
+python -m benchmark.harnesses inspect --difficulty standard --task when2call-clarify \
   --episode 3af9f4e6-38be-4571-b74f-d626def4742e --seed 17
 ```
 
-The user asks for the temperature in Berkeley. The only weather tool needs coordinates. At seed 17 both optimizers picked a prompt that suggested calling the tool with confidence 2 out of 3. GEPA submitted that action. Harness² added a rule to ask for clarification on uncertain calls, matching the reference. You can also inspect a complete parallel call batch with `--task bfcl-parallel --episode parallel_121`.
+The user asks for the temperature in Berkeley. The only weather tool needs coordinates. At seed 17 both optimizers picked a prompt that suggested calling the tool with confidence 2 out of 3. GEPA submitted that action. Harness² added a rule to ask for clarification on uncertain calls, matching the reference. You can also inspect a complete parallel call batch with `--difficulty standard --task bfcl-parallel --episode parallel_121`.
 
 [Recorded responses](luna.json) · [Fitted harnesses and learning curves](results/plan.json) · [Tool policies](policies.py) · [Scoring code](scoring.py)
 
 ## Fit and score
+
+These examples use the hard default. Include `--difficulty standard` on each command to reproduce the original study, including when loading a previous folder.
 
 Use Python 3.12 with Git and the pinned optimizer dependencies. These jobs do not require PyTorch, a GPU, an API key or fresh training runs for the underlying model.
 
@@ -62,16 +75,16 @@ python -m benchmark.harnesses export --task bfcl-parallel --method gepa \
 python -m benchmark.harnesses score --task bfcl-parallel --candidate "$work/harness.json"
 ```
 
-To fit only one job, replace `--track oss` with `--task bfcl-parallel`. To try another artifact, choose the exact `prompt` and `tools` strings listed by `show`. The `score` command uses test labels. Keep it outside the tuning loop. For a [custom optimizer](../README.md#implement-an-optimizer), import `Suite` and `CATALOG` from `benchmark.harnesses.oss.suite` and use the same `research` callback.
+To fit only one job, replace `--track oss` with `--task bfcl-parallel`. To try another artifact, choose the exact `prompt` and `tools` strings listed by `show`. The `score` command uses test labels. Keep it outside the tuning loop. For a [custom optimizer](../README.md#implement-an-optimizer), import `Suite` and `CATALOG` from `benchmark.harnesses.oss.hard.suite` (hard) or `benchmark.harnesses.oss.suite` (standard) and use the same `research` callback.
 
-### What each optimizer sees
+### Standard search space and budget
 
 * The [starter](policies.py) uses the general prompt and forwards a single response. The researcher can select among three prompts and change validation, retry, routing, batching or voting rules. Each execution can consult up to three cached responses, once per prompt. A second opinion uses the next unused prompt in catalog order.
 * [GEPA and supervised Harness²](../README.md#what-was-optimized) use the same training feedback and development split. Google Research’s Harness² schedule and experience library are adapted for training on labeled examples and selecting a frozen harness. A deterministic editor proposes changes. Luna provides the underlying responses.
 * Each method has 192 train and development executions per harness per seed. Across seeds 17, 41 and 73, GEPA spent 3,300 executions and Harness² spent 3,444. Each had 3,456 available. All final policies in this run used one cached response per test example. Repeated seeds share the same underlying responses.
 * Each test example earns 0 or 1. We average examples within each harness and seed, then seeds within the harness, then the six harnesses. The resulting percentages are **Instinct scores** on adapted subsets. Official upstream leaderboards use their own splits and evaluators.
 
-### Grading
+### Standard grading
 
 For BFCL, tool IDs are one-based positions in the displayed menu. We check the corresponding function name, required parameters and allowed values. An empty-string alternative marks an optional field that may be omitted. Strings ignore case and repeated whitespace. Lists preserve order. Integers are accepted for float targets, and booleans are distinct from integers. Parallel calls must match the exact reference count with a one-to-one matching in any order. Two identical predictions cannot cover different targets.
 
@@ -92,7 +105,9 @@ python -m benchmark.harnesses.oss.sources --cache "$work/data" --download
 
 [Source credits and changes](../../../THIRD_PARTY.md#harness-optimization) cover [BFCL](https://github.com/ShishirPatil/gorilla/tree/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard) under Apache 2.0, [API-Bank](https://huggingface.co/datasets/liminghao1630/API-Bank/tree/12e8158b7628c168f07e8f31fbbe3445e99f44cf) under MIT and [When2Call](https://huggingface.co/datasets/nvidia/When2Call/tree/0582f7749df63a96fdc3070932e83e72396ace53) under CC BY 4.0.
 
-### Collect a new response cache
+### Collect a new standard response cache
+
+See the [separate hard collection instructions](hard/README.md#collect-new-responses) for the default panel.
 
 ```bash
 work=$(mktemp -d)
@@ -107,7 +122,7 @@ Save the 240 JSON arrays for each prompt in order, one per line in `replies/p0.j
 ```bash
 python -m benchmark.harnesses.oss.packets collect --responses "$work/replies" \
   --model gpt-6-luna --effort medium --out "$work/cache.json"
-python -m benchmark.harnesses headroom --cache "$work/cache.json"
-python -m benchmark.harnesses run --track oss --cache "$work/cache.json" --out "$work/new"
-python -m benchmark.harnesses replay --cache "$work/cache.json" --folder "$work/new"
+python -m benchmark.harnesses headroom --difficulty standard --cache "$work/cache.json"
+python -m benchmark.harnesses run --track oss --difficulty standard --cache "$work/cache.json" --out "$work/new"
+python -m benchmark.harnesses replay --difficulty standard --cache "$work/cache.json" --folder "$work/new"
 ```

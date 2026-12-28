@@ -134,12 +134,12 @@ def headroom(suite):
         )
 
 
-def replay(folder=RESULTS, suite=None):
+def replay(folder=RESULTS, suite=None, *, published=RESULTS):
     suite = suite or Suite()
     plan, traces = exp.frozen(suite, folder)
     if (
-        Path(folder).resolve() == RESULTS.resolve()
-        and plan["runs"].keys() != CATALOG.keys()
+        Path(folder).resolve() == published.resolve()
+        and plan["runs"].keys() != suite.catalog.keys()
     ):
         raise ValueError("Incomplete published tool-use benchmark")
     return {

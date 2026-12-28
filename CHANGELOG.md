@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Made [hard OSS tool use](benchmark/harnesses/oss/hard/README.md) the default. It measures decisions and execution plans with GPT-6 Luna at low effort. The original run is available with `--difficulty standard`.
 * Added the [OSS tool-use track](benchmark/harnesses/oss/README.md) with six harness tasks derived from BFCL, API-Bank and When2Call.
 * Added [Harness Optimization](benchmark/harnesses/README.md) with six reusable architecture research harnesses, offline scoring and a comparison of GEPA and supervised Harness². The earlier [architecture selection study](benchmark/harness/README.md) remains available.
 

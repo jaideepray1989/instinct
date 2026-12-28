@@ -9,6 +9,8 @@ There are **12 tasks in two tracks**. Each harness contributes one sixth of its 
 | [Architecture research](#architecture-research) | 6 | 240 ML architecture examples | `python -m benchmark.harnesses replay --track architecture` |
 | [OSS tool use](oss/README.md) | 6 | 240 examples from BFCL, API-Bank and When2Call | `python -m benchmark.harnesses replay --track oss` |
 
+The [hard OSS study](oss/hard/README.md) uses GPT-6 Luna at low reasoning effort. Each request needs a correct tool decision and an execution plan. Use `--difficulty standard` for the original OSS study at medium effort. Both use the same six harnesses.
+
 ## Try it offline
 
 Run from the checkout or [benchmark kit](../../docs/kit.md) with Python 3.10 or newer. No model endpoint, packages or training are required for replay.
