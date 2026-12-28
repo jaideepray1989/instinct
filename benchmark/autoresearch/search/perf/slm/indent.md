@@ -12,7 +12,7 @@ Read the last 24 bytes of one nonempty line. Predict whether indentation decreas
 
 **Held-out workload** · Separate files from metrics, preprocessing, model selection and tree packages. Short prefixes can recur across files.
 
-Each fit uses 96 AdamW steps at 0.006, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
+Each fit uses 384 AdamW steps at 0.006, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
 
 | Architecture choice | Starter | Other settings |
 |---|---|---|
@@ -28,28 +28,40 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Trial | Architecture | Elements | Accuracy ↑ | Eligible |
 |---:|---|---:|---:|---|
-| 1 | mixer=gru · width=32 · readout=last | 15,459 | 0.723607 | Yes |
-| 2 | mixer=ffn · width=32 · readout=last | 13,315 | 0.632942 | No |
-| 3 | mixer=ffn · width=12 · readout=gated | 4,048 | 0.650782 | No |
-| 4 | mixer=gru · width=12 · readout=last | 4,359 | 0.699902 | No |
-| 5 | mixer=attention · width=12 · readout=gated | 4,060 | 0.636852 | No |
-| **6** ✓ | mixer=attention · width=32 · readout=mean | 13,347 | 0.708944 | Yes |
-| 7 | mixer=conv · width=12 · readout=gated | 4,324 | 0.665934 | No |
-| 8 | mixer=attention · width=16 · readout=last | 5,651 | 0.678886 | No |
+| 1 | mixer=gru · width=32 · readout=last | 15,459 | 0.757087 | Yes |
+| 2 | mixer=ffn · width=32 · readout=last | 13,315 | 0.680841 | No |
+| **3** ✓ | mixer=ffn · width=12 · readout=gated | 4,048 | 0.743402 | Yes |
+| 4 | mixer=gru · width=12 · readout=last | 4,359 | 0.726051 | No |
+| 5 | mixer=attention · width=12 · readout=gated | 4,060 | 0.740469 | Yes |
+| 6 | mixer=attention · width=32 · readout=mean | 13,347 | 0.74609 | Yes |
+| 7 | mixer=conv · width=12 · readout=gated | 4,324 | 0.745601 | Yes |
+| 8 | mixer=attention · width=16 · readout=last | 5,651 | 0.72825 | No |
 
 ## Held-out result
 
-**Improved** · 2,046 evaluation examples. Trial 6 and the starter were retrained with the same three new seeds.
+**Improved** · 2,046 evaluation examples. Trial 3 and the starter were retrained with the same three new seeds.
 
 | Refit | Starter Accuracy ↑ | Selected Accuracy ↑ | Quality gain |
 |---|---:|---:|---:|
-| 1 | 0.686217 | 0.697458 | +0.0112414 |
-| 2 | 0.733627 | 0.733138 | -0.000488759 |
-| 3 | 0.723851 | 0.707234 | -0.0166178 |
-| **Mean** | 0.714565 | 0.71261 | **-0.00195503** |
+| 1 | 0.727761 | 0.731183 | +0.00342131 |
+| 2 | 0.729717 | 0.725318 | -0.00439883 |
+| 3 | 0.742913 | 0.734604 | -0.0083089 |
+| **Mean** | 0.733464 | 0.730368 | **-0.00309547** |
 
-Model size changed from 15,459 to 13,347 elements (13.7% saved). The quality gate passed.
+Model size changed from 15,459 to 4,048 elements (73.8% saved). The quality gate passed.
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
-[Model and data code](../../../language.py) · [All trials](../../../results/search.jsonl#L9) · [Refits](../../../results/refits.jsonl#L9)
+## Reference design
+
+The reference has the best validation result among all 36 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Accuracy ↑ |
+|---|---|---:|---:|
+| Starter | mixer=gru · width=32 · readout=last | 15,459 | 0.733464 |
+| Reference | mixer=ffn · width=12 · readout=gated | 4,048 | 0.730368 |
+| Control | Trial 3 | 4,048 | 0.730368 |
+
+The control reached **100%** of the reference gain and matched the reference.
+
+[Model and data code](../../../search.py) · [All trials](../../../results/search.jsonl#L10) · [Refits](../../../results/refits.jsonl#L10)

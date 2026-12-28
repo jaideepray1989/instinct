@@ -51,4 +51,16 @@ Model size changed from 449 to 49 elements (89.1% saved). The quality gate passe
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 9 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test NDCG@10 ↑ |
+|---|---|---:|---:|
+| Starter | features=raw · width=32 | 449 | 0.584883 |
+| Reference | features=two-scores · width=8 | 33 | 0.597553 |
+| Control | Trial 7 | 49 | 0.578322 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **96%** of the reference gain.
+
 [Model and data code](../../../recsys.py) · [All trials](../../../results/search.jsonl#L23) · [Refits](../../../results/refits.jsonl#L23)

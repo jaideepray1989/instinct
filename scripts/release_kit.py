@@ -37,7 +37,8 @@ INCLUDE = {
         discovery_replay.py discovery_report.py engine.py example.py experience.py
         incumbents.py interactions.py judge.py language.py participant.py plateau.py
         plateau_perception.py plateau_sequence.py plateau_structured.py recsys.py report.py
-        requirements.txt research.py research_report.py resources.py scoring.py screening.py
+        reference.py requirements.txt research.py research_report.py resources.py scoring.py
+        screening.py search.py
         spec.py structured.py study.py validate_research.py vision.py
     """,
     "benchmark/autoresearch/configs/": """
@@ -52,8 +53,10 @@ INCLUDE = {
     "benchmark/autoresearch/interactions/": "README.md",
     "benchmark/autoresearch/plateau/": "README.md",
     "benchmark/autoresearch/results/": """
-        diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json plateau-probes.jsonl plateaus.jsonl refits.jsonl research-receipts.json research-refits.jsonl
-        research-replication.jsonl research-search.jsonl search.jsonl
+        diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json
+        plateau-probes.jsonl plateaus.jsonl reference-scores.jsonl references.jsonl refits.jsonl
+        research-receipts.json research-refits.jsonl research-replication.jsonl
+        research-search.jsonl retired-refits.jsonl retired-search.jsonl search.jsonl
     """,
     "benchmark/autoresearch/results/compression-pilot/": """
         plan.json refits.jsonl search.jsonl summary.json

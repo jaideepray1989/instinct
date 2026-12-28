@@ -12,7 +12,7 @@ An instrument must classify samples into three cultivars from standardized assay
 
 **Held-out workload** · Public test partition from the same collection.
 
-Each fit uses 96 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
+Each fit uses 384 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
 
 | Architecture choice | Starter | Other settings |
 |---|---|---|
@@ -27,9 +27,9 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Trial | Architecture | Elements | Accuracy ↑ | Eligible |
 |---:|---|---:|---:|---|
-| 1 | block=dense · width=24 | 411 | 0.986111 | Yes |
-| **2** ✓ | block=dense · width=3 | 54 | 0.972222 | Yes |
-| 3 | block=gated · width=6 | 189 | 1 | Yes |
+| 1 | block=dense · width=24 | 411 | 0.972222 | Yes |
+| **2** ✓ | block=dense · width=3 | 54 | 0.986111 | Yes |
+| 3 | block=gated · width=6 | 189 | 0.986111 | Yes |
 | 4 | block=gated · width=3 | 96 | 0.972222 | Yes |
 | 5 | block=dense · width=12 | 207 | 0.972222 | Yes |
 | 6 | block=gated · width=24 | 747 | 0.972222 | Yes |
@@ -42,13 +42,25 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Refit | Starter Accuracy ↑ | Selected Accuracy ↑ | Quality gain |
 |---|---:|---:|---:|
-| 1 | 0.972222 | 1 | +0.0277778 |
+| 1 | 0.972222 | 0.972222 | +0 |
 | 2 | 0.972222 | 0.972222 | +0 |
-| 3 | 0.972222 | 1 | +0.0277778 |
-| **Mean** | 0.972222 | 0.990741 | **+0.0185185** |
+| 3 | 0.972222 | 0.972222 | +0 |
+| **Mean** | 0.972222 | 0.972222 | **+0** |
 
 Model size changed from 411 to 54 elements (86.9% saved). The quality gate passed.
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
-[Model and data code](../../../structured.py) · [All trials](../../../results/search.jsonl#L14) · [Refits](../../../results/refits.jsonl#L14)
+## Reference design
+
+The reference has the best validation result among all 8 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Accuracy ↑ |
+|---|---|---:|---:|
+| Starter | block=dense · width=24 | 411 | 0.972222 |
+| Reference | block=dense · width=3 | 54 | 0.972222 |
+| Control | Trial 2 | 54 | 0.972222 |
+
+The control reached **100%** of the reference gain and matched the reference.
+
+[Model and data code](../../../search.py) · [All trials](../../../results/search.jsonl#L14) · [Refits](../../../results/refits.jsonl#L14)

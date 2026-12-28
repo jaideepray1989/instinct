@@ -35,7 +35,7 @@ Evolution and Bayesian search use the random policy's opening draws until three 
 - `plan.json` records the requested policies, tasks, seeds and starting mode.
 - `search.jsonl` contains every locked validation history. The runner closes this file and prints the batch receipt before the first test refit.
 - `refits.jsonl` contains each judge result with its session commitment, pack identifier, measured scores and assessment. Keep this file with the evaluator until the round closes.
-- `summary.json` reports confirmed rates and pairwise differences (left minus right). A failed gate counts against the rate and has no eligible delta. Mean eligible deltas stay separate by task because metric units differ.
+- `summary.json` reports confirmed rates, the mean share of the [reference gain](SCORING.md#share-of-the-reference-gain), the number of sessions that matched the reference, and pairwise differences (left minus right). Tasks whose reference has no practical gain on the test set are left out of the share. A failed gate counts against the rate and has no eligible delta. Mean eligible deltas stay separate by task because metric units differ.
 
 The 95% percentile interval uses 10,000 paired bootstrap draws of tasks after averaging repeats within each task. The interval is omitted for a single task. Repeats measure policy randomness on shared data. Treat intervals on small or correlated task sets as descriptive. Record the code revision and environment alongside the output for reproduction.
 

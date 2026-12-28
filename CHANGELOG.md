@@ -11,6 +11,9 @@
   git switch main
   ```
 
+* **Architecture Search has a second version.** Don't compare its scores with earlier ones. Models train four times longer, eight tasks offer more settings, and three new tasks replace `marked`, `motif` and `progression`. Sessions from the first version can still be verified but not continued. [What changed and why](benchmark/autoresearch/PROTOCOL.md#architecture-search-version-two)
+* Architecture Search, Transfer and Plateau scores now include `reference`, your share of the gain reached by the [best design on the menu](benchmark/autoresearch/SCORING.md#share-of-the-reference-gain). The policy comparison reports it too.
+* PyTorch's one-time optimizer import no longer counts toward a model's CPU limit. It used about three of the six seconds in every new process.
 * Rewrote the README and guides in plainer language, starting with the simplest way to use each feature. The citation files and the report now link to pages that exist. `EVALUATION.md` is gone because the [evaluator guide](docs/evaluation.md) and [results](docs/results.md) already covered it.
 * The test suite now passes on computers that sign Git commits by default.
 

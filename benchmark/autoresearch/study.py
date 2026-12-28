@@ -9,16 +9,17 @@ from functools import lru_cache
 from pathlib import Path
 from statistics import mean
 
-from . import research, scoring
+from . import research, scoring, search
 from .engine import (
     BUDGET,
-    OWNERS,
     VALIDATION,
     compare,
     evaluate,
+    owner,
     public_data,
     public_seed,
     recorded_task,
+    retired_task,
 )
 from .spec import PROTOCOL
 
@@ -43,7 +44,11 @@ def fingerprint(task):
     sources = [
         folder / name for name in ("engine.py", "spec.py", "study.py", "judge.py")
     ]
-    sources.append(Path(OWNERS[task.id].__file__))
+    module = owner(task)
+    sources.append(Path(module.__file__))
+    if module is search and task.slug in search.ORIGINAL:
+        # Reused workloads also depend on the module that generates them.
+        sources.append(Path(search.ORIGINAL[task.slug].__file__))
     if task.suite in research.SUITES:
         sources.append(folder / "research.py")
         if task.suite in ("discovery", "interactions"):
@@ -71,6 +76,17 @@ def fingerprint(task):
     return _legacy_receipts().get(key, key)
 
 
+def session_task(run):
+    """Find the task version that produced a session, including retired versions."""
+    first = retired_task(run["task"])
+    if first is not None and fingerprint(first) == run["protocol"]:
+        return first
+    task = recorded_task(run["task"])
+    if fingerprint(task) != run["protocol"]:
+        raise ValueError("Task or protocol changed")
+    return task
+
+
 def new_session(task):
     run = {
         "task": task.id,
@@ -88,12 +104,11 @@ def attempt(run, candidate, hypothesis):
     history = run["trials"]
     if len(history) >= BUDGET:
         raise ValueError("Trial budget exhausted")
-    task = recorded_task(run["task"])
-    if (
-        run.get("scoring", scoring.RULE_ID) != scoring.RULE_ID
-        or fingerprint(task) != run["protocol"]
-    ):
+    task = session_task(run)
+    if run.get("scoring", scoring.RULE_ID) != scoring.RULE_ID:
         raise ValueError("Task or protocol changed")
+    if task is retired_task(run["task"]):
+        raise ValueError("Start a new session. This one used a retired task version")
     if history and task.suite in ("diagnosis", "interactions"):
         research.validate_prediction(task, run.get("prediction"))
     candidate = deepcopy(candidate)
@@ -151,7 +166,7 @@ def lock(run, pick=None):
         raise ValueError("Scoring policy changed")
     history = run["trials"]
     eligible = [r for r in history if r.get("eligible")]
-    task = recorded_task(run["task"])
+    task = session_task(run)
     research.check_session(task, run)
     best = best_trial(task, eligible)
     chosen = best["trial"] if pick is None else pick
@@ -181,10 +196,8 @@ def check_lock(run):
         raise ValueError("Missing lock or modified session")
     if not 1 <= len(run["trials"]) <= BUDGET:
         raise ValueError("Invalid trial count")
-    task = recorded_task(run["task"])
-    if run["protocol"] != fingerprint(task) or run["trials"][0]["candidate"] != {
-        "config": task.baseline
-    }:
+    task = session_task(run)
+    if run["trials"][0]["candidate"] != {"config": task.baseline}:
         raise ValueError("Protocol or baseline mismatch")
     trial = run["lock"]["selected"]
     if not isinstance(trial, int) or not 1 <= trial <= len(run["trials"]):

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import research, scoring
+from . import reference, research, scoring
 from .engine import (
     REFITS,
     TASKS,
@@ -18,6 +18,7 @@ from .engine import (
     draw,
     evaluate,
     public_data,
+    retired_task,
 )
 from .study import check_lock, digest, fingerprint
 
@@ -78,6 +79,10 @@ def private_data(task, folder):
 
 def score(run, folder=None, reviewed=False, *, profile=False):
     task = check_lock(run)
+    if task is retired_task(run["task"]):
+        raise ValueError(
+            "This session used a retired task version and has saved refits"
+        )
     if "plateau" in run:
         from .plateau import check_prefix
 
@@ -129,6 +134,8 @@ def score(run, folder=None, reviewed=False, *, profile=False):
         result["plateau"] = score_delta(run, result, test, seeds)
     else:
         result["assessment"] = scoring.assess(task, run, result)
+    if task.suite in reference.SUITES:
+        result["reference"] = reference.score(task, run, result, test, seeds)
     if task.suite == "diagnosis":
         result["diagnosis"] = research.diagnosis_result(task, run, result)
     if task.suite == "interactions":

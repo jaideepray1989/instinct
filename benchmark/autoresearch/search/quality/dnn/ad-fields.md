@@ -12,7 +12,7 @@ A single ad model predicts conversion after a click. Five numeric fields span se
 
 **Held-out workload** · New clicks from the same campaign mix.
 
-Each fit uses 96 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
+Each fit uses 384 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
 
 | Architecture choice | Starter | Other settings |
 |---|---|---|
@@ -29,26 +29,38 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Trial | Architecture | Elements | Log loss ↓ | Eligible |
 |---:|---|---:|---:|---|
-| 1 | features=raw · width=32 | 450 | 0.846506 | Yes |
-| 2 | features=log · width=8 | 114 | 0.493891 | Yes |
-| 3 | features=raw · width=16 | 226 | 0.718326 | Yes |
-| 4 | features=raw · width=8 | 114 | 0.62795 | Yes |
-| 5 | features=bounded · width=16 | 226 | 0.486391 | Yes |
-| 6 | features=bounded · width=8 | 114 | 0.496747 | Yes |
-| 7 | features=log · width=16 | 226 | 0.477545 | Yes |
-| **8** ✓ | features=log · width=32 | 450 | 0.469784 | Yes |
+| 1 | features=raw · width=32 | 450 | 0.636412 | Yes |
+| **2** ✓ | features=log · width=8 | 114 | 0.453013 | Yes |
+| 3 | features=raw · width=16 | 226 | 0.61018 | Yes |
+| 4 | features=raw · width=8 | 114 | 0.560191 | Yes |
+| 5 | features=bounded · width=16 | 226 | 0.472216 | Yes |
+| 6 | features=bounded · width=8 | 114 | 0.47321 | Yes |
+| 7 | features=log · width=16 | 226 | 0.456592 | Yes |
+| 8 | features=log · width=32 | 450 | 0.457771 | Yes |
 
 ## Held-out result
 
-**Improved** · 512 evaluation examples. Trial 8 and the starter were retrained with the same three new seeds.
+**Improved** · 512 evaluation examples. Trial 2 and the starter were retrained with the same three new seeds.
 
 | Refit | Starter Log loss ↓ | Selected Log loss ↓ | Quality gain |
 |---|---:|---:|---:|
-| 1 | 0.54891 | 0.454474 | +0.0944362 |
-| 2 | 1.42685 | 0.468447 | +0.958407 |
-| 3 | 0.668927 | 0.454088 | +0.214839 |
-| **Mean** | 0.881564 | 0.459003 | **+0.422561** |
+| 1 | 0.546021 | 0.425144 | +0.120877 |
+| 2 | 0.493665 | 0.43415 | +0.0595151 |
+| 3 | 0.556842 | 0.420042 | +0.1368 |
+| **Mean** | 0.532176 | 0.426445 | **+0.105731** |
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
-[Model and data code](../../../recsys.py) · [All trials](../../../results/search.jsonl#L1) · [Refits](../../../results/refits.jsonl#L1)
+## Reference design
+
+The reference has the best validation result among all 9 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Log loss ↓ |
+|---|---|---:|---:|
+| Starter | features=raw · width=32 | 450 | 0.532176 |
+| Reference | features=log · width=8 | 114 | 0.426445 |
+| Control | Trial 2 | 114 | 0.426445 |
+
+The control reached **100%** of the reference gain and matched the reference.
+
+[Model and data code](../../../search.py) · [All trials](../../../results/search.jsonl#L1) · [Refits](../../../results/refits.jsonl#L1)

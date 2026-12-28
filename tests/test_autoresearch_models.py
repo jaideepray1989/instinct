@@ -16,6 +16,7 @@ if HAS_ML:
         engine,
         language,
         plateau_sequence,
+        search,
         structured,
         vision,
     )
@@ -28,6 +29,9 @@ class ArchitectureModels(unittest.TestCase):
     def test_task_catalog(self):
         # Check source lists as well as the index so a duplicate ID cannot disappear silently.
         tasks = [t for module in engine.MODULES for t in module.TASKS]
+        first = {t.id: t for t in tasks if t.suite == "search"}
+        self.assertEqual(first, {k: t for k, (t, _) in engine.RETIRED.items()})
+        tasks = [t for t in tasks if t.suite != "search"] + search.TASKS
         self.assertEqual(len(tasks), 240)
         self.assertEqual(len(engine.TASKS), len(tasks))
         self.assertEqual(set(engine.TASKS), set(engine.OWNERS))
@@ -191,6 +195,31 @@ class ArchitectureModels(unittest.TestCase):
         self.assertFalse(torch.equal(test, fresh))
         self.assertFalse(torch.equal(labels, fresh_labels))
 
+    def test_new_search_labels_follow_the_stream(self):
+        x, y = engine.public_data("search.slm.nesting", "train")
+        decoys = 0
+        for row, label in zip(x.tolist(), y.tolist(), strict=True):
+            stack, last = [], None
+            for token in row:
+                if token < 3:
+                    stack.append(token)
+                    last = token
+                elif token < 6:
+                    self.assertEqual(stack.pop(), token - 3)
+            self.assertEqual(stack[-1], label)
+            decoys += last != label
+        # Copying the most recent opening bracket is not enough.
+        self.assertGreater(decoys / len(y), 0.4)
+
+        x, y = engine.public_data("search.slm.alerts", "train")
+        noisy = 0
+        for row, label in zip(x.tolist(), y.tolist(), strict=True):
+            state = {token % 6: token < 6 for token in row if token < 12}
+            failing = [service for service, active in state.items() if active]
+            self.assertEqual((len(state), len(failing)), (6, 1))
+            noisy += failing != [label]
+        self.assertAlmostEqual(noisy / len(y), 0.1, delta=0.02)
+
     def test_every_architecture(self):
         with torch.random.fork_rng(devices=[]), torch.no_grad():
             torch.manual_seed(904)
@@ -225,6 +254,21 @@ class ArchitectureModels(unittest.TestCase):
                             torch.testing.assert_close(
                                 net(x.flip(1)), out, rtol=1e-5, atol=1e-5
                             )
+
+    def test_linear_code_search_settings_make_different_predictions(self):
+        # Softmax ignores a constant shift, so centering would equal the raw scores.
+        task = engine.TASKS["search.dnn.support-search"]
+        x, _ = engine.public_data(task.id, "val")
+        outputs = {}
+        with torch.random.fork_rng(devices=[]), torch.no_grad():
+            for features in task.choices["features"]:
+                torch.manual_seed(904)
+                config = {"features": features, "width": "linear"}
+                net = engine.build(task, {"config": config})
+                outputs[features] = net(x).log_softmax(1)
+        for a, b in combinations(outputs, 2):
+            with self.subTest(pair=(a, b)):
+                self.assertGreater((outputs[a] - outputs[b]).abs().mean().item(), 0.01)
 
     def test_reproducible_trainable_starters(self):
         with torch.random.fork_rng(devices=[]):

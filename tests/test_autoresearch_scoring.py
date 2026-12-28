@@ -2,11 +2,12 @@
 
 import unittest
 from importlib.util import find_spec
+from statistics import mean
 from unittest.mock import patch
 
 HAS_ML = all(find_spec(package) for package in ("torch", "numpy", "sklearn", "scipy"))
 if HAS_ML:
-    from benchmark.autoresearch import engine, plateau, scoring, study
+    from benchmark.autoresearch import engine, plateau, reference, scoring, study
 
 
 @unittest.skipUnless(HAS_ML, "Requires the optional PyTorch environment")
@@ -88,3 +89,59 @@ class Scoring(unittest.TestCase):
         self.assertTrue(a["quality_gates"]["test_incumbent"])
         self.assertFalse(a["quality_gates"]["test_starter"])
         self.assertFalse(a["eligible"])
+
+    def rival(self, key, final, best, size=400, val=None):
+        """Compare a design with a 500-element reference and a 2,000-element starter."""
+        task = engine.TASKS[key]
+        val = mean(final) if val is None else val
+        run = {
+            "trials": [
+                {"validation": scoring.measurement([1.0], 2000)},
+                {"validation": scoring.measurement([val], size)},
+            ],
+            "lock": {"selected": 2},
+        }
+        start, end = (
+            scoring.measurement(scores, elements)
+            for scores, elements in (([1.0], 2000), (final, size))
+        )
+        result = {
+            "baseline": [1.0] * 3,
+            "baseline_size": 2000,
+            "final": final,
+            "final_size": size,
+            "eligible": engine.compare(task, start, end)["eligible"],
+        }
+        row = {"validation": scoring.measurement([mean(best)], 500)}
+        return reference.assess(task, run, result, row, best)
+
+    def test_share_of_the_reference_gain(self):
+        key = "search.dnn.ad-fields"
+        half = self.rival(key, [0.75] * 3, [0.5] * 3)
+        self.assertAlmostEqual(half["share"], 0.5)
+        self.assertFalse(half["matched"] or half["beaten"])
+        close = self.rival(key, [0.504] * 3, [0.5] * 3)
+        self.assertTrue(close["matched"])
+        self.assertFalse(close["beaten"])
+        better = self.rival(key, [0.4] * 3, [0.5] * 3)
+        self.assertEqual(better["share"], 1)
+        self.assertTrue(better["matched"] and better["beaten"])
+        self.assertEqual(self.rival(key, [1.2] * 3, [0.5] * 3)["share"], 0)
+        # A reference that fails on this test set cannot measure progress.
+        for best in (0.995, 1.1):
+            flat = self.rival(key, [0.5] * 3, [best] * 3)
+            self.assertIsNone(flat["share"])
+            self.assertIsNone(flat["matched"])
+            self.assertTrue(flat["beaten"])
+
+    def test_reference_share_counts_elements_only_after_the_quality_gate(self):
+        key = "search.dnn.support-search"
+        self.assertEqual(engine.TASKS[key].track, "perf")
+        self.assertAlmostEqual(
+            self.rival(key, [1.0] * 3, [1.0] * 3, size=1250)["share"], 0.5
+        )
+        smaller = self.rival(key, [1.0] * 3, [1.0] * 3)
+        self.assertTrue(smaller["matched"] and smaller["beaten"])
+        failed = self.rival(key, [1.06] * 3, [1.0] * 3)
+        self.assertEqual(failed["share"], 0)
+        self.assertFalse(failed["matched"] or failed["beaten"])

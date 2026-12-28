@@ -51,4 +51,16 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 54 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Log loss ↓ |
+|---|---|---:|---:|
+| Starter | mixer=conv · width=24 · readout=mean · experts=shared | 4,370 | 0.797315 |
+| Reference | mixer=conv · width=24 · readout=mean · experts=mixture | 4,545 | 0.0164754 |
+| Control | Trial 1 | 4,370 | 0.797315 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **0%** of the reference gain.
+
 [Model and data code](../../../language.py) · [All trials](../../../results/search.jsonl#L41) · [Refits](../../../results/refits.jsonl#L41)

@@ -36,7 +36,7 @@ For the 178 historical cases where agents propose changes without training, see 
 | Time series (`temporal`) | 1 | 4 | 4 | 7 | 7 | 4 | [How should a model represent irregular observation times?](transfer/quality/temporal/irregular.md) |
 | Sets (`sets`) | 1 | 4 | 3 | 7 | 7 | 4 | [How can pooling preserve one anomalous observation?](search/quality/sets/batch-defect.md) |
 
-AutoResearch includes 58 tasks based on source files, digit scans or tabular datasets and 182 controlled simulations. Several experiments share source partitions. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
+AutoResearch includes 57 tasks based on source files, digit scans or tabular datasets and 183 controlled simulations. Several experiments share source partitions. Some real inputs receive simulated perturbations. These small CPU workloads isolate architectural decisions. They do not reproduce the production or foundation-model scale of the historical cases.
 
 ## Run an experiment
 
@@ -142,18 +142,27 @@ Read the per-task results alongside the win counts. A small difference on one se
 
 ## What the control achieved
 
-For the 100 grid tasks, the control selected among the starter and seven uniformly sampled alternatives per task. The evaluator froze each selection before paired evaluation. The [code search task](search/perf/dnn/support-search.md) uses a newly measured simulation that replaces a repository-based workload. The other 99 tasks retain their original results. The [140 reference experiments](RESEARCH.md#reference-experiments) use separate protocols and two evaluation packs.
+For the 100 grid tasks, the control selected among the starter and seven uniformly sampled alternatives per task. The evaluator froze each selection before paired evaluation. Architecture Search was measured again for [version two](PROTOCOL.md#architecture-search-version-two). Transfer and Plateau keep their original results. The [140 reference experiments](RESEARCH.md#reference-experiments) use separate protocols and two evaluation packs.
 
-| Suite | Improved | Starter retained | Regressed |
+| Suite | Improved | Starter retained | Regressed or failed the quality gate |
 |---|---:|---:|---:|
-| Architecture Search | 12 | 6 | 2 |
+| Architecture Search | 16 | 2 | 2 |
 | Transfer pilot | 41 | 6 | 3 |
 | Plateau pilot | 26 | 3 | 1 |
-| **Total** | **79** | **15** | **6** |
+| **Total** | **83** | **11** | **6** |
 
-In [GR session prediction](search/quality/gr/session-turn.md), held-out NDCG@10 rose from 0.1644 to 0.7802. In [accessory ranking](search/quality/dnn/bundle.md), a validation gain reversed on test. The [repair task](transfer/quality/slm/repair.md) also regressed when the gap between matching phrases grew.
+Beating the starter is easy, so compare the control with the [reference designs](PROTOCOL.md#reference-designs) too. The Transfer and Plateau rows use one new private pack, drawn after the results above.
 
-These numbers describe one random search from scratch per task. Compare plateau continuations separately, using the same initial history on both sides. The 80 private pilot workloads are retired for competitive use. Generate a separate pack for each new evaluation round.
+| Suite | Tasks with a practical reference gain | Mean share of that gain | Matched the reference |
+|---|---:|---:|---:|
+| Architecture Search | 20 of 20 | 78% | 11 |
+| Transfer | 44 of 50 | 87% | 31 |
+| Plateau | 27 of 30 | 73% | 6 |
+| **Total** | **91 of 100** | **81%** | **48** |
+
+In [GR session prediction](search/quality/gr/session-turn.md), held-out NDCG@10 rose from 0.1756 to 0.8579. In [source byte prediction](search/quality/slm/byte.md), none of the seven alternatives beat the starter, although the reference does. The [repair task](transfer/quality/slm/repair.md) regressed when the gap between matching phrases grew.
+
+These numbers describe one random search from scratch per task. Compare plateau continuations separately, using the same initial history on both sides. The 80 private pilot workloads and the later reference pack are retired for competitive use. Generate a separate pack for each new evaluation round.
 
 ## Verify or repeat
 
@@ -164,4 +173,4 @@ python -m benchmark.autoresearch.screening --refit plateau.slm.operator
 python -m benchmark.autoresearch.control --pack "$HOME/instinct-judge-01" --out .grove/new-control
 ```
 
-The first two commands check models, splits, session integrity, scoring and saved results. The third retrains all 32 screened configurations on both validation seeds for one case. The last trains the original grid control using a pack covering Transfer and Plateau. Add `--suite plateau` to that command to run just the Plateau control. Reserve a separate development pack for experiments. Use `python -m benchmark.autoresearch.report` to rebuild the Markdown pages from the checked-in records.
+The first two commands check models, splits, session integrity, scoring and saved results. The third retrains all 32 screened configurations on both validation seeds for one case. The last trains the grid control using a pack covering Transfer and Plateau. Add `--suite plateau` to that command to run just the Plateau control. Reserve a separate development pack for experiments. Use `python -m benchmark.autoresearch.report` to rebuild the Markdown pages from the checked-in records.

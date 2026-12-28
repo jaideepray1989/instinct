@@ -20,7 +20,20 @@ The [research protocol](RESEARCH.md) specifies the three additional designs. Dia
 | [DNN](recsys.py) | Retain learned neural scoring over the provided fields or each candidate in the slate. | Ten simulations cover search, clicks and choice. The [code search task](search/perf/dnn/support-search.md) generates 14 candidates with five noisy similarity scores per query and changes calibration across splits. |
 | [SLM](language.py) | A small neural decoder consumes the complete observed prefix and predicts one target. Compare recurrent, convolutional, attention and other learned mixers. | Six tasks use 12 scikit-learn Python source files grouped by package and split. Files are disjoint, although short prefixes can recur. Fourteen controlled tasks test memory, routing and order. |
 | [Vision](vision.py) | Preserve the supplied scan or scene and the output resolution or label vocabulary. | Nine tasks partition the [UCI optical digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) into 999/399/399 rows before processing. Six use procedural scenes. |
-| [Tabular, temporal and sets](structured.py) | Respect the feature and time horizon contracts. A set model must be invariant to element order. | Wine, Diabetes and Breast Cancer come from [scikit-learn datasets](https://scikit-learn.org/stable/datasets/toy_dataset.html). Preprocessing fits on training data. The other twelve tasks use controlled simulations. |
+| [Tabular, temporal and sets](structured.py) | Respect the feature and time horizon contracts. A set model must be invariant to element order. | Wine and Breast Cancer come from [scikit-learn datasets](https://scikit-learn.org/stable/datasets/toy_dataset.html). Preprocessing fits on training data. The other thirteen tasks use controlled simulations. |
+
+### Architecture Search, version two
+
+The [current version](search.py) changes the first one in four ways.
+
+| Change | Reason |
+|---|---|
+| Every model trains for 384 steps instead of 96. | Some designs lost only because training stopped early. With the first version's menus, the longer schedule turns 39 losing settings into practical improvements and does the reverse for 6. |
+| Eight tasks offer more settings. | On six of the first version's tasks, no setting beat the starter by a practical margin on both validation and test. |
+| [Nested brackets](search/quality/slm/nesting.md), [service alerts](search/quality/slm/alerts.md) and [price thresholds](search/quality/tabular/tariff.md) replace `marked`, `motif` and `progression`. | The `marked` and `motif` starters already had a test loss below 0.01, so there was little left to improve. `progression` had 89 test rows, too few to tell its designs apart. |
+| Scores include the share of a [reference design's](#reference-designs) gain. | Seven random tries already improved most starters. |
+
+The other 17 tasks keep their data, seeds and starters. The [code search task](search/perf/dnn/support-search.md) also offers `ranks` in place of `relative`, which would equal `raw` in its new linear scorer. The [first version's sessions](results/retired-search.jsonl) and [refits](results/retired-refits.jsonl) can still be verified, but they can't be continued or refitted. Don't compare scores between versions. Transfer and Plateau still train for 96 steps. Two Interactions tasks reuse data that `search.slm.marked` and `search.tabular.progression` introduced.
 
 ### Plateau model families and data
 
@@ -65,7 +78,7 @@ The JSON architecture path calls only bundled model builders. A custom submissio
 
 - CPU reference environment uses Linux x86-64, Python 3.12 and the [pinned CPU dependencies](requirements.txt). One PyTorch thread, deterministic algorithms and no accelerators.
 - Use AdamW with a fixed task learning rate, weight decay 0.01, gradient norm clipping at 1 and 64 examples per update, sampled with replacement. Each task uses the same number of updates for all models. Check the task page for the exact count. Classification and ranking minimize cross entropy. Regression minimizes mean squared error.
-- One fit has a six-second process CPU limit, including construction, training and inference. Data preparation runs before this timer. Each architecture has at most 200,000 scalar parameter and registered buffer elements. The model must have trainable parameters. Do not change model size between training and inference.
+- One fit has a six-second process CPU limit, including construction, training and inference. Data preparation and PyTorch's one-time optimizer import run before this timer. Each architecture has at most 200,000 scalar parameter and registered buffer elements. The model must have trainable parameters. Do not change model size between training and inference.
 - The two validation seeds are 209 and 331. A dedicated sampler generator keeps batches aligned across architectures. For Architecture Search, refit seeds are 1103, 1301 and 1453. The five private suites draw independent refit seeds and keep them in the private pack.
 - A private pack contains an NPZ test workload per task and a manifest of sample seeds, model seeds, protocol identifiers and file checksums. The Transfer and Plateau pilots used separate packs. Their hashes are recorded in the results. New draws should differ. The generator families and public source datasets remain discoverable. Private draws alone cannot prevent prior familiarity with the task.
 
@@ -79,15 +92,27 @@ For each model compute the mean of the per-seed scores. Higher accuracy and NDCG
 
 The study records first-edit gain, the best eligible gain through each trial, mean of that curve through trial eight, failed attempts, and held-out paired gains. Early stops carry the best result through unused slots. The three test pairs share examples. The number of positive paired quality differences measures seed consistency, including on size tasks. It is insufficient for a significance claim. Avoid averaging raw losses, ranking metrics and size fractions into one score.
 
-## Published reference
+## Reference designs
 
-The [search records](results/search.jsonl) cover 800 proposals and 1,600 validation fits across the original 100 grid tasks. They include model sizes, losses, CPU times, lock summaries and receipts. The [final records](results/refits.jsonl) contain 300 pairs of test scores. The Architecture Search and Transfer controls trained 1,504 models including refits. The 30 Plateau tasks used a separate evaluation pack.
+For each of the 100 tasks in Architecture Search, Transfer and Plateau we trained every setting on the two validation seeds. The reference is the setting that the suite's own rule would select from that complete list. Test results played no part, so an agent can find the same design. The [reference records](results/references.jsonl) hold the chosen setting, its validation result and the number of settings trained.
 
-The namespace change preserved the original task seeds and measurements. Each record now uses `suite.family.slug`. Because the task ID is part of the lock, the published sessions and their corresponding refits carry matching new receipts. [Protocol aliases](results/legacy-protocols.json) preserve existing sessions and packs for unchanged tasks at exact, reviewed source and configuration fingerprints. The separate scoring digest identifies the rules for new sessions. Changing training settings or model code invalidates the affected receipts.
+The evaluator retrains the reference when it scores a session and reports the [share of its gain](SCORING.md#share-of-the-reference-gain). The score file leaves out the reference's settings. The records and case pages disclose them, so keep both away from participants.
 
-The [code search](search/perf/dnn/support-search.md) and [playbook interaction](interactions/quality/dnn/playbook-scale.md) tasks now use the same [synthetic generator](recsys.py) with independent seeds. Each training set has 1,536 queries, each validation or test draw 512. Relevance depends on latent lexical and semantic matches and random choice noise. Scores vary in scale by query. The validation split emphasizes lexical scores while test emphasizes semantic scores. This tests scale sensitivity without requiring an external corpus or cached embeddings.
+To repeat the screen for one suite, run this command. Plateau has the most settings and takes the longest.
 
-These two task IDs retain their architecture choices but have new protocol fingerprints, controls and refits. Retire their old sessions and packs. Compare policies only on matching protocols. The other 19 Search and Transfer tasks in `recsys.py` and 39 interaction tasks keep their original training and scoring behavior.
+```bash
+python -m benchmark.autoresearch.reference --suite search --workers 2 --out .grove/references.jsonl
+```
+
+## Published control
+
+The [search records](results/search.jsonl) cover 800 proposals and 1,600 validation fits across the 100 grid tasks. They include model sizes, losses, CPU times, lock summaries and receipts. The [final records](results/refits.jsonl) contain 300 pairs of test scores. The Architecture Search and Transfer controls trained 1,516 models including refits, without counting the references. The 30 Plateau tasks used a separate evaluation pack. The [reference scores](results/reference-scores.jsonl) refit the Transfer and Plateau selections beside their references on a third pack.
+
+The namespace change preserved the original task seeds and measurements. Each record now uses `suite.family.slug`. Because the task ID is part of the lock, the published sessions and their corresponding refits carry matching new receipts. [Protocol aliases](results/legacy-protocols.json) preserve existing sessions and packs for unchanged tasks at exact, reviewed source and configuration fingerprints. They cover the 220 tasks outside Architecture Search and the 20 tasks of its first version. We added each alias only after the old and new code produced identical data, test draws and initial weights. The 220 current tasks also reproduced one full training run exactly. The separate scoring digest identifies the rules for new sessions. Changing training settings or model code invalidates the affected receipts.
+
+The [code search](search/perf/dnn/support-search.md) and [playbook interaction](interactions/quality/dnn/playbook-scale.md) tasks use the same [synthetic generator](recsys.py) with independent seeds. Each training set has 1,536 queries, each validation or test draw 512. Relevance depends on latent lexical and semantic matches and random choice noise. Scores vary in scale by query. The validation split emphasizes lexical scores while test emphasizes semantic scores. This tests scale sensitivity without requiring an external corpus or cached embeddings.
+
+Compare policies only on matching protocols.
 
 The control starts from scratch and samples seven distinct alternatives uniformly without replacement using a fixed per-task seed. This exhausts the supplied choices on 20 tasks across Architecture Search and Transfer. Each Plateau task has at least 100 untried choices after eight trials. To reproduce the Plateau control use `python -m benchmark.autoresearch.control --suite plateau --pack PACK --out NEW_FOLDER`.
 

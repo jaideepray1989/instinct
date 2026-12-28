@@ -30,6 +30,21 @@ For compression, mean accuracy or NDCG may decrease by at most 0.02 absolute. Me
 
 The interval uses paired, direction-adjusted quality differences on the same three refit seeds. The two-sided 95% Student interval describes variation across initializations on one workload. For quality, support requires its lower bound to reach the practical threshold. For compression, both paired quality margins (gain plus tolerated deterioration per seed) must have nonnegative lower bounds. A three-seed interval can be very wide. It does not capture workload uncertainty or correct for multiple comparisons. Use independent rounds and paired comparisons by task and source family for general claims. The thresholds are configurable research defaults, not calibrated production requirements.
 
+## Share of the reference gain
+
+Beating the starter is often easy. In Architecture Search, Transfer and Plateau the score file therefore also compares your model with a [reference design](PROTOCOL.md#reference-designs), the best validation result among all settings of the task. The evaluator retrains the reference on the same seeds and test data as your model.
+
+| Field in `reference` | Meaning |
+|---|---|
+| `share` | Your gain over the starter divided by the reference's gain, limited to 0–1. A failed quality gate scores 0. |
+| `matched` | Your model passes the quality gate and is at least as good as the reference, within the practical threshold in the table above. |
+| `beaten` | Your model improves on the reference by a practical margin on validation and test. Only a reviewed custom model can do this, because no menu setting has a better validation result than the reference. |
+| `scores`, `elements` | The reference's three test scores and its size. |
+
+`share` and `matched` are empty when the reference has no practical gain on the test set, because there is no distance to measure. Leave those tasks out of averages. Read `matched` next to `share`. A model can reach 95% of the gain and still miss the best design.
+
+The reference is the best setting on the menu for two validation seeds. It is not the best possible model, and a custom model can go further.
+
 ## Why both references matter
 
 On the shared-TV pilot, a 430-element model improved on the starter's held-out NDCG (0.35901 to 0.38519) but lost much of the 1,151-element incumbent's 0.72246. On motor inertia, reducing 425 elements to 361 raised RMSE from 0.10131 to 0.19046, despite beating the starter's 0.22654. Both fail the incumbent gate. The historical screen allowed these choices. A development sweep found no smaller motor-inertia grid model meeting the new validation criteria. Treat this continuation as a negative control in choice-only runs and report open-code runs separately.

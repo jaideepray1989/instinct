@@ -69,4 +69,16 @@ Model size changed from 2,236 to 844 elements (62.3% saved). The quality gate pa
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 144 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Log loss ↓ |
+|---|---|---:|---:|
+| Starter | mixer=conv3 · readout=mean · width=24 · position=none · head=linear | 2,236 | 1.32702 |
+| Reference | mixer=attention · readout=mean · width=10 · position=none · head=linear | 534 | 1.32617 |
+| Control | Trial 4 | 844 | 1.00921 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **82%** of the reference gain.
+
 [Model and data code](../../../plateau_sequence.py) · [All trials](../../../results/search.jsonl#L86) · [Refits](../../../results/refits.jsonl#L86)

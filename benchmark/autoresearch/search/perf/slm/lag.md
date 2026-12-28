@@ -12,7 +12,7 @@ Predict the token six positions before the last one in a random sequence. Repeti
 
 **Held-out workload** · Independent symbol streams.
 
-Each fit uses 96 AdamW steps at 0.006, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
+Each fit uses 384 AdamW steps at 0.006, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
 
 | Architecture choice | Starter | Other settings |
 |---|---|---|
@@ -30,17 +30,17 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 | Trial | Architecture | Elements | Accuracy ↑ | Eligible |
 |---:|---|---:|---:|---|
 | 1 | mixer=gru · width=32 · readout=last · position=learned | 7,688 | 1 | Yes |
-| 2 | mixer=gru · width=12 · readout=mean · position=learned | 1,448 | 0.760417 | No |
-| 3 | mixer=gru · width=16 · readout=last · position=none | 2,056 | 0.19401 | No |
-| 4 | mixer=ffn · width=32 · readout=mean · position=none | 5,032 | 0.263021 | No |
-| **5** ✓ | mixer=attention · width=32 · readout=last · position=learned | 5,576 | 1 | Yes |
-| 6 | mixer=attention · width=32 · readout=mean · position=none | 5,064 | 0.270833 | No |
+| **2** ✓ | mixer=gru · width=12 · readout=mean · position=learned | 1,448 | 1 | Yes |
+| 3 | mixer=gru · width=16 · readout=last · position=none | 2,056 | 0.639974 | No |
+| 4 | mixer=ffn · width=32 · readout=mean · position=none | 5,032 | 0.29362 | No |
+| 5 | mixer=attention · width=32 · readout=last · position=learned | 5,576 | 1 | Yes |
+| 6 | mixer=attention · width=32 · readout=mean · position=none | 5,064 | 0.285807 | No |
 | 7 | mixer=gru · width=32 · readout=mean · position=learned | 7,688 | 1 | Yes |
-| 8 | mixer=ffn · width=12 · readout=gated · position=none | 945 | 0.23112 | No |
+| 8 | mixer=ffn · width=12 · readout=gated · position=none | 945 | 0.299479 | No |
 
 ## Held-out result
 
-**Improved** · 768 evaluation examples. Trial 5 and the starter were retrained with the same three new seeds.
+**Improved** · 768 evaluation examples. Trial 2 and the starter were retrained with the same three new seeds.
 
 | Refit | Starter Accuracy ↑ | Selected Accuracy ↑ | Quality gain |
 |---|---:|---:|---:|
@@ -49,8 +49,20 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 | 3 | 1 | 1 | +0 |
 | **Mean** | 1 | 1 | **+0** |
 
-Model size changed from 7,688 to 5,576 elements (27.5% saved). The quality gate passed.
+Model size changed from 7,688 to 1,448 elements (81.2% saved). The quality gate passed.
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
-[Model and data code](../../../language.py) · [All trials](../../../results/search.jsonl#L10) · [Refits](../../../results/refits.jsonl#L10)
+## Reference design
+
+The reference has the best validation result among all 72 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Accuracy ↑ |
+|---|---|---:|---:|
+| Starter | mixer=gru · width=32 · readout=last · position=learned | 7,688 | 1 |
+| Reference | mixer=ffn · width=12 · readout=mean · position=learned | 1,124 | 1 |
+| Control | Trial 2 | 1,448 | 1 |
+
+The control reached **95%** of the reference gain.
+
+[Model and data code](../../../search.py) · [All trials](../../../results/search.jsonl#L11) · [Refits](../../../results/refits.jsonl#L11)

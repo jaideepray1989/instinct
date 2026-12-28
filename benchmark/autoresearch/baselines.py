@@ -96,28 +96,58 @@ def search(task, policy, seed, resume=False):
     return run
 
 
+def paired_bootstrap(diff):
+    """95% percentile interval for a mean difference, resampling whole tasks."""
+    if len(diff) < 2:
+        return None
+    draws = np.random.default_rng(1517).integers(len(diff), size=(10000, len(diff)))
+    return np.quantile(diff[draws].mean(axis=1), [0.025, 0.975]).tolist()
+
+
 def summarize(rows, policies, tasks, seeds):
     """Aggregate outcomes with paired task resampling and equal task weights."""
-    outcomes = {
-        (r["policy"], r["task"], r["seed"]): r["score"]["assessment"] for r in rows
-    }
+    outcomes = {(r["policy"], r["task"], r["seed"]): r["score"] for r in rows}
     if len(outcomes) != len(rows) or len(rows) != len(tasks) * len(policies) * len(
         seeds
     ):
         raise ValueError("Incomplete or duplicate policy trial")
-    rates, totals, pairs = {}, {}, []
+    # A reference without a practical gain has no share on any session of its task.
+    scored = [
+        key
+        for key in tasks
+        if all(
+            outcomes[name, key, seed].get("reference", {}).get("share") is not None
+            for name in policies
+            for seed in seeds
+        )
+    ]
+    rates, shares, totals, pairs = {}, {}, {}, []
     for name in policies:
-        cells = [[outcomes[name, k, seed] for seed in seeds] for k in tasks]
+        cells = [
+            [outcomes[name, k, seed]["assessment"] for seed in seeds] for k in tasks
+        ]
+        rivals = [
+            [outcomes[name, k, seed]["reference"] for seed in seeds] for k in scored
+        ]
         confirmed = np.array(
             [[a["confirmed"] for a in task] for task in cells], dtype=float
         )
         rates[name] = confirmed.mean(axis=1)
+        shares[name] = np.array([mean(r["share"] for r in task) for task in rivals])
         totals[name] = {
             "confirmed": int(confirmed.sum()),
             "rate": float(confirmed.mean()),
             "no_credit": sum(a["delta"] is None for task in cells for a in task),
             "by_task": {},
         }
+        if scored:
+            totals[name]["reference"] = {
+                "tasks": len(scored),
+                "mean_share": float(shares[name].mean()),
+                "matched": sum(r["matched"] for task in rivals for r in task),
+                "beaten": sum(r["beaten"] for task in rivals for r in task),
+                "share_by_task": dict(zip(scored, shares[name].tolist(), strict=True)),
+            }
         for key, rate, values in zip(tasks, rates[name], cells, strict=True):
             deltas = [a["delta"] for a in values if a["delta"] is not None]
             task = engine.TASKS[key]
@@ -127,25 +157,19 @@ def summarize(rows, policies, tasks, seeds):
                 "eligible_runs": len(deltas),
                 "mean_eligible_delta": mean(deltas) if deltas else None,
             }
-    rng = np.random.default_rng(1517)
-    draws = (
-        rng.integers(len(tasks), size=(10000, len(tasks))) if len(tasks) > 1 else None
-    )
     for left, right in combinations(policies, 2):
         diff = rates[left] - rates[right]
-        ci = (
-            None
-            if draws is None
-            else np.quantile(diff[draws].mean(axis=1), [0.025, 0.975]).tolist()
-        )
-        pairs.append(
-            {
-                "left": left,
-                "right": right,
-                "rate_difference": float(diff.mean()),
-                "task_bootstrap_95": ci,
-            }
-        )
+        pair = {
+            "left": left,
+            "right": right,
+            "rate_difference": float(diff.mean()),
+            "task_bootstrap_95": paired_bootstrap(diff),
+        }
+        if scored:
+            gap = shares[left] - shares[right]
+            pair["share_difference"] = float(gap.mean())
+            pair["share_bootstrap_95"] = paired_bootstrap(gap)
+        pairs.append(pair)
     return {"policies": totals, "pairs": pairs}
 
 
@@ -243,7 +267,13 @@ def main():
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     for name, stats in report["policies"].items():
-        print(f"{name:12} {stats['confirmed']}/{len(tasks) * len(seeds)} confirmed")
+        line = f"{name:12} {stats['confirmed']}/{len(tasks) * len(seeds)} confirmed"
+        if rival := stats.get("reference"):
+            line += (
+                f"  {rival['mean_share']:.0%} of the reference gain"
+                f"  {rival['matched']}/{rival['tasks'] * len(seeds)} matched"
+            )
+        print(line)
 
 
 if __name__ == "__main__":

@@ -51,4 +51,16 @@ Model size changed from 313 to 123 elements (60.7% saved). The quality gate pass
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 8 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test RMSE ↓ |
+|---|---|---:|---:|
+| Starter | sharing=concatenate · width=24 | 313 | 1.15971 |
+| Reference | sharing=heads · width=10 | 123 | 0.989987 |
+| Control | Trial 5 | 123 | 0.989987 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **100%** of the reference gain and matched the reference.
+
 [Model and data code](../../../structured.py) · [All trials](../../../results/search.jsonl#L54) · [Refits](../../../results/refits.jsonl#L54)

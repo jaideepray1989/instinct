@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import research
+from . import reference, research
 from .engine import (
     BATCH,
     BUDGET,
@@ -18,6 +18,7 @@ from .engine import (
     language,
     public_data,
     recsys,
+    search,
     structured,
     vision,
 )
@@ -32,7 +33,17 @@ def starter(task):
         "from torch import nn",
         "from torch.nn import functional as F",
     ]
-    if task.policy.plateau:
+    if (
+        owner is search
+        and task.slug in search.ORIGINAL
+        and task.slug not in search.MODELS
+    ):
+        owner = search.ORIGINAL[task.slug]
+    if owner is search:
+        _, _, model = inspect.getsource(search).partition("# Participant model")
+        code.append(model.strip())
+        constructor = "construct(task, config)"
+    elif task.policy.plateau:
         # Ship the implementation of the architecture without workload generation.
         _, marker, model = inspect.getsource(owner).partition("# Participant model")
         if not marker:
@@ -180,6 +191,13 @@ def export(task, folder, *, include_plateau=False, classic=False):
         if hard
         else f"The evaluator runs {BUDGET} trials including the unchanged baseline."
     )
+    rival = ""
+    if task.suite in reference.SUITES:
+        rival = (
+            "The evaluator also refits an undisclosed design that had the best validation result "
+            "in a\ncomplete screen of the choices. The score is your share of its gain over the "
+            "starter.\n"
+        )
     (folder / "TASK.md").write_text(
         f"""# {task.title}
 
@@ -201,7 +219,7 @@ Preserve the model family and input, output and resource constraints.
 Use only the supplied training data for fitting. Validation labels are for evaluation only.
 No external files, network, answer lookups, simulator rules or changes to the evaluator.
 Choose one eligible trial, including the option to keep the baseline, before the final refit.
-""",
+{rival}""",
         encoding="utf-8",
     )
 

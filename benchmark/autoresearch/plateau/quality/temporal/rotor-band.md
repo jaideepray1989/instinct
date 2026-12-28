@@ -67,4 +67,16 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 144 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Log loss ↓ |
+|---|---|---:|---:|
+| Starter | view=wave · kernel=3 · readout=mean · activation=silu · width=24 | 2,595 | 3.58327 |
+| Reference | view=demean · kernel=5 · readout=attention · activation=tanh · width=24 | 2,715 | 0.288801 |
+| Control | Trial 3 | 2,715 | 1.01898 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **78%** of the reference gain.
+
 [Model and data code](../../../plateau_structured.py) · [All trials](../../../results/search.jsonl#L95) · [Refits](../../../results/refits.jsonl#L95)

@@ -82,6 +82,24 @@ class NamedSuites(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "protocol changed"):
                     study.attempt(run, {"config": task.baseline}, "Use prior workload")
 
+    def test_first_search_version_is_read_only(self):
+        saved = (plateau.ROOT / "retired-search.jsonl").read_text().splitlines()
+        runs = {run["task"]: run for run in map(json.loads, saved)}
+        self.assertEqual(set(runs), set(engine.RETIRED))
+        # Version two reuses the first of these names and drops the second.
+        for key in ("search.dnn.ad-fields", "search.tabular.progression"):
+            with self.subTest(task=key):
+                run = runs[key]
+                task = study.check_lock(run)
+                self.assertEqual(task.steps, 96)
+                self.assertIsNot(task, engine.TASKS.get(key))
+                with self.assertRaisesRegex(ValueError, "retired task version"):
+                    judge.score(run)
+                open_run = {k: run[k] for k in ("task", "protocol")}
+                open_run["trials"] = run["trials"][:1]
+                with self.assertRaisesRegex(ValueError, "retired task version"):
+                    study.attempt(open_run, {"config": task.baseline}, "Continue")
+
     def test_prediction_commands_persist_before_trial(self):
         for name, task, flag, choice in [
             ("diagnose", "diagnosis.dnn.probe-244f47", "--cause", "E"),

@@ -27,7 +27,7 @@ The demo trains a small network that predicts whether an ad click leads to a con
 ```text
 search.dnn.ad-fields | Raw vs signed log features | Width 32
 Selected trial 2 by validation NLL (lower is better)
-Mean test NLL: 0.8816 -> 0.4590
+Mean test NLL: 0.5322 -> 0.4177
 Paired wins: 3/3
 confirmed=True  supported=False
 ```
@@ -48,7 +48,7 @@ python -m benchmark.autoresearch trial "$run/session.json" \
   --config '{"features":"log","width":"32"}'
 ```
 
-`start` trains the unmodified model as trial 1. `trial` trains your change as trial 2. Each trial uses two seeds. In the reference run, mean validation loss fell from about 0.847 to 0.470.
+`start` trains the unmodified model as trial 1. `trial` trains your change as trial 2. Each trial uses two seeds. In the reference run, mean validation loss fell from about 0.636 to 0.458.
 
 To see which settings you can change, run `python -m benchmark.autoresearch show search.dnn.ad-fields`. You have eight trials in total, including the starter.
 
@@ -72,17 +72,19 @@ PY
 
 | Field | Example | Meaning |
 |---|---:|---|
-| `baseline` | 0.8816 | Mean test loss of the starter |
-| `final` | 0.459 | Mean test loss of your change |
+| `baseline` | 0.5322 | Mean test loss of the starter |
+| `final` | 0.4177 | Mean test loss of your change |
 | `quality_wins` | 3 | How many of the three paired refits improved |
 | `confirmed` | True | The gain passed the practical threshold on validation and test, and most pairs improved |
 | `supported` | False | The lower end of the 95% interval did not pass that threshold |
 
-Why do the last two disagree? All three refits favored the signed log model, but one gain was much larger than the other two. The chart uses the [recorded scores for the same two models](../benchmark/autoresearch/search/quality/dnn/ad-fields.md#held-out-result).
+Why do the last two disagree? All three refits favored the signed log model, but one gain was less than half the size of the other two. The chart shows the scores from this comparison.
 
-[![The three reductions in test NLL were 0.094, 0.958 and 0.215. Their mean of 0.423 exceeds the 0.009 threshold, but the 95% interval extends from −0.740 to +1.585.](figures/paired-gains.svg)](figures/paired-gains.svg)
+[![The three reductions in test NLL were 0.139, 0.062 and 0.143. Their mean of 0.115 exceeds the 0.005 threshold, but the 95% interval extends from 0.001 to 0.228.](figures/paired-gains.svg)](figures/paired-gains.svg)
 
-For this task, the [scoring rules](../benchmark/autoresearch/SCORING.md) require a 1% reduction in loss. That's about 0.009 on the test set. The mean gain clears that threshold, but the lower end of the 95% interval falls below it. That's why the scorer reports `confirmed=True` and `supported=False`.
+For this task, the [scoring rules](../benchmark/autoresearch/SCORING.md) require a 1% reduction in loss. That's about 0.005 on the test set. The mean gain clears that threshold, but the lower end of the 95% interval falls just below it. That's why the scorer reports `confirmed=True` and `supported=False`.
+
+The score file also has a `reference` block. Its `share` compares your gain with the [best design on the menu](../benchmark/autoresearch/SCORING.md#share-of-the-reference-gain), where 1 means you got all of it.
 
 **Next:** [evaluate your own agent on private data](evaluation.md), [browse the six suites](../benchmark/autoresearch/README.md) or [follow a larger improvement step by step](architecture-example.md).
 

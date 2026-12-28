@@ -12,7 +12,7 @@ A batch contains twelve pieces with four inspection readings each. Only the batc
 
 **Held-out workload** · Public test batches sampled independently under the same inspection conditions.
 
-Each fit uses 96 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
+Each fit uses 384 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
 
 | Architecture choice | Starter | Other settings |
 |---|---|---|
@@ -27,26 +27,38 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Trial | Architecture | Elements | Accuracy ↑ | Eligible |
 |---:|---|---:|---:|---|
-| 1 | pool=mean · projection=shallow | 310 | 0.889648 | Yes |
-| 2 | pool=attention · projection=deep | 599 | 0.952148 | Yes |
-| **3** ✓ | pool=logmeanexp · projection=deep | 582 | 0.958984 | Yes |
-| 4 | pool=mean · projection=deep | 582 | 0.949219 | Yes |
-| 5 | pool=logmeanexp · projection=shallow | 310 | 0.951172 | Yes |
-| 6 | pool=max · projection=deep | 582 | 0.953125 | Yes |
-| 7 | pool=attention · projection=shallow | 327 | 0.952148 | Yes |
-| 8 | pool=max · projection=shallow | 310 | 0.947266 | Yes |
+| 1 | pool=mean · projection=shallow | 310 | 0.924805 | Yes |
+| 2 | pool=attention · projection=deep | 599 | 0.962891 | Yes |
+| 3 | pool=logmeanexp · projection=deep | 582 | 0.96582 | Yes |
+| 4 | pool=mean · projection=deep | 582 | 0.96582 | Yes |
+| 5 | pool=logmeanexp · projection=shallow | 310 | 0.964844 | Yes |
+| 6 | pool=max · projection=deep | 582 | 0.958984 | Yes |
+| **7** ✓ | pool=attention · projection=shallow | 327 | 0.96875 | Yes |
+| 8 | pool=max · projection=shallow | 310 | 0.958984 | Yes |
 
 ## Held-out result
 
-**Improved** · 512 evaluation examples. Trial 3 and the starter were retrained with the same three new seeds.
+**Improved** · 512 evaluation examples. Trial 7 and the starter were retrained with the same three new seeds.
 
 | Refit | Starter Accuracy ↑ | Selected Accuracy ↑ | Quality gain |
 |---|---:|---:|---:|
-| 1 | 0.882812 | 0.964844 | +0.0820312 |
-| 2 | 0.875 | 0.972656 | +0.0976562 |
-| 3 | 0.865234 | 0.972656 | +0.107422 |
-| **Mean** | 0.874349 | 0.970052 | **+0.0957031** |
+| 1 | 0.931641 | 0.976562 | +0.0449219 |
+| 2 | 0.923828 | 0.970703 | +0.046875 |
+| 3 | 0.919922 | 0.966797 | +0.046875 |
+| **Mean** | 0.92513 | 0.971354 | **+0.046224** |
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
-[Model and data code](../../../structured.py) · [All trials](../../../results/search.jsonl#L7) · [Refits](../../../results/refits.jsonl#L7)
+## Reference design
+
+The reference has the best validation result among all 8 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Accuracy ↑ |
+|---|---|---:|---:|
+| Starter | pool=mean · projection=shallow | 310 | 0.92513 |
+| Reference | pool=attention · projection=shallow | 327 | 0.971354 |
+| Control | Trial 7 | 327 | 0.971354 |
+
+The control reached **100%** of the reference gain and matched the reference.
+
+[Model and data code](../../../search.py) · [All trials](../../../results/search.jsonl#L7) · [Refits](../../../results/refits.jsonl#L7)

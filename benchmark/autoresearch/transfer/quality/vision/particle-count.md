@@ -50,4 +50,16 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 8 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test RMSE ↓ |
+|---|---|---:|---:|
+| Starter | pool=max · depth=1 · activation=relu | 89 | 3.78532 |
+| Reference | pool=mean · depth=2 · activation=relu | 673 | 2.51222 |
+| Control | Trial 3 | 673 | 2.51222 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **100%** of the reference gain and matched the reference.
+
 [Model and data code](../../../vision.py) · [All trials](../../../results/search.jsonl#L68) · [Refits](../../../results/refits.jsonl#L68)

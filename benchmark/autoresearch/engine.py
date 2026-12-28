@@ -22,6 +22,7 @@ from . import (
     plateau_sequence,
     plateau_structured,
     recsys,
+    search,
     structured,
     vision,
 )
@@ -39,8 +40,13 @@ MODULES = (
     plateau_sequence,
     plateau_structured,
 )
-TASKS = {t.id: t for m in MODULES for t in m.TASKS}
-OWNERS = {t.id: m for m in MODULES for t in m.TASKS}
+# search.py replaced the first version of Architecture Search. Keep the earlier
+# definitions so that saved sessions can still be checked.
+RETIRED = {t.id: (t, m) for m in MODULES for t in m.TASKS if t.suite == "search"}
+_ACTIVE = [(t, m) for m in MODULES for t in m.TASKS if t.suite != "search"]
+_ACTIVE += [(t, search) for t in search.TASKS]
+TASKS = {t.id: t for t, _ in _ACTIVE}
+OWNERS = {t.id: m for t, m in _ACTIVE}
 BUDGET = PROTOCOL.trials
 BATCH = PROTOCOL.batch_size
 MAX_PARAMETERS = PROTOCOL.max_elements
@@ -64,12 +70,25 @@ def archive_id(task):
 
 
 _ARCHIVED = {archive_id(t): t for t in TASKS.values()}
+_RETIRED = {archive_id(t): t for t, _ in RETIRED.values()}
 
 
 def recorded_task(key):
     """Accept previously saved sessions without advertising obsolete identifiers."""
     key = canonical_name(key)
     return TASKS[key] if key in TASKS else _ARCHIVED[key]
+
+
+def retired_task(key):
+    """Return the first version of a Search task, or None for every other task."""
+    key = canonical_name(key)
+    return RETIRED[key][0] if key in RETIRED else _RETIRED.get(key)
+
+
+def owner(task):
+    """Return the module that defines this version of a task."""
+    first, module = RETIRED.get(task.id, (None, None))
+    return module if task is first else OWNERS[task.id]
 
 
 torch.set_num_threads(1)
@@ -177,6 +196,9 @@ def size(net):
 def fit(task, candidate, seed, evaluation):
     train_x, train_y = public_data(task.id, "train")
     x, y = evaluation
+    # The first optimizer in a process loads extra PyTorch modules for about three
+    # CPU seconds. Create one here so that no model is charged for that import.
+    torch.optim.AdamW([torch.zeros(1, requires_grad=True)])
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

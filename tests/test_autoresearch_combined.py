@@ -180,7 +180,8 @@ class PairedCombinedStudy(unittest.TestCase):
         self.assertEqual(len(history.DONORS), 51)
         self.assertEqual(len(records), 544)
         for row in records:
-            task = engine.TASKS[row["donor"]]
+            key = row["donor"]
+            task = engine.retired_task(key) or engine.TASKS[key]
             self.assertIn(task.suite, ("search", "transfer"))
             self.assertTrue(task.source.startswith("Simulated "))
             self.assertNotEqual(row["before"], row["after"])

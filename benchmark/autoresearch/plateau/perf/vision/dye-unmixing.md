@@ -70,4 +70,16 @@ Model size changed from 1,657 to 1,657 elements (0.0% saved). The quality gate p
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 144 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test RMSE ↓ |
+|---|---|---:|---:|
+| Starter | view=raw · width=12 · kernel=3 · spacing=1 · mixing=dense · head=linear | 1,657 | 0.0467752 |
+| Reference | view=detail · width=4 · kernel=1 · spacing=1 · mixing=dense · head=pixel-skip | 184 | 0.0750235 |
+| Control | Trial 1 | 1,657 | 0.0467752 |
+
+These scores come from a private pack drawn after the held-out result above. The reference has no practical gain on this test set, so no share is reported.
+
 [Model and data code](../../../plateau_perception.py) · [All trials](../../../results/search.jsonl#L96) · [Refits](../../../results/refits.jsonl#L96)

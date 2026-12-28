@@ -2,53 +2,54 @@
      role="img" aria-labelledby="title description"
      font-family="Liberation Sans, Arial, sans-serif" font-size="20" fill="#172c37">
   <title id="title">Three wins with a wide confidence interval</title>
-  <desc id="description">The signed log model reduced test NLL by 0.094, 0.958 and 0.215 on three paired refits. The mean gain of 0.423 clears the practical threshold of 0.009. The paired 95% confidence interval runs from −0.740 to +1.585, so its lower bound falls short of the threshold.</desc>
+  <desc id="description">The signed log model reduced test NLL by 0.139, 0.062 and 0.143 on three paired refits. The mean gain of 0.115 clears the practical threshold of 0.005. The paired 95% confidence interval runs from +0.001 to +0.228, so its lower bound falls just short of the threshold.</desc>
   <rect width="800" height="424" rx="16" fill="#f4f8f8"/>
   <text x="32" y="46" font-size="28" font-weight="bold">Three wins with a wide confidence interval</text>
   <text x="32" y="78" fill="#455f6d">A positive gain means the signed log model had lower test loss.</text>
 
-  <!-- search.dnn.ad-fields in benchmark/autoresearch/results/refits.jsonl
-       x = 350 + 230 × (starter NLL − selected NLL). -->
-  <path d="M235 128V364 M465 128V220 M465 252V272 M465 299V364
-           M580 128V177 M580 207V364 M695 128V325 M695 356V364" stroke="#d8e2e3"/>
+  <!-- Scores from `python -m benchmark.autoresearch demo` on search.dnn.ad-fields.
+       x = 250 + 2000 × (starter NLL − signed log NLL). -->
+  <path d="M250 128V364 M350 128V364 M450 128V177 M450 207V272 M450 299V364
+           M550 162V222 M550 252V364 M650 128V364 M750 128V364" stroke="#d8e2e3"/>
   <path d="M32 265H768" stroke="#c4d5d7"/>
-  <path d="M138 364H768 M235 364v6 M350 364v6 M465 364v6 M580 364v6 M695 364v6"
+  <path d="M138 364H768 M250 364v6 M350 364v6 M450 364v6 M550 364v6 M650 364v6 M750 364v6"
         stroke="#849da4" stroke-width="1.5"/>
   <g fill="#455f6d">
     <text x="32" y="394" font-weight="bold">NLL gain</text>
     <g text-anchor="middle">
-      <text x="235" y="394">−0.5</text>
-      <text x="350" y="394">0</text>
-      <text x="465" y="394">+0.5</text>
-      <text x="580" y="394">+1.0</text>
-      <text x="695" y="394">+1.5</text>
+      <text x="250" y="394">0</text>
+      <text x="350" y="394">+0.05</text>
+      <text x="450" y="394">+0.10</text>
+      <text x="550" y="394">+0.15</text>
+      <text x="650" y="394">+0.20</text>
+      <text x="750" y="394">+0.25</text>
     </g>
   </g>
 
-  <path d="M352.03 121V364" stroke="#aa4527" stroke-width="2.5" stroke-dasharray="6 5"/>
-  <text x="352.03" y="112" fill="#aa4527" text-anchor="middle" font-weight="bold">Practical threshold +0.009</text>
+  <path d="M260.64 121V364" stroke="#aa4527" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="260.64" y="112" fill="#aa4527" text-anchor="middle" font-weight="bold">Practical threshold +0.005</text>
   <g font-size="21">
     <text x="32" y="154">Refit 1</text>
     <text x="32" y="199">Refit 2</text>
     <text x="32" y="244">Refit 3</text>
   </g>
   <g fill="#006b61" font-weight="bold">
-    <circle cx="371.72" cy="147" r="8"/>
-    <text x="389" y="154">+0.094</text>
-    <circle cx="570.43" cy="192" r="8"/>
-    <text x="588" y="199">+0.958</text>
-    <circle cx="399.41" cy="237" r="8"/>
-    <text x="417" y="244">+0.215</text>
+    <circle cx="527.63" cy="147" r="8"/>
+    <text x="545" y="154">+0.139</text>
+    <circle cx="373.71" cy="192" r="8"/>
+    <text x="391" y="199">+0.062</text>
+    <circle cx="535.68" cy="237" r="8"/>
+    <text x="553" y="244">+0.143</text>
   </g>
 
   <text x="32" y="310" font-size="21" font-weight="bold">Mean</text>
   <text x="32" y="336" fill="#455f6d">95% CI</text>
-  <path d="M179.83 312H714.55 M179.83 301V323 M714.55 301V323"
+  <path d="M252.27 312H705.75 M252.27 301V323 M705.75 301V323"
         stroke="#172c37" stroke-width="4" fill="none"/>
-  <path d="M447.19 299l13 13-13 13-13-13Z" fill="#006b61" stroke="#f4f8f8" stroke-width="2"/>
-  <g text-anchor="middle" font-weight="bold">
-    <text x="447.19" y="293" fill="#006b61">+0.423</text>
-    <text x="179.83" y="348" fill="#aa4527">−0.740</text>
-    <text x="714.55" y="348">+1.585</text>
+  <path d="M479.01 299l13 13-13 13-13-13Z" fill="#006b61" stroke="#f4f8f8" stroke-width="2"/>
+  <g font-weight="bold">
+    <text x="479.01" y="293" fill="#006b61" text-anchor="middle">+0.115</text>
+    <text x="243" y="348" fill="#aa4527" text-anchor="end">+0.001</text>
+    <text x="705.75" y="348" text-anchor="middle">+0.228</text>
   </g>
 </svg>

@@ -69,4 +69,16 @@ Model size changed from 1,376 to 152 elements (89.0% saved). The quality gate pa
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 108 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test NDCG@10 ↑ |
+|---|---|---:|---:|
+| Starter | features=raw · width=32 · interaction=plain · depth=2 · activation=relu | 1,376 | 0.671784 |
+| Reference | features=bottleneck · width=8 · interaction=plain · depth=1 · activation=silu | 64 | 0.672704 |
+| Control | Trial 7 | 152 | 0.676196 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **93%** of the reference gain.
+
 [Model and data code](../../../plateau_perception.py) · [All trials](../../../results/search.jsonl#L74) · [Refits](../../../results/refits.jsonl#L74)

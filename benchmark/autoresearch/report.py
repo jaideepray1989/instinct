@@ -6,8 +6,19 @@ import math
 from pathlib import Path
 from statistics import mean
 
-from . import plateau, research, screening
-from .engine import BATCH, BUDGET, OWNERS, REFITS, TASKS, VALIDATION, compare, task_ids
+from . import plateau, reference, research, screening
+from .engine import (
+    BATCH,
+    BUDGET,
+    OWNERS,
+    REFITS,
+    RETIRED,
+    TASKS,
+    VALIDATION,
+    compare,
+    retired_task,
+    task_ids,
+)
 from .spec import CONFIGS, SUITES
 from .study import check_lock
 
@@ -34,14 +45,36 @@ def require(ok, label):
         raise ValueError(f"Invalid control record for {label}")
 
 
-def verified():
-    def load(name):
-        return [
-            json.loads(row)
-            for row in (ROOT / "results" / name).read_text().splitlines()
-        ]
+def load(name):
+    lines = (ROOT / "results" / name).read_text(encoding="utf-8").splitlines()
+    return [json.loads(row) for row in lines]
 
+
+def retired():
+    """Check the locks saved for the first version of the Search tasks."""
+    runs, tests = load("retired-search.jsonl"), load("retired-refits.jsonl")
+    keys = sorted(RETIRED)
+    require(len(keys) == len(runs) == len(tests), "retired suite")
+    for key, run, test in zip(keys, runs, tests, strict=True):
+        require(check_lock(run) is retired_task(key) and test["task"] == key, key)
+        require(test["commitment"] == run["commitment"], key)
+
+
+def check_reference(task, run, row):
+    saved = row["reference"]
+    require(
+        len(saved["scores"]) == len(REFITS)
+        and all(map(math.isfinite, saved["scores"])),
+        task.id,
+    )
+    record = reference.record(task)
+    require(saved == reference.assess(task, run, row, record, saved["scores"]), task.id)
+
+
+def verified():
     runs, tests = load("search.jsonl"), load("refits.jsonl")
+    # The private controls were compared with the references later, on a new pack.
+    later = {row["task"]: row for row in load("reference-scores.jsonl")}
     keys = [key for key in task_ids() if TASKS[key].suite not in research.SUITES]
     require(len(keys) == len(runs) == len(tests) == 100, "suite")
     packs = {
@@ -108,8 +141,13 @@ def verified():
         )
         if task.policy.private:
             packs[task.suite].add(test["pack"])
-        yield line, task, run, test
-    require(all(len(ids) == 1 for ids in packs.values()), "pilot pack")
+        rival = later.pop(key) if task.policy.private else test
+        require(
+            rival["commitment"] == run["commitment"] and rival["selected"] == best, key
+        )
+        check_reference(task, run, rival)
+        yield line, task, run, test, rival
+    require(all(len(ids) == 1 for ids in packs.values()) and not later, "pilot pack")
 
 
 def outcome(test):
@@ -122,7 +160,55 @@ def outcome(test):
     return "Improved" if test["gain"] > 0 else "Regressed"
 
 
-def card(t, run, test, line, remaining):
+def progress(rival):
+    share = rival["reference"]["share"]
+    return "No practical gain" if share is None else f"{share:.0%}"
+
+
+def describe(config):
+    return " · ".join(f"{key}={value}" for key, value in config.items())
+
+
+def reference_section(t, rival):
+    saved, record = rival["reference"], reference.record(t)
+    if saved["share"] is None:
+        verdict = "The reference has no practical gain on this test set, so no share is reported."
+    else:
+        verdict = f"The control reached **{saved['share']:.0%}** of the reference gain"
+        if saved["beaten"]:
+            verdict += " and beat the reference by a practical margin."
+        elif saved["matched"]:
+            verdict += " and matched the reference."
+        else:
+            verdict += "."
+    origin = (
+        "These scores come from a private pack drawn after the held-out result above. "
+        if t.policy.private
+        else ""
+    )
+    lines = [
+        "",
+        "## Reference design",
+        "",
+        (
+            f"The reference has the best validation result among all {record['screened']} settings. "
+            "[How references are chosen](../../../PROTOCOL.md#reference-designs)"
+        ),
+        "",
+        f"| Model | Architecture | Elements | Mean test {METRICS[t.metric]} |",
+        "|---|---|---:|---:|",
+    ]
+    for name, config, elements, scores in (
+        ("Starter", t.baseline, rival["baseline_size"], rival["baseline"]),
+        ("Reference", record["config"], saved["elements"], saved["scores"]),
+        ("Control", None, rival["final_size"], rival["final"]),
+    ):
+        design = f"Trial {rival['selected']}" if config is None else describe(config)
+        lines.append(f"| {name} | {design} | {elements:,} | {mean(scores):.6g} |")
+    return [*lines, "", origin + verdict]
+
+
+def card(t, run, test, line, remaining, rival):
     metric = METRICS[t.metric]
     locked = run["lock"]
     title = FAMILIES[t.family]
@@ -209,9 +295,7 @@ def card(t, run, test, line, remaining):
         ]
         for row in history:
             v = row["validation"]
-            options = " · ".join(
-                f"{key}={value}" for key, value in row["candidate"]["config"].items()
-            )
+            options = describe(row["candidate"]["config"])
             lines.append(
                 f"| {row['trial']} | {options} | {v['parameters'] + v['buffers']:,} | {v['score']:.6g} | {'Yes' if row['eligible'] else 'No'} |"
             )
@@ -237,9 +321,7 @@ def card(t, run, test, line, remaining):
         name = str(r["trial"])
         if r["trial"] == locked["selected"]:
             name = "**" + name + "** ✓"
-        options = " · ".join(
-            f"{key}={value}" for key, value in r["candidate"]["config"].items()
-        )
+        options = describe(r["candidate"]["config"])
         lines.append(
             f"| {name} | {options} | {v['parameters'] + v['buffers']:,} | {v['score']:.6g} | {'Yes' if r['eligible'] else 'No'} |"
         )
@@ -279,6 +361,7 @@ def card(t, run, test, line, remaining):
             "Positive quality gain means improvement. The three fits share one test set. "
             "These control scores describe a single search and do not establish statistical significance."
         ),
+        *reference_section(t, rival),
         "",
         (
             f"[Model and data code](../../../{Path(OWNERS[t.id].__file__).name}) · "
@@ -289,6 +372,7 @@ def card(t, run, test, line, remaining):
 
 
 def render(*, include_metrics=False):
+    retired()
     records = list(verified())
     remaining = screening.verified()
     files = {}
@@ -305,7 +389,8 @@ def render(*, include_metrics=False):
             "",
             (
                 "Each question opens a task with the architecture choices, all eight trials and paired refits. "
-                "These pages disclose the random control results. Use the export command for a blind session."
+                "These pages disclose the random control results and the "
+                "[reference designs](../PROTOCOL.md#reference-designs). Use the export command for a blind session."
             ),
             "",
         ]
@@ -342,16 +427,16 @@ def render(*, include_metrics=False):
                 lines += [
                     f"### {label}",
                     "",
-                    "| Task | Architecture question | Metric | Control result |",
-                    "|---|---|---|---|",
+                    "| Task | Architecture question | Metric | Control result | Share of reference gain |",
+                    "|---|---|---|---|---:|",
                 ]
-                for line, t, run, test in group:
+                for line, t, run, test, rival in group:
                     filename = f"{track}/{family}/{t.slug}.md"
                     lines.append(
-                        f"| `{t.id}` | [{t.title}]({filename}) | {METRICS[t.metric]} | {outcome(test)} |"
+                        f"| `{t.id}` | [{t.title}]({filename}) | {METRICS[t.metric]} | {outcome(test)} | {progress(rival)} |"
                     )
                     files[f"{suite}/{filename}"] = card(
-                        t, run, test, line, remaining.get(t.id)
+                        t, run, test, line, remaining.get(t.id), rival
                     )
                 lines.append("")
         files[f"{suite}/README.md"] = "\n".join(lines)
@@ -385,7 +470,8 @@ def main():
     if stale:
         raise SystemExit(f"Unexpected or stale files {sorted(stale)}")
     print(
-        "Checked 100 archived controls, 30 plateau histories, 140 research experiments and all 240 case pages."
+        "Checked 100 controls and their reference designs, 20 retired controls, 30 plateau histories, "
+        "140 research experiments and all 240 case pages."
     )
 
 

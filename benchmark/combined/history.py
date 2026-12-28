@@ -16,7 +16,9 @@ from statistics import mean
 
 from benchmark.autoresearch import engine, study
 
-SOURCE = Path(__file__).resolve().parents[1] / "autoresearch/results/search.jsonl"
+RESULTS = Path(__file__).resolve().parents[1] / "autoresearch/results"
+# The study used the first version of the Search tasks, which is now retired.
+SOURCES = {"search": "retired-search.jsonl", "transfer": "search.jsonl"}
 # Explicitly exclude all Plateau tasks and any underlying real inputs that could
 # recur across suites. Pin the historical locks independently of the input file.
 DONORS = frozenset(
@@ -140,11 +142,11 @@ def _contrasts(task, trials):
 @lru_cache(maxsize=1)
 def _archive():
     controls = {}
-    with SOURCE.open(encoding="utf-8") as lines:
-        for line in lines:
+    for suite, name in SOURCES.items():
+        for line in (RESULTS / name).read_text(encoding="utf-8").splitlines():
             run = json.loads(line)
             key = run["task"]
-            if key not in DONORS:
+            if key not in DONORS or not key.startswith(suite + "."):
                 continue
             if key in controls:
                 raise ValueError(f"Duplicate donor {key}")

@@ -12,7 +12,7 @@ A digit reader sees sixteen patches of an 8×8 image. Choose whether neighboring
 
 **Held-out workload** · Public held-out scans from the same population.
 
-Each fit uses 96 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
+Each fit uses 384 AdamW steps at 0.005, batches of 64 and one CPU thread. Keep the family, training data and prediction interface fixed. The budget is 8 trials including the starter. [Full protocol](../../../PROTOCOL.md)
 
 | Architecture choice | Starter | Other settings |
 |---|---|---|
@@ -28,14 +28,14 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Trial | Architecture | Elements | Log loss ↓ | Eligible |
 |---:|---|---:|---:|---|
-| 1 | patches=disjoint · positions=none · readout=mean | 1,370 | 1.83615 | Yes |
-| 2 | patches=disjoint · positions=learned · readout=max | 1,626 | 0.814681 | Yes |
-| 3 | patches=disjoint · positions=learned · readout=mean | 1,626 | 0.967172 | Yes |
-| 4 | patches=disjoint · positions=none · readout=max | 1,370 | 1.80293 | Yes |
-| 5 | patches=overlap · positions=none · readout=mean | 1,562 | 1.17823 | Yes |
-| **6** ✓ | patches=overlap · positions=learned · readout=max | 1,818 | 0.571226 | Yes |
-| 7 | patches=overlap · positions=learned · readout=mean | 1,818 | 0.724687 | Yes |
-| 8 | patches=overlap · positions=none · readout=max | 1,562 | 1.04914 | Yes |
+| 1 | patches=disjoint · positions=none · readout=mean | 1,370 | 1.3843 | Yes |
+| 2 | patches=disjoint · positions=learned · readout=max | 1,626 | 0.338895 | Yes |
+| 3 | patches=disjoint · positions=learned · readout=mean | 1,626 | 0.395282 | Yes |
+| 4 | patches=disjoint · positions=none · readout=max | 1,370 | 1.29761 | Yes |
+| 5 | patches=overlap · positions=none · readout=mean | 1,562 | 0.557452 | Yes |
+| **6** ✓ | patches=overlap · positions=learned · readout=max | 1,818 | 0.250749 | Yes |
+| 7 | patches=overlap · positions=learned · readout=mean | 1,818 | 0.31106 | Yes |
+| 8 | patches=overlap · positions=none · readout=max | 1,562 | 0.522944 | Yes |
 
 ## Held-out result
 
@@ -43,11 +43,23 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 | Refit | Starter Log loss ↓ | Selected Log loss ↓ | Quality gain |
 |---|---:|---:|---:|
-| 1 | 1.9832 | 0.465201 | +1.518 |
-| 2 | 2.01143 | 0.611992 | +1.39943 |
-| 3 | 2.0526 | 0.554995 | +1.4976 |
-| **Mean** | 2.01574 | 0.544062 | **+1.47168** |
+| 1 | 1.45992 | 0.339765 | +1.12015 |
+| 2 | 1.42025 | 0.306596 | +1.11365 |
+| 3 | 1.53896 | 0.300131 | +1.23883 |
+| **Mean** | 1.47304 | 0.315497 | **+1.15754** |
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
-[Model and data code](../../../vision.py) · [All trials](../../../results/search.jsonl#L18) · [Refits](../../../results/refits.jsonl#L18)
+## Reference design
+
+The reference has the best validation result among all 8 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Log loss ↓ |
+|---|---|---:|---:|
+| Starter | patches=disjoint · positions=none · readout=mean | 1,370 | 1.47304 |
+| Reference | patches=overlap · positions=learned · readout=max | 1,818 | 0.315497 |
+| Control | Trial 6 | 1,818 | 0.315497 |
+
+The control reached **100%** of the reference gain and matched the reference.
+
+[Model and data code](../../../search.py) · [All trials](../../../results/search.jsonl#L18) · [Refits](../../../results/refits.jsonl#L18)

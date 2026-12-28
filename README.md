@@ -28,7 +28,7 @@ python -m benchmark.autoresearch demo
 The demo trains a small network on simulated ad data and tests one idea: does a signed log transform help with large numeric inputs? The reference run printed this result.
 
 ```text
-Mean test NLL: 0.8816 -> 0.4590
+Mean test NLL: 0.5322 -> 0.4177
 Paired wins: 3/3
 confirmed=True  supported=False
 ```

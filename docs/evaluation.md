@@ -92,6 +92,7 @@ Open `score.json` and start with `selected`, `metric`, `baseline` and `final`. T
 | `assessment.delta` | Gain over the starter. Positive is always better, even when the metric is a loss. Report it in the metric's own units. |
 | `assessment.confirmed` | For this task, NDCG@10 rose by at least 0.002 on both validation and test, and at least two of three test pairs improved. |
 | `assessment.supported` | The lower end of the 95% paired interval also cleared that threshold. Three refits only show how much one workload varies with the training seed. |
+| `reference.share` | How much of the best menu design's gain you reached, from 0 to 1. It's empty when that design has no practical gain on the test data. |
 
 Other tasks use different thresholds and size limits. See the [scoring rules](../benchmark/autoresearch/SCORING.md).
 

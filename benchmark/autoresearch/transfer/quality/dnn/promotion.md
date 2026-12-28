@@ -49,4 +49,16 @@ The first row is the starter. Seven distinct alternatives were drawn without rep
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 9 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test NDCG@10 ↑ |
+|---|---|---:|---:|
+| Starter | features=raw · width=32 | 161 | 0.626212 |
+| Reference | features=raw · width=32 | 161 | 0.626212 |
+| Control | Trial 1 | 161 | 0.626212 |
+
+These scores come from a private pack drawn after the held-out result above. The reference has no practical gain on this test set, so no share is reported.
+
 [Model and data code](../../../recsys.py) · [All trials](../../../results/search.jsonl#L26) · [Refits](../../../results/refits.jsonl#L26)

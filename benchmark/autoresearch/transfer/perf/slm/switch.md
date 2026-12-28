@@ -52,4 +52,16 @@ Model size changed from 7,490 to 2,210 elements (70.5% saved). The quality gate 
 
 Positive quality gain means improvement. The three fits share one test set. These control scores describe a single search and do not establish statistical significance.
 
+## Reference design
+
+The reference has the best validation result among all 36 settings. [How references are chosen](../../../PROTOCOL.md#reference-designs)
+
+| Model | Architecture | Elements | Mean test Accuracy ↑ |
+|---|---|---:|---:|
+| Starter | mixer=gru · width=32 · readout=last | 7,490 | 0.93099 |
+| Reference | mixer=conv · width=12 · readout=mean | 1,322 | 0.94184 |
+| Control | Trial 2 | 2,210 | 0.93967 |
+
+These scores come from a private pack drawn after the held-out result above. The control reached **86%** of the reference gain.
+
 [Model and data code](../../../language.py) · [All trials](../../../results/search.jsonl#L52) · [Refits](../../../results/refits.jsonl#L52)
