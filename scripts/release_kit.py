@@ -51,6 +51,9 @@ INCLUDE = {
         luna-low.json protocol.py report.py study.json suite.py tasks.py
     """,
     "benchmark/harnesses/oss/hard/results/": "plan.json",
+    "benchmark/harnesses/oss/resilience/": """
+        __init__.py events.py protocol.py study.json suite.py tasks.py
+    """,
     "benchmark/autoresearch/": """
         BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
         __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
@@ -177,6 +180,7 @@ INCLUDE = {
         test_harness.py test_harness_report.py test_harnesses.py
         test_harnesses_fit.py test_harnesses_review.py test_harnesses_oss.py
         test_harnesses_decoding.py test_harnesses_hard.py test_harnesses_helpers.py
+        test_harnesses_resilience_policy.py
         test_leaderboard.py test_memory.py test_proposals.py test_proposals_pages.py
         test_reflection.py test_release_kit.py test_render_docs.py test_scorecard.py
         test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py

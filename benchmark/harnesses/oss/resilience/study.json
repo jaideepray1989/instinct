@@ -1,0 +1,21 @@
+{
+  "protocol": {
+    "initial": "940e72fa040d0f5d55f8592e085470d7f6ccb5fe1626ece5b13852c14e21db71",
+    "packets": "8cba68b16c354b12801cb9632a60a2636a93a071654484f56e2cc8e7f6eb851e",
+    "decoder": "schema-1"
+  },
+  "catalog": "0b5bed75d55e4280a3e9f51cc197cd992425d81a141c4e67b66aec21755bcba6",
+  "budget": 192,
+  "seeds": [
+    17,
+    41,
+    73
+  ],
+  "methods": [
+    "gepa",
+    "harness2"
+  ],
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "metric": "Exact decision, reservation plan and dispatch plan"
+}
