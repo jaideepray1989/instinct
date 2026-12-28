@@ -14,7 +14,7 @@
 
 On a simulated demand task, an agent replaced a general panel gate with a network that multiplies demand features by learned functions of reciprocal capacity. It cut error on both held-out workloads, winning **six of six paired refits**.
 
-| Workload | Incumbent RMSE | Proposed RMSE | Reduction |
+| Workload | Incumbent RMSE ↓ | Proposed RMSE ↓ | Reduction |
 |---|---:|---:|---:|
 | First shift sample | 0.086880 | 0.055956 | **35.59%** |
 | Second shift sample | 0.080982 | 0.057729 | **28.71%** |
@@ -81,15 +81,15 @@ A separate [six-policy ranking study](results/utility/README.md) held the Astra 
 
 In the [unified selection comparison](results/unified/README.md), we scored the draft and its replacement together. The uncertainty rule averaged 29.2 confirmations per 50 tasks against 30 for plain Max on two fresh test workloads. A single outlier-rejection task accounted for the difference. The [learning curve](results/unified/learning-curve.svg) shows how the gap varied as the ledger grew.
 
-Recompute the [leaderboard](LEADERBOARD.md) from recorded measurements with Python 3.10+ and no third-party packages. These commands make no model calls.
+From the root of a checkout or the [extracted benchmark kit](docs/kit.md#verify-the-recorded-results), verify all three [leaderboard tables](LEADERBOARD.md#verify-the-tables) and both proposal collections (106 OSS cases and 72 original cases). These commands run offline with Python 3.10+ and the standard library.
 
 ```bash
 python -m scripts.leaderboard --check
-python -m scripts.scorecard
-python -m scripts.utility_scorecard
-python -m scripts.unified_scorecard
-python benchmark/proposals/oss/bench.py validate
+python -m scripts.validate_oss
+python benchmark/proposals/archive/verify.py
 ```
+
+[Print individual scorecards or verify the saved paired refits](docs/results.md#reproduce-a-table).
 
 ## Install the modeling assistant
 
@@ -102,7 +102,7 @@ modelgrove memory seed
 modelgrove memory search --outcome regressed --model gr -k 1
 ```
 
-The assistant runs offline after installation. The training suites and proposal evaluator run from a checkout. For repeatable installs, replace `stable` with a full commit SHA. [Assistant guide](docs/assistant.md) · [Python API](MEMORY.md#record-a-new-experiment) · [Connect an agent](REFLECT.md) · [Complementary generation](benchmark/combined/COMPLEMENTARY.md)
+The assistant runs offline after installation. The training suites and proposal evaluator run from a checkout or the extracted benchmark kit. For repeatable installs, replace `stable` with a full commit SHA. [Assistant guide](docs/assistant.md) · [Python API](MEMORY.md#record-a-new-experiment) · [Connect an agent](REFLECT.md) · [Complementary generation](benchmark/combined/COMPLEMENTARY.md)
 
 ## Cite Instinct
 

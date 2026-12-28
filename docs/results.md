@@ -17,27 +17,38 @@ The [Hard Discovery profile](../benchmark/autoresearch/SCORING.md#hard-discovery
 ## Research plans and retrieval
 
 * **Plans.** In a 175-case subset of the [178 proposal cases](../benchmark/proposals/cases/README.md), the five original ideas covered 141 documented winners. Existing memory added one. [Plan outcomes](../results/complementary/plans.csv) show which prompts changed. The archive cannot determine whether a previously untested idea would work.
-* **Retrieval.** The offline [assistant](assistant.md) uses a small authored tutorial. Treat its retrieval metrics as a functional check. The architecture results above use the trainable workloads.
+* **Retrieval.** Run `python -m modelgrove benchmark` to compare retrieval methods on the [assistant's tutorial examples](assistant.md#try-the-modeling-assistant-in-30-seconds). Treat its retrieval metrics as a functional check. The architecture results above use the trainable workloads.
 
 ## Reproduce a table
 
-Use the repository root or the extracted source bundle. The following commands run without an API key and require only Python 3.10+.
+Work from the root of a checkout, an extracted [benchmark kit](kit.md#verify-the-recorded-results) or an [offline evaluator bundle](quickstart.md#offline-evaluator-bundle). The leaderboard and proposal checks run offline with Python 3.10+ and the standard library.
+
+Run `python -m scripts.leaderboard --check` to verify all three [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements. To print one study, choose a command below. The first covers complementary generation. All three accept `--json` for machine-readable results.
 
 ```bash
 python -m scripts.scorecard
-python -m scripts.scorecard --json
 python -m scripts.utility_scorecard
 python -m scripts.unified_scorecard
-python benchmark/proposals/oss/bench.py validate
-python -m modelgrove benchmark
 ```
 
-With the [CPU dependencies](quickstart.md#train-and-score-a-model), check saved validation choices and refit scores in all three policy comparisons, the architecture archive and the three-arm reflection study.
+For the 106 OSS cases, `python -m scripts.validate_oss` recomputes the winners, effects and paired support from saved measurements. The [OSS validator](../benchmark/proposals/oss/README.md#verify-the-saved-snapshot) below also checks the hashes of the experiment modules. The archive check covers the 72 original cases.
+
+```bash
+python benchmark/proposals/oss/bench.py validate
+python benchmark/proposals/archive/verify.py
+```
+
+With the [CPU dependencies](quickstart.md#train-and-score-a-model), use `--verify` to check saved validation choices and paired refit scores for all three policy comparisons.
 
 ```bash
 python -m scripts.scorecard --verify
 python -m scripts.utility_scorecard --verify
 python -m scripts.unified_scorecard --verify
+```
+
+Use the same CPU environment to verify the architecture archive and the three-arm reflection study.
+
+```bash
 python -m benchmark.autoresearch.report --check
 python -m benchmark.combined.report --check
 ```

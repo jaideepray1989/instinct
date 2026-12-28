@@ -12,10 +12,12 @@ source .venv/bin/activate
 python -m pip install -e .
 python -m unittest discover -s tests -v
 python scripts/check_docs.py
-python -m scripts.scorecard
+python -m scripts.leaderboard --check
 ```
 
-Tests requiring the optional CPU stack are skipped in a basic environment. To run those tests and replay the architecture studies, continue with
+The leaderboard check uses [`scripts.leaderboard.tables()`](scripts/leaderboard.py#L59-L65) to compare all three scorecards with their published summaries. If it reports `Stale LEADERBOARD.md`, run `python -m scripts.leaderboard --write`, review the diff and rerun the check. This refreshes only the generated tables, not the summaries.
+
+Tests requiring the optional CPU stack are skipped in a basic environment. To run those tests and rescore the saved paired refits for all three studies, continue with
 
 ```bash
 python -m pip install -r benchmark/autoresearch/requirements.txt
@@ -24,6 +26,8 @@ python -m unittest discover -s tests -v
 python -m benchmark.autoresearch.report --check
 python -m benchmark.combined.report --check
 python -m scripts.scorecard --verify
+python -m scripts.utility_scorecard --verify
+python -m scripts.unified_scorecard --verify
 ```
 
 For proposal changes, also run `python benchmark/proposals/oss/bench.py validate`. Verify the credited original cases with `python benchmark/proposals/archive/verify.py` and ensure `python benchmark/proposals/pages.py --check` passes. Include new data only when you can document redistribution rights and verify its source.
