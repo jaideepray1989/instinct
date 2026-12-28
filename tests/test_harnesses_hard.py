@@ -9,6 +9,7 @@ from itertools import product
 from pathlib import Path
 from unittest.mock import patch
 
+from benchmark.harness.data import digest
 from benchmark.harnesses import experiment, report
 from benchmark.harnesses.__main__ import main
 from benchmark.harnesses.oss import packets, sources
@@ -156,6 +157,18 @@ class HardHarnesses(unittest.TestCase):
         ):
             self.assertEqual(grade("decline", proposal), {"semantic": 1, "joint": 0})
 
+    def test_format_check_leaves_primary_outputs_unchanged(self):
+        trace = {"decision": "ask", "plan": [[2], 14]}
+        self.assertEqual(diagnostics.accept_desk_array(trace)["plan"], [2, 14])
+        self.assertEqual(trace["plan"], [[2], 14])
+        wrapped = {"decision": [], "plan": [[6, 4]]}
+        self.assertEqual(diagnostics.accept_wrapped_plan(wrapped)["plan"], [6, 4])
+        self.assertEqual(wrapped["plan"], [[6, 4]])
+        self.assertIs(diagnostics.accept_wrapped_plan(trace), trace)
+        for proposal in (None, [2, 14], [[True], 14], [[2, 1], 14], [[2], 14, 0]):
+            output = dict(trace, plan=proposal)
+            self.assertIs(diagnostics.accept_desk_array(output), output)
+
     def test_cli_difficulty(self):
         def show(*args):
             argv = ["harnesses", "show", "--task", "bfcl-parallel", *args]
@@ -174,10 +187,30 @@ class HardHarnesses(unittest.TestCase):
         self.assertEqual(original["examples"], current["examples"])
 
     def test_replay_and_headroom(self):
+        # Independent run with only the 146 fit rows in the response cache.
+        plan, traces = experiment.frozen(self.panel, suite.RESULTS)
+        self.assertEqual(
+            digest(plan["runs"]),
+            "d616be1b6fb841cdd2b7b8a96603989b6d7c9def2260f58b71404509cf5bf6ad",
+        )
         scores = suite.replay(suite=self.panel)
         _, macro = report.aggregate(scores)
         self.assertEqual(macro.keys(), {"starter", "gepa", "harness2"})
-        self.assertEqual(len(list(standard.headroom(self.panel))), 6)
+        self.assertEqual(
+            {k: round(100 * v, 2) for k, v in macro.items()},
+            {"starter": 67.29, "gepa": 53.82, "harness2": 61.65},
+        )
+        dev = list(standard.headroom(self.panel))
+        self.assertEqual(len(dev), 6)
+        self.assertTrue(all(best > start for _, _, start, best, _ in dev))
+        self.assertEqual(sum(best - start for _, _, start, best, _ in dev), 22)
         self.assertEqual(sum(len(r["starter"]) for r in scores.values()), 94)
         self.assertEqual(len(list(diagnostics.pairs(scores))), 94)
+        before = digest(traces)
+        checks = diagnostics.sensitivity(self.panel, traces)
+        self.assertEqual(digest(traces), before)
+        self.assertEqual(
+            {k: round(100 * v, 2) for k, v in checks["both"].items()},
+            {"starter": 73.77, "gepa": 72.34, "harness2": 73.38},
+        )
         self.assertIn("83.94", diagnostics.render())

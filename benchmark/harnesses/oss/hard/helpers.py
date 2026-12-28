@@ -21,12 +21,13 @@ def _bind(state, calls, first, field):
     tags = [_number(fields[key][0], 1) for key in calls[0][1]]
     if not field:
         return sorted(tags)
-    prices = {_number(tag, 1): cost for tag, cost in fields.values()}
-    credits = _number(state["overhead"]) + sum(
-        _number(prices[tag]) for tag in _ids(first)
-    )
+    sizes = {_number(tag, 1): (size, align) for tag, size, align in fields.values()}
+    offset = _number(state["header"])
+    for tag in _ids(first):
+        size, alignment = sizes[tag]
+        offset += (-offset % _number(alignment, 1)) + _number(size)
     block = _number(state["block"], 1)
-    return credits + (-credits % block)
+    return offset + (-offset % block)
 
 
 def _route(state, calls, first, field):
@@ -34,9 +35,13 @@ def _route(state, calls, first, field):
     exclude = providers[_number(first, 1) - 1][0] if field else None
     keys = len(calls[0][1])
     costs = {}
-    for index, (zone, rate, setup, latency) in enumerate(providers, 1):
-        if zone != exclude and _number(latency) <= _number(state["limit"]):
-            costs[index] = _number(setup) + keys * _number(rate)
+    for index, (zone, setup, rate, included, service, queue) in enumerate(providers, 1):
+        if zone != exclude and _number(service) + _number(queue) <= _number(
+            state["limit"]
+        ):
+            costs[index] = _number(setup) + max(0, keys - _number(included)) * _number(
+                rate
+            )
     return min(costs, key=costs.get)
 
 
@@ -63,15 +68,18 @@ def _batch(state, calls, first, field):
 
 def _gate(state, decision, first, field):
     rows = state["workspaces"]
+    balances = [_number(q) - _number(r) for _, _, q, r in rows]
+    for i, delta, status in state["ledger"]:
+        if status == "posted":
+            balances[_number(i, 1) - 1] += delta
     if field:
-        selected = (rows[i - 1] for i in _ids(first))
-        return sum(_number(q) - _number(r) for _, _, q, r in selected)
+        return sum(balances[i - 1] for i in _ids(first))
     return [
         i
-        for i, (scope, expiry, quota, reserved) in enumerate(rows, 1)
+        for i, (scope, expiry, _, _) in enumerate(rows, 1)
         if scope in (state["need"], "*")
         and _number(expiry) > _number(state["now"])
-        and _number(quota) > _number(reserved)
+        and balances[i - 1] > 0
     ]
 
 
@@ -91,7 +99,8 @@ def _dialogue(state, calls, first, field):
         return value
     for suffix, scale in (("ms", 1), ("s", 1000)):
         if value.endswith(suffix) and value.removesuffix(suffix).isdecimal():
-            return int(value.removesuffix(suffix)) * scale
+            remaining = _number(state["deadline_ms"]) - _number(state["elapsed_ms"])
+            return min(int(value.removesuffix(suffix)) * scale, remaining)
     raise ValueError
 
 

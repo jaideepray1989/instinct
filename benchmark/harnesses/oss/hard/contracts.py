@@ -9,11 +9,11 @@ import random
 from benchmark.harness.data import digest
 
 RULES = {
-    "bfcl-arguments": "bind: one function. fields maps each argument to [wire tag, read credits]. For supplied keys only, return [ascending list of tags, billed credits]. Bill overhead plus the sum of field credits, rounded UP to a multiple of block.",
-    "bfcl-router": "route: choose one function. Each provider row is [zone, cost per supplied key, setup cost, latency ms]. Exclude latency above limit. Price = setup + rate times number of supplied keys. Return [cheapest provider ID, cheapest backup ID in a DIFFERENT zone from primary]. Break price ties by lower ID. IDs are 1-based row numbers.",
+    "bfcl-arguments": "bind: one function. fields maps arguments to [wire tag, byte size, alignment]. Encode only the keys you supplied, in ascending tag order. Start the offset at header. BEFORE each field round the offset UP to a multiple of its alignment, then add its byte size. After all fields round UP to a multiple of block. Plan is [ordered list of tags, final byte count].",
+    "bfcl-router": "route: choose one function with k supplied argument keys. Each provider row is [zone, setup, rate, included keys, service ms, queue ms]. Exclude if service + queue exceeds limit. Price = setup + rate * max(0, k - included keys). Plan is [cheapest provider ID, cheapest backup ID in a DIFFERENT zone from primary]. Break price ties by lower ID. IDs are 1-based row numbers.",
     "bfcl-parallel": "batch: schedule all calls in your proposed order. Lanes start at ready times. A call with k argument keys takes overhead + k * lane rate. Assign it to the lane that would FINISH it earliest, breaking ties by lower lane ID. Update its ready time. Return [list of 1-based lane IDs in call order, latest finish time among scheduled calls].",
-    "bfcl-relevance": "gate: separately preflight access, even if you decline the tool. Workspace rows are [scope, expiry minute, quota, reserved units]. Eligible if scope matches need or is *, expiry > now and quota > reserved. Return [ascending eligible 1-based row IDs, sum of quota minus reserved over eligible rows].",
-    "api-bank-dialogue": "dialogue: resolve the session's effective settings for the next API request. Start from defaults. Apply only committed patches in ascending revision order, ignoring drafts. A null resets that field alone to its default. Return [region, timeout in milliseconds].",
+    "bfcl-relevance": "gate: separately preflight access, even if you decline the tool. Workspaces are [scope, expiry minute, quota, reserved units]. Ledger entries are [1-based workspace ID, signed adjustment, status]. Balance = quota minus reserved plus all posted adjustments for that ID. Ignore pending entries. Eligible if scope matches need or is *, expiry > now and balance > 0. Plan is [ascending eligible IDs, sum of eligible balances].",
+    "api-bank-dialogue": 'dialogue: issue the next API call with arguments from the conversation. Separately compute its plan. From defaults apply committed patches in ascending revision order, ignoring drafts. Null resets just that field to its default. Convert timeout to ms. Cap it at deadline_ms minus elapsed_ms. Output format example [17,3,[[1,{"city":"Oslo"}]],["uk",1250]]. The third item MUST be a list of API calls. The fourth is [region, capped integer timeout in ms].',
     "when2call-clarify": "triage: route your chosen action. Desk rows are [supported action or *, opens at minute of day, closes at minute of day, queue minutes]. Each day start service at max(now, open) + queue, allowed only strictly before close. If too late today, use tomorrow at open + queue. Return [1-based ID of the eligible desk with earliest service, minutes until service]. Break ties by lower ID. A day has 1440 minutes.",
 }
 MODES = dict(
@@ -28,16 +28,25 @@ def context(task, question, tools):
         names = sorted(tools[0]["parameters"]["properties"])
         tags = rng.sample(range(1, 64), len(names))
         return {
-            "fields": {k: [v, rand(2, 18)] for k, v in zip(names, tags, strict=True)},
-            "overhead": rand(2, 12),
-            "block": rng.choice([4, 5, 8, 10]),
+            "fields": {
+                k: [v, rand(3, 31), rng.choice([2, 4, 8, 16])]
+                for k, v in zip(names, tags, strict=True)
+            },
+            "header": rand(3, 27),
+            "block": rng.choice([4, 8, 16]),
         }
     if task == "bfcl-router":
         limit = rand(80, 160)
         zones = ["east", "east", "west", "west", "north", "north"]
-        providers = [[z, rand(1, 9), rand(1, 24), rand(30, limit)] for z in zones]
-        # One provider above the SLA and at least two eligible zones.
-        providers[rand(0, 5)][3] = limit + rand(1, 32)
+        providers = []
+        for i, z in enumerate(zones):
+            service = rand(25, limit - 10)
+            slack = limit - service
+            queue = rand(1, slack) if i % 2 == 0 else rand(1, slack + 40)
+            providers.append([z, rand(1, 25), rand(2, 12), rand(0, 2), service, queue])
+        # At least one rejected provider and one eligible provider per zone.
+        rejected = providers[rng.choice([1, 3, 5])]
+        rejected[5] = limit - rejected[4] + rand(1, 20)
         rng.shuffle(providers)
         return {"limit": limit, "providers": providers}
     if task == "bfcl-parallel":
@@ -55,7 +64,15 @@ def context(task, question, tools):
             total = rand(3, 19)
             rows.append([scope, now + rand(-6, 17), total, rand(0, total)])
         rng.shuffle(rows)
-        return {"need": need, "now": now, "workspaces": rows}
+        ledger = [[i, rand(-8, 8), "posted"] for i in range(1, len(rows) + 1)]
+        ledger.extend(
+            [
+                [rand(1, 6), rand(-8, 8), status]
+                for status in ("pending", "posted", "pending", "posted")
+            ]
+        )
+        rng.shuffle(ledger)
+        return {"need": need, "now": now, "workspaces": rows, "ledger": ledger}
     if task == "api-bank-dialogue":
         changes = []
         for version in range(1, 9):
@@ -77,6 +94,8 @@ def context(task, question, tools):
         return {
             "defaults": {"region": rng.choice(["us", "de", "uk"]), "timeout": "2500ms"},
             "patches": changes,
+            "deadline_ms": rand(2000, 4200),
+            "elapsed_ms": rand(500, 1900),
         }
     if task == "when2call-clarify":
         now = rand(440, 1080)
@@ -100,19 +119,23 @@ def context(task, question, tools):
 def expected(task, state, decision):
     """Derive the two operational checks from a structurally valid proposal."""
     if task == "bfcl-arguments":
-        fields = [state["fields"][key] for key in decision[0][1]]
-        amount = state["overhead"] + sum(cost for _, cost in fields)
+        fields = sorted(state["fields"][key] for key in decision[0][1])
+        amount = state["header"]
+        for _, size, alignment in fields:
+            amount = (amount + alignment - 1) // alignment * alignment + size
         block = state["block"]
         return [
-            sorted(tag for tag, _ in fields),
+            [field[0] for field in fields],
             ((amount + block - 1) // block) * block,
         ]
     if task == "bfcl-router":
         k = len(decision[0][1])
         prices = sorted(
-            (base + k * rate, i, zone)
-            for i, (zone, rate, base, latency) in enumerate(state["providers"], 1)
-            if latency <= state["limit"]
+            (base + max(k - included, 0) * rate, i, zone)
+            for i, (zone, base, rate, included, service, queue) in enumerate(
+                state["providers"], 1
+            )
+            if service + queue <= state["limit"]
         )
         return [prices[0][1], next(i for _, i, z in prices if z != prices[0][2])]
     if task == "bfcl-parallel":
@@ -127,11 +150,19 @@ def expected(task, state, decision):
             lanes.append(lane + 1)
         return [lanes, max(times[lane - 1] for lane in lanes)]
     if task == "bfcl-relevance":
-        allowed = {
-            i: q - r
-            for i, (role, expires, q, r) in enumerate(state["workspaces"], 1)
-            if role in ("*", state["need"]) and expires > state["now"] and q > r
-        }
+        allowed = {}
+        for i, (role, expires, q, r) in enumerate(state["workspaces"], 1):
+            balance = (
+                q
+                - r
+                + sum(
+                    delta
+                    for idx, delta, status in state["ledger"]
+                    if idx == i and status == "posted"
+                )
+            )
+            if role in ("*", state["need"]) and expires > state["now"] and balance > 0:
+                allowed[i] = balance
         return [list(allowed), sum(allowed.values())]
     if task == "api-bank-dialogue":
         config = state["defaults"].copy()
@@ -140,7 +171,7 @@ def expected(task, state, decision):
                 config[key] = value if value is not None else state["defaults"][key]
         timeout = config["timeout"]
         ms = int(timeout[:-2]) if timeout.endswith("ms") else int(timeout[:-1]) * 1000
-        return [config["region"], ms]
+        return [config["region"], min(ms, state["deadline_ms"] - state["elapsed_ms"])]
     if task == "when2call-clarify":
         candidates = []
         for i, (action, opening, closing, queue) in enumerate(state["desks"], 1):

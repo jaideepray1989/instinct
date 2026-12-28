@@ -8,7 +8,7 @@ from . import helpers
 from .protocol import PROMPTS
 
 FIELDS = {
-    "bfcl-arguments": ("encode field tags", "calculate read credits"),
+    "bfcl-arguments": ("encode field tags", "calculate aligned packet size"),
     "bfcl-router": ("select primary provider", "find a cross-zone backup"),
     "bfcl-parallel": ("assign execution lanes", "calculate completion time"),
     "bfcl-relevance": ("filter eligible workspaces", "calculate available quota"),
@@ -78,7 +78,7 @@ def plausible(task, state, decision, first):
         if task == "bfcl-router":
             return (
                 first <= len(state["providers"])
-                and state["providers"][first - 1][3] <= state["limit"]
+                and sum(state["providers"][first - 1][4:]) <= state["limit"]
             )
         return first <= len(state["desks"]) and state["desks"][first - 1][0] in (
             decision,

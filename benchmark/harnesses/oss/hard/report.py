@@ -51,6 +51,60 @@ def pairs(scores):
             )
 
 
+def accept_desk_array(output):
+    """Post-hoc sensitivity only. Never called during fitting or strict replay."""
+    plan = output["plan"]
+    if (
+        isinstance(plan, list)
+        and len(plan) == 2
+        and isinstance(plan[0], list)
+        and len(plan[0]) == 1
+        and type(plan[0][0]) is int
+    ):
+        return {**output, "plan": [plan[0][0], plan[1]]}
+    return output
+
+
+def accept_wrapped_plan(output):
+    """Allow one extra list around a pair without changing either value."""
+    plan = output["plan"]
+    if (
+        isinstance(plan, list)
+        and len(plan) == 1
+        and isinstance(plan[0], list)
+        and len(plan[0]) == 2
+    ):
+        return {**output, "plan": plan[0]}
+    return output
+
+
+def sensitivity(panel, traces):
+    """Keep every fitted policy fixed and change only the final readout."""
+
+    def value(key, trace, mode):
+        row = panel.episodes[key]
+        if mode == "decision":
+            return scoring.score(row, trace["output"]["decision"])
+        output = trace["output"]
+        if mode == "both":
+            output = accept_wrapped_plan(output)
+        if row["task"] == "when2call-clarify":
+            output = accept_desk_array(output)
+        return judge.grade(row, panel.states[key], {"output": output})["joint"]
+
+    results = {}
+    for mode in ("decision", "desk", "both"):
+        scores = {
+            name: {
+                label: {key: value(key, trace, mode) for key, trace in group.items()}
+                for label, group in runs.items()
+            }
+            for name, runs in traces.items()
+        }
+        _, results[mode] = aggregate(scores)
+    return results
+
+
 def render():
     panel = suite.Suite()
     plan, traces = exp.frozen(panel, suite.RESULTS)
@@ -63,7 +117,8 @@ def render():
     table, macro = aggregate(scores)
     lines = [
         f"{panel.model} · starter on the same held-out requests",
-        "Control uses the original prompt format. Decision and Joint use the hard format.",
+        "Control uses the original format and mixed tasks. Hard packets group by task.",
+        "Decision and Joint require the four-item hard response format.",
         f"{'Harness':<22} {'Test':>6} {'Control':>9} {'Decision':>10} {'Joint':>7} {'Plan errors*':>14}",
     ]
     baseline = control_scores(panel)
@@ -123,6 +178,23 @@ def render():
         losses = sum(d < 0 for d in diffs)
         lines.append(
             f"Across {len(diffs)} {unit}   {wins} favor GEPA, {losses} favor Harness², {len(diffs) - wins - losses} tied"
+        )
+    checks = sensitivity(panel, traces)
+    lines.extend(
+        [
+            "",
+            "Post-hoc checks on the same outputs · no refitting",
+            f"{'Scoring':<28}{'Starter':>10}{'GEPA':>10}{'Harness²':>10}",
+        ]
+    )
+    for name, values in [
+        ("Strict (primary)", macro),
+        ("Accept [ID] for desk ID", checks["desk"]),
+        ("Also accept wrapped pair", checks["both"]),
+        ("Decision in valid format", checks["decision"]),
+    ]:
+        lines.append(
+            f"{name:<28}" + "".join(f"{100 * values[k]:10.2f}" for k in LABELS)
         )
     return "\n".join(lines)
 

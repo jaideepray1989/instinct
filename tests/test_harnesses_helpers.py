@@ -34,20 +34,23 @@ class PlanningHelpers(unittest.TestCase):
                     self.assertEqual(first, [expected[0], -1])
                     self.assertEqual(second, expected)
 
-    def test_bill_the_supplied_tags(self):
-        state = {"fields": {"x": [4, 8], "y": [6, 3]}, "overhead": 2, "block": 5}
+    def test_alignment_before_each_supplied_tag(self):
+        state = {"fields": {"x": [4, 8, 4], "y": [6, 3, 8]}, "header": 2, "block": 5}
         calls = [[1, {"x": 1}]]
-        self.assertEqual(assist("bfcl-arguments", state, calls, [[6], 0], 1), [[6], 5])
+        self.assertEqual(assist("bfcl-arguments", state, calls, [[6], 0], 1), [[6], 15])
+        self.assertEqual(
+            assist("bfcl-arguments", state, calls, [[4, 6], 0], 1), [[4, 6], 20]
+        )
         self.assertEqual(assist("bfcl-arguments", state, calls, [[], 0], 1), [[], 5])
 
     def test_backup_uses_proposed_zone(self):
         state = {
             "limit": 10,
             "providers": [
-                ["east", 1, 2, 10],
-                ["west", 2, 1, 10],
-                ["north", 1, 1, 11],
-                ["west", 1, 5, 8],
+                ["east", 3, 2, 1, 8, 2],
+                ["west", 1, 2, 0, 7, 3],
+                ["north", 1, 1, 1, 8, 3],
+                ["west", 5, 1, 0, 5, 3],
             ],
         }
         calls = [[1, {"key": 1}]]
@@ -66,16 +69,17 @@ class PlanningHelpers(unittest.TestCase):
             "need": "read",
             "now": 60,
             "workspaces": [["read", 60, 8, 0], ["*", 61, 5, 4], ["read", 61, 3, 0]],
+            "ledger": [[2, -1, "pending"], [2, 3, "posted"], [3, -3, "posted"]],
         }
         plan = [[2], 0]
-        self.assertEqual(
-            assist("bfcl-relevance", state, "decline", plan, 0), [[2, 3], 0]
-        )
-        self.assertEqual(assist("bfcl-relevance", state, "decline", plan, 1), [[2], 1])
+        self.assertEqual(assist("bfcl-relevance", state, "decline", plan, 0), [[2], 0])
+        self.assertEqual(assist("bfcl-relevance", state, "decline", plan, 1), [[2], 4])
 
     def test_committed_reset_is_local_to_one_setting(self):
         state = {
             "defaults": {"region": "de", "timeout": "3s"},
+            "deadline_ms": 3900,
+            "elapsed_ms": 400,
             "patches": [
                 [4, "draft", "timeout", "2s"],
                 [3, "committed", "timeout", None],
@@ -88,6 +92,10 @@ class PlanningHelpers(unittest.TestCase):
         self.assertEqual(assist("api-bank-dialogue", state, calls, plan, 0), ["us", 1])
         self.assertEqual(
             assist("api-bank-dialogue", state, calls, plan, 1), ["uk", 3000]
+        )
+        state["elapsed_ms"] = 1400
+        self.assertEqual(
+            assist("api-bank-dialogue", state, calls, plan, 1), ["uk", 2500]
         )
 
     def test_wait_for_proposed_desk_at_closing_time(self):
