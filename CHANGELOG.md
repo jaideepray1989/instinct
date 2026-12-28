@@ -3,6 +3,16 @@
 ## Unreleased
 
 * Renamed the `modelgrove` command to `instinct`. The `instinct-core` distribution installs the Python package as `instinct_core`. From a checkout, use `import core` or `python -m core`. [Migration notes](docs/assistant.md#upgrading-an-existing-installation)
+* Moved to a single branch, `main`, and removed `stable`. Every file on `stable` is still in the history of `main`. If your clone follows `stable`, switch with these commands. They leave your `.grove/` files alone.
+
+  ```bash
+  git remote set-branches origin main
+  git fetch origin
+  git switch main
+  ```
+
+* Rewrote the README and guides in plainer language, starting with the simplest way to use each feature. The citation files and the report now link to pages that exist. `EVALUATION.md` is gone because the [evaluator guide](docs/evaluation.md) and [results](docs/results.md) already covered it.
+* The test suite now passes on computers that sign Git commits by default.
 
 ## 0.6.0
 

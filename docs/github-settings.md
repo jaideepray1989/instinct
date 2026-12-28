@@ -1,36 +1,55 @@
 # GitHub settings for the repository owner
 
-The [settings helper](../scripts/configure_github.py) targets only
-[jaideepray1989/instinct](https://github.com/jaideepray1989/instinct) on GitHub.com.
-It uses Python 3.10+ and an authenticated [GitHub CLI](https://cli.github.com/).
-Use an account with repository administration rights to apply changes.
+This page covers two jobs: starting workflows that GitHub is holding, and checking the repository's settings with a script.
 
-From the checkout root, run a read-only audit.
+## When a check says "Action required"
+
+**The tests haven't failed. They haven't started.** GitHub can hold a workflow until a person approves it, and it does this for code pushed by the Copilot coding agent. The run has no jobs, and the README badges say "failing" until a later run passes.
+
+Read the changes first, because approving a workflow runs the new code. Then start the checks.
+
+- **On a pull request,** choose **Approve and run workflows** in the merge box.
+- **On `main`,** open the [Actions tab](https://github.com/jaideepray1989/instinct/actions) and pick **Verify Instinct**. Choose **Run workflow** and select `main`. Do the same for **Verify architecture experiments**.
+
+You can start both from a terminal with the [GitHub CLI](https://cli.github.com/).
+
+```bash
+gh workflow run test.yml --ref main
+gh workflow run autoresearch.yml --ref main
+```
+
+An administrator can turn the approval off with **Require approval for workflow runs** under **Settings → Copilot → Cloud agent**. GitHub warns that unreviewed code could then gain write access to the repository or reach its Actions secrets. [GitHub's guide](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/configuring-agent-settings)
+
+## Check the repository settings
+
+The [settings script](../scripts/configure_github.py) works only on [jaideepray1989/instinct](https://github.com/jaideepray1989/instinct). It needs Python 3.10 or newer and a signed-in GitHub CLI. Run it from the checkout root. By default it changes nothing.
 
 ```bash
 python -m scripts.configure_github
 ```
 
-To apply missing settings and verify each one, run
+To apply missing settings, use an account with administrator rights.
 
 ```bash
 python -m scripts.configure_github --apply
 ```
 
-## What the command changes
+| Setting | What the script does |
+|---|---|
+| **About** | Sets the description to “Benchmark autonomous ML research agents on 240 architecture tasks and 178 research proposals. Compare experiments, memory policies and held-out results.” |
+| **Private vulnerability reporting** | Turns it on if the repository is public and GitHub supports it. Private repositories aren't eligible. [SECURITY.md](../SECURITY.md) explains how to report a problem. |
+| **Rules for `main`** | Checks the active rules. If they fall short, it adds a ruleset named `Instinct main safeguards`. |
 
-- **About** sets the description to “Benchmark autonomous ML research agents on 240 architecture tasks and 178 research proposals. Compare experiments, memory policies and held-out results.”
-- **Private vulnerability reporting** enables the feature when the repository is public and GitHub confirms support. Private repositories are ineligible. Follow [SECURITY.md](../SECURITY.md) for confidential reports.
-- **Main rules** checks the active rulesets that cover `main`. If coverage is incomplete, the helper creates an active branch ruleset named `Instinct main safeguards`. It prevents deletion and force pushes and requires GitHub Actions checks [`offline (3.12)` and `distribution (3.12)`](../.github/workflows/test.yml) plus [`cpu`](../.github/workflows/autoresearch.yml). All three run on pull requests. Use a pull request for changes to `main` so the checks can run before merge.
+The ruleset blocks deletion and force pushes. It also requires three checks: [`offline (3.12)` and `distribution (3.12)`](../.github/workflows/test.yml), and [`cpu`](../.github/workflows/autoresearch.yml). All three run on pull requests. Once the rules are on, change `main` through a pull request so the checks can run before you merge.
 
-Existing rulesets and classic branch protections stay in place. If the ruleset name is already taken and coverage is incomplete, inspect [Settings → Rules → Rulesets](https://github.com/jaideepray1989/instinct/settings/rules) manually. The helper leaves visibility, access, billing and the subscription plan unchanged.
+The script leaves existing rules, visibility, access, billing and your plan alone. If a ruleset with that name exists but falls short, review it yourself under [Settings → Rules → Rulesets](https://github.com/jaideepray1989/instinct/settings/rules).
 
-## Reading the result
+### Read the result
 
-| Exit | Meaning | Next step |
+| Exit code | Meaning | What to do |
 |---|---|---|
-| `0` | All three settings verified | No action required. |
-| `1` | At least one setting pending, ineligible or inaccessible | Read the individual lines. Applied changes persist. Check repository Administration permissions and [ruleset availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets). |
-| `2` | Invalid arguments or repository identity could not be verified | Check `gh auth status --hostname github.com` and confirm the repository name. |
+| `0` | All three settings are in place | Nothing |
+| `1` | At least one is pending, not eligible or not accessible | Read the line for each setting. Changes already applied stay in place. Check your administrator rights and [which plans support rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets). |
+| `2` | The arguments are wrong or the repository couldn't be identified | Run `gh auth status --hostname github.com` and check the repository name. |
 
-Rerun the audit after a timeout or a manual change. A private repository will continue to report the vulnerability setting as pending even when the other two settings are verified.
+Run the check again after a timeout or a manual change. On a private repository, vulnerability reporting stays pending even when the other two settings are done.

@@ -23,7 +23,7 @@ SUITES = {
 # Explicit paths for code and data. Generated case pages are counted separately.
 INCLUDE = {
     "": """
-        .gitignore CHANGELOG.md CITATION.bib CITATION.cff CONTRIBUTING.md EVALUATION.md
+        .gitignore CHANGELOG.md CITATION.bib CITATION.cff CONTRIBUTING.md
         LEADERBOARD.md LICENSE MANIFEST.in MEMORY.md README.md REFLECT.md SECURITY.md
         THIRD_PARTY.md pyproject.toml
     """,

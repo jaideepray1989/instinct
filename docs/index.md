@@ -1,35 +1,41 @@
 # Instinct documentation
 
-Instinct evaluates ML research decisions. Choose a task, collect validation feedback under a fixed budget, then score the locked choice. The same tools support a human researcher, a scripted control or an agent.
+Instinct tests ML research decisions. Pick a task, run a fixed number of experiments, lock one model, then score it on held-out data. The same tools work for a person, a script or an agent.
 
-[Technical report](technical-report.md) · [Leaderboard](../LEADERBOARD.md) · [Architecture example](architecture-example.md) · [Benchmark kit](kit.md)
+## Start here
 
-## Get started
-
-| I want to… | Start here | Output |
+| I want to… | Read this | I end up with |
 |---|---|---|
-| Train one model locally | [CPU quickstart](quickstart.md#train-and-score-a-model) | A score with three paired refits |
-| Reproduce a successful edit | [Demand and capacity example](architecture-example.md) | Four trained models and two archived comparisons |
-| Test my own agent | [Blind Transfer tutorial](evaluation.md#run-a-blind-transfer-trial) | A participant packet, locked choice and private assessment |
-| Reproduce reported numbers | [Results and verification](results.md) | Counts, effect sizes and paired comparisons |
-| Compare proposals without training | [Research Proposals](../benchmark/proposals/README.md) | Ranked matches against historical experiments |
-| Store and reuse experiment history | [Assistant setup](quickstart.md#try-the-assistant) and [memory API](../MEMORY.md#record-a-new-experiment) | A local SQLite ledger |
-| Add a task or improve the evaluator | [Contributor guide](../CONTRIBUTING.md) | A tested change with provenance |
+| Train and score one model | [Quickstart](quickstart.md#train-and-score-a-model) | Three paired test scores |
+| Understand a successful change | [Architecture example](architecture-example.md) | Four trained models and a replayed comparison |
+| Test my own agent | [Blind evaluation walkthrough](evaluation.md#run-a-blind-transfer-trial) | A participant packet, a locked choice and a private score |
+| Check the published numbers | [Results and verification](results.md) | The leaderboard, rebuilt from saved measurements |
+| Score written ideas without training | [Research Proposals](../benchmark/proposals/README.md) | Matches against historical experiments |
+| Search notes and record my own experiments | [Assistant](quickstart.md#try-the-assistant), then the [memory guide](../MEMORY.md#record-a-new-experiment) | A local SQLite ledger |
+| Connect a coding agent | [Reflection guide](../REFLECT.md) | Reviewed evidence for each decision |
+| Add a task or fix the evaluator | [Contributor guide](../CONTRIBUTING.md) | A tested change |
 
-## Run an evaluation
+Something not working? See [troubleshooting](quickstart.md#troubleshooting).
 
-1. Choose the [suite](../benchmark/autoresearch/README.md#choose-a-suite), [agent interface](evaluation.md) and [baseline](../benchmark/autoresearch/BASELINES.md). Decide which metric matters before starting.
-2. Set the [experiment budget](../benchmark/autoresearch/README.md#configuration-files). For a blind run, follow the [data access protocol](../benchmark/autoresearch/PROTOCOL.md) and the [code review guidance](../SECURITY.md).
-3. Track failed attempts, freeze the selection and score only once. Read the [scoring rules](../benchmark/autoresearch/SCORING.md) before interpreting practical gains or confidence intervals.
-4. [Report the comparison](evaluation.md#report-a-comparison). Keep the raw paired measurements and document which runs shared observations.
+## Benchmark reference
 
-## Research with memory
+- [The six suites and their tasks](../benchmark/autoresearch/README.md#choose-a-suite)
+- [Evaluation protocol](../benchmark/autoresearch/PROTOCOL.md) covers data access, fixed resources and the trust boundary.
+- [Scoring rules](../benchmark/autoresearch/SCORING.md) define practical gains, confidence intervals and points.
+- [Configuration files](../benchmark/autoresearch/README.md#configuration-files) set the budgets and seeds.
+- [Diagnosis, Discovery and Interactions](../benchmark/autoresearch/RESEARCH.md) have their own submission steps.
+- [Baseline search policies](../benchmark/autoresearch/BASELINES.md) give your agent something to beat.
+- [Report a comparison](evaluation.md#report-a-comparison) lists what to publish with your scores.
 
-* [Search code and playbooks](assistant.md) or [track a new run in Python](../MEMORY.md).
-* [Connect a coding agent](../REFLECT.md) and [combine paper evidence with validation trials](../benchmark/combined/README.md).
-* [Review a stalled pair](../benchmark/combined/SELECTIVE.md), [decide whether to change its ranking](../benchmark/combined/EVIDENCE.md) or [generate a missing experiment](../benchmark/combined/COMPLEMENTARY.md).
-* [Inspect the four policies on the same panel](../results/complementary/README.md).
+## Memory studies
 
-## Reference
+- [Four policies on the same tasks](../results/complementary/README.md)
+- [Combined Reflection](../benchmark/combined/README.md) joins paper notes with earlier trials.
+- [Selective memory](../benchmark/combined/SELECTIVE.md) decides when to consult the evidence.
+- [Evidence-gated ranking](../benchmark/combined/EVIDENCE.md) decides whether to reorder ideas.
+- [Complementary generation](../benchmark/combined/COMPLEMENTARY.md) looks for a missing experiment.
+- [Learning from experiments](../benchmark/combined/EXPERIENCE.md) feeds your own trials back into the review.
 
-[CLI troubleshooting](quickstart.md#troubleshooting) · [Source and dataset terms](../THIRD_PARTY.md) · [Changes](../CHANGELOG.md) · [Release checks](release.md) · [GitHub settings](github-settings.md) · [Citation](../CITATION.cff)
+## Project
+
+[Technical report](technical-report.md) · [Leaderboard](../LEADERBOARD.md) · [Benchmark kit](kit.md) · [Changes](../CHANGELOG.md) · [Release checks](release.md) · [GitHub settings](github-settings.md) · [Source and dataset terms](../THIRD_PARTY.md) · [Citation](../CITATION.cff)

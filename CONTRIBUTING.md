@@ -1,12 +1,27 @@
 # Contributing to Instinct
 
-A useful change might be a failing example, a correction to a source citation, a new control or an architecture task that distinguishes between two research strategies. State what a reader can verify after the change. For a new suite or a scoring change, describe the research question and how it could change existing results before scaling up.
+Useful changes come in all sizes: a failing example, a corrected citation, a new baseline, or a task that separates two research strategies. Say what a reader can check once your change is in. For a new suite or a scoring change, first describe the research question and how existing results could change.
+
+## Find your way around
+
+| Folder | What is inside |
+|---|---|
+| `benchmark/autoresearch/` | The six trainable suites, the training loop and the scorer |
+| `benchmark/proposals/` | The 178 research proposal cases and their evaluators |
+| `benchmark/combined/` | Memory policies and the reflection study |
+| `benchmark/paper_memory/` | Paper notes and the paper-only study |
+| `core/` | The assistant: search, experiment ledger and review |
+| `results/` | Saved measurements for the three leaderboard studies |
+| `examples/` | Short programs that use the Python API |
+| `scripts/` | Checks, scorecards and release builders |
+| `tests/` | The test suite |
+| `docs/` | Guides, the technical report and the offline manual |
+
+The [package configuration](pyproject.toml) installs `core/` as `instinct_core` and adds the `instinct` command. In a checkout, use `import core` and `python -m core`. Files inside `core/` import each other with relative imports, so both names work.
 
 ## Set up a development checkout
 
-From the repository root, use Python 3.12 on Linux for the full evaluator. The assistant and dependency-free checks also work with Python 3.10+.
-
-Checkout scripts import `core` directly. The [package configuration](pyproject.toml) installs the same code as `instinct_core` and exposes the `instinct` command. Use `python -m core` to run the local CLI before installation.
+Use Python 3.12 on Linux to work on the whole project. The assistant and the checks that need no packages also run on Python 3.10 or newer.
 
 ```bash
 python3.12 -m venv .venv
@@ -17,9 +32,7 @@ python scripts/check_docs.py
 python -m scripts.leaderboard --check
 ```
 
-The leaderboard check uses [`scripts.leaderboard.tables()`](scripts/leaderboard.py#L59-L65) to compare all three scorecards with their published summaries. If it reports `Stale LEADERBOARD.md`, run `python -m scripts.leaderboard --write`, review the diff and rerun the check. This refreshes only the generated tables, not the summaries.
-
-Tests requiring the optional CPU stack are skipped in a basic environment. To run those tests and rescore the saved paired refits for all three studies, continue with
+Tests that need PyTorch are skipped until you install the CPU packages. This block installs them, runs every test and rescores the saved refits for all three studies.
 
 ```bash
 python -m pip install -r benchmark/autoresearch/requirements.txt
@@ -32,18 +45,50 @@ python -m scripts.utility_scorecard --verify
 python -m scripts.unified_scorecard --verify
 ```
 
-For proposal changes, also run `python benchmark/proposals/oss/bench.py validate`. Verify the credited original cases with `python benchmark/proposals/archive/verify.py` and ensure `python benchmark/proposals/pages.py --check` passes. Include new data only when you can document redistribution rights and verify its source.
+If you changed the proposal cases, run these too. Add new data only if you can verify its source and document the right to share it.
+
+```bash
+python benchmark/proposals/oss/bench.py validate
+python benchmark/proposals/archive/verify.py
+python benchmark/proposals/pages.py --check
+```
+
+### Pages you shouldn't edit by hand
+
+Scripts write these pages from saved data. Change the source, rebuild the page and review the diff.
+
+| Page | Rebuild it with |
+|---|---|
+| Tables in `LEADERBOARD.md` | `python -m scripts.leaderboard --write` |
+| Suite and task pages in `benchmark/autoresearch/` | `python -m benchmark.autoresearch.report` |
+| `benchmark/proposals/cases/` | `python benchmark/proposals/pages.py` |
+| `benchmark/combined/RESULTS.md` | `python -m benchmark.combined.report` |
+| `PAPERS.md` and `RESULTS.md` in `benchmark/paper_memory/` | `python -m benchmark.paper_memory.report` |
+
+The leaderboard check uses [`scripts.leaderboard.tables()`](scripts/leaderboard.py#L59-L65) to compare all three scorecards with their published summaries. If it reports `Stale LEADERBOARD.md`, rebuild the tables. That refreshes the tables only, not the summaries.
+
+### Adding or removing a file
+
+Every committed file must be on the reviewed list in [`scripts/release_kit.py`](scripts/release_kit.py). CI fails if one is missing from it. After you commit, check with:
+
+```bash
+python -m scripts.check_public
+```
 
 ## Add a benchmark case
 
-1. Identify one architectural decision and a fixed input contract. State a falsifiable hypothesis, an alternative explanation and an observable failure condition.
-2. For a trainable task, start from a related [task definition](benchmark/autoresearch/spec.py) and [suite implementation](benchmark/autoresearch/engine.py). Separate source groups before sampling examples. Document licenses, simulation assumptions, metric direction, resource limits and what participants receive.
-3. Exercise the starter, a relevant control, a valid edit and an invalid or duplicate edit. Test deterministic data generation, output shape, split separation and lock behavior. For a private suite, [use fresh packs](docs/evaluation.md). Preserve the sealed test boundary.
-4. For a retrospective proposal case, include paired measurements, a source revision and explicit judge matching criteria. [Review the OSS validation rules](benchmark/proposals/oss/README.md#what-validation-establishes). Separate proposer-visible input from operator evidence.
-5. Update the relevant case page, index, counts, tests and changelog together. Report negative and inconclusive outcomes. Identify whether an old session can still be scored under the new rules. Keep historical reports reproducible.
+1. **Pick one decision.** Choose one architecture decision and a fixed input format. Write down a hypothesis that could turn out wrong, another explanation, and what failure would look like.
+2. **Build a trainable task** from a related [task definition](benchmark/autoresearch/spec.py) and [suite implementation](benchmark/autoresearch/engine.py). Separate the source groups before you sample examples. Document licenses, simulation assumptions, metric direction, resource limits and what participants receive.
+3. **Test it.** Run the starter, a relevant control, a valid edit and an invalid or duplicate edit. Check that data generation is repeatable, output shapes are right, splits stay separate and locks hold. For a private suite, [use fresh packs](docs/evaluation.md) and keep the test data sealed.
+4. **For a historical proposal case,** include paired measurements, a source revision and clear matching rules for the judge. Keep the evidence apart from what the proposer sees. [What validation checks](benchmark/proposals/oss/README.md#what-validation-establishes)
+5. **Update everything together:** the case page, index, counts, tests and changelog. Report negative and inconclusive results. Say whether old sessions can still be scored, and keep past reports reproducible.
 
 ## Submit a change
 
-Create a branch and open a pull request with the smallest reproducible example, tests and observed outcome. Explain any score changes by task. Include only code and data you can contribute under the applicable [license](LICENSE) and [upstream terms](THIRD_PARTY.md). Exclude personal data, private packs, credentials, local ledgers and generated build directories.
+Create a branch and open a pull request with the smallest reproducible example, your tests and what you saw. Explain any score changes task by task.
 
-Review ideas on their evidence. Keep feedback specific, respectful and actionable. Report security concerns [privately](SECURITY.md). For documentation or packaging changes, see the [release checks](docs/release.md).
+Contribute only code and data you have the right to share under the [license](LICENSE) and [upstream terms](THIRD_PARTY.md). Leave out personal data, private packs, credentials, local ledgers and build folders.
+
+If a check says **Action required**, it hasn't started yet. A maintainer has to [start it](docs/github-settings.md#when-a-check-says-action-required).
+
+Judge ideas on their evidence, and keep feedback specific, respectful and useful. Report security problems [privately](SECURITY.md). For documentation or packaging changes, see the [release checks](docs/release.md).

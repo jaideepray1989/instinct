@@ -5,7 +5,7 @@ title: "Instinct: A benchmark for ML architecture research agents"
 authors:
   - name: "Instinct contributors"
 repository-code: "https://github.com/jaideepray1989/instinct"
-url: "https://github.com/jaideepray1989/instinct/releases/tag/v0.6.0"
+url: "https://github.com/jaideepray1989/instinct"
 version: "0.6.0"
 date-released: 2026-12-27
 license: Apache-2.0

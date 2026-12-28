@@ -32,7 +32,7 @@ def fonts():
 
 
 L, R, W, COL = 48, 317, 516, 247
-BASE = "https://github.com/jaideepray1989/instinct/blob/v0.6.0/"
+BASE = "https://github.com/jaideepray1989/instinct/blob/main/"
 
 
 def text(x, y, label, size=9, font=SANS, ink=INK, right=False):

@@ -1,72 +1,42 @@
 # Quickstart
 
-Use `main` for the renamed assistant and the [`stable` branch](https://github.com/jaideepray1989/instinct/tree/stable) for the architecture benchmarks. Both examples run offline after installation and need no API key.
+Pick a starting point. Both run offline after installation and need no API key.
 
-| Goal | Environment | What you get |
+| I want to… | I need | I get |
 |---|---|---|
-| [Try the assistant](#try-the-assistant) | Python 3.10+ and Git | A retrieval decision and supporting code references |
 | [Train and score a model](#train-and-score-a-model) | Linux x86-64, Python 3.12, Git and a CPU | A validation log, a locked choice and three paired test scores |
+| [Try the assistant](#try-the-assistant) | Python 3.10 or newer and Git | Answers linked to code, and a ledger for your own experiments |
 
-These commands use Bash. After installation, run `instinct` or `python -m instinct_core` and import `instinct_core` in Python. From the root of this checkout, use `python -m core` and `import core` without installing anything.
-
-## From a downloaded bundle
-
-For the [benchmark kit](kit.md), extract the ZIP and change into the directory containing `REVISION`. Run `python -m scripts.leaderboard --check` with Python 3.10+ for an offline replay. The kit includes all 240 trainable tasks, 178 proposal cases and the assistant source. Skip the clone step below. To install the assistant from the kit run `python -m pip install .`.
-
-### Offline evaluator bundle
-
-For the full evaluator bundle, extract the ZIP, open `START.html` for the offline guide and run commands from the directory containing `pyproject.toml`. You can verify the study immediately with `python -m scripts.scorecard`. For the assistant, create a fresh environment and install the included wheel locally.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --no-index dist/*.whl
-instinct demo
-```
-
-For training, skip the Git clone and directory change below. The CPU dependency installation requires network access or a local mirror. Treat this bundle as evaluator material because it contains measured outcomes.
-
-## Try the assistant
-
-With repository access, install directly from GitHub. If you already have a source checkout, use `python -m pip install .` from its root in place of the Git URL below.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@main'
-instinct --version
-instinct demo
-instinct ask sequence "How does learning rate warmup work?" -k 1
-```
-
-The demo checks whether adding a topic on sequence leakage helps on four held-out tutorial questions. Run `instinct benchmark` to exercise both local catalogs. These examples illustrate retrieval and abstention. [Search your own repository](assistant.md#harvest-another-repository) · [Record and query experiments](../MEMORY.md)
+The commands use Bash. If you have a ZIP instead of a clone, read [From a downloaded bundle](#from-a-downloaded-bundle) first.
 
 ## Train and score a model
 
-Use a fresh shell. The benchmark code and datasets live in the checkout. Run the following from its root after cloning. The [pinned CPU environment](../benchmark/autoresearch/requirements.txt) includes a CPU build of PyTorch.
+Clone the repository, install the [pinned packages](../benchmark/autoresearch/requirements.txt) and run the demo. The packages include a CPU build of PyTorch.
 
 ```bash
-git clone --branch stable --single-branch --no-tags https://github.com/jaideepray1989/instinct.git
+git clone https://github.com/jaideepray1989/instinct.git
 cd instinct
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r benchmark/autoresearch/requirements.txt
-python -m benchmark.autoresearch suites
-```
-
-You should see six suites. Use the **Architecture Search** suite for a local run with a public test split. In [`search.dnn.ad-fields`](../benchmark/autoresearch/search/quality/dnn/ad-fields.md), a neural network predicts conversion after a click. Large numeric fields can dominate the other inputs. Does a signed log transform help if the network width stays fixed?
-
-For the fastest path, run the entire comparison in one command.
-
-```bash
 python -m benchmark.autoresearch demo
 ```
 
-In one run, trial 2 won validation and reduced mean test NLL from 0.8816 to 0.4590. The raw input model is sensitive to numerical differences across CPUs. Another runner measured 1.3718 for the baseline with the same seeds. Compare models on the same machine and use your own score file to assess the gain. Add `--out .grove/demo-score.json` to save a new score file.
+The demo trains a small network that predicts whether an ad click leads to a conversion. The data is simulated. Some numeric inputs are far larger than the others, so the demo asks whether a signed log transform helps when the network width stays the same.
+
+```text
+search.dnn.ad-fields | Raw vs signed log features | Width 32
+Selected trial 2 by validation NLL (lower is better)
+Mean test NLL: 0.8816 -> 0.4590
+Paired wins: 3/3
+confirmed=True  supported=False
+```
+
+The untransformed model is sensitive to small numerical differences between CPUs, so your losses may differ. Compare models on the same machine. Add `--out .grove/demo-score.json` to save the scores.
 
 ### Run one controlled comparison
 
-To keep a session log or change the hypothesis, use the individual commands below instead. Keep the same shell for the remaining steps. Each run has its own directory so you can repeat the example without overwriting results.
+This is the same experiment, one step at a time. Use it to change the idea or keep a session log. Stay in the same shell throughout, because later commands reuse `$run`.
 
 ```bash
 mkdir -p .grove
@@ -78,11 +48,13 @@ python -m benchmark.autoresearch trial "$run/session.json" \
   --config '{"features":"log","width":"32"}'
 ```
 
-Trial 1 measures the unmodified starter. Trial 2 changes only the feature transform. Each trial trains on two seeds. In the reference environment the mean validation negative log likelihood (NLL) falls from about 0.847 to 0.470. Lower is better.
+`start` trains the unmodified model as trial 1. `trial` trains your change as trial 2. Each trial uses two seeds. In the reference run, mean validation loss fell from about 0.847 to 0.470.
 
-### Freeze the choice and inspect the results
+To see which settings you can change, run `python -m benchmark.autoresearch show search.dnn.ad-fields`. You have eight trials in total, including the starter.
 
-The default lock selects the best eligible validation trial. Locking ends the search. The evaluator then retrains the selected model and the starter on three matching seeds.
+### Lock the choice and read the result
+
+Locking ends the search and picks the best eligible validation trial. Scoring then retrains that model and the starter on three matching seeds.
 
 ```bash
 python -m benchmark.autoresearch lock "$run/session.json"
@@ -98,32 +70,74 @@ for key in ("quality_wins", "confirmed", "supported"):
 PY
 ```
 
-| Field | Example output | Interpretation |
+| Field | Example | Meaning |
 |---|---:|---|
-| `baseline` | 0.8816 | Mean test NLL of the starter |
-| `final` | 0.459 | Mean test NLL of trial 2 |
-| `quality_wins` | 3 | Trial 2 improved all three paired refits |
-| `confirmed` | True | The improvement cleared the practical threshold on validation and test, with a majority of paired wins |
-| `supported` | False | The lower end of the 95% paired interval fell below the practical threshold |
+| `baseline` | 0.8816 | Mean test loss of the starter |
+| `final` | 0.459 | Mean test loss of your change |
+| `quality_wins` | 3 | How many of the three paired refits improved |
+| `confirmed` | True | The gain passed the practical threshold on validation and test, and most pairs improved |
+| `supported` | False | The lower end of the 95% interval did not pass that threshold |
 
-Why can both flags be right? One seed improved far more than the others. With only three pairs, the estimated interval for the NLL reduction spans roughly −0.74 to +1.59. This run shows a practical improvement on a small simulated task. [Scoring and uncertainty](../benchmark/autoresearch/SCORING.md) explains the limits.
+Why do the last two disagree? One seed improved far more than the others. With only three pairs, the interval for the gain runs from about −0.74 to +1.59. The change looks useful, but three seeds can't rule out luck. The [scoring rules](../benchmark/autoresearch/SCORING.md) explain the limits.
 
-### Inspect a memory decision
+**Next:** [evaluate your own agent on private data](evaluation.md), [browse the six suites](../benchmark/autoresearch/README.md) or [follow a larger improvement step by step](architecture-example.md).
+
+## Try the assistant
+
+The assistant searches notes about implementation choices and records experiments. It doesn't need the benchmark packages. Install it in a fresh environment.
 
 ```bash
-python -m benchmark.combined.discovery --task discovery.dnn.compatibility
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@main'
+instinct --version
+instinct demo
+instinct ask sequence "How does learning rate warmup work?" -k 1
 ```
 
-This replays a different, archived search using validation records. At a stall the reviewer finds two paper references and 12 related comparisons, including three wins, three regressions and six mixed outcomes. The command uses an in-memory database and runs no submitted model code. [Trace the individual trials or save a ledger](../benchmark/combined/EXPERIENCE.md).
+The demo proposes a new topic about sequence leakage and checks whether it helps search. Lexical search goes from three to four complete answers on four questions kept aside for the test, so the topic is accepted. The last command prints the best matching note, a check to run and the lines of code behind it.
+
+| You are… | Command | Python import |
+|---|---|---|
+| Using the installed package | `instinct` or `python -m instinct_core` | `import instinct_core` |
+| Inside a checkout, nothing installed | `python -m core` | `import core` |
+
+**Next:** [search your own code](assistant.md#harvest-another-repository) or [record your own experiments](../MEMORY.md).
+
+## From a downloaded bundle
+
+There are two ZIP files. Both contain the source, all 240 trainable tasks, the 178 proposal cases and the assistant. **Both also contain the answers**, so never give either one to an agent you're testing.
+
+The [benchmark kit](kit.md) is the smaller one. Extract it, open the folder that contains `REVISION` and check the results with Python 3.10 or newer.
+
+```bash
+python -m scripts.leaderboard --check
+```
+
+To train models, follow [Train and score a model](#train-and-score-a-model) from this folder and skip `git clone` and `cd`. To install the assistant, run `python -m pip install .`.
+
+### Offline evaluator bundle
+
+The larger bundle adds a searchable manual and a prebuilt package. Extract it and open `START.html` in a browser. Run commands from the folder that contains `pyproject.toml`. Start by checking the results with `python -m scripts.scorecard`.
+
+The assistant installs without a network connection.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --no-index dist/*.whl
+instinct demo
+```
+
+Training needs the CPU packages, so that installation needs network access or a local mirror.
 
 ## Troubleshooting
 
-| Symptom | Action |
+| Problem | What to do |
 |---|---|
-| `instinct` is missing from the shell | Activate the environment used for installation. Try `python -m instinct_core --help` or follow the [upgrade instructions](assistant.md#upgrading-an-existing-installation). |
-| Python cannot import `benchmark.autoresearch` or find a paper graph | Switch to the checkout root containing `benchmark/` and `pyproject.toml`. The assistant wheel alone covers only the first path. |
-| pip cannot find a matching CPU wheel | Check `python --version` and `uname -m`. Use Python 3.12 on Linux x86-64 with access to the PyTorch CPU index for installation. |
-| A session is already locked or the evaluation file exists | Retain the original files. Restart at the `mktemp` step to compare a different proposal. |
-| A submitted trial fails | Inspect its `error` in the session. Supply every axis, including unchanged values, exactly as listed by `python -m benchmark.autoresearch show search.dnn.ad-fields`. Invalid or duplicate submissions consume a slot. |
-
-**Next** · [Evaluate your own research agent on private workloads](evaluation.md) · [Browse the six suites](../benchmark/autoresearch/README.md) · [Try a proposal without training](../benchmark/proposals/README.md)
+| `git pull` says it couldn't find `refs/heads/stable` | The `stable` branch is gone and everything is on `main`. Run `git remote set-branches origin main`, `git fetch origin` and `git switch main`. |
+| pip can't find a matching PyTorch package | Check `python --version` and `uname -m`. You need Python 3.12 on Linux x86-64 and access to the PyTorch CPU package index. |
+| Python can't import `benchmark` or `scripts` | Run the command from the checkout root, the folder with `benchmark/` and `pyproject.toml`. The installed package contains only the assistant. |
+| `instinct` isn't found | Activate the environment you installed it in, or try `python -m instinct_core --help`. If you used the older `modelgrove` command, see the [upgrade notes](assistant.md#upgrading-an-existing-installation). |
+| The session is locked or the score file exists | Keep the old files and start again from the `mktemp` step. |
+| A trial fails | Read its `error` in the session file. Supply every setting listed by `show`, including the ones you didn't change. Invalid and duplicate trials still use up a slot. |

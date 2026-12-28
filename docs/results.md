@@ -1,29 +1,45 @@
 # Results and verification
 
-Choose the result that matches your decision. A trained architecture, a proposal with a documented winner and a retrieved code excerpt answer different questions. Keep their scores separate.
+Instinct reports three kinds of result. Keep the scores apart, because they answer different questions.
+
+- **Trained architectures.** Did the new model beat the old one on held-out data?
+- **Research proposals.** Did an idea match a past experiment that worked?
+- **Code search.** Did the assistant return the right notes?
+
+[Leaderboard](../LEADERBOARD.md) · [Scoring rules](../benchmark/autoresearch/SCORING.md) · [Check the numbers yourself](#reproduce-a-table)
 
 ## Architecture experiments
 
-| Question | Observed result | Evidence |
+| Question | What happened | Evidence |
 |---|---|---|
-| Should a memory idea replace an independent draft? | With a margin for uncertainty, memory replaced 134 drafts across five orders. It confirmed 29.2 improvements per 50 tasks against 30 for plain Max. Only one task differed. | [Unified selection](../results/unified/README.md) · [Decision log](../results/unified/decisions.csv) |
-| Does learning from prior applications improve ranking? | Over five orders of 50 tasks the evidence gate averaged 27.8 confirmations and every utility variant averaged 27.6. All six policies covered 119/175 plans with shared drafts. | [Ranking study](../results/utility/README.md) · [Learning curve](../results/utility/learning-curve.svg) |
-| Does memory rescue missed improvements? | In 50 Hard Discovery tasks, existing evidence-gated memory confirmed 29 improvements. Independent generation confirmed 28, complementary generation 27 and plain Max 25. | [Four-policy study](../results/complementary/README.md) · [CSV](../results/complementary/discovery.csv) |
-| Does reflection break a plateau? | Across 30 tasks in three orders, Astra High with combined reflection confirmed 45/90 breaks on the primary pack. Plain High confirmed 44. Literature-only High confirmed 47. | [Paired results and replication](../benchmark/combined/RESULTS.md) |
-| How strong is a simple control? | A historical random search improved 79 of 100 starter models on the original three suites. These pilot labels used earlier rules. | [Control results](../benchmark/autoresearch/README.md#what-the-control-achieved) · [Current baselines](../benchmark/autoresearch/BASELINES.md) |
+| Does memory rescue missed improvements? | On 50 Hard Discovery tasks, evidence-gated memory confirmed 29 improvements, independent generation 28, complementary generation 27 and plain Max 25. | [Four-policy study](../results/complementary/README.md) · [CSV](../results/complementary/discovery.csv) |
+| Should a memory idea replace an independent draft? | It didn't help here. With a margin for uncertainty, memory replaced 134 drafts over five orders and confirmed 29.2 improvements per 50 tasks. Plain Max confirmed 30. Only one task differed. | [Unified selection](../results/unified/README.md) · [Decision log](../results/unified/decisions.csv) |
+| Does learning from earlier edits improve the ranking? | It didn't help here either. Over five orders of 50 tasks, the evidence gate averaged 27.8 confirmations and every utility variant 27.6. All six policies started from the same drafts and covered 119 of 175 plans. | [Ranking study](../results/utility/README.md) · [Learning curve](../results/utility/learning-curve.svg) |
+| Does reflection restart a stalled search? | The difference was small. Across 30 tasks in three orders, Astra High with Combined Reflection confirmed 45 of 90 breaks on the first pack. Plain Astra High confirmed 44, and papers alone 47. | [Paired results and replication](../benchmark/combined/RESULTS.md) |
+| How strong is a simple control? | Random search improved 79 of 100 starter models in the first three suites. That pilot used earlier rules. | [Control results](../benchmark/autoresearch/README.md#what-the-control-achieved) · [Current baselines](../benchmark/autoresearch/BASELINES.md) |
 
-The [Hard Discovery profile](../benchmark/autoresearch/SCORING.md#hard-discovery) asks for improvement over an incumbent on validation and two independent test workloads. Read the per-task outcomes alongside the aggregate. A high mean can come from a handful of large gains. These small CPU experiments do not predict a production system's accuracy, latency or training cost.
+The [Hard Discovery rules](../benchmark/autoresearch/SCORING.md#hard-discovery) ask for an improvement over a strong model on validation and on two separate test workloads. Look at individual tasks as well as the averages, because a few large gains can lift a mean.
+
+These are small CPU experiments. They don't predict accuracy, latency or training cost in production.
 
 ## Research plans and retrieval
 
-* **Plans.** In a 175-case subset of the [178 proposal cases](../benchmark/proposals/cases/README.md), the five original ideas covered 141 documented winners. Existing memory added one. [Plan outcomes](../results/complementary/plans.csv) show which prompts changed. The archive cannot determine whether a previously untested idea would work.
-* **Retrieval.** Run `python -m core benchmark` to compare retrieval methods on the [assistant's tutorial examples](assistant.md#try-the-modeling-assistant-in-30-seconds). Treat its retrieval metrics as a functional check. The architecture results above use the trainable workloads.
+- **Plans.** On 175 of the [178 proposal cases](../benchmark/proposals/cases/README.md), the first five ideas covered 141 documented winners. Evidence-gated memory added one. [Plan outcomes](../results/complementary/plans.csv) show which prompts changed. The archive can't say whether an untested idea would work.
+- **Retrieval.** `python -m core benchmark` compares search methods on the [assistant's tutorial examples](assistant.md#try-the-modeling-assistant-in-30-seconds). Treat it as a check that search works, not as evidence about other repositories.
 
 ## Reproduce a table
 
-Work from the root of a checkout, an extracted [benchmark kit](kit.md#verify-the-recorded-results) or an [offline evaluator bundle](quickstart.md#offline-evaluator-bundle). The leaderboard and proposal checks run offline with Python 3.10+ and the standard library.
+Run these from the root of a checkout, an extracted [benchmark kit](kit.md#verify-the-recorded-results) or an [offline evaluator bundle](quickstart.md#offline-evaluator-bundle).
 
-Run `python -m scripts.leaderboard --check` to verify all three [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements. To print one study, choose a command below. The first covers complementary generation. All three accept `--json` for machine-readable results.
+### With Python only
+
+Python 3.10 or newer is enough. Nothing is downloaded or trained. This command checks all three [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements.
+
+```bash
+python -m scripts.leaderboard --check
+```
+
+To print a single study, use one of these. In order, they cover complementary generation, utility ranking and unified selection. Add `--json` for machine-readable output.
 
 ```bash
 python -m scripts.scorecard
@@ -31,14 +47,17 @@ python -m scripts.utility_scorecard
 python -m scripts.unified_scorecard
 ```
 
-For the 106 OSS cases, `python -m scripts.validate_oss` recomputes the winners, effects and paired support from saved measurements. The [OSS validator](../benchmark/proposals/oss/README.md#verify-the-saved-snapshot) below also checks the hashes of the experiment modules. The archive check covers the 72 original cases.
+These check the proposal cases. The first recomputes winners, effects and paired support for the 106 open-source (OSS) cases. The second [also checks the experiment files](../benchmark/proposals/oss/README.md#verify-the-saved-snapshot) against their hashes. The third covers the 72 original cases.
 
 ```bash
+python -m scripts.validate_oss
 python benchmark/proposals/oss/bench.py validate
 python benchmark/proposals/archive/verify.py
 ```
 
-With the [CPU dependencies](quickstart.md#train-and-score-a-model), use `--verify` to check saved validation choices and paired refit scores for all three policy comparisons.
+### With the CPU environment
+
+After the [CPU setup](quickstart.md#train-and-score-a-model), `--verify` also checks the saved validation choices and paired refit scores.
 
 ```bash
 python -m scripts.scorecard --verify
@@ -46,11 +65,11 @@ python -m scripts.utility_scorecard --verify
 python -m scripts.unified_scorecard --verify
 ```
 
-Use the same CPU environment to verify the architecture archive and the three-arm reflection study.
+These verify the architecture archive and the three-way reflection study.
 
 ```bash
 python -m benchmark.autoresearch.report --check
 python -m benchmark.combined.report --check
 ```
 
-Verification recomputes scores from saved evidence. [A fresh evaluation](evaluation.md) requires new model proposals, separate test workloads and independent locks. Results can change. When publishing a comparison, identify the exact revision, input panel, model settings, costs, exceptions and reused observations.
+All of these commands recompute scores from saved evidence. A [fresh evaluation](evaluation.md) needs new proposals, new test workloads and independent locks, and its results can differ. When you publish a comparison, name the exact revision, tasks, model settings, costs, exceptions and any measurements you reused.

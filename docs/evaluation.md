@@ -1,22 +1,26 @@
 # Evaluate a research agent
 
-An agent can be a person, an LLM or a program that proposes a model change. Instinct supplies the task, training loop and scorer. You control the agent and the information it receives.
+You bring the agent. It can be a person, a language model or a program. Instinct supplies the task, the training loop and the scorer, and you control what the agent sees.
 
-| Research question | Start here | Main outcome |
+**Keep this page away from the agent.** It contains an example answer.
+
+| Question | Start here | Main result |
 |---|---|---|
-| Can the agent choose a model that generalizes to a shifted workload? | [Run a blind Transfer trial](#run-a-blind-transfer-trial) | Held-out gain over the starter |
+| Can the agent choose a model that still works when the data shifts? | [Blind Transfer trial](#run-a-blind-transfer-trial) | Held-out gain over the starter |
 | Can it design a better architecture in six experiments? | [Hard Discovery](#hard-discovery) | Confirmed improvements and mean points across 50 tasks |
-| Can it identify a change that previously worked? | [Research Proposals](#research-proposals) | Rank of the measured winner among five ideas |
+| Can it pick the change that worked in the past? | [Research Proposals](#research-proposals) | Rank of the measured winner among five ideas |
 
-Use the [CPU setup](quickstart.md#train-and-score-a-model) for training. Run the examples from the checkout root in Bash. **Keep this guide on the evaluator side.** It includes an example intervention. The [evaluation protocol](../benchmark/autoresearch/PROTOCOL.md) describes data access and the limits of the small CPU workloads.
+New here? Start with the Transfer trial. It walks through one complete evaluation.
+
+For the first two, set up the [CPU environment](quickstart.md#train-and-score-a-model). Run everything from the checkout root in Bash. The [evaluation protocol](../benchmark/autoresearch/PROTOCOL.md) covers data access and the limits of small CPU workloads.
 
 ## Run a blind Transfer trial
 
-Two storefronts use different product codes. Your agent will choose how a generative retrieval model uses twelve interactions to recommend one of 64 products. Higher NDCG@10 means that the correct item tends to rank closer to the top.
+Two online stores use different product codes. The agent decides how a generative retrieval model should use a shopper's last twelve interactions to recommend one of 64 products. The metric is NDCG@10. It is higher when the correct product ranks closer to the top.
 
 ### 1. Prepare the evaluator
 
-Use an operator account on a machine the agent cannot access. Keep the same shell for the following steps. Save the printed directory name and pack commitment in your evaluation log.
+Work on an account or machine the agent can't reach. Stay in one shell for all four steps.
 
 ```bash
 set -o pipefail
@@ -30,22 +34,29 @@ python -m benchmark.autoresearch export "$task" "$round/packet"
 python -m benchmark.autoresearch start "$task" "$round/run.json" | tee "$round/starter.json"
 ```
 
-The **pack** contains private test data and refit seeds. The **packet** contains `TASK.md`, `task.json`, `model.py` and `data.npz` with training and validation examples. Send only the packet contents and the starter's public validation feedback to an isolated agent. Keep the checkout, answer pages, writable session, credentials, private pack and other agents' outputs with the operator.
+This creates two folders with similar names.
+
+- The **pack** holds the private test data and refit seeds. It stays with you.
+- The **packet** goes to the agent. It holds `TASK.md`, `task.json`, `model.py` and `data.npz` with training and validation examples.
+
+Send the agent only the packet and the starter's validation result. Keep the checkout, answer pages, session file, credentials, pack and other agents' work to yourself. Write the printed folder name and pack commitment in your evaluation log.
 
 ### 2. Ask for one experiment
 
-Give the agent this instruction with the packet. Use a fresh context without repository access or web search.
+Start the agent in a fresh context with no repository access and no web search. Give it the packet and this instruction.
 
 > Read TASK.md and task.json. Use only the supplied data. Propose one complete choice dictionary using the allowed values for every axis, including unchanged ones. Return it as choice.json. In hypothesis.txt explain the mechanism, the expected metric change and what would make you reject it. Wait for validation feedback before proposing another experiment.
 
-Copy the two responses as plain files into `$round` after checking their contents. For an **offline rehearsal**, use the two commands below to stand in for an agent. Skip this block when collecting real responses.
+Check the two files it returns, then copy them into `$round` as plain files.
+
+**Only rehearsing?** These commands stand in for an agent. Skip them when you collect real answers.
 
 ```bash
 cp benchmark/autoresearch/configs/examples/transfer.gr.cross-store.json "$round/choice.json"
 printf '%s\n' 'Store-aware history should improve NDCG. Reject if validation does not improve.' > "$round/hypothesis.txt"
 ```
 
-Measure the proposal with the same optimizer and two validation seeds used for the starter.
+Now measure the proposal. It trains with the same optimizer and the same two validation seeds as the starter.
 
 ```bash
 python -m benchmark.autoresearch trial "$round/run.json" \
@@ -53,11 +64,13 @@ python -m benchmark.autoresearch trial "$round/run.json" \
   --config-file "$round/choice.json" | tee "$round/trial-2.json"
 ```
 
-The rehearsal should move mean validation NDCG@10 from about 0.751 to 0.910. For a longer run, return the validation scores, fit traces and any sanitized error to the agent. Repeat with a new choice and hypothesis, numbering feedback files by trial. The starter uses one of eight slots. A failed or duplicate submission consumes a slot. Inspect the session after an error before retrying.
+In the rehearsal, mean validation NDCG@10 should rise from about 0.751 to 0.910.
+
+For a longer run, send the agent the validation scores, fit traces and any sanitized error. Then repeat with a new choice and hypothesis, and number the feedback files by trial. There are eight slots including the starter. Failed and duplicate submissions use one up, so inspect the session after an error before you retry.
 
 ### 3. Lock before scoring
 
-By default, lock chooses the best eligible validation trial. To test the agent's own selection, agree on that rule in advance and use `lock "$round/run.json" --pick N` with its chosen trial number. Record each lock receipt independently. Lock every participant before scoring anyone.
+Locking ends the search and picks the best eligible validation trial. To test the agent's own pick instead, agree on that rule in advance and run `lock "$round/run.json" --pick N`. Lock every participant before you score anyone, and store each receipt separately.
 
 ```bash
 python -m benchmark.autoresearch lock "$round/run.json" | tee "$round/lock.txt"
@@ -66,43 +79,58 @@ python -m benchmark.autoresearch score "$round/run.json" \
   --pack "$round/pack" --commitment "$receipt" --out "$round/score.json"
 ```
 
-Pass the **lock receipt** to `--commitment`. The pack commitment identifies the workload and serves a separate purpose. Score each locked submission once, using the same private pack for all agents in this round. Draw new packs for later rounds.
+`--commitment` takes the **lock receipt**. The pack commitment from step 1 is something else: it identifies the test data. Score each locked submission once. Use the same pack for every agent in a round, and draw a new pack for the next round.
 
 ### 4. Read the result
 
-Start with `selected`, `metric`, `baseline` and `final` in `score.json`. Pair the two arrays by index. Each pair shares a refit seed and workload. The private data changes each round, so test values will vary.
+Open `score.json` and start with `selected`, `metric`, `baseline` and `final`. The last two are lists. Compare them position by position, because each pair shares a refit seed and workload. The private data changes every round, so your test values will differ from anyone else's.
 
-| Field | What to report |
+| Field | Meaning |
 |---|---|
-| `assessment.delta` | Signed gain over the reference. Positive favors the selection, including for losses. Keep each metric in its own units. |
-| `assessment.confirmed` | For this task, NDCG@10 rose by at least 0.002 on both validation and test, with at least two of three test pairs improving. |
-| `assessment.supported` | The gain also cleared the threshold at the lower bound of the 95% paired interval. Three refits describe initialization variation on one workload. |
+| `assessment.delta` | Gain over the starter. Positive is always better, even when the metric is a loss. Report it in the metric's own units. |
+| `assessment.confirmed` | For this task, NDCG@10 rose by at least 0.002 on both validation and test, and at least two of three test pairs improved. |
+| `assessment.supported` | The lower end of the 95% paired interval also cleared that threshold. Three refits only show how much one workload varies with the training seed. |
 
-Check the [scoring rules](../benchmark/autoresearch/SCORING.md) for different thresholds and size constraints. A [Plateau continuation](../benchmark/autoresearch/README.md#resume-a-stalled-search) uses four supplied trials and four new proposals. Read `plateau.confirmed` to check for a break over the incumbent. The top-level `gain` still compares with the starter.
+Other tasks use different thresholds and size limits. See the [scoring rules](../benchmark/autoresearch/SCORING.md).
+
+A [Plateau continuation](../benchmark/autoresearch/README.md#resume-a-stalled-search) starts from four supplied trials and leaves four for the agent. Read `plateau.confirmed` to see whether it beat the incumbent. The top-level `gain` still compares with the starter.
 
 ## Hard Discovery
 
-Follow the [runnable Discovery example](../benchmark/autoresearch/RESEARCH.md#discovery) for provisioning, export and scoring with two distinct packs. Replace the supplied demonstration model with your agent's reviewed PyTorch implementation of `build(task)`. Each run starts with a starter at trial 1 and a strong incumbent at trial 2. For a six-experiment comparison use trials 3–8 on every task and record failed attempts. A valid edit is required before locking. Selecting the incumbent earns zero points.
+The [runnable example](../benchmark/autoresearch/RESEARCH.md#discovery) covers setup, export and scoring with two separate packs. Replace its demonstration model with your agent's PyTorch implementation of `build(task)`.
 
-**Review code before execution.** Python submissions run in the evaluator process. Inspect the complete model for external access, hidden state, use of evaluator metadata and violations of the input or resource contract. Keep untrusted agents isolated. Use the JSON workflow above when independent code review is unavailable. [Trust boundary](../benchmark/autoresearch/PROTOCOL.md#trust-boundary)
+**Review the code before you run it.** Python submissions run inside the evaluator's process. Look for external access, hidden state, use of evaluator metadata and anything that breaks the input or resource rules. Keep untrusted agents isolated. If nobody can review the code, use the JSON workflow above. [Trust boundary](../benchmark/autoresearch/PROTOCOL.md#trust-boundary)
 
-Judge progress against trial 2. Confirmation requires a 3% relative reduction in NLL or RMSE, or an absolute NDCG@10 increase of 0.005, on validation and on **each** pack. The model must win at least two of three paired refits per pack and avoid severe regressions. Report `assessment.points` alongside the pass count. The weaker pack determines points, and a severe regression scores −100. [Exact formula](../benchmark/autoresearch/SCORING.md#hard-discovery) · [Calibration on frozen two-edit submissions](../benchmark/autoresearch/DISCOVERY.md)
+Trial 1 is the starter and trial 2 is a strong incumbent. The agent gets trials 3 to 8. For a six-experiment comparison, use all six on every task and record the failures. You need at least one valid edit before you can lock. Choosing the incumbent earns zero points.
+
+An improvement is confirmed when the model beats trial 2 on validation and on **each** pack:
+
+- NLL or RMSE falls by at least 3%, or NDCG@10 rises by at least 0.005.
+- At least two of three paired refits win on each pack.
+- No refit regresses severely.
+
+Report `assessment.points` next to the number of confirmed tasks. The weaker pack sets the points, and a severe regression scores −100. [Exact formula](../benchmark/autoresearch/SCORING.md#hard-discovery) · [Calibration with two-edit submissions](../benchmark/autoresearch/DISCOVERY.md)
 
 ### Compare memory policies
 
-Keep prompts, model settings, test packs and trial budgets matched. For each policy maintain a separate validation ledger. Release a snapshot only after all tasks in that arm finish the same pair of edits. Exclude target exposures, future trials and private outcomes. Log retrievals, abstentions, token use and inference cost.
+Give every policy the same prompts, model settings, test packs and trial budget. Then keep the memory clean:
 
-With [complementary generation](../benchmark/combined/COMPLEMENTARY.md), draft the next two ideas independently. At trials 4 and 6, check whether the last pair stalled. On a stall the review can replace only the second idea. This keeps the lead and the six-edit budget intact. The agent must implement and test the chosen ideas. [Build the ledger](../benchmark/combined/EXPERIENCE.md) · [Inspect a published Plateau study](../benchmark/combined/RESULTS.md)
+- Give each policy its own validation ledger.
+- Release a new snapshot only after every task under that policy has finished the same pair of edits.
+- Leave out earlier exposure to the target task, future trials and private results.
+- Log retrievals, abstentions, token use and inference cost.
+
+With [complementary generation](../benchmark/combined/COMPLEMENTARY.md), the agent drafts its next two ideas on its own. At trials 4 and 6, check whether the last pair stalled. If it did, the review may replace the second idea only. The first idea and the six-edit budget stay the same, and the agent still has to build and test what it chose. [Build the ledger](../benchmark/combined/EXPERIENCE.md) · [See a published Plateau study](../benchmark/combined/RESULTS.md)
 
 ## Research Proposals
 
-The [178 historical cases](../benchmark/proposals/README.md) evaluate ranked suggestions against recorded interventions. The following commands use the 106-case OSS collection. Verify its measurements and answer keys offline first.
+The [178 historical cases](../benchmark/proposals/README.md) compare an agent's ideas with experiments that were already run. No model is trained. The commands below use the 106 open-source (OSS) cases. First check the measurements and answer keys. This step is offline and needs no packages.
 
 ```bash
 python benchmark/proposals/oss/bench.py validate
 ```
 
-For a live test, set `PROPOSER` and `JUDGE` to [provider-prefixed model IDs](../benchmark/proposals/archive/original/README.md#run-it) and configure credentials in the operator environment. These calls send prompts to the configured providers and can incur charges. Keep the proposer and judge in separate contexts with tools disabled. Start with one case.
+**The next step sends prompts to model providers and can cost money.** Set `PROPOSER` and `JUDGE` to [provider-prefixed model IDs](../benchmark/proposals/archive/original/README.md#run-it) and put the credentials in your own environment. Run the two models in separate contexts with tools turned off. Start with one case.
 
 ```bash
 bench=benchmark/proposals/oss/bench.py
@@ -112,19 +140,35 @@ python "$bench" judge "$out/ideas.jsonl" --judge "${JUDGE:?Set JUDGE}" --out "$o
 python "$bench" report "$out/judged.jsonl"
 ```
 
-For proposals generated elsewhere, replace the model argument with `--model replay:/path/to/replies.jsonl`. Each line needs `case_id`, `sample` and `text` containing the raw JSON response as a string. The judge still needs its own model. Before scaling up, [check the judge](../benchmark/proposals/oss/README.md#run-a-new-evaluation) against 318 calibration items.
+Already have the ideas? Use `--model replay:/path/to/replies.jsonl`. Each line needs `case_id`, `sample` and `text`, where `text` is the raw JSON response as a string. You still need a judge model. Before you scale up, [check the judge](../benchmark/proposals/oss/README.md#run-a-new-evaluation) against the 318 calibration items.
 
-**Win@1** measures how often the first proposal matches the measured winner. **Win@5** allows a match anywhere in the five. **MRR** averages the reciprocal rank of the first winning match, with zero for misses. An unmatched idea may be useful but lacks a measured outcome here. Score any extra memory suggestion separately as a recovery among original misses. Report the exact case IDs and exclusions for any subset.
+| Score | Meaning |
+|---|---|
+| **Win@1** | How often the first idea matches the measured winner |
+| **Win@5** | How often any of the five ideas matches it |
+| **MRR** | The average of 1 ÷ the rank of the first match, with zero for a miss |
+
+An idea without a match may still be good. It just has no measured outcome here. Score an extra idea from memory separately, as a recovery among the original misses. If you use a subset, list the case IDs and what you left out.
 
 ## Report a comparison
 
-For a worked example, rebuild the [published scorecard](../results/complementary/README.md) from [Discovery measurements](../results/complementary/discovery.csv) and [proposal matches](../results/complementary/plans.csv). The first command uses the standard library. The second uses the CPU environment to recheck the recorded paired refits and bootstrap intervals. Both run offline.
+Publish enough for someone else to repeat the work:
+
+- Git revision and dependency versions
+- Model, effort settings, prompts and tools
+- Budgets, task list and failed attempts
+- Pack and lock receipts
+- Results for every task
+
+Pair agents on the same tasks and show wins, ties and losses. Repeat with independent sessions. Group related data sources when you estimate uncertainty. Keep historical matches, validation gains and held-out improvements separate.
+
+For a worked example, rebuild the [published scorecard](../results/complementary/README.md) from its [Discovery measurements](../results/complementary/discovery.csv) and [proposal matches](../results/complementary/plans.csv). Both commands run offline. The first needs no packages. The second needs the CPU environment and also rechecks the paired refits and intervals.
 
 ```bash
 python -m scripts.scorecard
 python -m scripts.scorecard --verify
 ```
 
-Read the two denominators separately. A policy can improve more architectures while recovering no extra proposal matches. The original five ideas already covered 141 of 175 cases, leaving 34 opportunities for recovery. A reserve that repeats a winning mechanism on an already covered case earns no incremental credit.
+Read the two parts separately, because a policy can improve more architectures without matching any extra plans. The first five ideas already covered 141 of 175 plans, which left 34 to recover. A sixth idea that repeats a winner on a covered plan earns nothing.
 
-For your own report, include the Git revision, dependency versions, model and effort settings, prompts, tools, budgets, task list, failed attempts, pack and lock receipts, and per-task results. Pair agents on the same tasks and show wins, ties and losses. Repeat with independent sessions and group related data sources when estimating uncertainty. Separate historical proposal matches, validation gains and held-out improvements. [Matched search controls](../benchmark/autoresearch/BASELINES.md) · [Published study methods](../benchmark/combined/README.md#design-and-limits)
+[Baselines to compare with](../benchmark/autoresearch/BASELINES.md) · [Methods of the published study](../benchmark/combined/README.md#design-and-limits)

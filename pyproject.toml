@@ -33,9 +33,9 @@ instinct ask sequence "How does learning rate warmup work?" -k 1
 ```
 
 Import `instinct_core` in Python. See the [Instinct guide](https://github.com/jaideepray1989/instinct#readme)
-for the Python API and optional semantic search. Use the `stable` branch to run the
-[AutoResearch training tasks](https://github.com/jaideepray1989/instinct/tree/stable/benchmark/autoresearch)
-or [Research Proposals](https://github.com/jaideepray1989/instinct/tree/stable/benchmark/proposals).
+for the Python API and optional semantic search. Clone the repository to run the
+[AutoResearch training tasks](https://github.com/jaideepray1989/instinct/tree/main/benchmark/autoresearch)
+or [Research Proposals](https://github.com/jaideepray1989/instinct/tree/main/benchmark/proposals).
 """
 
 [project.optional-dependencies]
