@@ -4,7 +4,7 @@ from statistics import mean
 
 from .experiment import METHODS, SEEDS
 
-LABELS = {"starter": "Starter", "gepa": "GEPA", "harness2": "Harness²"}
+LABELS = {"starter": "Unoptimized", "gepa": "GEPA", "harness2": "Harness²"}
 
 
 def aggregate(scores):
@@ -30,16 +30,17 @@ def render(scores, model="GPT-6 Luna"):
     lines = [
         f"{len(table)} harness optimization {noun} · held-out scores out of 100",
         f"{model} cached responses · Harness² uses supervised training feedback",
-        f"{'Harness':<22} {'Examples':>9} {'Starter':>9} {'GEPA':>9} {'Harness²':>9}",
+        f"{'Harness':<22} {'Examples':>9}"
+        + "".join(f"{label:>13}" for label in LABELS.values()),
     ]
     for name, row in table.items():
         n = len(scores[name]["starter"])
         lines.append(
-            f"{name:<22} {n:>9}" + "".join(f"{100 * row[k]:10.2f}" for k in LABELS)
+            f"{name:<22} {n:>9}" + "".join(f"{100 * row[k]:13.2f}" for k in LABELS)
         )
     lines.append(
         f"{'Equal-weight mean':<32}"
-        + "".join(f"{100 * macro[k]:10.2f}" for k in LABELS)
+        + "".join(f"{100 * macro[k]:13.2f}" for k in LABELS)
     )
     for method in METHODS:
         improvements = [
@@ -48,7 +49,7 @@ def render(scores, model="GPT-6 Luna"):
         wins = sum(v > 0 for v in improvements)
         losses = sum(v < 0 for v in improvements)
         lines.append(
-            f"{LABELS[method]} vs starter  {100 * (macro[method] - macro['starter']):+.2f} points"
+            f"{LABELS[method]} vs unoptimized  {100 * (macro[method] - macro['starter']):+.2f} points"
             f"   {wins} improved, {len(table) - wins - losses} tied, {losses} regressed"
         )
     return "\n".join(lines)

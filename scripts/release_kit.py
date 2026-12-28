@@ -47,7 +47,7 @@ INCLUDE = {
     """,
     "benchmark/harnesses/oss/results/": "plan.json",
     "benchmark/harnesses/oss/hard/": """
-        README.md __init__.py contracts.py control-low.json helpers.py judge.py
+        README.md __init__.py contracts.py control-low.json decoding.py helpers.py judge.py
         luna-low.json protocol.py report.py study.json suite.py tasks.py
     """,
     "benchmark/harnesses/oss/hard/results/": "plan.json",
@@ -176,7 +176,7 @@ INCLUDE = {
         test_core.py test_critique.py test_docs.py test_expansion.py test_experience.py
         test_harness.py test_harness_report.py test_harnesses.py
         test_harnesses_fit.py test_harnesses_review.py test_harnesses_oss.py
-        test_harnesses_hard.py test_harnesses_helpers.py
+        test_harnesses_decoding.py test_harnesses_hard.py test_harnesses_helpers.py
         test_leaderboard.py test_memory.py test_proposals.py test_proposals_pages.py
         test_reflection.py test_release_kit.py test_render_docs.py test_scorecard.py
         test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py

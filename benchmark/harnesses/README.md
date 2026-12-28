@@ -1,6 +1,6 @@
 # Harness Optimization
 
-**One task is one research harness to improve.** A harness pairs a prompt with a tool policy for a specific research or tool-use job. The researcher starts from a working version, tries edits on training examples and returns a single version selected on development examples. That same version runs unchanged on every test example.
+**One task is one research harness to improve.** A harness pairs a prompt with a tool policy for a specific research or tool-use job. **Unoptimized** is the original prompt and tool policy, before any search. The researcher tries edits on training examples and returns a single version selected on development examples. That same version runs unchanged on every test example.
 
 There are **12 tasks in two tracks**. Each harness contributes one sixth of its track score. The scores use different metrics and are reported separately.
 
@@ -33,13 +33,13 @@ python -m benchmark.harnesses inspect --task plateau-rescue --episode discovery.
 | [`replication-reviewer`](review.py) | Predict whether a fixed challenger will reproduce a material gain. | 88 | 12 | 88 | 1 |
 | [`interaction-auditor`](review.py) | Predict if the joint intervention beats both single changes after measuring the joint and one single. | 17 | 9 | 14 | 2 |
 
-The [task definitions](suite.py) specify starters, available actions, examples and metrics. Some examples serve more than one job. The [shared split](splits.json) has 95 training, 46 development and 99 test examples. Every job uses each example in the same role. The [split generator](split.py) groups 38 interaction examples with their source problems and keeps whole Diagnosis families together because their blind descriptions are similar. It uses a fixed hash order within source and objective groups. Each task uses at most 12 development examples so the optimizer can afford multiple complete comparisons.
+The [task definitions](suite.py) specify the unoptimized harnesses, available actions, examples and metrics. Some examples serve more than one job. The [shared split](splits.json) has 95 training, 46 development and 99 test examples. Every job uses each example in the same role. The [split generator](split.py) groups 38 interaction examples with their source problems and keeps whole Diagnosis families together because their blind descriptions are similar. It uses a fixed hash order within source and objective groups. Each task uses at most 12 development examples so the optimizer can afford multiple complete comparisons.
 
 ## Results with GPT-6 Luna
 
-**The unchanged starters had the highest mean score.** Both optimizers improved replication forecasts. Both also learned the same early stopping policy on plateau rescue, where they lost 8.60 points on test examples.
+**The unoptimized harnesses had the highest mean score.** Both optimizers improved replication forecasts. Both also learned the same early stopping policy on plateau rescue, where they lost 8.60 points on test examples.
 
-| Harness | Starter | GEPA | Harness², supervised |
+| Harness | Unoptimized | GEPA | Harness², supervised |
 |---|---:|---:|---:|
 | Batch planner | 45.45 | 45.45 | 45.45 |
 | Plateau rescue | 69.51 | 60.91 | 60.91 |
@@ -48,12 +48,12 @@ The [task definitions](suite.py) specify starters, available actions, examples a
 | Replication reviewer | 85.80 | 89.58 | 89.20 |
 | Interaction auditor | 85.71 | 83.33 | 85.71 |
 | **Mean out of 100** | **70.40** | **68.01** | **69.73** |
-| Change from starter | — | −2.38 | −0.66 |
+| Change from unoptimized | — | −2.38 | −0.66 |
 | Improved / tied / regressed | — | 1 / 1 / 4 | 2 / 2 / 2 |
 
 Scores average test examples within a run, then three optimizer seeds (17, 41 and 73), then the six harnesses. Differences use unrounded values. Harness² led GEPA by **1.72 points**, winning three tasks, tying two and losing one. The seeds share Luna outputs and test measurements. Six tasks and small development sets give limited evidence about other researchers or workloads.
 
-Development and test results diverged. GEPA gained 11.67 points on development examples and supervised Harness² gained 15.48. For example, on [load zone](../autoresearch/discovery/quality/tabular/load-zone.md), the plateau starter tested designs 4 and 3 and chose 3. Both fitted harnesses tested 1 and 5 and stopped when 5 cleared the pilot threshold. Design 3 was next in their queue. Its test RMSE was 0.04338 and 0.04192 on the two packs. Design 5 reached 0.20711 and 0.22990. Lower is better. Use `inspect` above to reproduce this trace.
+Development and test results diverged. GEPA gained 11.67 points on development examples and supervised Harness² gained 15.48. For example, on [load zone](../autoresearch/discovery/quality/tabular/load-zone.md), the unoptimized plateau harness tested designs 4 and 3 and chose 3. Both fitted harnesses tested 1 and 5 and stopped when 5 cleared the pilot threshold. Design 3 was next in their queue. Its test RMSE was 0.04338 and 0.04192 on the two packs. Design 5 reached 0.20711 and 0.22990. Lower is better. Use `inspect` above to reproduce this trace.
 
 [Optimized artifacts and development curves](results/plan.json) · [Paired test measurements](results/panels.json) · [Score calculation](evaluation.py) · [Aggregation](report.py)
 
@@ -63,7 +63,7 @@ Development and test results diverged. GEPA gained 11.67 points on development e
 
 ```bash
 work=$(mktemp -d)
-python -m benchmark.harnesses export --task plateau-rescue > "$work/starter.json"
+python -m benchmark.harnesses export --task plateau-rescue --method unoptimized > "$work/unoptimized.json"
 python -m benchmark.harnesses export --task plateau-rescue --method gepa --seed 17 > "$work/fitted.json"
 python -m benchmark.harnesses score --task plateau-rescue --candidate "$work/fitted.json"
 ```
@@ -81,7 +81,7 @@ Use the exact texts from `show --task plateau-rescue` to make an alternative. Th
 
 ### Implement an optimizer
 
-The [research function](experiment.py) gives a trusted Python callback training and development IDs, the starter, an evaluator, the allowed changes, a budget and a seed. The evaluator returns a normalized score and a trace. The callback returns one artifact and optional statistics. This example compares all four prompts with the starter's tool rule on a single task.
+The [research function](experiment.py) gives a trusted Python callback training and development IDs, the unoptimized harness, an evaluator, the allowed changes, a budget and a seed. The evaluator returns a normalized score and a trace. The callback returns one artifact and optional statistics. This example compares all four prompts with the original tool rule on a single task.
 
 ```python
 import json
@@ -91,8 +91,8 @@ from benchmark.harnesses.experiment import research
 from benchmark.harnesses.suite import CATALOG, Suite
 
 
-def prompt_sweep(train, dev, starter, evaluate, variants, budget, seed):
-    candidates = [{**starter, "prompt": p} for p in variants["prompt"]]
+def prompt_sweep(train, dev, unoptimized, evaluate, variants, budget, seed):
+    candidates = [{**unoptimized, "prompt": p} for p in variants["prompt"]]
 
     def score(candidate):
         return mean(evaluate(key, candidate)[0] for key in dev)
@@ -135,9 +135,9 @@ Keep `private-panels/` on the evaluator machine. Only `plan.json` and `panels.js
 
 **[GEPA](../harness/evolution.py)** uses upstream GEPA 0.1.4 with Pareto selection. It alternates prompt and tool edits, compares parent and child on two training examples and runs a full development pass after strict improvement. It returns the best development candidate.
 
-**[Harness²](../harness/google.py)** uses the Google Research parallel schedule with `k=1` and its experience library. We adapted it for supervised optimization of a reusable artifact. Each two-example training batch gets the starter, an independent prompt edit, an independent tool edit and a composition. The editor receives training rewards and carries paired gains forward through the library. It ranks distinct edits and compositions by average training gain over the starter. About one third of the budget is reserved for development selection, including the unchanged starter. This differs from [upstream Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191), which supports adaptation without ground-truth feedback.
+**[Harness²](../harness/google.py)** uses the Google Research parallel schedule with `k=1` and its experience library. We adapted it for supervised optimization of a reusable artifact. Each two-example training batch gets the unoptimized harness, an independent prompt edit, an independent tool edit and a composition. The editor receives training rewards and carries paired gains forward through the library. It ranks distinct edits and compositions by average training gain over the unoptimized harness. About one third of the budget is reserved for development selection, including the unoptimized harness. This differs from [upstream Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191), which supports adaptation without ground-truth feedback.
 
-Both [editors](fit.py) try unseen variants first. They then prioritize average paired gain with an exploration bonus of `(1 - parent score) / sqrt(observations)`. GEPA tracks comparisons by parent and field. Harness² compares each edit with the fixed starter. Neither editor gets test feedback.
+Both [editors](fit.py) try unseen variants first. They then prioritize average paired gain with an exploration bonus of `(1 - parent score) / sqrt(observations)`. GEPA tracks comparisons by parent and field. Harness² compares each edit with the original harness. Neither editor gets test feedback.
 
 ## How scoring works
 

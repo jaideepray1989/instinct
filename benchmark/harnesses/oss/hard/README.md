@@ -26,63 +26,81 @@ We kept the [six jobs, 240 requests and exact splits](../README.md) from BFCL, A
 
 The [source grader](../scoring.py) accepts the same alternatives as before. The [hard grader](judge.py) then compares both planning fields exactly using the accepted proposal. For example, two valid orders of parallel calls can imply different schedules. A correct plan cannot rescue a wrong tool choice. Only a fully correct request earns one point.
 
-The starter forwards the general prompt’s output unchanged. A researcher can choose from three prompts and five [policies](tasks.py). The options are to submit directly, recompute either field, pick the field using a cheap validity check, or choose based on model confidence. A [helper](helpers.py) sees only the public state and model proposal. When the second field depends on the first, it uses the submitted first field. Fixing both in one call is forbidden. The [reference implementation](contracts.py) runs separately.
+**Unoptimized** runs the general prompt and returns its decoded proposal without a helper. Researchers select one of three prompts and one of five [policies](tasks.py). A policy can submit directly, recompute either field, choose a field using a local validity check, or choose using model confidence. A [helper](helpers.py) sees only the public state and model proposal. If the second field depends on the first, it uses the submitted first field. The [grader](contracts.py) computes the reference independently.
 
-## Results
+## Results with Luna low
 
-**The starter had the highest held-out score.** Supervised Harness² led GEPA by **7.83 points** under strict grading. It beat GEPA on three harnesses and tied on three. Neither optimizer beat the starter overall. Across the 94 requests, summing correctness over seeds for each request, 14 favored Harness², two favored GEPA and 78 tied.
+**Supervised Harness² averaged 76.31%, GEPA 74.04% and Unoptimized 73.77%.** We refitted both optimizers after adding the same JSON decoder to all three arms. We held the 720 raw Luna responses fixed. This isolates the effect of the decoder and the policies selected during search. It does not measure variation across model generations.
 
-| Held-out accuracy, % | Test requests | Original starter, low | Hard starter | GEPA | Harness², supervised |
-|---|---:|---:|---:|---:|---:|
-| BFCL arguments | 16 | 87.50 | 87.50 | 87.50 | 87.50 |
-| BFCL router | 20 | 80.00 | 60.00 | 0.00 | 0.00 |
-| BFCL parallel | 16 | 87.50 | 68.75 | 75.00 | 79.17 |
-| BFCL relevance | 16 | 100.00 | 100.00 | 85.42 | 87.50 |
-| API-Bank dialogue | 8 | 87.50 | 87.50 | 75.00 | 75.00 |
-| When2Call clarification | 18 | 61.11 | 0.00 | 0.00 | 40.74 |
-| **Equal-weight mean** | **94** | **83.94** | **67.29** | **53.82** | **61.65** |
+| Held-out accuracy, % | Test requests | Unoptimized | GEPA | Harness², supervised |
+|---|---:|---:|---:|---:|
+| BFCL arguments | 16 | 87.50 | 87.50 | 87.50 |
+| BFCL router | 20 | 60.00 | 75.00 | 75.00 |
+| BFCL parallel | 16 | 68.75 | 75.00 | 79.17 |
+| BFCL relevance | 16 | 100.00 | 85.42 | 87.50 |
+| API-Bank dialogue | 8 | 87.50 | 75.00 | 75.00 |
+| When2Call clarification | 18 | 38.89 | 46.30 | 53.70 |
+| **Equal-weight mean** | **94** | **73.77** | **74.04** | **76.31** |
+| **Change from Unoptimized, points** | | — | **+0.26** | **+2.54** |
 
-The last three columns use the hard objective. At seeds 17, 41 and 73 respectively, GEPA scored 53.12, 53.12 and 55.21. Harness² scored 64.35, 56.25 and 64.35. All comparisons below use the same recorded predictions and frozen policies.
+Differences use unrounded scores. Harness² led GEPA by **2.28 points**, ahead on three tasks and tied on three. Summing paired correctness over the three seeds for each request, 11 favored Harness², nine favored GEPA and 74 tied. The small panels and shared responses limit how far we can generalize this result.
 
-### Why development gains did not transfer
+| Optimizer seed | GEPA | Harness² |
+|---|---:|---:|
+| 17 | 73.96 | 75.00 |
+| 41 | 72.11 | 77.08 |
+| 73 | 76.04 | 76.85 |
 
-* **BFCL router.** Both methods selected the same prompt across all three seeds. Their policies passed 8/8 on development. On test the prompt got 17/20 source decisions right but wrapped all 20 plans in an extra list, such as `[[6,4]]`. The helper requires a pair before it runs. Both methods dropped to 0/20, costing 10 points each relative to the hard starter across six equally weighted tasks.
-* **When2Call.** At seed 17 on the Berkeley weather request, both methods correctly asked for clarification. GEPA returned `[[2],14]`. Harness² used the helper to select the desk and returned `[2,14]`. It used this rule at two of three seeds. This one task contributed **6.79 of the 7.83 points** separating the optimizers.
-* **BFCL parallel.** On `parallel_multiple_36` at seed 17, both policies proposed the correct two calls. GEPA assigned them to lanes 2 and 3. Its helper computed 26 for that schedule. Harness² chose lane 2 twice and finished at 23, matching the required schedule. Here the plans differed in substance.
+### What the optimizers changed
 
-### How much does formatting matter?
+The helpers account for much of the improvement. Scoring the selected prompts before the helper runs gives **69.80%** for GEPA and **65.01%** for Harness². Allowing the selected tool policies raises those scores by **4.24** and **11.30** points respectively. Source decisions alone score 87.88% for GEPA and 86.81% for Harness². The stronger result for Harness² comes from execution planning.
 
-These are **post-hoc diagnostics**. No model, prompt, policy or helper was rerun for a different output. We changed only what the evaluator accepts after execution.
+For example, on BFCL router request `multiple_31` at seed 17, all three harnesses chose the rectangle function and supplied the right dimensions. The unoptimized proposal picked provider 3 and backup 1. GEPA used the same prompt and spent its helper call on finding the cheapest backup in another zone. Provider 5 cost 13, compared with 25 for provider 1. Harness² picked a different prompt that already proposed provider 5, then verified the backup. Both scored a point. The [inspection commands](#fit-and-inspect) reproduce the traces.
 
-| Test grading, % | Starter | GEPA | Harness², supervised |
+## JSON decoding and comparison with the previous run
+
+The [decoder](decoding.py) runs when loading the raw cache, before search, helper selection or scoring. It sees only the public task type and the response. It never reads reference answers, split assignments or gateway state. Both the unoptimized and optimized policies receive the same representation. The exact [joint grader](judge.py) is unchanged.
+
+Of 720 replies, **129** had an unambiguous structural repair.
+
+* **97** wrapped scalar IDs in one-element arrays. A proposed desk and wait of `[[2],14]` becomes `[2,14]`. Lists of tags, lanes and workspaces stay lists, even for one item.
+* **20** wrapped a whole plan, such as `[[6,4]]` instead of `[6,4]`. The policy can now call its helper on that pair.
+* **12** supplied an explicit When2Call `call` action, a single extra tool payload and a plan. Only the action and plan are required. The decoder retains both and ignores that redundant payload.
+
+The decoder leaves competing values such as `[[3,1],13]` untouched. It never picks between IDs, converts types, fills missing arguments or corrects arithmetic. There were 28 such ambiguous plans in fitting and one in testing. All remain in the primary score. Restricting the comparison to the 93 test requests with well-formed plans from all three prompts gives **74.15%** for Unoptimized, **73.84%** for GEPA and **76.51%** for Harness².
+
+| Same test requests, % | Unoptimized | GEPA | Harness² |
 |---|---:|---:|---:|
-| Strict, primary | 67.29 | 53.82 | 61.65 |
-| Accept a singleton array around a desk ID | 73.77 | 64.00 | 65.05 |
-| Also accept one extra array around a two-field plan | 73.77 | 72.34 | 73.38 |
-| Check the source decision alone in a four-item response | 86.64 | 86.74 | 87.43 |
+| [Previous run before decoding](https://github.com/jaideepray1989/instinct/tree/2a19baa5cf630273c8890f29301e842ede321f93/benchmark/harnesses/oss/hard) | 67.29 | 53.82 | 61.65 |
+| Previous fitted policies with the new decoder | 73.77 | 75.39 | 77.55 |
+| **New optimization with the decoder throughout** | **73.77** | **74.04** | **76.31** |
 
-With both formatting exceptions the lead falls to **1.04 points**. A single model session answers multiple requests, so a format error can affect a whole batch. The small number of tasks, shared responses and sensitivity to formatting limit what we can conclude about optimizer quality. For external comparisons, report the strict score and the format checks together.
+The previous policies scored slightly higher with the decoder than the newly fitted policies. Refitting changed 9 of 36 policies. The large jump from the previous run comes mainly from fixing how responses enter the harness. These public examples were used to diagnose the issue, so this is a paired rerun on a known test panel.
 
-### How we checked difficulty
+To compare the old and new policies in a Git checkout containing the previous commit, run the following commands. The diagnostic verifies the old plan’s hash before applying it.
 
-The [calibration run](https://github.com/jaideepray1989/Instinct/tree/c852d217a1d8aa0d915d975edf12387ead09d4a5/benchmark/harnesses/oss/hard) exposed two problems on development. The starter answered all eight examples correctly for arguments, routing and relevance. For dialogue, every available policy scored zero, often because the model omitted the outer list of calls.
+```bash
+work=$(mktemp -d)
+git show 2a19baa5cf630273c8890f29301e842ede321f93:benchmark/harnesses/oss/hard/results/plan.json > "$work/previous.json"
+python -m benchmark.harnesses.oss.hard.report --previous-plan "$work/previous.json"
+```
 
-Before inspecting calibration test scores we changed four jobs. We introduced byte alignment, queue delays and pricing allowances, signed quota adjustments, and an explicit API call format with a deadline. Parallel scheduling and clarification were unchanged. We retained the 264 responses to byte-identical packets and collected 456 new responses in separate sessions for the revised jobs. The resulting 720 responses are one complete panel. We kept all incorrect decisions and malformed plans. Development informed this design, so the development gains are descriptive. The same public requests appear in the calibration and final runs.
+## Development headroom
 
-| Development | Starter | Best of 15 | Distinct patterns of correct answers |
+| Development | Unoptimized | Best of 15 | Distinct patterns of correct answers |
 |---|---:|---:|---:|
 | BFCL arguments | 7/8 | 8/8 | 2 |
-| BFCL router | 0/8 | 8/8 | 5 |
+| BFCL router | 6/8 | 8/8 | 5 |
 | BFCL parallel | 2/8 | 7/8 | 6 |
 | BFCL relevance | 7/8 | 8/8 | 3 |
 | API-Bank dialogue | 5/8 | 7/8 | 4 |
-| When2Call clarification | 4/12 | 9/12 | 5 |
+| When2Call clarification | 6/12 | 9/12 | 4 |
 
-All six starters can improve. The development mean rose from **49.31%** to **87.50%** with GEPA and **89.58%** with supervised Harness². Choosing each task’s best development policy exhaustively would yield **91.67%**. Some tasks are still close to saturation after fitting. In routing, the starter got every tool decision right and every full plan wrong. An exact plan is a much stricter requirement.
+All six harnesses can improve. The development mean rose from **64.58%** to **84.26%** with GEPA and **89.58%** with supervised Harness². Exhaustively choosing the best development policy per task yields **91.67%**. Development informed the [original calibration](https://github.com/jaideepray1989/instinct/tree/c852d217a1d8aa0d915d975edf12387ead09d4a5/benchmark/harnesses/oss/hard). That process retained 264 responses for unchanged parallel and clarification packets and collected 456 for the other four jobs. All 720 were reused here.
 
 ## Experimental design
 
-* **Model.** GPT-6 Luna at low reasoning effort, the lowest setting available for this run. We recorded [720 hard responses](luna-low.json) across three prompts and [240 control responses](control-low.json) with the original starter prompt. Each condition uses separate sessions for fit and test. The control uses mixed-task batches. The hard prompts group by task and include the planning instructions. The difference includes these context changes.
+* **Model.** GPT-6 Luna at low reasoning effort, the lowest setting available for this run. We recorded [720 hard responses](luna-low.json) across three prompts and [240 control responses](control-low.json) with the original unoptimized prompt. Each condition uses separate sessions for fit and test. The control uses mixed-task batches. The hard prompts group by task and include the planning instructions. The difference includes these context changes.
 * **Splits.** The optimizer sees feedback from 94 training and 52 development examples. It returns a single fixed artifact per task, method and seed. Decisions on the 94 test examples are locked before scoring. The hard protocol, packet hashes, search space and budget are recorded in [study.json](study.json).
 * **Optimizers.** We use the [pinned implementations](../../../harness/requirements.txt) of GEPA and Google Research’s Harness² with the [same deterministic editor](../../fit.py). Harness² runs its supervised adaptation with the experience library and one recursion level. Luna supplies the underlying proposals. Neither optimizer can write arbitrary code or generate free-form prompts in this comparison.
 * **Cost.** Both get up to 192 training and development executions per task and seed, including repeat evaluations. GEPA used 3,300 of 3,456 available executions. Harness² used 3,396. Deployment uses one cached model proposal per request and at most one local helper. Reusing proposals across optimizers and seeds controls model sampling variation. The three seeds vary the search, so the 94 held-out requests remain 94 observations.
@@ -90,13 +108,13 @@ All six starters can improve. The development mean rose from **49.31%** to **87.
 
 ## Fit and inspect
 
-See the [installation and artifact instructions](../README.md#fit-and-score). A new run writes its own folder. To inspect a test request use the IDs printed by `show`.
+See the [installation and artifact instructions](../README.md#fit-and-score). A new run writes its own folder. To inspect a test request use the IDs printed by `show`. When the decoder changes a response, `inspect` shows its original JSON, the edits and the execution trace.
 
 ```bash
 work=$(mktemp -d)
 python -m benchmark.harnesses run --track oss --workers 3 --out "$work/study"
 python -m benchmark.harnesses show --task bfcl-parallel
-python -m benchmark.harnesses inspect --task bfcl-router --episode multiple_91 --seed 17
+python -m benchmark.harnesses inspect --task bfcl-router --episode multiple_31 --seed 17
 python -m benchmark.harnesses inspect --task bfcl-parallel --episode parallel_multiple_36 --seed 17
 python -m benchmark.harnesses inspect --task when2call-clarify \
   --episode 3af9f4e6-38be-4571-b74f-d626def4742e --seed 17
@@ -118,6 +136,6 @@ python -m benchmark.harnesses run --track oss --cache "$work/cache.json" --out "
 python -m benchmark.harnesses replay --cache "$work/cache.json" --folder "$work/new"
 ```
 
-Supply the actual model and effort when collecting. The collector checks numbering, order, coverage, packet hashes and confidence. Model identity and reasoning effort are caller-supplied. To repeat the starter control separately, use `--control` on both export and collect, a fresh folder and two sessions for `p0` only. The published diagnostic uses the saved low-effort control.
+Supply the actual model and effort when collecting. The collector checks numbering, order, coverage, packet hashes and confidence. Model identity and reasoning effort are caller-supplied. To repeat the unoptimized control separately, use `--control` on both export and collect, a fresh folder and two sessions for `p0` only. The published diagnostic uses the saved low-effort control.
 
 [Source revisions and licenses](../../../../THIRD_PARTY.md#harness-optimization) · [Original examples](../examples.jsonl) · [Blind packet generator](protocol.py)

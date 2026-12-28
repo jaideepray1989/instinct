@@ -23,7 +23,7 @@ python -m benchmark.harnesses headroom
 
 ## Choose a difficulty
 
-**[Hard](hard/README.md) is the default.** It adds a two-part execution plan to each decision. The optimizer can change the prompt and choose how to spend one local helper call. The [hard run](hard/README.md) uses GPT-6 Luna at low effort. Its matched control repeats just the original starter at low effort.
+**[Hard](hard/README.md) is the default.** It adds a two-part execution plan to each decision. The optimizer can change the prompt and choose how to spend one local helper call. The [hard run](hard/README.md) uses GPT-6 Luna at low effort. Its matched control runs the unoptimized harness on the original requests at low effort.
 
 **Standard** reproduces the earlier medium-effort study below. Append `--difficulty standard` to any OSS harness command to use that prompt bank, cache and scorer. The two difficulties share all six jobs and 240 source rows. Their scores measure different objectives.
 
@@ -34,7 +34,7 @@ python -m benchmark.harnesses headroom --difficulty standard
 
 ## Standard results with GPT-6 Luna
 
-| Held-out accuracy, % | Starter | GEPA | Harness², supervised |
+| Held-out accuracy, % | Unoptimized | GEPA | Harness², supervised |
 |---|---:|---:|---:|
 | BFCL arguments | 87.50 | 87.50 | 87.50 |
 | BFCL router | 95.00 | 95.00 | 95.00 |
@@ -44,7 +44,7 @@ python -m benchmark.harnesses headroom --difficulty standard
 | When2Call clarification | 66.67 | 59.26 | 66.67 |
 | **Equal-weight mean** | **90.49** | **89.25** | **90.49** |
 
-**Only When2Call had room for a development improvement.** The starter already solved all eight development examples in each BFCL task. All 18 API-Bank policies got the same six out of eight. On When2Call the best available policy reached 9/12 versus 8/12 for the starter. Both optimizers kept the starter on the other five tasks. These small panels are useful for checking tool behavior. With this model and policy space, the results provide little evidence for ranking optimizers.
+**Only When2Call had room for a development improvement.** The unoptimized harness already solved all eight development examples in each BFCL task. All 18 API-Bank policies got the same six out of eight. On When2Call the best available policy reached 9/12 versus 8/12 for the unoptimized harness. Both optimizers kept the original prompt and tool policy on the other five tasks. These small panels are useful for checking tool behavior. With this model and policy space, the results provide little evidence for ranking optimizers.
 
 `headroom` exhaustively compares edits on development examples and counts the distinct patterns of right and wrong answers. It runs separately from optimization, never uses test scores and supplies no proposals to the optimizers.
 
@@ -79,7 +79,7 @@ To fit only one job, replace `--track oss` with `--task bfcl-parallel`. To try a
 
 ### Standard search space and budget
 
-* The [starter](policies.py) uses the general prompt and forwards a single response. The researcher can select among three prompts and change validation, retry, routing, batching or voting rules. Each execution can consult up to three cached responses, once per prompt. A second opinion uses the next unused prompt in catalog order.
+* The [unoptimized harness](policies.py) uses the general prompt and forwards a single response. The researcher can select among three prompts and change validation, retry, routing, batching or voting rules. Each execution can consult up to three cached responses, once per prompt. A second opinion uses the next unused prompt in catalog order.
 * [GEPA and supervised Harness²](../README.md#what-was-optimized) use the same training feedback and development split. Google Research’s Harness² schedule and experience library are adapted for training on labeled examples and selecting a frozen harness. A deterministic editor proposes changes. Luna provides the underlying responses.
 * Each method has 192 train and development executions per harness per seed. Across seeds 17, 41 and 73, GEPA spent 3,300 executions and Harness² spent 3,444. Each had 3,456 available. All final policies in this run used one cached response per test example. Repeated seeds share the same underlying responses.
 * Each test example earns 0 or 1. We average examples within each harness and seed, then seeds within the harness, then the six harnesses. The resulting percentages are **Instinct scores** on adapted subsets. Official upstream leaderboards use their own splits and evaluators.

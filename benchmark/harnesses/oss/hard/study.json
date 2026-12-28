@@ -4,6 +4,7 @@
     "batch": 12,
     "packets": "60dd9492bdfb10b9c979ae3329266053e87e2f4675e6d4ee53b1003ef889c824"
   },
+  "decoder": "schema-1",
   "control": {
     "protocol": "control",
     "batch": 12,

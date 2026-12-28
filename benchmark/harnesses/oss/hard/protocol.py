@@ -8,7 +8,7 @@ from benchmark.harness.data import digest
 
 from .. import packets
 from ..sources import encode
-from . import contracts
+from . import contracts, decoding
 
 ROOT = Path(__file__).parent
 CACHE = ROOT / "luna-low.json"
@@ -94,6 +94,8 @@ def metadata(rows, control=False):
 def parse(row, n, reply, control=False):
     if not isinstance(reply, list) or len(reply) < 2:
         raise ValueError(f"Missing number or confidence on response {n}")
+    if not control:
+        reply, _ = decoding.normalize(row["task"], reply)
     candidate = reply[:3] if len(reply) == (3 if control else 4) else [*reply[:2], None]
     confidence, decision = packets.unpack(row, n, candidate)
     plan = None if control or len(reply) != 4 else reply[3]

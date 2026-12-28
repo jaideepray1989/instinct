@@ -157,17 +157,55 @@ class HardHarnesses(unittest.TestCase):
         ):
             self.assertEqual(grade("decline", proposal), {"semantic": 1, "joint": 0})
 
-    def test_format_check_leaves_primary_outputs_unchanged(self):
-        trace = {"decision": "ask", "plan": [[2], 14]}
-        self.assertEqual(diagnostics.accept_desk_array(trace)["plan"], [2, 14])
-        self.assertEqual(trace["plan"], [[2], 14])
-        wrapped = {"decision": [], "plan": [[6, 4]]}
-        self.assertEqual(diagnostics.accept_wrapped_plan(wrapped)["plan"], [6, 4])
-        self.assertEqual(wrapped["plan"], [[6, 4]])
-        self.assertIs(diagnostics.accept_wrapped_plan(trace), trace)
-        for proposal in (None, [2, 14], [[True], 14], [[2, 1], 14], [[2], 14, 0]):
-            output = dict(trace, plan=proposal)
-            self.assertIs(diagnostics.accept_desk_array(output), output)
+    def test_format_audit_and_remaining_ambiguities(self):
+        self.assertEqual(
+            diagnostics.format_audit(self.panel),
+            {
+                "repaired": 129,
+                "wrapped first field": 97,
+                "wrapped pair": 20,
+                "redundant call": 12,
+                "unresolved": 29,
+            },
+        )
+        raw = json.loads(protocol.CACHE.read_text(encoding="utf-8"))
+        before = digest(raw)
+        self.assertEqual(protocol.validate(self.rows, raw), self.panel.answers)
+        self.assertEqual(digest(raw), before)
+        # The previous fit must never replay silently against the new decoder.
+        with self.assertRaisesRegex(ValueError, "Expected the published hard plan"):
+            diagnostics.previous_policies(self.panel, {}, suite.RESULTS / "plan.json")
+
+    def test_public_baseline_alias(self):
+        def export(*args):
+            argv = ["harnesses", "export", "--task", "bfcl-parallel", *args]
+            with patch("sys.argv", argv), redirect_stdout(StringIO()) as output:
+                main()
+            return json.loads(output.getvalue())
+
+        self.assertEqual(export(), suite.CATALOG["bfcl-parallel"].starter)
+        self.assertEqual(
+            export("--method", "unoptimized"), export("--method", "starter")
+        )
+
+    def test_inspect_shows_raw_and_decoded_response(self):
+        argv = [
+            "harnesses",
+            "inspect",
+            "--task",
+            "bfcl-router",
+            "--episode",
+            "multiple_31",
+            "--seed",
+            "17",
+        ]
+        with patch("sys.argv", argv), redirect_stdout(StringIO()) as output:
+            main()
+        text = output.getvalue()
+        self.assertIn("Unoptimized", text)
+        self.assertIn("Normalized wrapped pair", text)
+        self.assertIn("[[3, 5]]", text)
+        self.assertIn('"plan": [3, 5]', text)
 
     def test_cli_difficulty(self):
         def show(*args):
@@ -178,6 +216,8 @@ class HardHarnesses(unittest.TestCase):
 
         current = show()
         self.assertEqual(current, show("--difficulty", "hard"))
+        self.assertEqual(current["unoptimized"], suite.CATALOG["bfcl-parallel"].starter)
+        self.assertNotIn("starter", current)
         self.assertEqual(current["model_call_limit"], 1)
         self.assertEqual(current["helper_limit"], 1)
         self.assertIn("gateway_rule", current)
@@ -191,26 +231,34 @@ class HardHarnesses(unittest.TestCase):
         plan, traces = experiment.frozen(self.panel, suite.RESULTS)
         self.assertEqual(
             digest(plan["runs"]),
-            "d616be1b6fb841cdd2b7b8a96603989b6d7c9def2260f58b71404509cf5bf6ad",
+            "5ad4f90af0ed110420676684963af7030f1035266e3dcba8281af9c2b3351a71",
         )
         scores = suite.replay(suite=self.panel)
         _, macro = report.aggregate(scores)
         self.assertEqual(macro.keys(), {"starter", "gepa", "harness2"})
         self.assertEqual(
             {k: round(100 * v, 2) for k, v in macro.items()},
-            {"starter": 67.29, "gepa": 53.82, "harness2": 61.65},
+            {"starter": 73.77, "gepa": 74.04, "harness2": 76.31},
         )
         dev = list(standard.headroom(self.panel))
         self.assertEqual(len(dev), 6)
         self.assertTrue(all(best > start for _, _, start, best, _ in dev))
-        self.assertEqual(sum(best - start for _, _, start, best, _ in dev), 22)
+        self.assertEqual(sum(best - start for _, _, start, best, _ in dev), 14)
         self.assertEqual(sum(len(r["starter"]) for r in scores.values()), 94)
         self.assertEqual(len(list(diagnostics.pairs(scores))), 94)
         before = digest(traces)
-        checks = diagnostics.sensitivity(self.panel, traces)
+        count, checks = diagnostics.sensitivity(self.panel, traces)
+        self.assertEqual(count, 93)
         self.assertEqual(digest(traces), before)
         self.assertEqual(
-            {k: round(100 * v, 2) for k, v in checks["both"].items()},
-            {"starter": 73.77, "gepa": 72.34, "harness2": 73.38},
+            {k: round(100 * v, 2) for k, v in checks["clean"].items()},
+            {"starter": 74.15, "gepa": 73.84, "harness2": 76.51},
         )
-        self.assertIn("83.94", diagnostics.render())
+        self.assertEqual(
+            {k: round(100 * v, 2) for k, v in checks["prompt"].items()},
+            {"starter": 73.77, "gepa": 69.80, "harness2": 65.01},
+        )
+        output = diagnostics.render()
+        self.assertIn("83.94", output)
+        self.assertIn("Unoptimized", output)
+        self.assertNotIn("starter", output.lower())

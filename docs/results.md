@@ -11,9 +11,9 @@ Instinct reports four kinds of result. Keep the scores apart, because they answe
 
 ## Harness optimization
 
-Across [six GPT-6 Luna architecture harnesses](../benchmark/harnesses/README.md), the unchanged starters averaged **70.40/100**, supervised Harness² **69.73** and GEPA **68.01**. Both methods improved replication review and lost ground on plateau rescue. Each harness contributes equally, with one policy frozen per optimizer seed. Run `python -m benchmark.harnesses replay` to recalculate the scores.
+Across [six GPT-6 Luna architecture harnesses](../benchmark/harnesses/README.md), the unoptimized harnesses averaged **70.40/100**, supervised Harness² **69.73** and GEPA **68.01**. Both methods improved replication review and lost ground on plateau rescue. Each harness contributes equally, with one policy frozen per optimizer seed. Run `python -m benchmark.harnesses replay` to recalculate the scores.
 
-On [six hard OSS tool-use harnesses](../benchmark/harnesses/oss/hard/README.md) with GPT-6 Luna at low reasoning effort, the starter averaged **67.29/100**, supervised Harness² **61.65** and GEPA **53.82**. All six starters had room to improve on development. The 7.83-point optimizer gap fell to 1.04 when the evaluator accepted two extra JSON array forms on the same outputs. Run `python -m benchmark.harnesses.oss.hard.report` for the paired controls and format checks. Replay the [original medium-effort study](../benchmark/harnesses/oss/README.md) with `python -m benchmark.harnesses replay --track oss --difficulty standard`.
+On [six hard OSS tool-use harnesses](../benchmark/harnesses/oss/hard/README.md) using GPT-6 Luna at low effort, supervised Harness² scored **76.31/100**, GEPA **74.04** and Unoptimized **73.77**. The same JSON decoder runs before optimization and deployment. All 36 fits used the original 720 responses. The previous fitted policies also improved with the decoder alone. The [paired comparison](../benchmark/harnesses/oss/hard/README.md#json-decoding-and-comparison-with-the-previous-run) separates those effects. Run `python -m benchmark.harnesses.oss.hard.report` for diagnostics or `python -m benchmark.harnesses replay --track oss --difficulty standard` for the simpler medium-effort study.
 
 ## Architecture experiments
 

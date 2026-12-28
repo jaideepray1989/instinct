@@ -1,5 +1,9 @@
 """Audit the same-effort control, sources of error and optimizer differences."""
 
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
 from statistics import mean
 
 from benchmark.harness.data import digest
@@ -8,11 +12,11 @@ from ... import experiment as exp
 from ...report import LABELS, aggregate
 from .. import scoring
 from .. import suite as standard
-from . import judge, protocol, suite
+from . import decoding, judge, protocol, suite
 
 
 def control_scores(panel):
-    """Compute original starter accuracy for the matched low-effort reference."""
+    """Compute original unoptimized accuracy for the matched low-effort reference."""
     rows = list(panel.episodes.values())
     record, cached = suite.load(rows, suite.study(rows), protocol.CONTROL, True)
     if (
@@ -24,7 +28,7 @@ def control_scores(panel):
 
 
 def controls(panel, traces, baseline):
-    """Score the simple task and both parts of the hard task for the starter."""
+    """Score the simple task and both parts of the hard task for the unoptimized harness."""
     for name, group in traces.items():
         keys = group["starter"]
         grades = [
@@ -51,61 +55,84 @@ def pairs(scores):
             )
 
 
-def accept_desk_array(output):
-    """Post-hoc sensitivity only. Never called during fitting or strict replay."""
-    plan = output["plan"]
-    if (
-        isinstance(plan, list)
-        and len(plan) == 2
-        and isinstance(plan[0], list)
-        and len(plan[0]) == 1
-        and type(plan[0][0]) is int
-    ):
-        return {**output, "plan": [plan[0][0], plan[1]]}
-    return output
-
-
-def accept_wrapped_plan(output):
-    """Allow one extra list around a pair without changing either value."""
-    plan = output["plan"]
-    if (
-        isinstance(plan, list)
-        and len(plan) == 1
-        and isinstance(plan[0], list)
-        and len(plan[0]) == 2
-    ):
-        return {**output, "plan": plan[0]}
-    return output
+def format_audit(panel):
+    """Count structural edits once per response, independent of the selected policy."""
+    edits = Counter()
+    for key, replies in panel.raw_replies.items():
+        task = panel.episodes[key]["task"]
+        for reply in replies:
+            decoded, changes = decoding.normalize(task, reply)
+            if changes:
+                edits["repaired"] += 1
+                edits.update(changes)
+            if len(decoded) != 4 or not decoding.valid_plan(task, decoded[3]):
+                edits["unresolved"] += 1
+    return edits
 
 
 def sensitivity(panel, traces):
-    """Keep every fitted policy fixed and change only the final readout."""
+    """Separate prompt choice, helper effects and remaining representation errors."""
+    # Apply the same exclusion to every arm, regardless of the prompts selected.
+    clean = {
+        k
+        for k, answers in panel.answers.items()
+        if panel.episodes[k]["split"] == "test"
+        and all(
+            decision is not None
+            and decoding.valid_plan(panel.episodes[k]["task"], plan)
+            for _, decision, plan in answers
+        )
+    }
 
     def value(key, trace, mode):
         row = panel.episodes[key]
         if mode == "decision":
             return scoring.score(row, trace["output"]["decision"])
-        output = trace["output"]
-        if mode == "both":
-            output = accept_wrapped_plan(output)
-        if row["task"] == "when2call-clarify":
-            output = accept_desk_array(output)
-        return judge.grade(row, panel.states[key], {"output": output})["joint"]
+        proposal = trace["calls"][0] if mode == "prompt" else trace["output"]
+        return judge.grade(row, panel.states[key], {"output": proposal})["joint"]
 
     results = {}
-    for mode in ("decision", "desk", "both"):
+    for mode in ("decision", "prompt", "clean"):
         scores = {
             name: {
-                label: {key: value(key, trace, mode) for key, trace in group.items()}
+                label: {
+                    key: value(key, trace, mode)
+                    for key, trace in group.items()
+                    if mode != "clean" or key in clean
+                }
                 for label, group in runs.items()
             }
             for name, runs in traces.items()
         }
         _, results[mode] = aggregate(scores)
-    return results
+    return len(clean), results
 
 
-def render():
+def previous_policies(panel, plan, path):
+    """Re-execute the verified pre-normalization artifacts with the current decoder."""
+    previous = json.loads(Path(path).read_text(encoding="utf-8"))
+    if (
+        digest(previous)
+        != "aedd7756e920bd563e881700a0d820c0f5a14ba4793588de33a227c3eed88a69"
+    ):
+        raise ValueError("Expected the published hard plan from commit 2a19baa")
+    scores = {}
+    changes = 0
+    for name, slots in previous["runs"].items():
+        task = panel.catalog[name]
+        artifacts = {label: run["artifact"] for label, run in slots.items()}
+        changes += sum(
+            artifact != plan["runs"][name][label]["artifact"]
+            for label, artifact in artifacts.items()
+        )
+        scores[name] = {
+            label: panel.score(exp.apply(panel, task, artifact))
+            for label, artifact in {"starter": task.starter, **artifacts}.items()
+        }
+    return changes, aggregate(scores)[1]
+
+
+def render(previous_plan=None):
     panel = suite.Suite()
     plan, traces = exp.frozen(panel, suite.RESULTS)
     if traces.keys() != panel.catalog.keys():
@@ -116,9 +143,9 @@ def render():
     }
     table, macro = aggregate(scores)
     lines = [
-        f"{panel.model} · starter on the same held-out requests",
+        f"{panel.model} · unoptimized harness on the same held-out requests",
         "Control uses the original format and mixed tasks. Hard packets group by task.",
-        "Decision and Joint require the four-item hard response format.",
+        "All hard plans pass through the same decoder before helper selection.",
         f"{'Harness':<22} {'Test':>6} {'Control':>9} {'Decision':>10} {'Joint':>7} {'Plan errors*':>14}",
     ]
     baseline = control_scores(panel)
@@ -141,11 +168,11 @@ def render():
         for task in panel.catalog.values()
     )
     lines.append(
-        f"Development · perfect starters   control {perfect}/{len(dev)}, hard "
+        f"Development · perfect unoptimized harnesses   control {perfect}/{len(dev)}, hard "
         f"{sum(start == n for _, n, start, _, _ in dev)}/{len(dev)}"
     )
     lines.append(
-        f"Hard development · {sum(best > start for _, _, start, best, _ in dev)}/{len(dev)} starters can improve, "
+        f"Hard development · {sum(best > start for _, _, start, best, _ in dev)}/{len(dev)} harnesses can improve, "
         f"mean {100 * mean(start / n for _, n, start, _, _ in dev):.2f} to {100 * mean(best / n for _, n, _, best, _ in dev):.2f} at best"
     )
     lines.extend(["", "Hard test · equal-weight means by optimizer seed"])
@@ -179,25 +206,44 @@ def render():
         lines.append(
             f"Across {len(diffs)} {unit}   {wins} favor GEPA, {losses} favor Harness², {len(diffs) - wins - losses} tied"
         )
-    checks = sensitivity(panel, traces)
+    edits = format_audit(panel)
+    count, checks = sensitivity(panel, traces)
     lines.extend(
         [
             "",
-            "Post-hoc checks on the same outputs · no refitting",
-            f"{'Scoring':<28}{'Starter':>10}{'GEPA':>10}{'Harness²':>10}",
+            f"Decoder · {edits['repaired']} of {sum(map(len, panel.answers.values()))} responses normalized before optimization",
+            (
+                f"{edits['wrapped first field'] + edits['wrapped second field']} scalar wrappers, {edits['wrapped pair']} pair wrappers, "
+                f"{edits['redundant call']} explicit actions with an extra call"
+            ),
+            f"{edits['unresolved']} unresolved plans retained for strict grading",
+            f"{'Held-out accuracy, %':<40}"
+            + "".join(f"{label:>13}" for label in LABELS.values()),
         ]
     )
-    for name, values in [
-        ("Strict (primary)", macro),
-        ("Accept [ID] for desk ID", checks["desk"]),
-        ("Also accept wrapped pair", checks["both"]),
-        ("Decision in valid format", checks["decision"]),
-    ]:
+    comparisons = [
+        ("Full harness (primary)", macro),
+        ("Selected prompt without helper", checks["prompt"]),
+        ("Source decision only", checks["decision"]),
+        (f"All prompts well-formed ({count} requests)", checks["clean"]),
+    ]
+    if previous_plan:
+        changes, previous = previous_policies(panel, plan, previous_plan)
+        comparisons.append(("Previous policies, current decoder", previous))
+    for name, values in comparisons:
         lines.append(
-            f"{name:<28}" + "".join(f"{100 * values[k]:10.2f}" for k in LABELS)
+            f"{name:<40}" + "".join(f"{100 * values[k]:13.2f}" for k in LABELS)
         )
+    if previous_plan:
+        lines.append(f"Refitting changed {changes} prompt or tool policies.")
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
-    print(render())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--previous-plan",
+        type=Path,
+        help="Compare with frozen policies from commit 2a19baa",
+    )
+    print(render(parser.parse_args().previous_plan))

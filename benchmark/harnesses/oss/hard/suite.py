@@ -8,17 +8,18 @@ from benchmark.harness.data import digest
 from ... import experiment as exp
 from .. import packets
 from .. import suite as standard
-from . import judge, protocol
+from . import decoding, judge, protocol
 from .tasks import CATALOG, execute
 
 RESULTS = protocol.ROOT / "results"
 
 
 def study(rows):
-    """Check the pre-collection commitments, including public inputs and budgets."""
+    """Check the public inputs, response decoder, policies and budgets."""
     spec = json.loads((protocol.ROOT / "study.json").read_text(encoding="utf-8"))
     if spec != {
         "protocol": protocol.metadata(rows),
+        "decoder": decoding.VERSION,
         "control": protocol.metadata(rows, True),
         "source": digest(rows),
         "catalog": digest([task.describe() for task in CATALOG.values()]),
@@ -65,8 +66,13 @@ class Suite(standard.Suite):
         self.episodes = {r["source"]: r for r in rows}
         self.states = {k: protocol.gateway(r) for k, r in self.episodes.items()}
         record, self.answers = load(rows, spec, cache)
+        # Inspection only. Policies and their feedback receive decoded answers.
+        self.raw_replies = dict(
+            zip(self.episodes, zip(*record["replies"], strict=True), strict=True)
+        )
         self.model = f"{record['model']} ({record['effort']})"
-        self.inputs = digest([spec, record])
+        # Lock both the raw responses and exactly what the optimizer sees.
+        self.inputs = digest([spec, record, self.answers])
 
     def feedback(self, task):
         parts = self.examples(task)

@@ -8,9 +8,9 @@ from statistics import mean
 
 from . import experiment as exp
 from .oss import suite as oss
-from .oss.hard import contracts
+from .oss.hard import contracts, decoding
 from .oss.hard import suite as hard
-from .report import render
+from .report import LABELS, render
 from .suite import CATALOG, Suite
 
 TRACKS = ("architecture", "oss")
@@ -33,6 +33,13 @@ def show_tasks(track, panel):
         print(f"{task.id:<23}{counts}{limit:10d}  {task.goal}")
 
 
+def _inspect_runs(task, seed, plan, runs):
+    yield LABELS["starter"], task.starter, runs["starter"]
+    for method in exp.METHODS:
+        label = f"{method}-{seed}"
+        yield label, plan["runs"][task.id][label]["artifact"], runs[label]
+
+
 def inspect_tools(suite, task, args, plan, traces):
     key = args.episode
     if key not in traces[task.id]["starter"]:
@@ -44,16 +51,17 @@ def inspect_tools(suite, task, args, plan, traces):
     if isinstance(suite, hard.Suite):
         print(contracts.RULES[task.id])
         print(json.dumps(suite.states[key], ensure_ascii=False))
-    for label in ("starter", *(f"{m}-{args.seed}" for m in exp.METHODS)):
-        candidate = (
-            task.starter
-            if label == "starter"
-            else plan["runs"][task.id][label]["artifact"]
-        )
-        trace = traces[task.id][label][key]
+    for label, candidate, run in _inspect_runs(task, args.seed, plan, traces[task.id]):
+        trace = run[key]
         print(f"\n{label}   {suite.score({key: trace})[key]:.0f}/1")
         print(candidate["prompt"])
         print(candidate["tools"])
+        if isinstance(suite, hard.Suite):
+            raw = suite.raw_replies[key][trace["calls"][0]["prompt"]]
+            _, edits = decoding.normalize(task.id, raw)
+            if edits:
+                print("Raw response", json.dumps(raw, ensure_ascii=False))
+                print("Normalized", ", ".join(edits))
         print(json.dumps(trace, ensure_ascii=False))
         if isinstance(suite, hard.Suite):
             details = hard.judge.grade(row, suite.states[key], trace)
@@ -78,13 +86,8 @@ def inspect(suite, task, args, plan, traces):
     item = suite.episodes[case]
     panels = exp.measurements(suite, args.folder, exp.test_keys(traces))
     print(f"{task.id} on {case}, optimizer seed {args.seed}, {item.metric}")
-    for label in ("starter", *(f"{method}-{args.seed}" for method in exp.METHODS)):
-        candidate = (
-            task.starter
-            if label == "starter"
-            else plan["runs"][task.id][label]["artifact"]
-        )
-        trace = runs[label][case]
+    for label, candidate, run in _inspect_runs(task, args.seed, plan, runs):
+        trace = run[case]
         result = exp.score(suite, task, {case: trace}, panels)[case]
         print(f"\n{label}   {100 * result:.2f}/100")
         print(candidate["prompt"])
@@ -134,10 +137,10 @@ def run(args):
             f"Development only · {suite.model} · exhaustive diagnostic outside optimizer budgets"
         )
         print(
-            f"{'Harness':<22} {'Starter':>8} {'Best':>9} {'Distinct correctness patterns':>31}"
+            f"{'Harness':<22} {LABELS['starter']:>12} {'Best':>9} {'Distinct correctness patterns':>31}"
         )
         for name, n, start, best, count in oss.headroom(suite):
-            print(f"{name:<22} {start:>5}/{n:<2} {best:>6}/{n:<2} {count:>31}")
+            print(f"{name:<22} {start:>9}/{n:<2} {best:>6}/{n:<2} {count:>31}")
         return
     if cache and track != "oss":
         raise ValueError(
@@ -159,17 +162,13 @@ def run(args):
         args.folder = panel.RESULTS if is_oss else exp.RESULTS
     if args.action == "show":
         task = catalog[args.task]
-        fields = (
-            {"gateway_rule": contracts.RULES[task.id]}
-            if is_oss and panel is hard
-            else {}
-        )
-        print(
-            json.dumps(
-                {**task.describe(), **fields, "examples": make_suite().examples(task)},
-                indent=2,
-            )
-        )
+        fields = task.describe()
+        # Only rename the display field. The saved plan hashes task.describe().
+        fields["unoptimized"] = fields.pop("starter")
+        if is_oss and panel is hard:
+            fields["gateway_rule"] = contracts.RULES[task.id]
+        fields["examples"] = make_suite().examples(task)
+        print(json.dumps(fields, indent=2))
         return
     if (
         args.action == "run"
@@ -200,7 +199,7 @@ def run(args):
             inspector = inspect_tools if is_oss else inspect
             return inspector(suite, task, args, plan, traces)
         if args.action == "export":
-            if args.method == "starter":
+            if args.method == "unoptimized":
                 artifact = task.starter
             else:
                 artifact = plan["runs"][task.id][f"{args.method}-{args.seed}"][
@@ -216,9 +215,9 @@ def run(args):
             panels = exp.measurements(suite, args.folder, exp.test_keys(traces))
             evaluate = partial(exp.score, suite, task, panels=panels)
         score = mean(evaluate(predictions).values())
-        starter = mean(evaluate(traces[task.id]["starter"]).values())
+        baseline = mean(evaluate(traces[task.id]["starter"]).values())
         print(
-            f"{task.id}  {len(predictions)} examples   {100 * score:.2f}/100  ({100 * (score - starter):+.2f} vs starter)"
+            f"{task.id}  {len(predictions)} examples   {100 * score:.2f}/100  ({100 * (score - baseline):+.2f} vs unoptimized)"
         )
         return
     if is_oss:
@@ -236,8 +235,11 @@ def main():
     for name, help_text in [
         ("list", "show the harness tasks and episode counts"),
         ("headroom", "compare all OSS policies on development examples only"),
-        ("show", "print one task's objective, starter, allowed edits and split IDs"),
-        ("export", "emit a runnable starter or fitted harness JSON"),
+        (
+            "show",
+            "print one task's objective, unoptimized harness, allowed edits and split IDs",
+        ),
+        ("export", "emit an unoptimized or fitted harness as JSON"),
         ("score", "evaluate one JSON artifact on saved test panels"),
         ("inspect", "compare tools and outcomes on one test example"),
         ("replay", "audit the frozen comparison offline"),
@@ -274,7 +276,10 @@ def main():
             p.add_argument("--workers", type=int, default=1)
         if name == "export":
             p.add_argument(
-                "--method", choices=("starter", *exp.METHODS), default="starter"
+                "--method",
+                type=lambda value: "unoptimized" if value == "starter" else value,
+                choices=("unoptimized", *exp.METHODS),
+                default="unoptimized",
             )
         if name in ("export", "inspect"):
             p.add_argument("--seed", choices=exp.SEEDS, type=int, default=exp.SEEDS[0])

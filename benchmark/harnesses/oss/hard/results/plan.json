@@ -1,6 +1,6 @@
 {
   "budget": 192,
-  "inputs": "a61dda4ce6bc1bed16576b2aacc476a6a42fbcc9280ac5ccdc547154d01902e6",
+  "inputs": "bc6cb5edd8150d47d2e3dd8dbdd58743cfd5e94ac412e892f602252e256d8f00",
   "runs": {
     "bfcl-arguments": {
       "gepa-17": {
@@ -913,8 +913,8 @@
     "bfcl-router": {
       "gepa-17": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
-          "tools": "On a first-field constraint violation, select primary provider. Otherwise find a cross-zone backup."
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Use the helper to find a cross-zone backup."
         },
         "stats": {
           "calls": 184,
@@ -924,182 +924,19 @@
           "curve": [
             {
               "calls": 8,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 20,
-              "best_score": 0.5
+              "best_score": 0.75
             },
             {
               "calls": 24,
-              "best_score": 0.5
+              "best_score": 0.75
             },
             {
               "calls": 28,
-              "best_score": 0.5
-            },
-            {
-              "calls": 32,
-              "best_score": 0.5
-            },
-            {
-              "calls": 36,
-              "best_score": 0.5
-            },
-            {
-              "calls": 40,
-              "best_score": 0.5
-            },
-            {
-              "calls": 44,
-              "best_score": 0.5
-            },
-            {
-              "calls": 48,
-              "best_score": 0.5
-            },
-            {
-              "calls": 52,
-              "best_score": 0.5
-            },
-            {
-              "calls": 56,
-              "best_score": 0.5
-            },
-            {
-              "calls": 60,
-              "best_score": 0.5
-            },
-            {
-              "calls": 64,
-              "best_score": 0.5
-            },
-            {
-              "calls": 68,
-              "best_score": 0.5
-            },
-            {
-              "calls": 72,
-              "best_score": 0.5
-            },
-            {
-              "calls": 76,
-              "best_score": 0.5
-            },
-            {
-              "calls": 88,
-              "best_score": 1.0
-            },
-            {
-              "calls": 100,
-              "best_score": 1.0
-            },
-            {
-              "calls": 104,
-              "best_score": 1.0
-            },
-            {
-              "calls": 108,
-              "best_score": 1.0
-            },
-            {
-              "calls": 112,
-              "best_score": 1.0
-            },
-            {
-              "calls": 116,
-              "best_score": 1.0
-            },
-            {
-              "calls": 120,
-              "best_score": 1.0
-            },
-            {
-              "calls": 124,
-              "best_score": 1.0
-            },
-            {
-              "calls": 128,
-              "best_score": 1.0
-            },
-            {
-              "calls": 132,
-              "best_score": 1.0
-            },
-            {
-              "calls": 136,
-              "best_score": 1.0
-            },
-            {
-              "calls": 140,
-              "best_score": 1.0
-            },
-            {
-              "calls": 144,
-              "best_score": 1.0
-            },
-            {
-              "calls": 156,
-              "best_score": 1.0
-            },
-            {
-              "calls": 160,
-              "best_score": 1.0
-            },
-            {
-              "calls": 164,
-              "best_score": 1.0
-            },
-            {
-              "calls": 168,
-              "best_score": 1.0
-            },
-            {
-              "calls": 172,
-              "best_score": 1.0
-            },
-            {
-              "calls": 176,
-              "best_score": 1.0
-            },
-            {
-              "calls": 180,
-              "best_score": 1.0
-            },
-            {
-              "calls": 184,
-              "best_score": 1.0
-            }
-          ]
-        },
-        "calls": 184
-      },
-      "gepa-41": {
-        "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
-          "tools": "Use the helper to find a cross-zone backup."
-        },
-        "stats": {
-          "calls": 184,
-          "best_score": 1.0,
-          "candidates": 3,
-          "iterations": 40,
-          "curve": [
-            {
-              "calls": 8,
-              "best_score": 0.0
-            },
-            {
-              "calls": 20,
-              "best_score": 0.5
-            },
-            {
-              "calls": 24,
-              "best_score": 0.5
-            },
-            {
-              "calls": 28,
-              "best_score": 0.5
+              "best_score": 0.75
             },
             {
               "calls": 40,
@@ -1146,11 +983,174 @@
               "best_score": 1.0
             },
             {
-              "calls": 84,
+              "calls": 92,
               "best_score": 1.0
             },
             {
-              "calls": 88,
+              "calls": 96,
+              "best_score": 1.0
+            },
+            {
+              "calls": 108,
+              "best_score": 1.0
+            },
+            {
+              "calls": 112,
+              "best_score": 1.0
+            },
+            {
+              "calls": 116,
+              "best_score": 1.0
+            },
+            {
+              "calls": 120,
+              "best_score": 1.0
+            },
+            {
+              "calls": 124,
+              "best_score": 1.0
+            },
+            {
+              "calls": 128,
+              "best_score": 1.0
+            },
+            {
+              "calls": 132,
+              "best_score": 1.0
+            },
+            {
+              "calls": 136,
+              "best_score": 1.0
+            },
+            {
+              "calls": 140,
+              "best_score": 1.0
+            },
+            {
+              "calls": 144,
+              "best_score": 1.0
+            },
+            {
+              "calls": 148,
+              "best_score": 1.0
+            },
+            {
+              "calls": 152,
+              "best_score": 1.0
+            },
+            {
+              "calls": 156,
+              "best_score": 1.0
+            },
+            {
+              "calls": 160,
+              "best_score": 1.0
+            },
+            {
+              "calls": 164,
+              "best_score": 1.0
+            },
+            {
+              "calls": 168,
+              "best_score": 1.0
+            },
+            {
+              "calls": 172,
+              "best_score": 1.0
+            },
+            {
+              "calls": 176,
+              "best_score": 1.0
+            },
+            {
+              "calls": 180,
+              "best_score": 1.0
+            },
+            {
+              "calls": 184,
+              "best_score": 1.0
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Use the helper to find a cross-zone backup."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 1.0,
+          "candidates": 4,
+          "iterations": 38,
+          "curve": [
+            {
+              "calls": 8,
+              "best_score": 0.75
+            },
+            {
+              "calls": 12,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
+            },
+            {
+              "calls": 20,
+              "best_score": 0.75
+            },
+            {
+              "calls": 32,
+              "best_score": 1.0
+            },
+            {
+              "calls": 36,
+              "best_score": 1.0
+            },
+            {
+              "calls": 40,
+              "best_score": 1.0
+            },
+            {
+              "calls": 44,
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
+            },
+            {
+              "calls": 56,
+              "best_score": 1.0
+            },
+            {
+              "calls": 60,
+              "best_score": 1.0
+            },
+            {
+              "calls": 64,
+              "best_score": 1.0
+            },
+            {
+              "calls": 68,
+              "best_score": 1.0
+            },
+            {
+              "calls": 72,
+              "best_score": 1.0
+            },
+            {
+              "calls": 76,
+              "best_score": 1.0
+            },
+            {
+              "calls": 80,
               "best_score": 1.0
             },
             {
@@ -1199,14 +1199,6 @@
             },
             {
               "calls": 136,
-              "best_score": 1.0
-            },
-            {
-              "calls": 140,
-              "best_score": 1.0
-            },
-            {
-              "calls": 144,
               "best_score": 1.0
             },
             {
@@ -1255,46 +1247,54 @@
       },
       "gepa-73": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
-          "tools": "At high confidence find a cross-zone backup. Otherwise select primary provider."
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "On a first-field constraint violation, select primary provider. Otherwise find a cross-zone backup."
         },
         "stats": {
           "calls": 184,
           "best_score": 1.0,
-          "candidates": 3,
-          "iterations": 40,
+          "candidates": 5,
+          "iterations": 36,
           "curve": [
             {
               "calls": 8,
-              "best_score": 0.0
+              "best_score": 0.75
+            },
+            {
+              "calls": 12,
+              "best_score": 0.75
+            },
+            {
+              "calls": 16,
+              "best_score": 0.75
             },
             {
               "calls": 20,
-              "best_score": 0.5
+              "best_score": 0.75
             },
             {
               "calls": 24,
-              "best_score": 0.5
+              "best_score": 0.75
             },
             {
               "calls": 28,
-              "best_score": 0.5
-            },
-            {
-              "calls": 32,
-              "best_score": 0.5
-            },
-            {
-              "calls": 36,
-              "best_score": 0.5
+              "best_score": 0.75
             },
             {
               "calls": 40,
-              "best_score": 0.5
+              "best_score": 1.0
             },
             {
               "calls": 44,
-              "best_score": 0.5
+              "best_score": 1.0
+            },
+            {
+              "calls": 48,
+              "best_score": 1.0
+            },
+            {
+              "calls": 52,
+              "best_score": 1.0
             },
             {
               "calls": 56,
@@ -1349,27 +1349,11 @@
               "best_score": 1.0
             },
             {
-              "calls": 108,
-              "best_score": 1.0
-            },
-            {
-              "calls": 112,
-              "best_score": 1.0
-            },
-            {
               "calls": 116,
               "best_score": 1.0
             },
             {
               "calls": 120,
-              "best_score": 1.0
-            },
-            {
-              "calls": 124,
-              "best_score": 1.0
-            },
-            {
-              "calls": 128,
               "best_score": 1.0
             },
             {
@@ -1386,14 +1370,6 @@
             },
             {
               "calls": 144,
-              "best_score": 1.0
-            },
-            {
-              "calls": 148,
-              "best_score": 1.0
-            },
-            {
-              "calls": 152,
               "best_score": 1.0
             },
             {
@@ -1445,83 +1421,83 @@
           "curve": [
             {
               "calls": 8,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 16,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 24,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 32,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 40,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 48,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 56,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 64,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 72,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 80,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 88,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 96,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 104,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 112,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 120,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 128,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 136,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 144,
-              "best_score": 0.75
+              "best_score": 1.0
             },
             {
               "calls": 152,
-              "best_score": 0.75
+              "best_score": 1.0
             },
             {
               "calls": 160,
-              "best_score": 0.75
+              "best_score": 1.0
             },
             {
               "calls": 168,
@@ -1556,71 +1532,71 @@
           "curve": [
             {
               "calls": 8,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 16,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 24,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 32,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 40,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 48,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 56,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 64,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 72,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 80,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 88,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 96,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 104,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 112,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 120,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 128,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 136,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 144,
@@ -1667,71 +1643,71 @@
           "curve": [
             {
               "calls": 8,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 16,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 24,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 32,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 40,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 48,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 56,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 64,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 72,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 80,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 88,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 96,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 104,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 112,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 120,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 128,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 136,
-              "best_score": 0.0
+              "best_score": 0.75
             },
             {
               "calls": 144,
@@ -4309,174 +4285,150 @@
     "when2call-clarify": {
       "gepa-17": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
+          "prompt": "Break the request into steps. Preserve every user constraint. Compute the gateway plan from your final decision, recompute the totals and check ordering and ties.",
           "tools": "Submit the first response unchanged."
         },
         "stats": {
           "calls": 180,
-          "best_score": 0.75,
-          "candidates": 2,
-          "iterations": 39,
+          "best_score": 0.5833333333333334,
+          "candidates": 4,
+          "iterations": 33,
           "curve": [
             {
               "calls": 12,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
+            },
+            {
+              "calls": 16,
+              "best_score": 0.5
+            },
+            {
+              "calls": 20,
+              "best_score": 0.5
+            },
+            {
+              "calls": 24,
+              "best_score": 0.5
             },
             {
               "calls": 28,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 32,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 36,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 40,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 44,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 48,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 52,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 56,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 60,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 64,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 68,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 72,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 76,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 80,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 84,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 88,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 92,
-              "best_score": 0.75
-            },
-            {
-              "calls": 96,
-              "best_score": 0.75
-            },
-            {
-              "calls": 100,
-              "best_score": 0.75
-            },
-            {
-              "calls": 104,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 108,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 112,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 116,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 120,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 124,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 128,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 132,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 136,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 140,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 144,
-              "best_score": 0.75
-            },
-            {
-              "calls": 148,
-              "best_score": 0.75
-            },
-            {
-              "calls": 152,
-              "best_score": 0.75
-            },
-            {
-              "calls": 156,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 160,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 164,
-              "best_score": 0.75
-            },
-            {
-              "calls": 168,
-              "best_score": 0.75
-            },
-            {
-              "calls": 172,
-              "best_score": 0.75
-            },
-            {
-              "calls": 176,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 180,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             }
           ]
         },
@@ -4484,162 +4436,186 @@
       },
       "gepa-41": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
           "tools": "Submit the first response unchanged."
         },
         "stats": {
           "calls": 180,
-          "best_score": 0.75,
-          "candidates": 3,
-          "iterations": 36,
+          "best_score": 0.5,
+          "candidates": 1,
+          "iterations": 42,
           "curve": [
             {
               "calls": 12,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
+            },
+            {
+              "calls": 16,
+              "best_score": 0.5
+            },
+            {
+              "calls": 20,
+              "best_score": 0.5
+            },
+            {
+              "calls": 24,
+              "best_score": 0.5
             },
             {
               "calls": 28,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 32,
-              "best_score": 0.75
+              "best_score": 0.5
+            },
+            {
+              "calls": 36,
+              "best_score": 0.5
+            },
+            {
+              "calls": 40,
+              "best_score": 0.5
+            },
+            {
+              "calls": 44,
+              "best_score": 0.5
             },
             {
               "calls": 48,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 52,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 56,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 60,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 64,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 68,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 72,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 76,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 80,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 84,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 88,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 92,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 96,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 100,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 104,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 108,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 112,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 116,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 120,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 124,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 128,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 132,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 136,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 140,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 144,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 148,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 152,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 156,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 160,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 164,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 168,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 172,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 176,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 180,
-              "best_score": 0.75
+              "best_score": 0.5
             }
           ]
         },
@@ -4647,162 +4623,162 @@
       },
       "gepa-73": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
+          "prompt": "Break the request into steps. Preserve every user constraint. Compute the gateway plan from your final decision, recompute the totals and check ordering and ties.",
           "tools": "Submit the first response unchanged."
         },
         "stats": {
           "calls": 180,
-          "best_score": 0.75,
+          "best_score": 0.5833333333333334,
           "candidates": 3,
           "iterations": 36,
           "curve": [
             {
               "calls": 12,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 16,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 20,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 24,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 28,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 32,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 36,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 40,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 44,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 48,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 52,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 56,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 60,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
+            },
+            {
+              "calls": 64,
+              "best_score": 0.5
+            },
+            {
+              "calls": 68,
+              "best_score": 0.5
+            },
+            {
+              "calls": 72,
+              "best_score": 0.5
             },
             {
               "calls": 76,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 80,
-              "best_score": 0.75
+              "best_score": 0.5
+            },
+            {
+              "calls": 84,
+              "best_score": 0.5
+            },
+            {
+              "calls": 88,
+              "best_score": 0.5
+            },
+            {
+              "calls": 92,
+              "best_score": 0.5
             },
             {
               "calls": 96,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 100,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 104,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 108,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 112,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 116,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 120,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 124,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 128,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 132,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 136,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 140,
-              "best_score": 0.75
-            },
-            {
-              "calls": 144,
-              "best_score": 0.75
-            },
-            {
-              "calls": 148,
-              "best_score": 0.75
-            },
-            {
-              "calls": 152,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 156,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 160,
-              "best_score": 0.75
-            },
-            {
-              "calls": 164,
-              "best_score": 0.75
-            },
-            {
-              "calls": 168,
-              "best_score": 0.75
-            },
-            {
-              "calls": 172,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 176,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             },
             {
               "calls": 180,
-              "best_score": 0.75
+              "best_score": 0.5833333333333334
             }
           ]
         },
@@ -4810,8 +4786,8 @@
       },
       "harness2-17": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
-          "tools": "On a first-field constraint violation, choose service desk. Otherwise calculate wait time."
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Use the helper to calculate wait time."
         },
         "stats": {
           "calls": 188,
@@ -4821,75 +4797,75 @@
           "curve": [
             {
               "calls": 12,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 20,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 28,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 36,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 44,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 52,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 60,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 68,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 76,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 84,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 92,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 100,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 108,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 116,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 124,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 132,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 140,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 152,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 164,
@@ -4909,8 +4885,8 @@
       },
       "harness2-41": {
         "artifact": {
-          "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
-          "tools": "Submit the first response unchanged."
+          "prompt": "Act on the user's intent. Use the available tools and reasonable defaults to give a complete answer.",
+          "tools": "Use the helper to calculate wait time."
         },
         "stats": {
           "calls": 188,
@@ -4920,75 +4896,75 @@
           "curve": [
             {
               "calls": 12,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 20,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 28,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 36,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 44,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 52,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 60,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 68,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 76,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 84,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 92,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 100,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 108,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 116,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 124,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 132,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 140,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 152,
-              "best_score": 0.75
+              "best_score": 0.5
             },
             {
               "calls": 164,
@@ -5009,7 +4985,7 @@
       "harness2-73": {
         "artifact": {
           "prompt": "Read the tool schema literally. Do not guess missing required values. Omit optional fields unless requested. Validate eligibility and boundary conditions before submitting the plan.",
-          "tools": "On a first-field constraint violation, choose service desk. Otherwise calculate wait time."
+          "tools": "Submit the first response unchanged."
         },
         "stats": {
           "calls": 188,
@@ -5019,71 +4995,71 @@
           "curve": [
             {
               "calls": 12,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 20,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 28,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 36,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 44,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 52,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 60,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 68,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 76,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 84,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 92,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 100,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 108,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 116,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 124,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 132,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 140,
-              "best_score": 0.3333333333333333
+              "best_score": 0.5
             },
             {
               "calls": 152,
@@ -5107,5 +5083,5 @@
       }
     }
   },
-  "lock": "69d2998fe813d0019d1d33ae04b42d5294c108ffe68303bb5b45d6666d7537d0"
+  "lock": "a277a3466a62742e094145f7489712b90ff24b301f93727adabf1f28df5b4525"
 }
