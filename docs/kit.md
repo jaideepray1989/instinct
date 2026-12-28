@@ -2,7 +2,9 @@
 
 The kit is a ZIP file with everything you need to run and check Instinct offline: the [six CPU suites](../benchmark/autoresearch/README.md), [178 proposal cases](../benchmark/proposals/README.md), [research memory](../benchmark/combined/README.md), [leaderboard](../LEADERBOARD.md), [technical report](instinct-report.pdf), source and tests.
 
-**It also contains the answers.** Keep it on the evaluator's side and give participants only their [exported packets](evaluation.md).
+It also includes [six harness optimization tasks](../benchmark/harnesses/README.md), their fitted policies and the measurements for offline scoring.
+
+**The kit contains the answers.** Keep it on the evaluator's side and give participants only their [exported packets](evaluation.md).
 
 ## Get the kit
 
@@ -23,6 +25,7 @@ If the ZIP came with a separate checksum, compare it first. Then extract the ZIP
 ```bash
 sha256sum -c --quiet SHA256SUMS
 python -m scripts.leaderboard --check
+python -m benchmark.harnesses replay
 python -m scripts.validate_oss
 python benchmark/proposals/archive/verify.py
 ```

@@ -19,7 +19,8 @@ From an installed [CPU environment](../docs/quickstart.md#train-and-score-a-mode
 
 ## Additional evaluations
 
-* [Harness Optimization](harness/README.md) measures how changing the researcher prompt and tool policy affects architecture selection across the same 240 tasks. Compare GEPA and Harness² with a fixed researcher and a fixed four-run control.
+* [Harness Optimization](harnesses/README.md) gives a researcher six starting harnesses. Optimize each prompt and tool policy separately, freeze the result and evaluate it on held-out examples. Run `python -m benchmark.harnesses list`.
+* The earlier [architecture selection study](harness/README.md) compares different test-time probe budgets on 240 problems. It has its own scores.
 * [Research Proposals](proposals/README.md) evaluates written ideas against 178 historical cases, including 106 OSS experiments. Browse the [case index](proposals/cases/README.md) by quality, efficiency or architecture.
 * [Literature memory](paper_memory/README.md) and [combined reflection](combined/README.md) compare research decisions with and without prior evidence. Their paired architecture results remain available for offline replay.
 * The [policy comparisons](../results/README.md) distinguish trained model scores from historical proposal matches.

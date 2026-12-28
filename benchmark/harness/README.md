@@ -1,4 +1,6 @@
-# Harness Optimization
+# Architecture selection study
+
+This earlier study counts architecture problems and allows test-time adaptation. For the six tasks where the researcher optimizes a reusable harness, see [Harness Optimization](../harnesses/README.md) and run `python -m benchmark.harnesses replay`.
 
 Can a researcher improve the models it selects by changing its **prompt** and **tool calls**, with model weights fixed? This suite compares two ways of spending a limited number of experiments. [GEPA](https://github.com/gepa-ai/gepa) learns a reusable harness from other tasks. [Harness²](https://github.com/google-research/harness2) adapts the harness on the task in front of it and carries lessons to the next task.
 
@@ -102,7 +104,7 @@ A task counts as a confirmed improvement when these [rules](report.py) hold on t
 - Hard Discovery raises these margins to 3% or 0.005 NDCG. No paired error may double and no NDCG loss may reach 0.10.
 - Compression needs 1% fewer elements with at most 5% relative loss increase or 0.02 absolute accuracy or NDCG loss. The quality comparison uses the supplied reference alone, including on Plateau.
 
-This success rate is specific to Harness Optimization. The three orders share test data. The paired 95% intervals use 10,000 bootstrap samples, resampling tasks within each suite with all their orders together. A sensitivity check resamples whole families. Neither measures variation across different language models or newly drawn test packs. Component diagnostics reset one field after optimization and keep the other fitted field. These are descriptive checks, since the full policy influenced the edits.
+This success rate is specific to the architecture selection study. The three orders share test data. The paired 95% intervals use 10,000 bootstrap samples, resampling tasks within each suite with all their orders together. A sensitivity check resamples whole families. Neither measures variation across different language models or newly drawn test packs. Component diagnostics reset one field after optimization and keep the other fitted field. These are descriptive checks, since the full policy influenced the edits.
 
 ## Collect new Luna responses
 

@@ -11,7 +11,7 @@ Instinct tests ML research decisions. Pick a task, run a fixed number of experim
 | Train and score one model | [Quickstart](quickstart.md#train-and-score-a-model) | Three paired test scores |
 | Understand a successful change | [Architecture example](architecture-example.md) | Four trained models and a replayed comparison |
 | Test my own agent | [Blind evaluation walkthrough](evaluation.md#run-a-blind-transfer-trial) | A participant packet, a locked choice and a private score |
-| Optimize a prompt and tool policy | [Harness Optimization](../benchmark/harness/README.md) | Paired GEPA and Harness² results on held-out architecture families |
+| Optimize a prompt and tool policy | [Harness Optimization](../benchmark/harnesses/README.md) | Six harness tasks, fitted policies and held-out scores |
 | Check the published numbers | [Results and verification](results.md) | The leaderboard, rebuilt from saved measurements |
 | Score written ideas without training | [Research Proposals](../benchmark/proposals/README.md) | Matches against historical experiments |
 | Search notes and record my own experiments | [Assistant](quickstart.md#try-the-assistant), then the [memory guide](../MEMORY.md#record-a-new-experiment) | A local SQLite ledger |

@@ -10,7 +10,7 @@ The ranking tasks generate simulated features. [Tutorials](core/tutorial.py) gen
 
 ## Harness optimization
 
-The [harness suite](benchmark/harness/README.md) uses separately installed [GEPA](https://github.com/gepa-ai/gepa) (MIT) and [Google Research Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191) (Apache-2.0). The release includes GPT-6 Luna’s rankings of Instinct architecture options. The optimizer packages and model weights are external.
+The [harness suite](benchmark/harnesses/README.md) and [architecture selection study](benchmark/harness/README.md) use separately installed [GEPA](https://github.com/gepa-ai/gepa) (MIT) and [Google Research Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191) (Apache-2.0). The release includes GPT-6 Luna’s rankings of Instinct architecture options. The optimizer packages and model weights are external.
 
 ## Research Proposals
 

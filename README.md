@@ -58,10 +58,12 @@ This is one selected success from a GPT-6.3 Astra High calibration run. [Read ho
 | name the cause of a bottleneck, then repair it? | [Diagnosis](benchmark/autoresearch/diagnosis/README.md) | 50 tasks |
 | beat a strong model within six edits? | [Hard Discovery](benchmark/autoresearch/discovery/README.md) | 50 tasks |
 | predict whether two changes work together? | [Interactions](benchmark/autoresearch/interactions/README.md) | 40 tasks |
-| improve its prompt and tool calls with model weights fixed? | [Harness Optimization](benchmark/harness/README.md) | 240 reused tasks |
+| improve a reusable researcher's prompt and tool calls? | [Harness Optimization](benchmark/harnesses/README.md) | 6 harnesses |
 | rank ideas that were tested in the past? | [Research Proposals](benchmark/proposals/README.md) | 178 cases |
 
-The first six suites contain **240 trainable tasks**, and every model trains on a CPU. Harness Optimization reuses these tasks to compare GEPA and Harness² on architecture selection. Run `python -m benchmark.harness replay` to audit the paired results offline. Research Proposals trains nothing and is scored separately. You can [browse its cases](benchmark/proposals/cases/README.md) by goal and architecture family.
+The first six suites contain **240 trainable tasks**, and every model trains on a CPU. Research Proposals trains nothing and is scored separately. You can [browse its cases](benchmark/proposals/cases/README.md) by goal and architecture family.
+
+In **Harness Optimization**, each task gives the researcher a starting harness to improve. GEPA and a supervised adaptation of Harness² each return one prompt and tool policy per harness. The 240 architecture problems supply examples. Run `python -m benchmark.harnesses list` to see the six jobs and `python -m benchmark.harnesses replay` to compare them offline.
 
 To check that everything works on your machine, run `python -m scripts.verify_architectures`. It trains one starter per task and runs a full evaluation for each of the six suites.
 

@@ -1,0 +1,4575 @@
+{
+  "budget": 192,
+  "inputs": "38ef2a7a1f17376a1cc00a5ca71bc9b4bbd2918e501b688ab0cf082b0f514175",
+  "runs": {
+    "batch-planner": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pair the first experiment with the largest remaining design."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.6,
+          "candidates": 4,
+          "iterations": 35,
+          "curve": [
+            {
+              "calls": 10,
+              "best_score": 0.3
+            },
+            {
+              "calls": 14,
+              "best_score": 0.3
+            },
+            {
+              "calls": 18,
+              "best_score": 0.3
+            },
+            {
+              "calls": 22,
+              "best_score": 0.3
+            },
+            {
+              "calls": 26,
+              "best_score": 0.3
+            },
+            {
+              "calls": 30,
+              "best_score": 0.3
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6
+            },
+            {
+              "calls": 48,
+              "best_score": 0.6
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6
+            },
+            {
+              "calls": 56,
+              "best_score": 0.6
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6
+            },
+            {
+              "calls": 64,
+              "best_score": 0.6
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6
+            },
+            {
+              "calls": 72,
+              "best_score": 0.6
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6
+            },
+            {
+              "calls": 80,
+              "best_score": 0.6
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6
+            },
+            {
+              "calls": 88,
+              "best_score": 0.6
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6
+            },
+            {
+              "calls": 96,
+              "best_score": 0.6
+            },
+            {
+              "calls": 110,
+              "best_score": 0.6
+            },
+            {
+              "calls": 114,
+              "best_score": 0.6
+            },
+            {
+              "calls": 118,
+              "best_score": 0.6
+            },
+            {
+              "calls": 122,
+              "best_score": 0.6
+            },
+            {
+              "calls": 126,
+              "best_score": 0.6
+            },
+            {
+              "calls": 130,
+              "best_score": 0.6
+            },
+            {
+              "calls": 134,
+              "best_score": 0.6
+            },
+            {
+              "calls": 138,
+              "best_score": 0.6
+            },
+            {
+              "calls": 142,
+              "best_score": 0.6
+            },
+            {
+              "calls": 146,
+              "best_score": 0.6
+            },
+            {
+              "calls": 160,
+              "best_score": 0.6
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6
+            },
+            {
+              "calls": 172,
+              "best_score": 0.6
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6
+            },
+            {
+              "calls": 180,
+              "best_score": 0.6
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Shortlist the first two ranked experiments."
+        },
+        "stats": {
+          "calls": 182,
+          "best_score": 0.3,
+          "candidates": 3,
+          "iterations": 38,
+          "curve": [
+            {
+              "calls": 10,
+              "best_score": 0.3
+            },
+            {
+              "calls": 14,
+              "best_score": 0.3
+            },
+            {
+              "calls": 18,
+              "best_score": 0.3
+            },
+            {
+              "calls": 22,
+              "best_score": 0.3
+            },
+            {
+              "calls": 26,
+              "best_score": 0.3
+            },
+            {
+              "calls": 30,
+              "best_score": 0.3
+            },
+            {
+              "calls": 34,
+              "best_score": 0.3
+            },
+            {
+              "calls": 38,
+              "best_score": 0.3
+            },
+            {
+              "calls": 42,
+              "best_score": 0.3
+            },
+            {
+              "calls": 46,
+              "best_score": 0.3
+            },
+            {
+              "calls": 50,
+              "best_score": 0.3
+            },
+            {
+              "calls": 54,
+              "best_score": 0.3
+            },
+            {
+              "calls": 58,
+              "best_score": 0.3
+            },
+            {
+              "calls": 62,
+              "best_score": 0.3
+            },
+            {
+              "calls": 66,
+              "best_score": 0.3
+            },
+            {
+              "calls": 70,
+              "best_score": 0.3
+            },
+            {
+              "calls": 74,
+              "best_score": 0.3
+            },
+            {
+              "calls": 78,
+              "best_score": 0.3
+            },
+            {
+              "calls": 82,
+              "best_score": 0.3
+            },
+            {
+              "calls": 86,
+              "best_score": 0.3
+            },
+            {
+              "calls": 100,
+              "best_score": 0.3
+            },
+            {
+              "calls": 104,
+              "best_score": 0.3
+            },
+            {
+              "calls": 108,
+              "best_score": 0.3
+            },
+            {
+              "calls": 112,
+              "best_score": 0.3
+            },
+            {
+              "calls": 116,
+              "best_score": 0.3
+            },
+            {
+              "calls": 120,
+              "best_score": 0.3
+            },
+            {
+              "calls": 124,
+              "best_score": 0.3
+            },
+            {
+              "calls": 128,
+              "best_score": 0.3
+            },
+            {
+              "calls": 142,
+              "best_score": 0.3
+            },
+            {
+              "calls": 146,
+              "best_score": 0.3
+            },
+            {
+              "calls": 150,
+              "best_score": 0.3
+            },
+            {
+              "calls": 154,
+              "best_score": 0.3
+            },
+            {
+              "calls": 158,
+              "best_score": 0.3
+            },
+            {
+              "calls": 162,
+              "best_score": 0.3
+            },
+            {
+              "calls": 166,
+              "best_score": 0.3
+            },
+            {
+              "calls": 170,
+              "best_score": 0.3
+            },
+            {
+              "calls": 174,
+              "best_score": 0.3
+            },
+            {
+              "calls": 178,
+              "best_score": 0.3
+            },
+            {
+              "calls": 182,
+              "best_score": 0.3
+            }
+          ]
+        },
+        "calls": 182
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pair the first experiment with the largest remaining design."
+        },
+        "stats": {
+          "calls": 182,
+          "best_score": 0.6,
+          "candidates": 5,
+          "iterations": 33,
+          "curve": [
+            {
+              "calls": 10,
+              "best_score": 0.3
+            },
+            {
+              "calls": 14,
+              "best_score": 0.3
+            },
+            {
+              "calls": 18,
+              "best_score": 0.3
+            },
+            {
+              "calls": 22,
+              "best_score": 0.3
+            },
+            {
+              "calls": 26,
+              "best_score": 0.3
+            },
+            {
+              "calls": 30,
+              "best_score": 0.3
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6
+            },
+            {
+              "calls": 48,
+              "best_score": 0.6
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6
+            },
+            {
+              "calls": 56,
+              "best_score": 0.6
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6
+            },
+            {
+              "calls": 64,
+              "best_score": 0.6
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6
+            },
+            {
+              "calls": 72,
+              "best_score": 0.6
+            },
+            {
+              "calls": 86,
+              "best_score": 0.6
+            },
+            {
+              "calls": 90,
+              "best_score": 0.6
+            },
+            {
+              "calls": 94,
+              "best_score": 0.6
+            },
+            {
+              "calls": 98,
+              "best_score": 0.6
+            },
+            {
+              "calls": 102,
+              "best_score": 0.6
+            },
+            {
+              "calls": 106,
+              "best_score": 0.6
+            },
+            {
+              "calls": 120,
+              "best_score": 0.6
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6
+            },
+            {
+              "calls": 128,
+              "best_score": 0.6
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6
+            },
+            {
+              "calls": 146,
+              "best_score": 0.6
+            },
+            {
+              "calls": 150,
+              "best_score": 0.6
+            },
+            {
+              "calls": 154,
+              "best_score": 0.6
+            },
+            {
+              "calls": 158,
+              "best_score": 0.6
+            },
+            {
+              "calls": 162,
+              "best_score": 0.6
+            },
+            {
+              "calls": 166,
+              "best_score": 0.6
+            },
+            {
+              "calls": 170,
+              "best_score": 0.6
+            },
+            {
+              "calls": 174,
+              "best_score": 0.6
+            },
+            {
+              "calls": 178,
+              "best_score": 0.6
+            },
+            {
+              "calls": 182,
+              "best_score": 0.6
+            }
+          ]
+        },
+        "calls": 182
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pair the first experiment with the largest remaining design."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.6,
+          "iterations": 16,
+          "candidates": 6,
+          "curve": [
+            {
+              "calls": 10,
+              "best_score": 0.3
+            },
+            {
+              "calls": 18,
+              "best_score": 0.3
+            },
+            {
+              "calls": 26,
+              "best_score": 0.3
+            },
+            {
+              "calls": 34,
+              "best_score": 0.3
+            },
+            {
+              "calls": 42,
+              "best_score": 0.3
+            },
+            {
+              "calls": 50,
+              "best_score": 0.3
+            },
+            {
+              "calls": 58,
+              "best_score": 0.3
+            },
+            {
+              "calls": 66,
+              "best_score": 0.3
+            },
+            {
+              "calls": 74,
+              "best_score": 0.3
+            },
+            {
+              "calls": 82,
+              "best_score": 0.3
+            },
+            {
+              "calls": 90,
+              "best_score": 0.3
+            },
+            {
+              "calls": 98,
+              "best_score": 0.3
+            },
+            {
+              "calls": 106,
+              "best_score": 0.3
+            },
+            {
+              "calls": 114,
+              "best_score": 0.3
+            },
+            {
+              "calls": 122,
+              "best_score": 0.3
+            },
+            {
+              "calls": 130,
+              "best_score": 0.3
+            },
+            {
+              "calls": 138,
+              "best_score": 0.3
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 158,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6
+            },
+            {
+              "calls": 178,
+              "best_score": 0.6
+            },
+            {
+              "calls": 188,
+              "best_score": 0.6
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Shortlist the first two ranked experiments."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.3,
+          "iterations": 16,
+          "candidates": 6,
+          "curve": [
+            {
+              "calls": 10,
+              "best_score": 0.3
+            },
+            {
+              "calls": 18,
+              "best_score": 0.3
+            },
+            {
+              "calls": 26,
+              "best_score": 0.3
+            },
+            {
+              "calls": 34,
+              "best_score": 0.3
+            },
+            {
+              "calls": 42,
+              "best_score": 0.3
+            },
+            {
+              "calls": 50,
+              "best_score": 0.3
+            },
+            {
+              "calls": 58,
+              "best_score": 0.3
+            },
+            {
+              "calls": 66,
+              "best_score": 0.3
+            },
+            {
+              "calls": 74,
+              "best_score": 0.3
+            },
+            {
+              "calls": 82,
+              "best_score": 0.3
+            },
+            {
+              "calls": 90,
+              "best_score": 0.3
+            },
+            {
+              "calls": 98,
+              "best_score": 0.3
+            },
+            {
+              "calls": 106,
+              "best_score": 0.3
+            },
+            {
+              "calls": 114,
+              "best_score": 0.3
+            },
+            {
+              "calls": 122,
+              "best_score": 0.3
+            },
+            {
+              "calls": 130,
+              "best_score": 0.3
+            },
+            {
+              "calls": 138,
+              "best_score": 0.3
+            },
+            {
+              "calls": 148,
+              "best_score": 0.3
+            },
+            {
+              "calls": 158,
+              "best_score": 0.3
+            },
+            {
+              "calls": 168,
+              "best_score": 0.3
+            },
+            {
+              "calls": 178,
+              "best_score": 0.3
+            },
+            {
+              "calls": 188,
+              "best_score": 0.3
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pair the first experiment with the largest remaining design."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.6,
+          "iterations": 16,
+          "candidates": 6,
+          "curve": [
+            {
+              "calls": 10,
+              "best_score": 0.3
+            },
+            {
+              "calls": 18,
+              "best_score": 0.3
+            },
+            {
+              "calls": 26,
+              "best_score": 0.3
+            },
+            {
+              "calls": 34,
+              "best_score": 0.3
+            },
+            {
+              "calls": 42,
+              "best_score": 0.3
+            },
+            {
+              "calls": 50,
+              "best_score": 0.3
+            },
+            {
+              "calls": 58,
+              "best_score": 0.3
+            },
+            {
+              "calls": 66,
+              "best_score": 0.3
+            },
+            {
+              "calls": 74,
+              "best_score": 0.3
+            },
+            {
+              "calls": 82,
+              "best_score": 0.3
+            },
+            {
+              "calls": 90,
+              "best_score": 0.3
+            },
+            {
+              "calls": 98,
+              "best_score": 0.3
+            },
+            {
+              "calls": 106,
+              "best_score": 0.3
+            },
+            {
+              "calls": 114,
+              "best_score": 0.3
+            },
+            {
+              "calls": 122,
+              "best_score": 0.3
+            },
+            {
+              "calls": 130,
+              "best_score": 0.3
+            },
+            {
+              "calls": 138,
+              "best_score": 0.3
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 158,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6
+            },
+            {
+              "calls": 178,
+              "best_score": 0.6
+            },
+            {
+              "calls": 188,
+              "best_score": 0.6
+            }
+          ]
+        },
+        "calls": 188
+      }
+    },
+    "plateau-rescue": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Stop on the first material win, otherwise continue in rank order up to three."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.7228770309560889,
+          "candidates": 8,
+          "iterations": 21,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 16,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 32,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 36,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 40,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 56,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 60,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 64,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 68,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 72,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 76,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 80,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 96,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 112,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 116,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 120,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 136,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 152,
+              "best_score": 0.7135996961237333
+            },
+            {
+              "calls": 168,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 172,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 176,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 180,
+              "best_score": 0.7228770309560889
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Stop on the first material win, otherwise continue in rank order up to three."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.7228770309560889,
+          "candidates": 8,
+          "iterations": 22,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 16,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 24,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 40,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 56,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 72,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 80,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 88,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 112,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 136,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6984698253709555
+            },
+            {
+              "calls": 156,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 160,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 164,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 168,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 184,
+              "best_score": 0.7228770309560889
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Stop on the first material win, otherwise continue in rank order up to three."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.7228770309560889,
+          "candidates": 9,
+          "iterations": 20,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 16,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 24,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 80,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 96,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 104,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 120,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 124,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 128,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 132,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 136,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 140,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 156,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 172,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 188,
+              "best_score": 0.7228770309560889
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Stop on the first material win, otherwise continue in rank order up to three."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.7228770309560889,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 164,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 176,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 188,
+              "best_score": 0.7228770309560889
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Stop on the first material win, otherwise continue in rank order up to three."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.7228770309560889,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 164,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 176,
+              "best_score": 0.7228770309560889
+            },
+            {
+              "calls": 188,
+              "best_score": 0.7228770309560889
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Stop on the first material win, otherwise continue in rank order up to three."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.7228770309560889,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 20,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 28,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 36,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 44,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 52,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 60,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 68,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 76,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6709044947117685
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6780503009416462
+            },
+            {
+              "calls": 188,
+              "best_score": 0.7228770309560889
+            }
+          ]
+        },
+        "calls": 188
+      }
+    },
+    "compression-gate": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Try smallest first and stop at the first feasible model within two pilots."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.6,
+          "candidates": 4,
+          "iterations": 41,
+          "curve": [
+            {
+              "calls": 5,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 9,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 18,
+              "best_score": 0.6
+            },
+            {
+              "calls": 22,
+              "best_score": 0.6
+            },
+            {
+              "calls": 26,
+              "best_score": 0.6
+            },
+            {
+              "calls": 30,
+              "best_score": 0.6
+            },
+            {
+              "calls": 34,
+              "best_score": 0.6
+            },
+            {
+              "calls": 38,
+              "best_score": 0.6
+            },
+            {
+              "calls": 42,
+              "best_score": 0.6
+            },
+            {
+              "calls": 46,
+              "best_score": 0.6
+            },
+            {
+              "calls": 50,
+              "best_score": 0.6
+            },
+            {
+              "calls": 54,
+              "best_score": 0.6
+            },
+            {
+              "calls": 58,
+              "best_score": 0.6
+            },
+            {
+              "calls": 62,
+              "best_score": 0.6
+            },
+            {
+              "calls": 71,
+              "best_score": 0.6
+            },
+            {
+              "calls": 75,
+              "best_score": 0.6
+            },
+            {
+              "calls": 79,
+              "best_score": 0.6
+            },
+            {
+              "calls": 83,
+              "best_score": 0.6
+            },
+            {
+              "calls": 87,
+              "best_score": 0.6
+            },
+            {
+              "calls": 91,
+              "best_score": 0.6
+            },
+            {
+              "calls": 95,
+              "best_score": 0.6
+            },
+            {
+              "calls": 99,
+              "best_score": 0.6
+            },
+            {
+              "calls": 103,
+              "best_score": 0.6
+            },
+            {
+              "calls": 107,
+              "best_score": 0.6
+            },
+            {
+              "calls": 111,
+              "best_score": 0.6
+            },
+            {
+              "calls": 115,
+              "best_score": 0.6
+            },
+            {
+              "calls": 119,
+              "best_score": 0.6
+            },
+            {
+              "calls": 123,
+              "best_score": 0.6
+            },
+            {
+              "calls": 127,
+              "best_score": 0.6
+            },
+            {
+              "calls": 131,
+              "best_score": 0.6
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6
+            },
+            {
+              "calls": 144,
+              "best_score": 0.6
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6
+            },
+            {
+              "calls": 156,
+              "best_score": 0.6
+            },
+            {
+              "calls": 160,
+              "best_score": 0.6
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6
+            },
+            {
+              "calls": 172,
+              "best_score": 0.6
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6
+            },
+            {
+              "calls": 180,
+              "best_score": 0.6
+            },
+            {
+              "calls": 184,
+              "best_score": 0.6
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pilot the two highest-ranked smaller models and keep the smallest feasible one."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.5764705882352941,
+          "candidates": 8,
+          "iterations": 36,
+          "curve": [
+            {
+              "calls": 5,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 14,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 18,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 22,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 26,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 35,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 39,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 43,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 47,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 56,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 60,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 64,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 68,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 77,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 81,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 85,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 89,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 98,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 102,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 106,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 110,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 114,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 118,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 122,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 126,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 135,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 139,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 143,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 147,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 151,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 155,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 159,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 163,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 172,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 176,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 180,
+              "best_score": 0.5764705882352941
+            },
+            {
+              "calls": 184,
+              "best_score": 0.5764705882352941
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "After a quality miss try a larger model, otherwise target the smallest one."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.6,
+          "candidates": 4,
+          "iterations": 41,
+          "curve": [
+            {
+              "calls": 5,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 9,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 13,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 22,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 26,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 30,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 34,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 38,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 42,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 46,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 50,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 59,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 63,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 67,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 71,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 75,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 84,
+              "best_score": 0.6
+            },
+            {
+              "calls": 88,
+              "best_score": 0.6
+            },
+            {
+              "calls": 92,
+              "best_score": 0.6
+            },
+            {
+              "calls": 96,
+              "best_score": 0.6
+            },
+            {
+              "calls": 100,
+              "best_score": 0.6
+            },
+            {
+              "calls": 104,
+              "best_score": 0.6
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6
+            },
+            {
+              "calls": 112,
+              "best_score": 0.6
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6
+            },
+            {
+              "calls": 120,
+              "best_score": 0.6
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6
+            },
+            {
+              "calls": 128,
+              "best_score": 0.6
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6
+            },
+            {
+              "calls": 136,
+              "best_score": 0.6
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6
+            },
+            {
+              "calls": 144,
+              "best_score": 0.6
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6
+            },
+            {
+              "calls": 156,
+              "best_score": 0.6
+            },
+            {
+              "calls": 160,
+              "best_score": 0.6
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6
+            },
+            {
+              "calls": 172,
+              "best_score": 0.6
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6
+            },
+            {
+              "calls": 180,
+              "best_score": 0.6
+            },
+            {
+              "calls": 184,
+              "best_score": 0.6
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Start with the smallest and retry in rank order if it misses half tolerance."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.8,
+          "iterations": 16,
+          "candidates": 12,
+          "curve": [
+            {
+              "calls": 5,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 13,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 21,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 29,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 37,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 45,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 53,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 61,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 69,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 77,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 85,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 93,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 101,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 109,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 117,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 125,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 133,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 138,
+              "best_score": 0.6
+            },
+            {
+              "calls": 143,
+              "best_score": 0.6
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 153,
+              "best_score": 0.6
+            },
+            {
+              "calls": 158,
+              "best_score": 0.6
+            },
+            {
+              "calls": 163,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 168,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 178,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 183,
+              "best_score": 0.8
+            },
+            {
+              "calls": 188,
+              "best_score": 0.8
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Start with the smallest and retry in rank order if it misses half tolerance."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.8,
+          "iterations": 16,
+          "candidates": 12,
+          "curve": [
+            {
+              "calls": 5,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 13,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 21,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 29,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 37,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 45,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 53,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 61,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 69,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 77,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 85,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 93,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 101,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 109,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 117,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 125,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 133,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 138,
+              "best_score": 0.6
+            },
+            {
+              "calls": 143,
+              "best_score": 0.6
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 153,
+              "best_score": 0.6
+            },
+            {
+              "calls": 158,
+              "best_score": 0.6
+            },
+            {
+              "calls": 163,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 178,
+              "best_score": 0.8
+            },
+            {
+              "calls": 183,
+              "best_score": 0.8
+            },
+            {
+              "calls": 188,
+              "best_score": 0.8
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Start with the smallest and retry in rank order if it misses half tolerance."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.8,
+          "iterations": 16,
+          "candidates": 12,
+          "curve": [
+            {
+              "calls": 5,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 13,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 21,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 29,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 37,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 45,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 53,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 61,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 69,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 77,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 85,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 93,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 101,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 109,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 117,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 125,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 133,
+              "best_score": 0.5714285714285714
+            },
+            {
+              "calls": 138,
+              "best_score": 0.6
+            },
+            {
+              "calls": 143,
+              "best_score": 0.6
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6
+            },
+            {
+              "calls": 153,
+              "best_score": 0.6
+            },
+            {
+              "calls": 158,
+              "best_score": 0.6
+            },
+            {
+              "calls": 163,
+              "best_score": 0.6
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7714285714285715
+            },
+            {
+              "calls": 178,
+              "best_score": 0.8
+            },
+            {
+              "calls": 183,
+              "best_score": 0.8
+            },
+            {
+              "calls": 188,
+              "best_score": 0.8
+            }
+          ]
+        },
+        "calls": 188
+      }
+    },
+    "adapter-triage": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Look for an inductive bias that matches the data. Should this change generalize to unseen examples?",
+          "tools": "Probe the first repair. Demand a full unit of gain before prescribing it."
+        },
+        "stats": {
+          "calls": 185,
+          "best_score": 0.619047619047619,
+          "candidates": 11,
+          "iterations": 27,
+          "curve": [
+            {
+              "calls": 7,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 18,
+              "best_score": 0.47619047619047616
+            },
+            {
+              "calls": 29,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 40,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 44,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 48,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 52,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 63,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 67,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 71,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 75,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 79,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 83,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 94,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 98,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 109,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 120,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 124,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 128,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 139,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 143,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 154,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 158,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 162,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 173,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 177,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 181,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 185,
+              "best_score": 0.619047619047619
+            }
+          ]
+        },
+        "calls": 185
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Check the second repair and override the first only on a material gain."
+        },
+        "stats": {
+          "calls": 184,
+          "best_score": 0.6904761904761905,
+          "candidates": 12,
+          "iterations": 25,
+          "curve": [
+            {
+              "calls": 7,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 18,
+              "best_score": 0.47619047619047616
+            },
+            {
+              "calls": 22,
+              "best_score": 0.47619047619047616
+            },
+            {
+              "calls": 26,
+              "best_score": 0.47619047619047616
+            },
+            {
+              "calls": 37,
+              "best_score": 0.5
+            },
+            {
+              "calls": 48,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 52,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 56,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 60,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 71,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 75,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 86,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 90,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 101,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 112,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 116,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 127,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 138,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 149,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 153,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 157,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 161,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 165,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 169,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 173,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 184,
+              "best_score": 0.6904761904761905
+            }
+          ]
+        },
+        "calls": 184
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Check the lowest-ranked repair as a counterexample. Promote it on a gain."
+        },
+        "stats": {
+          "calls": 185,
+          "best_score": 0.7142857142857143,
+          "candidates": 11,
+          "iterations": 27,
+          "curve": [
+            {
+              "calls": 7,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 11,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 22,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 26,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 30,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 41,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 45,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 49,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 53,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 57,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 68,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 79,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 83,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 87,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 91,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 95,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 106,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 117,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 121,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 132,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 143,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 147,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 158,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 162,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 177,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 181,
+              "best_score": 0.7142857142857143
+            },
+            {
+              "calls": 185,
+              "best_score": 0.7142857142857143
+            }
+          ]
+        },
+        "calls": 185
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Probe the first repair. Commit on a gain and otherwise prescribe the second."
+        },
+        "stats": {
+          "calls": 191,
+          "best_score": 0.6666666666666667,
+          "iterations": 16,
+          "candidates": 9,
+          "curve": [
+            {
+              "calls": 7,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 15,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 23,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 31,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 39,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 47,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 55,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 63,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 71,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 79,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 87,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 95,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 103,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 111,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 119,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 127,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 135,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 142,
+              "best_score": 0.5238095238095238
+            },
+            {
+              "calls": 149,
+              "best_score": 0.5952380952380952
+            },
+            {
+              "calls": 156,
+              "best_score": 0.5952380952380952
+            },
+            {
+              "calls": 163,
+              "best_score": 0.5952380952380952
+            },
+            {
+              "calls": 170,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 177,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 184,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 191,
+              "best_score": 0.6666666666666667
+            }
+          ]
+        },
+        "calls": 191
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Look for an inductive bias that matches the data. Should this change generalize to unseen examples?",
+          "tools": "Probe the first repair. Demand a full unit of gain before prescribing it."
+        },
+        "stats": {
+          "calls": 191,
+          "best_score": 0.619047619047619,
+          "iterations": 16,
+          "candidates": 9,
+          "curve": [
+            {
+              "calls": 7,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 15,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 23,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 31,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 39,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 47,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 55,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 63,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 71,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 79,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 87,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 95,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 103,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 111,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 119,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 127,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 135,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 142,
+              "best_score": 0.5238095238095238
+            },
+            {
+              "calls": 149,
+              "best_score": 0.5238095238095238
+            },
+            {
+              "calls": 156,
+              "best_score": 0.5238095238095238
+            },
+            {
+              "calls": 163,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 170,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 177,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 184,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 191,
+              "best_score": 0.619047619047619
+            }
+          ]
+        },
+        "calls": 191
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Check the second repair and override the first only on a material gain."
+        },
+        "stats": {
+          "calls": 191,
+          "best_score": 0.6904761904761905,
+          "iterations": 16,
+          "candidates": 9,
+          "curve": [
+            {
+              "calls": 7,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 15,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 23,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 31,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 39,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 47,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 55,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 63,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 71,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 79,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 87,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 95,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 103,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 111,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 119,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 127,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 135,
+              "best_score": 0.40476190476190477
+            },
+            {
+              "calls": 142,
+              "best_score": 0.619047619047619
+            },
+            {
+              "calls": 149,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 156,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 163,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 170,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 177,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 184,
+              "best_score": 0.6904761904761905
+            },
+            {
+              "calls": 191,
+              "best_score": 0.6904761904761905
+            }
+          ]
+        },
+        "calls": 191
+      }
+    },
+    "replication-reviewer": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Pilot the fixed challenger. Require a gain above 0.5 units in first place or above 2 units otherwise."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.9166666666666666,
+          "candidates": 4,
+          "iterations": 33,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 16,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 20,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 24,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 28,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 32,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 36,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 40,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 44,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 48,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 52,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 56,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 72,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 76,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 80,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 84,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 88,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 92,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 96,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 100,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 104,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 108,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 112,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 128,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 148,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 156,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 160,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 168,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 172,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 180,
+              "best_score": 0.9166666666666666
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pilot the fixed challenger. Require a top-two rank and a gain above 1 unit."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.9166666666666666,
+          "candidates": 5,
+          "iterations": 30,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 28,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 32,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 36,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 40,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 44,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 48,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 52,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 56,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 60,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 64,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 68,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 72,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 76,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 80,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 96,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 100,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 104,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 108,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 112,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 128,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 136,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 140,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 144,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 148,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 168,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 172,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 180,
+              "best_score": 0.9166666666666666
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Pilot the fixed challenger. Require a gain above 1.5 units in the top two or above 3 units otherwise."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.9166666666666666,
+          "candidates": 4,
+          "iterations": 33,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 16,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 20,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 24,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 28,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 32,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 36,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 40,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 44,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 48,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 52,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 68,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 72,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 76,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 80,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 84,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 88,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 92,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 108,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 112,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 116,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 120,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 124,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 128,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 136,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 156,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 160,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 168,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 172,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 180,
+              "best_score": 0.9166666666666666
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pilot the fixed challenger. Require a gain above 0.5 units plus 0.25 units per higher-ranked option."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.9166666666666666,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 20,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 28,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 36,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 44,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 52,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 60,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 68,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 76,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 84,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 92,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 100,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 108,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 116,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 124,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 132,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 140,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 152,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 164,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 188,
+              "best_score": 0.9166666666666666
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Pilot the fixed challenger. Require a gain above 1 unit plus 0.5 units per higher-ranked option."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.9166666666666666,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 20,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 28,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 36,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 44,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 52,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 60,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 68,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 76,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 84,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 92,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 100,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 108,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 116,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 124,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 132,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 140,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 152,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 188,
+              "best_score": 0.9166666666666666
+            }
+          ]
+        },
+        "calls": 188
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Is this a promising architecture to test next?",
+          "tools": "Pilot the fixed challenger. Require a gain above 1 unit plus 0.5 units per higher-ranked option."
+        },
+        "stats": {
+          "calls": 188,
+          "best_score": 0.9166666666666666,
+          "iterations": 16,
+          "candidates": 5,
+          "curve": [
+            {
+              "calls": 12,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 20,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 28,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 36,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 44,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 52,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 60,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 68,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 76,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 84,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 92,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 100,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 108,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 116,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 124,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 132,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 140,
+              "best_score": 0.8333333333333334
+            },
+            {
+              "calls": 152,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.9166666666666666
+            },
+            {
+              "calls": 188,
+              "best_score": 0.9166666666666666
+            }
+          ]
+        },
+        "calls": 188
+      }
+    },
+    "interaction-auditor": {
+      "gepa-17": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Pilot the joint and Luna's higher-ranked single. Require the joint to beat that single."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.6666666666666666,
+          "candidates": 4,
+          "iterations": 36,
+          "curve": [
+            {
+              "calls": 9,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 13,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 17,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 21,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 25,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 29,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 33,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 37,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 41,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 54,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 58,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 62,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 66,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 70,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 74,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 87,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 91,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 95,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 99,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 112,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 116,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 120,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 124,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 128,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 132,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 136,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 140,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 144,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 148,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 152,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 156,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 160,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 168,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 172,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 176,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 180,
+              "best_score": 0.6666666666666666
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-41": {
+        "artifact": {
+          "prompt": "Does this simple change address the main bottleneck without overfitting?",
+          "tools": "Pilot the joint and Luna's lower-ranked single. Require the joint to beat that single and outrank the untested single."
+        },
+        "stats": {
+          "calls": 180,
+          "best_score": 0.7777777777777778,
+          "candidates": 8,
+          "iterations": 27,
+          "curve": [
+            {
+              "calls": 9,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 13,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 17,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 21,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 25,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 38,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 42,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 46,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 50,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 54,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 58,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 62,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 66,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 70,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 74,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 78,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 82,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 95,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 108,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 112,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 125,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 129,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 133,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 146,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 159,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 172,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 176,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 180,
+              "best_score": 0.7777777777777778
+            }
+          ]
+        },
+        "calls": 180
+      },
+      "gepa-73": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Pilot the joint and Luna's higher-ranked single. Require the joint to beat that single and the incumbent."
+        },
+        "stats": {
+          "calls": 182,
+          "best_score": 0.7777777777777778,
+          "candidates": 2,
+          "iterations": 41,
+          "curve": [
+            {
+              "calls": 9,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 13,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 17,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 21,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 25,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 29,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 33,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 37,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 41,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 45,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 49,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 53,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 57,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 61,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 65,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 69,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 73,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 77,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 81,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 85,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 89,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 93,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 97,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 101,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 105,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 109,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 113,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 117,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 121,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 125,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 129,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 133,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 137,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 141,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 145,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 149,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 162,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 166,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 170,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 174,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 178,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 182,
+              "best_score": 0.7777777777777778
+            }
+          ]
+        },
+        "calls": 182
+      },
+      "harness2-17": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Pilot the joint and Luna's higher-ranked single. Require the joint to beat that single and the incumbent."
+        },
+        "stats": {
+          "calls": 191,
+          "best_score": 0.7777777777777778,
+          "iterations": 16,
+          "candidates": 7,
+          "curve": [
+            {
+              "calls": 9,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 17,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 25,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 33,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 41,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 49,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 57,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 65,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 73,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 81,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 89,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 97,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 105,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 113,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 121,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 129,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 137,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 146,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 155,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 164,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 182,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 191,
+              "best_score": 0.7777777777777778
+            }
+          ]
+        },
+        "calls": 191
+      },
+      "harness2-41": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Pilot the joint and Luna's higher-ranked single. Require the joint to beat that single and the incumbent."
+        },
+        "stats": {
+          "calls": 191,
+          "best_score": 0.7777777777777778,
+          "iterations": 16,
+          "candidates": 7,
+          "curve": [
+            {
+              "calls": 9,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 17,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 25,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 33,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 41,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 49,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 57,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 65,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 73,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 81,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 89,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 97,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 105,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 113,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 121,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 129,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 137,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 146,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 155,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 164,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 182,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 191,
+              "best_score": 0.7777777777777778
+            }
+          ]
+        },
+        "calls": 191
+      },
+      "harness2-73": {
+        "artifact": {
+          "prompt": "Can this architecture capture missing interactions and complex patterns?",
+          "tools": "Pilot the joint and Luna's higher-ranked single. Require the joint to beat that single and the incumbent."
+        },
+        "stats": {
+          "calls": 191,
+          "best_score": 0.7777777777777778,
+          "iterations": 16,
+          "candidates": 7,
+          "curve": [
+            {
+              "calls": 9,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 17,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 25,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 33,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 41,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 49,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 57,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 65,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 73,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 81,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 89,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 97,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 105,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 113,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 121,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 129,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 137,
+              "best_score": 0.6666666666666666
+            },
+            {
+              "calls": 146,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 155,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 164,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 173,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 182,
+              "best_score": 0.7777777777777778
+            },
+            {
+              "calls": 191,
+              "best_score": 0.7777777777777778
+            }
+          ]
+        },
+        "calls": 191
+      }
+    }
+  },
+  "lock": "bb6fd092a32aae7c6222357ed2eef2255644d77ff9d167b5e0b1c7fc8fa31ae7"
+}

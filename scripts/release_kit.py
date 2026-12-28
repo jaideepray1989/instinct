@@ -36,6 +36,11 @@ INCLUDE = {
         google.py policy.py prepare.py ranking.py rankings.json refit.py report.py requirements.txt
     """,
     "benchmark/harness/results/": "paired.csv plan.json refits.json",
+    "benchmark/harnesses/": """
+        README.md __init__.py __main__.py evaluation.py experiment.py fit.py
+        report.py review.py split.py splits.json suite.py workflows.py
+    """,
+    "benchmark/harnesses/results/": "panels.json plan.json",
     "benchmark/autoresearch/": """
         BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
         __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
@@ -159,7 +164,8 @@ INCLUDE = {
         test_autoresearch_selective.py test_autoresearch_suites.py test_autoresearch_unified.py
         test_autoresearch_utility_ranking.py test_complementary.py test_configure_github.py
         test_core.py test_critique.py test_docs.py test_expansion.py test_experience.py
-        test_harness.py test_harness_report.py
+        test_harness.py test_harness_report.py test_harnesses.py
+        test_harnesses_fit.py test_harnesses_review.py
         test_leaderboard.py test_memory.py test_proposals.py test_proposals_pages.py
         test_reflection.py test_release_kit.py test_render_docs.py test_scorecard.py
         test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py

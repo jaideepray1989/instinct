@@ -1,18 +1,23 @@
 # Results and verification
 
-Instinct reports three kinds of result. Keep the scores apart, because they answer different questions.
+Instinct reports four kinds of result. Keep the scores apart, because they answer different questions.
 
 - **Trained architectures.** Did the new model beat the old one on held-out data?
+- **Harness optimization.** Did a reusable prompt and tool policy improve on new examples?
 - **Research proposals.** Did an idea match a past experiment that worked?
 - **Code search.** Did the assistant return the right notes?
 
 [Leaderboard](../LEADERBOARD.md) · [Scoring rules](../benchmark/autoresearch/SCORING.md) · [Check the numbers yourself](#reproduce-a-table)
 
+## Harness optimization
+
+Across [six GPT-6 Luna harnesses](../benchmark/harnesses/README.md), the unchanged starters averaged **70.40/100**, supervised Harness² **69.73** and GEPA **68.01**. Both methods improved replication review and lost ground on plateau rescue. Each harness contributes equally, with one policy frozen per optimizer seed. Run `python -m benchmark.harnesses replay` to recalculate the scores.
+
 ## Architecture experiments
 
 | Question | What happened | Evidence |
 |---|---|---|
-| How should Luna spend its probe budget? | Across 240 tasks in three orders, GEPA confirmed 50.69%, Harness² 57.22% and a fixed portfolio 60.42%. GEPA used two test probes per task. The others used eight. | [Harness Optimization](../benchmark/harness/README.md) · [Paired decisions](../benchmark/harness/results/paired.csv) |
+| How should Luna spend its probe budget? | Across 240 tasks in three orders, GEPA confirmed 50.69%, Harness² 57.22% and a fixed portfolio 60.42%. GEPA used two test probes per task. The others used eight. | [Architecture selection study](../benchmark/harness/README.md) · [Paired decisions](../benchmark/harness/results/paired.csv) |
 | Does memory rescue missed improvements? | On 50 Hard Discovery tasks, evidence-gated memory confirmed 29 improvements, independent generation 28, complementary generation 27 and plain Max 25. | [Four-policy study](../results/complementary/README.md) · [CSV](../results/complementary/discovery.csv) |
 | Should a memory idea replace an independent draft? | It didn't help here. With a margin for uncertainty, memory replaced 134 drafts over five orders and confirmed 29.2 improvements per 50 tasks. Plain Max confirmed 30. Only one task differed. | [Unified selection](../results/unified/README.md) · [Decision log](../results/unified/decisions.csv) |
 | Does learning from earlier edits improve the ranking? | It didn't help here either. Over five orders of 50 tasks, the evidence gate averaged 27.8 confirmations and every utility variant 27.6. All six policies started from the same drafts and covered 119 of 175 plans. | [Ranking study](../results/utility/README.md) · [Learning curve](../results/utility/learning-curve.svg) |
@@ -48,7 +53,7 @@ Python 3.10 or newer is enough. Nothing is downloaded or trained. This command c
 python -m scripts.leaderboard --check
 ```
 
-For the separate [GPT-6 Luna harness comparison](../benchmark/harness/README.md), use `python -m benchmark.harness replay`. It recalculates all 240 task outcomes across three orders.
+For the earlier [architecture selection study](../benchmark/harness/README.md), use `python -m benchmark.harness replay`. It recalculates all 240 task outcomes across three orders.
 
 To print a single memory study, use one of these. In order, they cover complementary generation, utility ranking and unified selection. Add `--json` for machine-readable output.
 
