@@ -1,6 +1,6 @@
 # Quickstart
 
-Choose one path. Both examples run offline after installation and need no API key.
+Use the [`stable` branch](https://github.com/jaideepray1989/instinct/tree/stable) for both the assistant and the architecture benchmarks. Both examples run offline after installation and need no API key.
 
 | Goal | Environment | What you get |
 |---|---|---|
@@ -33,7 +33,7 @@ With repository access, install directly from GitHub. If you already have a sour
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'git+https://github.com/jaideepray1989/Instinct.git@main'
+python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@stable'
 modelgrove --version
 modelgrove demo
 modelgrove ask sequence "How does learning rate warmup work?" -k 1
@@ -46,8 +46,8 @@ The demo checks whether adding a topic on sequence leakage helps on four held-ou
 Use a fresh shell. The benchmark code and datasets live in the checkout. Run the following from its root after cloning. The [pinned CPU environment](../benchmark/autoresearch/requirements.txt) includes a CPU build of PyTorch.
 
 ```bash
-git clone https://github.com/jaideepray1989/Instinct.git
-cd Instinct
+git clone --branch stable --single-branch --no-tags https://github.com/jaideepray1989/instinct.git
+cd instinct
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r benchmark/autoresearch/requirements.txt

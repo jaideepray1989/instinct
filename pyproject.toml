@@ -32,18 +32,17 @@ modelgrove demo
 modelgrove ask sequence "Which optimizer and learning rate control training?" -k 1
 ```
 
-See the [Instinct guide](https://github.com/jaideepray1989/Instinct#readme)
-for the Python API and optional semantic search. Running the
-[AutoResearch training tasks](https://github.com/jaideepray1989/Instinct/tree/main/benchmark/autoresearch)
-or [Research Proposals](https://github.com/jaideepray1989/Instinct/tree/main/benchmark/proposals)
-requires a checkout of the repository.
+See the [Instinct guide](https://github.com/jaideepray1989/instinct/tree/stable#readme)
+for the Python API and optional semantic search. Use the `stable` branch to run the
+[AutoResearch training tasks](https://github.com/jaideepray1989/instinct/tree/stable/benchmark/autoresearch)
+or [Research Proposals](https://github.com/jaideepray1989/instinct/tree/stable/benchmark/proposals).
 """
 
 [project.optional-dependencies]
 semantic = ["torch>=2.2", "transformers>=4.44,<5", "safetensors>=0.4"]
 
 [project.urls]
-Documentation = "https://github.com/jaideepray1989/Instinct#readme"
+Documentation = "https://github.com/jaideepray1989/instinct/tree/stable#readme"
 Repository = "https://github.com/jaideepray1989/Instinct"
 Issues = "https://github.com/jaideepray1989/Instinct/issues"
 
