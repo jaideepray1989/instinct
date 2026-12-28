@@ -10,6 +10,7 @@ on:
       - 'results/utility/**'
       - 'results/unified/**'
       - 'examples/architecture_example.py'
+      - 'examples/researchers/**'
       - 'tests/test_architecture_example.py'
       - 'tests/test_*scorecard.py'
       - 'scripts/*scorecard.py'

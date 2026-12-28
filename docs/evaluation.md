@@ -12,6 +12,8 @@ You bring the agent. It can be a person, a language model or a program. Instinct
 
 New here? Start with the Transfer trial. It walks through one complete evaluation.
 
+To compare several policies on the same data and refit seeds, follow the [paired researcher example](../examples/researchers/README.md). It shows how to lock all three researchers' choices before scoring and trace the effect of a handoff.
+
 For the first two, set up the [CPU environment](quickstart.md#train-and-score-a-model). Run everything from the checkout root in Bash. The [evaluation protocol](../benchmark/autoresearch/PROTOCOL.md) covers data access and the limits of small CPU workloads.
 
 ## Run a blind Transfer trial

@@ -112,6 +112,12 @@ INCLUDE = {
     "docs/manual/": "home.html manual.css manual.js page.html",
     "docs/report/": "build.py",
     "examples/": "agent_memory.py architecture_example.py audit.py",
+    "examples/researchers/": """
+        README.md __init__.py __main__.py paired.csv router.py runner.py scorecard.py
+    """,
+    "examples/researchers/policies/": """
+        __init__.py ada_grid.py ada_invent.py bo_grid.py bo_invent.py
+    """,
     "core/": """
         __init__.py __main__.py autoresearch.py cli.py combined.py critique.py graph.py grow.py
         harvest.py impact.py reflection.py search.py taxonomy.py tutorial.py
@@ -143,6 +149,7 @@ INCLUDE = {
         test_autoresearch_models.py test_autoresearch_paper_memory.py
         test_autoresearch_pilot.py test_autoresearch_plateau.py test_autoresearch_quickstart.py
         test_autoresearch_research.py test_autoresearch_researcher.py
+        test_autoresearch_researchers.py
         test_autoresearch_resources.py test_autoresearch_scoring.py
         test_autoresearch_selective.py test_autoresearch_suites.py test_autoresearch_unified.py
         test_autoresearch_utility_ranking.py test_complementary.py test_configure_github.py

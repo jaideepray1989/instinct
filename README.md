@@ -66,6 +66,8 @@ To check that everything works on your machine, run `python -m scripts.verify_ar
 
 ## Evaluate your own agent
 
+Try the [Ada, Bo and Hybrid example](examples/researchers/README.md) to compare two research strategies and see what happens when one takes over after a plateau. Run `python -m examples.researchers replay` to inspect the saved 240-task comparison without training.
+
 Follow the [evaluator guide](docs/evaluation.md). Two rules keep the results trustworthy.
 
 - **Show the agent only the exported packet.** Case pages, examples and result tables contain the answers.
