@@ -10,10 +10,13 @@ from . import experiment as exp
 from .oss import suite as oss
 from .oss.hard import contracts, decoding
 from .oss.hard import suite as hard
+from .oss.resilience import suite as resilience
 from .report import LABELS, render
 from .suite import CATALOG, Suite
 
 TRACKS = ("architecture", "oss")
+PANELS = {"resilience": resilience, "hard": hard, "standard": oss}
+DEFAULT_OSS = "resilience"
 ALL_TASKS = {**CATALOG, **oss.CATALOG}
 
 
@@ -48,22 +51,46 @@ def inspect_tools(suite, task, args, plan, traces):
     print(row["question"])
     for i, tool in enumerate(row["tools"], 1):
         print(f"{i}. {tool['name']}")
-    if isinstance(suite, hard.Suite):
+    if isinstance(suite, (hard.Suite, resilience.Suite)):
         print(contracts.RULES[task.id])
-        print(json.dumps(suite.states[key], ensure_ascii=False))
+        if isinstance(suite, resilience.Suite):
+            print(resilience.events.COMMON, resilience.events.RULES[task.id])
+            print("Reservation", json.dumps(suite.states[key][0], ensure_ascii=False))
+            print("Changes", json.dumps(suite.updates[key], ensure_ascii=False))
+            print("Dispatch", json.dumps(suite.states[key][1], ensure_ascii=False))
+        else:
+            print(json.dumps(suite.states[key], ensure_ascii=False))
     for label, candidate, run in _inspect_runs(task, args.seed, plan, traces[task.id]):
         trace = run[key]
         print(f"\n{label}   {suite.score({key: trace})[key]:.0f}/1")
         print(candidate["prompt"])
         print(candidate["tools"])
-        if isinstance(suite, hard.Suite):
+        if isinstance(suite, (hard.Suite, resilience.Suite)):
             raw = suite.raw_replies[key][trace["calls"][0]["prompt"]]
             _, edits = decoding.normalize(task.id, raw)
             if edits:
                 print("Raw response", json.dumps(raw, ensure_ascii=False))
                 print("Normalized", ", ".join(edits))
+        if isinstance(suite, resilience.Suite):
+            prompt = trace["calls"][1]["prompt"]
+            print("Follow-up", resilience.protocol.GUIDANCE[prompt])
+            print(
+                "Raw update response",
+                json.dumps(suite.followups[key][prompt], ensure_ascii=False),
+            )
         print(json.dumps(trace, ensure_ascii=False))
-        if isinstance(suite, hard.Suite):
+        if isinstance(suite, resilience.Suite):
+            details = resilience.grade(row, suite.states[key], trace)
+            print("Checks", json.dumps(details))
+            if details["decision"]:
+                print(
+                    "Expected plans",
+                    [
+                        contracts.expected(task.id, s, trace["output"]["decision"])
+                        for s in suite.states[key]
+                    ],
+                )
+        elif isinstance(suite, hard.Suite):
             details = hard.judge.grade(row, suite.states[key], trace)
             if details["semantic"]:
                 print(
@@ -115,7 +142,7 @@ def run(args):
             raise ValueError("Task does not belong to that track")
         track = implied
     difficulty = getattr(args, "difficulty", None)
-    panel = oss if difficulty == "standard" else hard
+    panel = PANELS[difficulty or DEFAULT_OSS]
     if difficulty and track == "architecture":
         raise ValueError("--difficulty applies to OSS tool use only")
     if difficulty and not track:
@@ -131,8 +158,16 @@ def run(args):
         runs = json.loads((folder / "plan.json").read_text(encoding="utf-8"))["runs"]
         track = "oss" if runs.keys() <= oss.CATALOG.keys() else "architecture"
     cache = getattr(args, "cache", None)
+    initial_cache = getattr(args, "initial_cache", None)
+    if initial_cache and (panel is not resilience or not cache):
+        raise ValueError("--initial-cache requires a matching resilience --cache")
+    options = {}
+    if cache:
+        options["cache"] = cache
+    if initial_cache:
+        options["initial_cache"] = initial_cache
     if args.action == "headroom":
-        suite = panel.Suite(cache) if cache else panel.Suite()
+        suite = panel.Suite(**options)
         print(
             f"Development only · {suite.model} · exhaustive diagnostic outside optimizer budgets"
         )
@@ -149,15 +184,15 @@ def run(args):
     if args.action == "replay" and not track:
         print("Architecture research")
         print(render(exp.replay()))
-        print("\nOSS tool use · hard")
-        suite = hard.Suite()
-        print(render(hard.replay(suite=suite), model=suite.model))
+        print(f"\nOSS tool use · {DEFAULT_OSS}")
+        suite = panel.Suite()
+        print(render(panel.replay(suite=suite), model=suite.model))
         return
     track = track or "architecture"
     is_oss = track == "oss"
     suite_type = panel.Suite if is_oss else Suite
     catalog = suite_type.catalog
-    make_suite = partial(suite_type, cache=cache) if cache else suite_type
+    make_suite = partial(suite_type, **options) if options else suite_type
     if not folder:
         args.folder = panel.RESULTS if is_oss else exp.RESULTS
     if args.action == "show":
@@ -165,8 +200,15 @@ def run(args):
         fields = task.describe()
         # Only rename the display field. The saved plan hashes task.describe().
         fields["unoptimized"] = fields.pop("starter")
-        if is_oss and panel is hard:
+        if is_oss and panel in (hard, resilience):
             fields["gateway_rule"] = contracts.RULES[task.id]
+        if is_oss and panel is resilience:
+            fields["updates"] = (
+                resilience.events.COMMON + " " + resilience.events.RULES[task.id]
+            )
+            fields["followup_prompts"] = dict(
+                zip(task.variants["prompt"], resilience.protocol.GUIDANCE, strict=True)
+            )
         fields["examples"] = make_suite().examples(task)
         print(json.dumps(fields, indent=2))
         return
@@ -222,6 +264,7 @@ def run(args):
         return
     if is_oss:
         suite = make_suite()
+        print(f"OSS tool use · {difficulty or DEFAULT_OSS}")
         print(render(panel.replay(args.folder, suite), model=suite.model))
     else:
         print(render(exp.replay(args.folder)))
@@ -251,8 +294,8 @@ def main():
         if name != "refit":
             p.add_argument(
                 "--difficulty",
-                choices=("hard", "standard"),
-                help="OSS only. Defaults to hard. Use standard for the original panel.",
+                choices=PANELS,
+                help="OSS only. Defaults to resilience. Use hard for a single plan or standard for decisions alone.",
             )
         if name in ("list", "run", "optimize", "replay"):
             p.add_argument(
@@ -262,6 +305,11 @@ def main():
             )
         if name not in ("list", "refit", "show"):
             p.add_argument("--cache", type=Path, help="Alternate OSS response cache")
+            p.add_argument(
+                "--initial-cache",
+                type=Path,
+                help="Resilience only. Hard responses paired with the follow-up cache",
+            )
         if name in ("show", "score", "export", "inspect", "optimize", "run"):
             p.add_argument(
                 "--task",

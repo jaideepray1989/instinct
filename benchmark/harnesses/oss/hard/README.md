@@ -1,13 +1,15 @@
 # Hard OSS tool use
 
+Use `--difficulty hard` to run this single-plan study. [Resilience](../resilience/README.md) is the current default.
+
 **Can an optimizer improve how a model uses one extra tool?** Each harness selects one prompt and decides when to spend a single local helper call. The deployed harness must get the source decision and both parts of its execution plan right. Reuse the same harness on every test request.
 
 Run from the checkout or [benchmark kit](../../../../docs/kit.md) with Python 3.10 or later. Replay uses only the standard library.
 
 ```bash
-python -m benchmark.harnesses replay --track oss
+python -m benchmark.harnesses replay --track oss --difficulty hard
 python -m benchmark.harnesses.oss.hard.report
-python -m benchmark.harnesses headroom
+python -m benchmark.harnesses headroom --difficulty hard
 python -m benchmark.harnesses replay --track oss --difficulty standard
 ```
 
@@ -112,11 +114,11 @@ See the [installation and artifact instructions](../README.md#fit-and-score). A 
 
 ```bash
 work=$(mktemp -d)
-python -m benchmark.harnesses run --track oss --workers 3 --out "$work/study"
-python -m benchmark.harnesses show --task bfcl-parallel
-python -m benchmark.harnesses inspect --task bfcl-router --episode multiple_31 --seed 17
-python -m benchmark.harnesses inspect --task bfcl-parallel --episode parallel_multiple_36 --seed 17
-python -m benchmark.harnesses inspect --task when2call-clarify \
+python -m benchmark.harnesses run --track oss --difficulty hard --workers 3 --out "$work/study"
+python -m benchmark.harnesses show --difficulty hard --task bfcl-parallel
+python -m benchmark.harnesses inspect --difficulty hard --task bfcl-router --episode multiple_31 --seed 17
+python -m benchmark.harnesses inspect --difficulty hard --task bfcl-parallel --episode parallel_multiple_36 --seed 17
+python -m benchmark.harnesses inspect --difficulty hard --task when2call-clarify \
   --episode 3af9f4e6-38be-4571-b74f-d626def4742e --seed 17
 ```
 
@@ -132,8 +134,8 @@ Use one new session for each prompt and group, six sessions in all. Give the mod
 ```bash
 python -m benchmark.harnesses.oss.hard.protocol collect --responses "$work/inputs" \
   --model gpt-6-luna --effort low --out "$work/cache.json"
-python -m benchmark.harnesses run --track oss --cache "$work/cache.json" --out "$work/new"
-python -m benchmark.harnesses replay --cache "$work/cache.json" --folder "$work/new"
+python -m benchmark.harnesses run --track oss --difficulty hard --cache "$work/cache.json" --out "$work/new"
+python -m benchmark.harnesses replay --difficulty hard --cache "$work/cache.json" --folder "$work/new"
 ```
 
 Supply the actual model and effort when collecting. The collector checks numbering, order, coverage, packet hashes and confidence. Model identity and reasoning effort are caller-supplied. To repeat the unoptimized control separately, use `--control` on both export and collect, a fresh folder and two sessions for `p0` only. The published diagnostic uses the saved low-effort control.

@@ -179,10 +179,16 @@ def main():
     cli.add_argument("action", choices=["export", "collect"])
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--responses", type=Path)
+    cli.add_argument(
+        "--initial-cache",
+        type=Path,
+        default=initial.CACHE,
+        help="First-stage hard response cache used to build these workloads",
+    )
     cli.add_argument("--model")
     cli.add_argument("--effort")
     args = cli.parse_args()
-    panel = hard.Suite()
+    panel = hard.Suite(args.initial_cache)
     if args.action == "export":
         export(panel, args.out)
     elif args.responses and args.model and args.effort:

@@ -61,11 +61,15 @@ def _feedback(task, inputs):
 class Suite(standard.Suite):
     catalog = CATALOG
 
-    def __init__(self, cache=protocol.CACHE):
+    def __init__(self, cache=protocol.CACHE, *, initial_cache=None):
         base = hard.Suite()
         spec = json.loads(STUDY.read_text(encoding="utf-8"))
         if spec != specification(base):
             raise ValueError("Resilience protocol changed")
+        if initial_cache is not None:
+            # Never pair a new source decision with a different workload's plan.
+            # protocol.validate binds every follow-up packet to this exact cache.
+            base = hard.Suite(initial_cache)
         record = json.loads(Path(cache).read_text(encoding="utf-8"))
         if Path(cache).resolve() == protocol.CACHE.resolve() and any(
             record[k] != spec[k] for k in ("model", "effort")

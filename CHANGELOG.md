@@ -2,9 +2,11 @@
 
 ## Unreleased
 
+* Added [Resilience](benchmark/harnesses/oss/resilience/README.md) as the default OSS comparison. The same decision must survive an update, with two model proposals and one helper call per request. Use `--difficulty hard` to replay earlier single-plan runs.
+
 * Normalized unambiguous JSON wrappers before policy selection, reran [the hard OSS comparison](benchmark/harnesses/oss/hard/README.md) on the same Luna low responses, and renamed the baseline to **Unoptimized**. The CLI accepts `--method unoptimized` and the old `--method starter` alias. The public `show` field is now `unoptimized`.
 
-* Made [hard OSS tool use](benchmark/harnesses/oss/hard/README.md) the default. It measures decisions and execution plans with GPT-6 Luna at low effort. The original run is available with `--difficulty standard`.
+* Added [hard OSS tool use](benchmark/harnesses/oss/hard/README.md). It measures decisions and execution plans with GPT-6 Luna at low effort. The original run is available with `--difficulty standard`.
 * Added the [OSS tool-use track](benchmark/harnesses/oss/README.md) with six harness tasks derived from BFCL, API-Bank and When2Call.
 * Added [Harness Optimization](benchmark/harnesses/README.md) with six reusable architecture research harnesses, offline scoring and a comparison of GEPA and supervised Harness². The earlier [architecture selection study](benchmark/harness/README.md) remains available.
 

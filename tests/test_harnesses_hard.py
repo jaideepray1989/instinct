@@ -178,7 +178,15 @@ class HardHarnesses(unittest.TestCase):
 
     def test_public_baseline_alias(self):
         def export(*args):
-            argv = ["harnesses", "export", "--task", "bfcl-parallel", *args]
+            argv = [
+                "harnesses",
+                "export",
+                "--difficulty",
+                "hard",
+                "--task",
+                "bfcl-parallel",
+                *args,
+            ]
             with patch("sys.argv", argv), redirect_stdout(StringIO()) as output:
                 main()
             return json.loads(output.getvalue())
@@ -192,6 +200,8 @@ class HardHarnesses(unittest.TestCase):
         argv = [
             "harnesses",
             "inspect",
+            "--difficulty",
+            "hard",
             "--task",
             "bfcl-router",
             "--episode",
@@ -214,8 +224,12 @@ class HardHarnesses(unittest.TestCase):
                 main()
             return json.loads(output.getvalue())
 
-        current = show()
-        self.assertEqual(current, show("--difficulty", "hard"))
+        current = show("--difficulty", "hard")
+        default = show()
+        self.assertEqual(default, show("--difficulty", "resilience"))
+        self.assertEqual(default["model_call_limit"], 2)
+        self.assertEqual(default["helper_limit"], 1)
+        self.assertEqual(default["examples"], current["examples"])
         self.assertEqual(current["unoptimized"], suite.CATALOG["bfcl-parallel"].starter)
         self.assertNotIn("starter", current)
         self.assertEqual(current["model_call_limit"], 1)

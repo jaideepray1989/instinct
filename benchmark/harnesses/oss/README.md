@@ -23,11 +23,14 @@ python -m benchmark.harnesses headroom
 
 ## Choose a difficulty
 
-**[Hard](hard/README.md) is the default.** It adds a two-part execution plan to each decision. The optimizer can change the prompt and choose how to spend one local helper call. The [hard run](hard/README.md) uses GPT-6 Luna at low effort. Its matched control runs the unoptimized harness on the original requests at low effort.
+**[Resilience](resilience/README.md) is the default.** The harness must make a correct decision and produce two valid plans for the same request, one at reservation and another at dispatch after a configuration change. It has two model proposals and one shared helper call.
 
-**Standard** reproduces the earlier medium-effort study below. Append `--difficulty standard` to any OSS harness command to use that prompt bank, cache and scorer. The two difficulties share all six jobs and 240 source rows. Their scores measure different objectives.
+**[Hard](hard/README.md)** adds a single two-part execution plan to each decision. The optimizer can change the prompt and choose how to spend one local helper call. The [hard run](hard/README.md) uses GPT-6 Luna at low effort. Its matched control runs the unoptimized harness on the original requests at low effort.
+
+**Standard** reproduces the earlier medium-effort study below. Append `--difficulty standard` to any OSS harness command to use that prompt bank, cache and scorer. All three settings share all six jobs and 240 source rows. Their scores measure different objectives.
 
 ```bash
+python -m benchmark.harnesses replay --track oss --difficulty hard
 python -m benchmark.harnesses replay --track oss --difficulty standard
 python -m benchmark.harnesses headroom --difficulty standard
 ```
@@ -61,7 +64,7 @@ The user asks for the temperature in Berkeley. The only weather tool needs coord
 
 ## Fit and score
 
-These examples use the hard default. Include `--difficulty standard` on each command to reproduce the original study, including when loading a previous folder.
+These examples use Resilience. Include `--difficulty hard` or `--difficulty standard` on every command for previous studies, including when loading a saved folder.
 
 Use Python 3.12 with Git and the pinned optimizer dependencies. These jobs do not require PyTorch, a GPU, an API key or fresh training runs for the underlying model.
 
@@ -75,7 +78,7 @@ python -m benchmark.harnesses export --task bfcl-parallel --method gepa \
 python -m benchmark.harnesses score --task bfcl-parallel --candidate "$work/harness.json"
 ```
 
-To fit only one job, replace `--track oss` with `--task bfcl-parallel`. To try another artifact, choose the exact `prompt` and `tools` strings listed by `show`. The `score` command uses test labels. Keep it outside the tuning loop. For a [custom optimizer](../README.md#implement-an-optimizer), import `Suite` and `CATALOG` from `benchmark.harnesses.oss.hard.suite` (hard) or `benchmark.harnesses.oss.suite` (standard) and use the same `research` callback.
+To fit only one job, replace `--track oss` with `--task bfcl-parallel`. To try another artifact, choose the exact `prompt` and `tools` strings listed by `show`. The `score` command uses test labels. Keep it outside the tuning loop. For a [custom optimizer](../README.md#implement-an-optimizer), import `Suite` and `CATALOG` from `benchmark.harnesses.oss.resilience.suite` (default), `benchmark.harnesses.oss.hard.suite` (hard) or `benchmark.harnesses.oss.suite` (standard) and use the same `research` callback.
 
 ### Standard search space and budget
 
@@ -107,7 +110,7 @@ python -m benchmark.harnesses.oss.sources --cache "$work/data" --download
 
 ### Collect a new standard response cache
 
-See the [separate hard collection instructions](hard/README.md#collect-new-responses) for the default panel.
+See the separate instructions for [Resilience](resilience/README.md#collect-new-responses) or [Hard](hard/README.md#collect-new-responses) for the two planning settings.
 
 ```bash
 work=$(mktemp -d)
