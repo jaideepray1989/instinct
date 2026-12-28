@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'benchmark/autoresearch/**'
+      - 'benchmark/harness/**'
       - 'benchmark/paper_memory/**'
       - 'benchmark/combined/**'
       - 'core/memory/**'
@@ -23,6 +24,7 @@ on:
       - 'benchmark/proposals/oss/requirements.txt'
       - 'scripts/verify_architectures.py'
       - 'tests/test_autoresearch*.py'
+      - 'tests/test_harness*.py'
       - '.github/workflows/autoresearch.yml'
   pull_request:
   workflow_dispatch:
@@ -43,6 +45,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r benchmark/autoresearch/requirements.txt
+      - run: python -m pip install -r benchmark/harness/requirements.txt
+      - run: python -m unittest discover -s tests -p 'test_harness*.py' -v
+      - run: python -m benchmark.harness replay
       - run: python -m unittest discover -s tests -p 'test_autoresearch*.py' -v
       - run: python -m unittest discover -s tests -p 'test_*scorecard.py' -v
       - run: python -m unittest discover -s tests -p 'test_architecture_example.py' -v

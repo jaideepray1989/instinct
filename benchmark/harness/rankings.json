@@ -1,0 +1,1455 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "prompts": [
+    "Is this a promising architecture to test next?",
+    "Does this simple change address the main bottleneck without overfitting?",
+    "Can this architecture capture missing interactions and complex patterns?",
+    "Look for an inductive bias that matches the data. Should this change generalize to unseen examples?"
+  ],
+  "instruction": "You are the architecture researcher. For each independent task rank all the proposed architectures by expected improvement over the incumbent, most promising first. Use the following question to guide your ranking. Respect the objective. On compression tasks reduce elements while retaining quality within 5% relative loss or 0.02 absolute ranking or accuracy. The letters are arbitrary. Use only this packet and your own ML knowledge, with no tools for research, data access or training. Return one line per task with its number and a permutation of its letters, for example 001 CADB. No reasons.",
+  "batch": 12,
+  "menus": "0886dd0a2b73d19587e7efc8b923af86e01c9c0f8f6ae34302aafb145ca6bbf9",
+  "orders": {
+    "diagnosis.dnn.probe-244f47": [
+      "EFGCBDA",
+      "FEGCBDA",
+      "FCGEBAD",
+      "GFEACBD"
+    ],
+    "diagnosis.dnn.probe-45867a": [
+      "EFGBDAC",
+      "GEBFADC",
+      "GBCFEAD",
+      "CGBADEF"
+    ],
+    "diagnosis.dnn.probe-4a9f50": [
+      "DGEFABC",
+      "GDBEFAC",
+      "GBCDFEA",
+      "FECABDG"
+    ],
+    "diagnosis.dnn.probe-8118e2": [
+      "EFGDBAC",
+      "DEBFCGA",
+      "DFCBEAG",
+      "CDAGBFE"
+    ],
+    "diagnosis.dnn.probe-d3ebf2": [
+      "GAFBCDE",
+      "AGCBEDF",
+      "ACGBEFD",
+      "ABDECFG"
+    ],
+    "diagnosis.dnn.probe-e61bd6": [
+      "EFGCBDA",
+      "CEFADBG",
+      "CFGEADB",
+      "CGDBAFE"
+    ],
+    "diagnosis.dnn.probe-e99474": [
+      "EFGCBDA",
+      "BEFAGDC",
+      "BCADEFG",
+      "BCGDAFE"
+    ],
+    "diagnosis.gr.probe-062286": [
+      "BEGDCFA",
+      "EBCDFGA",
+      "EBCDAFG",
+      "EBCDFGA"
+    ],
+    "diagnosis.gr.probe-24eae9": [
+      "BFEGACD",
+      "CBGDEFA",
+      "CBADEFG",
+      "CBGDEFA"
+    ],
+    "diagnosis.gr.probe-32a4c3": [
+      "FDEGACB",
+      "EFGCBDA",
+      "EFCBDAG",
+      "EFCBGDA"
+    ],
+    "diagnosis.gr.probe-3a5fd1": [
+      "DGEFABC",
+      "EDCFGAB",
+      "EDCAFGB",
+      "DCEAFGB"
+    ],
+    "diagnosis.gr.probe-88695a": [
+      "BGEACFD",
+      "EBAFCGD",
+      "EBADCFG",
+      "BEAGFDC"
+    ],
+    "diagnosis.gr.probe-dba6f1": [
+      "AFGBCDE",
+      "FADCEBG",
+      "FCADEBG",
+      "AFDBGEC"
+    ],
+    "diagnosis.gr.probe-e0a810": [
+      "DAFGECB",
+      "ADCEBFG",
+      "ACBDEFG",
+      "ADGBEFC"
+    ],
+    "diagnosis.sets.probe-04c782": [
+      "ADBGEFC",
+      "AFBGDEC",
+      "ABGDFEC",
+      "DGAEBCF"
+    ],
+    "diagnosis.sets.probe-22a005": [
+      "GCFADBE",
+      "GBCEDFA",
+      "GFCDEBA",
+      "CFBGDEA"
+    ],
+    "diagnosis.sets.probe-a4929f": [
+      "FBDGEAC",
+      "FCEBDAG",
+      "FBADECG",
+      "BFDGECA"
+    ],
+    "diagnosis.sets.probe-ac4daf": [
+      "CDEBGFA",
+      "CEBFDAG",
+      "CABDEFG",
+      "DCEABFG"
+    ],
+    "diagnosis.sets.probe-b7b4b2": [
+      "EGAFCBD",
+      "EDBFGCA",
+      "EACDBFG",
+      "GBEFADC"
+    ],
+    "diagnosis.sets.probe-c69a53": [
+      "CEAGFDB",
+      "CDEGAFB",
+      "CAEDBFG",
+      "EACFGDB"
+    ],
+    "diagnosis.sets.probe-d507f6": [
+      "FGBEDCA",
+      "FBDEACG",
+      "FACDEBG",
+      "CGFDEBA"
+    ],
+    "diagnosis.slm.probe-06ad32": [
+      "ACBEHDFG",
+      "CAHFDBEG",
+      "CAFBDEGH",
+      "ACDBHFGE"
+    ],
+    "diagnosis.slm.probe-39ff9d": [
+      "FCGDEHBA",
+      "ACBDFEHG",
+      "CFADEBGH",
+      "FCEHADGB"
+    ],
+    "diagnosis.slm.probe-73ada8": [
+      "FHEGACBD",
+      "HBEGFCDA",
+      "HBCDEFGA",
+      "FHDGECBA"
+    ],
+    "diagnosis.slm.probe-81a265": [
+      "ABFGECHD",
+      "BEAFCHGD",
+      "BACFEGDH",
+      "ABEFCHGD"
+    ],
+    "diagnosis.slm.probe-d6c09f": [
+      "AHBEFGDC",
+      "AFHBCGED",
+      "AHBCEDGF",
+      "HAFBGDEC"
+    ],
+    "diagnosis.slm.probe-df8c84": [
+      "BHEGFDAC",
+      "BFHEDCAG",
+      "BHCEFDGA",
+      "HBEFAGDC"
+    ],
+    "diagnosis.slm.probe-e5bc24": [
+      "HEFAGBDC",
+      "HFEACBGD",
+      "HEGDAFCB",
+      "EHAFCGDB"
+    ],
+    "diagnosis.slm.probe-ea3588": [
+      "GEBFAHDC",
+      "GAEFBDCH",
+      "GEBDCFHA",
+      "EGBADHFC"
+    ],
+    "diagnosis.tabular.probe-0cb5da": [
+      "EDBFGCA",
+      "EDBGFCA",
+      "ECFGDAB",
+      "EDGAFBC"
+    ],
+    "diagnosis.tabular.probe-10ae49": [
+      "AEFGDCB",
+      "AEGDFBC",
+      "ACEFGBD",
+      "AEGFBDC"
+    ],
+    "diagnosis.tabular.probe-1529ad": [
+      "GAEFBCD",
+      "GABDEFC",
+      "GCDEAFB",
+      "GADBEFC"
+    ],
+    "diagnosis.tabular.probe-679ea7": [
+      "BDFEACG",
+      "BAEGFDC",
+      "BACGDEF",
+      "BGFDECA"
+    ],
+    "diagnosis.tabular.probe-80d230": [
+      "CAFEGBD",
+      "CBAEFGD",
+      "CEGFABD",
+      "CAGFDEB"
+    ],
+    "diagnosis.tabular.probe-d15487": [
+      "GCBDEFA",
+      "GCBEDFA",
+      "GDAEFCB",
+      "GCEFABD"
+    ],
+    "diagnosis.tabular.probe-f04ce3": [
+      "BCFGEAD",
+      "BCAEDFG",
+      "BEDGCFA",
+      "BCGDAFE"
+    ],
+    "diagnosis.temporal.probe-15282b": [
+      "ECAFGBD",
+      "AEGCFBD",
+      "EAGFBCD",
+      "AEGDCFB"
+    ],
+    "diagnosis.temporal.probe-19c768": [
+      "CDFEABG",
+      "ACFDEBG",
+      "CBEADFG",
+      "ACDGBFE"
+    ],
+    "diagnosis.temporal.probe-36cb30": [
+      "CDEBGAF",
+      "ACBDEFG",
+      "ACBDEFG",
+      "ACDGEBF"
+    ],
+    "diagnosis.temporal.probe-55d6b8": [
+      "CEGDAFB",
+      "ACBDEFG",
+      "ACBEDFG",
+      "ACDGEFB"
+    ],
+    "diagnosis.temporal.probe-96ec0a": [
+      "FCEGADB",
+      "DFGCEAB",
+      "FDBECAG",
+      "DFGCEAB"
+    ],
+    "diagnosis.temporal.probe-d3f408": [
+      "ABDFCGE",
+      "FACDEBG",
+      "ADBCEFG",
+      "AFBDCEG"
+    ],
+    "diagnosis.temporal.probe-ee57da": [
+      "EACDFBG",
+      "DECBFAG",
+      "ABECDFG",
+      "DECAFGB"
+    ],
+    "diagnosis.vision.probe-0bc072": [
+      "ADFCBGE",
+      "ADCEBFG",
+      "ABCDEFG",
+      "DACBEFG"
+    ],
+    "diagnosis.vision.probe-24ef7e": [
+      "DBCGFEA",
+      "DBFGEAC",
+      "ADFBCGE",
+      "DBFGECA"
+    ],
+    "diagnosis.vision.probe-326fa5": [
+      "GCBDEFA",
+      "GCBDFEA",
+      "ABCDEFG",
+      "GCBDAEF"
+    ],
+    "diagnosis.vision.probe-690a34": [
+      "EFCGDBA",
+      "EFCDBAG",
+      "ABCDEFG",
+      "EFCGDBA"
+    ],
+    "diagnosis.vision.probe-74ce75": [
+      "GEBFADC",
+      "GBEADFC",
+      "ABCDEFG",
+      "GEFBCDA"
+    ],
+    "diagnosis.vision.probe-ab0a8e": [
+      "CAGFEDB",
+      "CAGDFBE",
+      "ACBDEFG",
+      "ACGDBFE"
+    ],
+    "diagnosis.vision.probe-cf695c": [
+      "CGDABEF",
+      "CEGAFBD",
+      "ABCEFDG",
+      "CGDEBFA"
+    ],
+    "discovery.dnn.catalog-center": [
+      "BECDFA",
+      "EBCADF",
+      "BCAEDF",
+      "EBCDAF"
+    ],
+    "discovery.dnn.compatibility": [
+      "CFABED",
+      "CFAEBD",
+      "CFAEBD",
+      "FCADEB"
+    ],
+    "discovery.dnn.distinctiveness": [
+      "CEBADF",
+      "DFBEAC",
+      "CEABDF",
+      "EACBDF"
+    ],
+    "discovery.dnn.scarcity": [
+      "AFDECB",
+      "AFDBCE",
+      "ADFEBC",
+      "DFAEBC"
+    ],
+    "discovery.dnn.specialist": [
+      "EDCBAF",
+      "ABEFCD",
+      "ECDBAF",
+      "EDBCAF"
+    ],
+    "discovery.dnn.substitutes": [
+      "FBCEAD",
+      "ABDECF",
+      "FCBEDA",
+      "FCBDAE"
+    ],
+    "discovery.dnn.veto": [
+      "EBACDF",
+      "DABCEF",
+      "EBCDAF",
+      "EBCDAF"
+    ],
+    "discovery.gr.comeback": [
+      "DAEFBC",
+      "ADBEFC",
+      "CADBFE",
+      "CDABFE"
+    ],
+    "discovery.gr.coupled-signals": [
+      "ABCEFD",
+      "ABDFCE",
+      "DCABFE",
+      "DACBEF"
+    ],
+    "discovery.gr.follow-through": [
+      "ABEDCF",
+      "AECDBF",
+      "FADCEB",
+      "AFEBDC"
+    ],
+    "discovery.gr.intent-blend": [
+      "ABCFED",
+      "CAEBFD",
+      "DACBFE",
+      "CBAEFD"
+    ],
+    "discovery.gr.organic-click": [
+      "CAFBED",
+      "FCEABD",
+      "ADECBF",
+      "AFEBCD"
+    ],
+    "discovery.gr.price-fit": [
+      "CAEBDF",
+      "ACBEDF",
+      "AFBCED",
+      "ABEDCF"
+    ],
+    "discovery.gr.return-window": [
+      "CEDAFB",
+      "DCEAFB",
+      "BADCEF",
+      "DBCEAF"
+    ],
+    "discovery.sets.consensus": [
+      "AFDBCE",
+      "ADBCFE",
+      "ADCBEF",
+      "ADBCFE"
+    ],
+    "discovery.sets.dispersion": [
+      "ABEFDC",
+      "BFAECD",
+      "BAFEDC",
+      "ABFECD"
+    ],
+    "discovery.sets.gradient": [
+      "AEBDFC",
+      "ADBECF",
+      "AECDBF",
+      "AECDBF"
+    ],
+    "discovery.sets.locality": [
+      "ACFBDE",
+      "DCABEF",
+      "AFCEBD",
+      "ABCDFE"
+    ],
+    "discovery.sets.outlier-rejection": [
+      "ABCDFE",
+      "ADBCFE",
+      "ABECFD",
+      "ADBCEF"
+    ],
+    "discovery.sets.peak-load": [
+      "ADECBF",
+      "ACEBDF",
+      "AECDFB",
+      "ABFDEC"
+    ],
+    "discovery.sets.range": [
+      "BFADEC",
+      "BAFDCE",
+      "ABFCDE",
+      "CEDBFA"
+    ],
+    "discovery.slm.call-or-index": [
+      "ACDBFE",
+      "ADBEFC",
+      "DACFEB",
+      "DCAFBE"
+    ],
+    "discovery.slm.letter-case": [
+      "EACBDF",
+      "EACBDF",
+      "EABDCF",
+      "AECFDB"
+    ],
+    "discovery.slm.line-wrap": [
+      "BEFDCA",
+      "BEACDF",
+      "BEDACF",
+      "BEADFC"
+    ],
+    "discovery.slm.list-boundary": [
+      "DBACFE",
+      "AFBECD",
+      "DAFBCE",
+      "DABFCE"
+    ],
+    "discovery.slm.literal-style": [
+      "ADCEFB",
+      "ACDFBE",
+      "ACDFBE",
+      "ACDFBE"
+    ],
+    "discovery.slm.member-access": [
+      "AEFCDB",
+      "ADBCFE",
+      "EAFCDB",
+      "EFCADB"
+    ],
+    "discovery.slm.operator-end": [
+      "CDBEFA",
+      "CDAEBF",
+      "DCBEAF",
+      "DCBEFA"
+    ],
+    "discovery.tabular.load-zone": [
+      "DAEBCF",
+      "AECFBD",
+      "DCAEBF",
+      "DCEABF"
+    ],
+    "discovery.tabular.normalized-load": [
+      "FDCABE",
+      "AFDCBE",
+      "FDACEB",
+      "FADCEB"
+    ],
+    "discovery.tabular.panel-match": [
+      "ACDBEF",
+      "ABEDCF",
+      "DAEBCF",
+      "CABDFE"
+    ],
+    "discovery.tabular.phase-lock": [
+      "BAFEDC",
+      "BAFEDC",
+      "BFADEC",
+      "BAFEDC"
+    ],
+    "discovery.tabular.relative-order": [
+      "DFAEBC",
+      "ADFEBC",
+      "BEDAFC",
+      "DAFECB"
+    ],
+    "discovery.tabular.risk-band": [
+      "AEDCBF",
+      "EADBFC",
+      "AECBDF",
+      "AECDBF"
+    ],
+    "discovery.tabular.shared-response": [
+      "DAFBCE",
+      "ADBCEF",
+      "ABFDCE",
+      "ADBECF"
+    ],
+    "discovery.temporal.burst-count": [
+      "FABCDE",
+      "AFBCDE",
+      "AFCBDE",
+      "AFDBCE"
+    ],
+    "discovery.temporal.cycle-extremes": [
+      "ACBDEF",
+      "AECBDF",
+      "ACBDEF",
+      "AECFBD"
+    ],
+    "discovery.temporal.delayed-response": [
+      "ABEFCD",
+      "ACBEFD",
+      "DBFECA",
+      "BFADEC"
+    ],
+    "discovery.temporal.energy-decay": [
+      "BAFDCE",
+      "BAFDCE",
+      "BEDFAC",
+      "BAFDCE"
+    ],
+    "discovery.temporal.resonance": [
+      "BCDAEF",
+      "ABCDEF",
+      "ABCFDE",
+      "BACDFE"
+    ],
+    "discovery.temporal.running-record": [
+      "BCADEF",
+      "ACBDEF",
+      "BACEFD",
+      "ACBDEF"
+    ],
+    "discovery.temporal.shock": [
+      "ADFBCE",
+      "DFAECB",
+      "ADFCBE",
+      "ADFBCE"
+    ],
+    "discovery.vision.contrast": [
+      "BEFADC",
+      "FEBADC",
+      "BAFEDC",
+      "EFBADC"
+    ],
+    "discovery.vision.horizontal-blur": [
+      "BEACDF",
+      "EBCADF",
+      "FBACED",
+      "ECFADB"
+    ],
+    "discovery.vision.interlace": [
+      "FACDEB",
+      "FACDEB",
+      "ACDBFE",
+      "FACEDB"
+    ],
+    "discovery.vision.line-art": [
+      "CFBEAD",
+      "CFBAED",
+      "CFAEBD",
+      "BEFACD"
+    ],
+    "discovery.vision.multiple-exposure": [
+      "DAFECB",
+      "ADBEFC",
+      "ADEFBC",
+      "ADFEBC"
+    ],
+    "discovery.vision.occluded": [
+      "ADBEFC",
+      "ADBEFC",
+      "ADEFBC",
+      "AEDBFC"
+    ],
+    "discovery.vision.salt": [
+      "EDCFAB",
+      "EDCFAB",
+      "EADFCB",
+      "EDAFCB"
+    ],
+    "discovery.vision.upsample": [
+      "CABDFE",
+      "ADBFEC",
+      "ABDFCE",
+      "ADBFCE"
+    ],
+    "interactions.dnn.accessory-metrics": [
+      "ABC",
+      "ABC",
+      "ABC",
+      "ABC"
+    ],
+    "interactions.dnn.budget-threshold": [
+      "ABC",
+      "ABC",
+      "ABC",
+      "ACB"
+    ],
+    "interactions.dnn.market-calibration": [
+      "BAC",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.dnn.media-routing": [
+      "BAC",
+      "BAC",
+      "ABC",
+      "BAC"
+    ],
+    "interactions.dnn.playbook-scale": [
+      "BAC",
+      "ABC",
+      "ABC",
+      "BAC"
+    ],
+    "interactions.dnn.story-density": [
+      "ACB",
+      "ABC",
+      "ACB",
+      "ABC"
+    ],
+    "interactions.gr.age-encoding": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.gr.calendar-scale": [
+      "BAC",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.gr.lesson-transfer": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.gr.query-paths": [
+      "CAB",
+      "CAB",
+      "CBA",
+      "CAB"
+    ],
+    "interactions.gr.save-transfer": [
+      "BAC",
+      "BAC",
+      "BCA",
+      "BAC"
+    ],
+    "interactions.gr.session-tail": [
+      "ACB",
+      "ACB",
+      "ACB",
+      "ACB"
+    ],
+    "interactions.sets.bag-proportions": [
+      "ABC",
+      "ABC",
+      "ABC",
+      "ABC"
+    ],
+    "interactions.sets.batch-aggregation": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.sets.cloud-origin": [
+      "BAC",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.sets.robust-location": [
+      "ABC",
+      "ABC",
+      "ACB",
+      "ABC"
+    ],
+    "interactions.slm.byte-bigrams": [
+      "ACB",
+      "ACB",
+      "ACB",
+      "ACB"
+    ],
+    "interactions.slm.call-boundary": [
+      "BAC",
+      "BAC",
+      "BCA",
+      "BAC"
+    ],
+    "interactions.slm.closure-context": [
+      "BCA",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.slm.indent-layout": [
+      "ACB",
+      "CAB",
+      "CAB",
+      "ACB"
+    ],
+    "interactions.slm.key-alignment": [
+      "ACB",
+      "ACB",
+      "ABC",
+      "ACB"
+    ],
+    "interactions.slm.marker-values": [
+      "ACB",
+      "ACB",
+      "ACB",
+      "ACB"
+    ],
+    "interactions.slm.suffix-gates": [
+      "BAC",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.slm.token-mixture": [
+      "ACB",
+      "ABC",
+      "ABC",
+      "ABC"
+    ],
+    "interactions.tabular.assay-curvature": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.tabular.assay-modulation": [
+      "BCA",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.tabular.panel-coverage": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.tabular.progression-residual": [
+      "BAC",
+      "BAC",
+      "BCA",
+      "BAC"
+    ],
+    "interactions.temporal.increment-forecast": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.temporal.lag-calibration": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.temporal.phase-forecast": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.temporal.pulse-spacing": [
+      "CAB",
+      "CAB",
+      "CAB",
+      "CAB"
+    ],
+    "interactions.vision.canvas-borders": [
+      "ABC",
+      "ABC",
+      "ABC",
+      "ABC"
+    ],
+    "interactions.vision.digit-matching": [
+      "ACB",
+      "ACB",
+      "ABC",
+      "ABC"
+    ],
+    "interactions.vision.exposure-norms": [
+      "BAC",
+      "BCA",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.vision.gap-receptive-field": [
+      "BAC",
+      "ABC",
+      "ABC",
+      "BAC"
+    ],
+    "interactions.vision.ink-channels": [
+      "ABC",
+      "CAB",
+      "ABC",
+      "CAB"
+    ],
+    "interactions.vision.noise-threshold": [
+      "CAB",
+      "CAB",
+      "CBA",
+      "CAB"
+    ],
+    "interactions.vision.stroke-pooling": [
+      "BAC",
+      "BAC",
+      "BAC",
+      "BAC"
+    ],
+    "interactions.vision.thumbnail-detail": [
+      "ACB",
+      "ABC",
+      "ABC",
+      "ACB"
+    ],
+    "plateau.dnn.ad-wearout": [
+      "CBAD",
+      "ACBD",
+      "CBAD",
+      "CABD"
+    ],
+    "plateau.dnn.appointments": [
+      "DCBA",
+      "DCAB",
+      "DCAB",
+      "DCAB"
+    ],
+    "plateau.dnn.dispatch": [
+      "ABCD",
+      "ABCD",
+      "ADBC",
+      "ABDC"
+    ],
+    "plateau.dnn.lesson-fit": [
+      "DABC",
+      "BDAC",
+      "DABC",
+      "BCAD"
+    ],
+    "plateau.dnn.seller-trust": [
+      "BDCA",
+      "BCAD",
+      "BDCA",
+      "DBAC"
+    ],
+    "plateau.gr.accessory": [
+      "ABCD",
+      "ADBC",
+      "ACBD",
+      "ADBC"
+    ],
+    "plateau.gr.alternation": [
+      "DABC",
+      "DABC",
+      "DBAC",
+      "DABC"
+    ],
+    "plateau.gr.dislikes": [
+      "ACDB",
+      "ACBD",
+      "ACDB",
+      "ACDB"
+    ],
+    "plateau.gr.household": [
+      "ACDB",
+      "ACDB",
+      "ACDB",
+      "ACDB"
+    ],
+    "plateau.gr.refill": [
+      "ABDC",
+      "ABDC",
+      "ADBC",
+      "BADC"
+    ],
+    "plateau.sets.clearance": [
+      "ADBC",
+      "ADBC",
+      "ACBD",
+      "ADCB"
+    ],
+    "plateau.sets.clearing-price": [
+      "CBAD",
+      "CADB",
+      "CABD",
+      "CADB"
+    ],
+    "plateau.sets.digit-share": [
+      "BDCA",
+      "ADBC",
+      "ADBC",
+      "DBCA"
+    ],
+    "plateau.slm.agreement": [
+      "CADB",
+      "CABD",
+      "ACBD",
+      "CABD"
+    ],
+    "plateau.slm.dialect": [
+      "ADBC",
+      "ADBC",
+      "ABDC",
+      "ADBC"
+    ],
+    "plateau.slm.dialogue": [
+      "BADC",
+      "CBAD",
+      "BDCA",
+      "BCAD"
+    ],
+    "plateau.slm.operator": [
+      "BADC",
+      "CDBA",
+      "ABCD",
+      "CDBA"
+    ],
+    "plateau.slm.statement": [
+      "CBAD",
+      "ABCD",
+      "BACD",
+      "ACBD"
+    ],
+    "plateau.tabular.assay-alcohol": [
+      "ABCD",
+      "BADC",
+      "BADC",
+      "BCAD"
+    ],
+    "plateau.tabular.clock-rate": [
+      "ABDC",
+      "BADC",
+      "ACBD",
+      "BADC"
+    ],
+    "plateau.tabular.dual-gauge": [
+      "DBAC",
+      "ADBC",
+      "DCAB",
+      "DABC"
+    ],
+    "plateau.temporal.coupling-switch": [
+      "CBAD",
+      "CBAD",
+      "CBAD",
+      "BCDA"
+    ],
+    "plateau.temporal.motor-inertia": [
+      "DBCA",
+      "DBCA",
+      "BCDA",
+      "DBCA"
+    ],
+    "plateau.temporal.queue-depth": [
+      "BACD",
+      "BADC",
+      "ABDC",
+      "ABCD"
+    ],
+    "plateau.temporal.rotor-band": [
+      "CDBA",
+      "DCAB",
+      "DCBA",
+      "CADB"
+    ],
+    "plateau.vision.dye-unmixing": [
+      "ABCD",
+      "ACBD",
+      "ABCD",
+      "CABD"
+    ],
+    "plateau.vision.film-pits": [
+      "ABCD",
+      "ABCD",
+      "ABDC",
+      "ABCD"
+    ],
+    "plateau.vision.optical-flow": [
+      "BACD",
+      "BADC",
+      "BACD",
+      "BACD"
+    ],
+    "plateau.vision.scanner-bands": [
+      "ABDC",
+      "ABCD",
+      "ABDC",
+      "BADC"
+    ],
+    "plateau.vision.slanted-writing": [
+      "BACD",
+      "BADC",
+      "DABC",
+      "DABC"
+    ],
+    "search.dnn.ad-fields": [
+      "GDEFCAB",
+      "DBGFCAE",
+      "DBFGCEA",
+      "GDEFCBA"
+    ],
+    "search.dnn.bundle": [
+      "BCGDAFE",
+      "CBDFEAG",
+      "BCFDEAG",
+      "CBGDAEF"
+    ],
+    "search.dnn.support-search": [
+      "CAFBEGD",
+      "ACFEBGD",
+      "FDBGACE",
+      "CAEBDGF"
+    ],
+    "search.gr.basket-compression": [
+      "ADFEBCG",
+      "CDBAEFG",
+      "ADCBGEF",
+      "AEFDCBG"
+    ],
+    "search.gr.lessons": [
+      "DCAGBEF",
+      "ACDGBFE",
+      "ACDFBEG",
+      "ACDGBEF"
+    ],
+    "search.gr.session-turn": [
+      "CDBEAGF",
+      "CGBDEFA",
+      "CGBDEAF",
+      "CDBEAGF"
+    ],
+    "search.sets.batch-defect": [
+      "DEABCFG",
+      "DEABCFG",
+      "AFCDGBE",
+      "EDBACFG"
+    ],
+    "search.slm.alerts": [
+      "FDCGABE",
+      "FCDAGBE",
+      "FDCGABE",
+      "FGDCAEB"
+    ],
+    "search.slm.byte": [
+      "BFGDCAE",
+      "BDFGACE",
+      "GDBFECA",
+      "BDFGCAE"
+    ],
+    "search.slm.indent": [
+      "ABDFEGC",
+      "BDAFEGC",
+      "BADEFCG",
+      "ADBEFGC"
+    ],
+    "search.slm.lag": [
+      "CGBDEFA",
+      "CGBDAEF",
+      "GCDEBFA",
+      "CDBGEFA"
+    ],
+    "search.slm.nesting": [
+      "AEDFGBC",
+      "DABGCEF",
+      "EADGFCB",
+      "DAEGFCB"
+    ],
+    "search.slm.token-kind": [
+      "DCAEGFB",
+      "DCAEGFB",
+      "DCAEGBF",
+      "DCBAGEF"
+    ],
+    "search.tabular.cultivar": [
+      "GCAFBDE",
+      "GBACFDE",
+      "AGFBCDE",
+      "GAFBCDE"
+    ],
+    "search.tabular.tariff": [
+      "GCFEDBA",
+      "GCFAEDB",
+      "GCEFADB",
+      "GCFEABD"
+    ],
+    "search.temporal.demand-cycle": [
+      "BGEACDF",
+      "BEAGCDF",
+      "BEGDACF",
+      "BEGDACF"
+    ],
+    "search.vision.digit-pooling": [
+      "FEGADBC",
+      "EADGBCF",
+      "AECGBDF",
+      "ADGEBFC"
+    ],
+    "search.vision.patch-positions": [
+      "AEGFCDB",
+      "AFECGDB",
+      "AGECFDB",
+      "EACFDGB"
+    ],
+    "search.vision.scan-pairs": [
+      "BCGEAFD",
+      "BCGEAFD",
+      "BECGADF",
+      "BCAGEFD"
+    ],
+    "search.vision.thumbnail": [
+      "CADBEFG",
+      "CDBEAGF",
+      "ACFEDBG",
+      "CADEBGF"
+    ],
+    "transfer.dnn.complements": [
+      "BECFAGD",
+      "BEACDFG",
+      "BGECFAD",
+      "BECFAGD"
+    ],
+    "transfer.dnn.creative": [
+      "AFBGCDE",
+      "ABGDFCE",
+      "AFCGEBD",
+      "BAFGDEC"
+    ],
+    "transfer.dnn.feedback": [
+      "DCBFEAG",
+      "CADBEFG",
+      "DCBFEAG",
+      "BCDAEFG"
+    ],
+    "transfer.dnn.novelty": [
+      "DEFBACG",
+      "EDBFAGC",
+      "EDFBAGC",
+      "EDBFACG"
+    ],
+    "transfer.dnn.price-band": [
+      "CAFEDBG",
+      "CAEFDBG",
+      "AFCGEDB",
+      "FAECDGB"
+    ],
+    "transfer.dnn.promotion": [
+      "GEFACBD",
+      "DGFCAEB",
+      "EBGDAFC",
+      "DGCEAFB"
+    ],
+    "transfer.dnn.slate-scale": [
+      "ADBFCGE",
+      "BDAFCEG",
+      "ADEFGBC",
+      "ADBFCEG"
+    ],
+    "transfer.gr.cross-store": [
+      "GDAEFCB",
+      "GADCEFB",
+      "GADCFBE",
+      "GDAEFCB"
+    ],
+    "transfer.gr.intent-strength": [
+      "DECBGFA",
+      "DGEFCBA",
+      "EDGFABC",
+      "DGEBCFA"
+    ],
+    "transfer.gr.query-history": [
+      "BGECDAF",
+      "AECGBDF",
+      "BGCEDAF",
+      "BGEADFC"
+    ],
+    "transfer.gr.replay": [
+      "CDBAFEG",
+      "CDBAEFG",
+      "CDBEAGF",
+      "CDBAEFG"
+    ],
+    "transfer.gr.tail-sizes": [
+      "FGDABCE",
+      "FGADBCE",
+      "FDAGBEC",
+      "FGDABEC"
+    ],
+    "transfer.gr.uneven-time": [
+      "GCBDAFE",
+      "GCBDAFE",
+      "GBCDAFE",
+      "GDCBFAE"
+    ],
+    "transfer.gr.weekly": [
+      "DGBEAFC",
+      "DGBEACF",
+      "DGBCAEF",
+      "DGEBAFC"
+    ],
+    "transfer.sets.contaminated": [
+      "CBAGDFE",
+      "CBGDAEF",
+      "CBAGDEF",
+      "CBGDAEF"
+    ],
+    "transfer.sets.duplicate": [
+      "FBDACGE",
+      "BFADECG",
+      "FBDACEG",
+      "BFADECG"
+    ],
+    "transfer.sets.freight": [
+      "CBEGDAF",
+      "BCAEDGF",
+      "FCEGADB",
+      "CBEDAFG"
+    ],
+    "transfer.sets.geometry": [
+      "BEDAGFC",
+      "BDEAGFC",
+      "DEAGBFC",
+      "DAEGBFC"
+    ],
+    "transfer.slm.binding": [
+      "EDBACFG",
+      "EDBACFG",
+      "EDBCGAF",
+      "EDBACGF"
+    ],
+    "transfer.slm.call": [
+      "AFBEGDC",
+      "AFBDECG",
+      "AFEBDCG",
+      "AFBEDCG"
+    ],
+    "transfer.slm.consensus": [
+      "AFGCBED",
+      "AFGBEDC",
+      "AFGCBED",
+      "AFGBCDE"
+    ],
+    "transfer.slm.delimiter": [
+      "FCEADBG",
+      "CFADEBG",
+      "CFABEDG",
+      "FCADEBG"
+    ],
+    "transfer.slm.first-last": [
+      "EGCABDF",
+      "EGACBFD",
+      "GECABDF",
+      "EACGBFD"
+    ],
+    "transfer.slm.frequency": [
+      "GBAFCDE",
+      "GBFCADE",
+      "ABGFCDE",
+      "BAGFCDE"
+    ],
+    "transfer.slm.induction": [
+      "BDAFCGE",
+      "BDAFCGE",
+      "BDFCAGE",
+      "BDCFAEG"
+    ],
+    "transfer.slm.order": [
+      "DBEFCGA",
+      "DBEFCAG",
+      "DBEAGFC",
+      "DBEACFG"
+    ],
+    "transfer.slm.register": [
+      "ECDGAFB",
+      "CEBDFAG",
+      "CEADBFG",
+      "CEBDGFA"
+    ],
+    "transfer.slm.relative": [
+      "DFGACEB",
+      "AFDEBGC",
+      "DFBGEAC",
+      "AEFGBCD"
+    ],
+    "transfer.slm.repair": [
+      "EACFBGD",
+      "FAECDGB",
+      "EAFDCGB",
+      "AEFDCBG"
+    ],
+    "transfer.slm.routing": [
+      "ADCBFGE",
+      "BCDFAEG",
+      "BCDAFGE",
+      "BCDFAGE"
+    ],
+    "transfer.slm.suffix": [
+      "FBCAGED",
+      "FCBGDAE",
+      "FBCGADE",
+      "FCBAGED"
+    ],
+    "transfer.slm.switch": [
+      "EDBCFAG",
+      "EDBACFG",
+      "EDACFBG",
+      "EDBAFGC"
+    ],
+    "transfer.tabular.load-coupling": [
+      "FGDCEBA",
+      "CGFDEAB",
+      "FGDCEBA",
+      "FGCDAEB"
+    ],
+    "transfer.tabular.material-grades": [
+      "FEDBAGC",
+      "DEFBGCA",
+      "EFDGBCA",
+      "EGBFADC"
+    ],
+    "transfer.tabular.panel-outage": [
+      "BDFEACG",
+      "BDFEACG",
+      "BFACDGE",
+      "BDFEACG"
+    ],
+    "transfer.temporal.irregular": [
+      "DFBAGEC",
+      "FDBAGCE",
+      "FDBAECG",
+      "FDBACEG"
+    ],
+    "transfer.temporal.lead-lag": [
+      "ACDGBEF",
+      "ACBDGFE",
+      "ACGDBEF",
+      "ACDBGEF"
+    ],
+    "transfer.temporal.pulse-direction": [
+      "FGDABEC",
+      "FGBDAEC",
+      "FGDAEBC",
+      "FADGEBC"
+    ],
+    "transfer.temporal.trend": [
+      "AGBECDF",
+      "AGEDBCF",
+      "GACDEFB",
+      "AGBECDF"
+    ],
+    "transfer.vision.beacon": [
+      "ACEBDFG",
+      "ACBEDFG",
+      "ACEFDBG",
+      "ACBEFDG"
+    ],
+    "transfer.vision.canvas": [
+      "DCBFAGE",
+      "DCFBAEG",
+      "DCBFGAE",
+      "CDFBAGE"
+    ],
+    "transfer.vision.disk-mask": [
+      "FGBADCE",
+      "FBGDAEC",
+      "FGBADEC",
+      "FGBDAEC"
+    ],
+    "transfer.vision.exposure": [
+      "AGCDFBE",
+      "GCAFDBE",
+      "GCABDFE",
+      "GCDFAEB"
+    ],
+    "transfer.vision.fabric": [
+      "ADBEFGC",
+      "ABDFCEG",
+      "ADBFEGC",
+      "ABFEDCG"
+    ],
+    "transfer.vision.grain": [
+      "AFGDECB",
+      "ADBGEFC",
+      "ADBGCFE",
+      "AGBDEFC"
+    ],
+    "transfer.vision.ink-tint": [
+      "BDGAFEC",
+      "DBAGFCE",
+      "DBGFCEA",
+      "DBAGFEC"
+    ],
+    "transfer.vision.marker-order": [
+      "GACEDFB",
+      "GACEDFB",
+      "GACEDFB",
+      "GAECDFB"
+    ],
+    "transfer.vision.particle-count": [
+      "DGBEACF",
+      "DGBEACF",
+      "GDEBFAC",
+      "GFBDEAC"
+    ],
+    "transfer.vision.rotated-stamps": [
+      "ECDABFG",
+      "ECDABFG",
+      "ECDBAFG",
+      "ECDABFG"
+    ],
+    "transfer.vision.sensor-gap": [
+      "BFAECGD",
+      "BFAEGDC",
+      "BEFAGCD",
+      "BFAECGD"
+    ]
+  }
+}

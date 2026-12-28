@@ -8,6 +8,10 @@ Instinct uses generated problems and data available from locally installed depen
 
 The ranking tasks generate simulated features. [Tutorials](core/tutorial.py) generate their own examples. Neither the assistant package nor the training tasks need the former third-party search graphs, GitHub issue titles, source indexes, embedding caches or recommendation histories.
 
+## Harness optimization
+
+The [harness suite](benchmark/harness/README.md) uses separately installed [GEPA](https://github.com/gepa-ai/gepa) (MIT) and [Google Research Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191) (Apache-2.0). The release includes GPT-6 Luna’s rankings of Instinct architecture options. The optimizer packages and model weights are external.
+
 ## Research Proposals
 
 * **WinningIdeaBench** contributes the [original 72 cases](benchmark/proposals/archive/original/README.md#licence). Its code is available under [Apache 2.0](benchmark/proposals/archive/original/LICENSE) and data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Instinct replaced quotation excerpts with source locators, added titles and summaries, grouped cases and rendered the measurements as tables. Preserve this attribution, the data license, the [source references](benchmark/proposals/archive/original/data/answers.jsonl) and descriptions of changes. Cited publications retain their own terms.
