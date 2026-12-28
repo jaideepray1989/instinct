@@ -10,6 +10,8 @@ The agent can be a person, a script or a language model.
 
 [Quickstart](docs/quickstart.md) · [Evaluate your agent](docs/evaluation.md) · [Leaderboard](LEADERBOARD.md) · [Technical report (PDF)](docs/instinct-report.pdf) · [All documentation](docs/index.md) · [Contribute](CONTRIBUTING.md)
 
+![Validation scores guide each edit. Lock one model, then refit it and the baseline on the same seeds for the held-out comparison.](docs/figures/experiment.svg)
+
 ## Run your first experiment
 
 You need Linux x86-64, Python 3.12 and Git. You don't need a GPU, an API key or a dataset download.
@@ -82,7 +84,7 @@ The [scoring rules](benchmark/autoresearch/SCORING.md) define every threshold.
 | Evidence-gated memory | **29/50** | 15.18 | **142/175** |
 | Complementary generation | 27/50 | 15.90 | 141/175 |
 
-Memory confirmed the most improvements here. In two later studies on the same tasks, no memory policy confirmed more improvements than plain Max. The differences are small, and the policies used different amounts of inference.
+Memory confirmed the most improvements here. [Only six tasks](docs/results.md#which-tasks-changed-the-result) had different confirmation outcomes across the four policies. In two later studies on the same tasks, no memory policy confirmed more improvements than plain Max. The differences are small, and the policies used different amounts of inference.
 
 [This study](results/complementary/README.md) · [Ranking study](results/utility/README.md) · [Selection study](results/unified/README.md) · [All three leaderboards](LEADERBOARD.md)
 

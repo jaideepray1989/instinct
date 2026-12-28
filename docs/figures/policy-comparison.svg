@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="508" viewBox="0 0 800 508" role="img" aria-labelledby="title desc"
+     font-family="Liberation Sans, Arial, sans-serif" font-size="21" fill="#172c37">
+  <title id="title">Four policies agreed on 44 of 50 Hard Discovery tasks</title>
+  <desc id="desc">All four confirmed 24 improvements and all missed 20. On the other six tasks, Plain Max confirmed substitutes. Complementary generation added letter case and occluded digits. The evidence gate confirmed those three plus call or index and member access. Independent generation confirmed letter case, occluded digits, call or index and burst count.</desc>
+  <defs>
+    <g id="yes">
+      <circle r="15" fill="#006b61"/>
+      <path d="M-7 0l5 5 9-11" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="no" d="M-7 0H7" stroke="#687f8b" stroke-width="3" stroke-linecap="round"/>
+  </defs>
+  <rect width="800" height="508" rx="16" fill="#f4f8f8"/>
+  <text x="32" y="46" font-size="28" font-weight="700">Four policies agreed on 44 of 50 tasks</text>
+  <text x="32" y="78" fill="#455f6d">All four confirmed an improvement on 24 tasks. On 20, none did.</text>
+
+  <!-- Source: results/complementary/discovery.csv, confirmed by task and policy.
+       Only the six tasks with different outcomes are shown. Totals use all 50. -->
+  <path d="M32 141H768M32 394H768" stroke="#bacecf" stroke-width="1.5"/>
+  <path d="M32 184H768M32 226H768M32 268H768M32 310H768M32 352H768" stroke="#d8e2e3"/>
+  <g font-size="19" font-weight="700" fill="#455f6d" text-anchor="middle">
+    <text x="32" y="126" text-anchor="start">Task</text>
+    <text x="245" y="126">Plain Max</text>
+    <text x="379" y="126">Independent</text>
+    <text x="527" y="126">Evidence gate</text>
+    <text x="693" y="126">Complementary</text>
+  </g>
+  <g transform="translate(0 163)">
+    <text x="32" y="7">Substitutes</text>
+    <use xlink:href="#yes" x="245"/><use xlink:href="#no" x="379"/>
+    <use xlink:href="#yes" x="527"/><use xlink:href="#yes" x="693"/>
+  </g>
+  <g transform="translate(0 205)">
+    <text x="32" y="7">Letter case</text>
+    <use xlink:href="#no" x="245"/><use xlink:href="#yes" x="379"/>
+    <use xlink:href="#yes" x="527"/><use xlink:href="#yes" x="693"/>
+  </g>
+  <g transform="translate(0 247)">
+    <text x="32" y="7">Occluded digits</text>
+    <use xlink:href="#no" x="245"/><use xlink:href="#yes" x="379"/>
+    <use xlink:href="#yes" x="527"/><use xlink:href="#yes" x="693"/>
+  </g>
+  <g transform="translate(0 289)">
+    <text x="32" y="7">Call or index</text>
+    <use xlink:href="#no" x="245"/><use xlink:href="#yes" x="379"/>
+    <use xlink:href="#yes" x="527"/><use xlink:href="#no" x="693"/>
+  </g>
+  <g transform="translate(0 331)">
+    <text x="32" y="7">Member access</text>
+    <use xlink:href="#no" x="245"/><use xlink:href="#no" x="379"/>
+    <use xlink:href="#yes" x="527"/><use xlink:href="#no" x="693"/>
+  </g>
+  <g transform="translate(0 373)">
+    <text x="32" y="7">Burst count</text>
+    <use xlink:href="#no" x="245"/><use xlink:href="#yes" x="379"/>
+    <use xlink:href="#no" x="527"/><use xlink:href="#no" x="693"/>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="700" fill="#006b61">
+    <text x="32" y="430" text-anchor="start" fill="#172c37">All tasks</text>
+    <text x="245" y="430">25/50</text>
+    <text x="379" y="430">28/50</text>
+    <text x="527" y="430">29/50</text>
+    <text x="693" y="430">27/50</text>
+  </g>
+  <use xlink:href="#yes" x="47" y="471"/>
+  <use xlink:href="#no" x="381" y="471"/>
+  <text x="74" y="478">Confirmed improvement</text>
+  <text x="408" y="478">No confirmed improvement</text>
+</svg>

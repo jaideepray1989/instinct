@@ -2,6 +2,8 @@
 
 Instinct tests ML research decisions. Pick a task, run a fixed number of experiments, lock one model, then score it on held-out data. The same tools work for a person, a script or an agent.
 
+![Validation scores guide the search. After locking one model, Instinct refits it and the reference model on matching seeds.](figures/experiment.svg)
+
 ## Start here
 
 | I want to… | Read this | I end up with |

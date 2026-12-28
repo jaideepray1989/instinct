@@ -102,6 +102,10 @@ INCLUDE = {
         instinct-report.pdf kit.md quickstart.md release.md requirements.txt results.md
         technical-report.md
     """,
+    "docs/figures/": """
+        blind-transfer.svg experiment.svg paired-gains.svg paired-refits.svg
+        policy-comparison.svg proposal-f.svg
+    """,
     "docs/manual/": "home.html manual.css manual.js page.html",
     "docs/report/": "build.py",
     "examples/": "agent_memory.py architecture_example.py audit.py",
