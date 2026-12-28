@@ -9,7 +9,7 @@ A researcher submits an independent draft. A plateau opens a review. The reviewe
 | Promote a challenger | A comparable measured regression for the lead's mechanism or a comparable measured win for the challenger | Move the original lead to second and drop the last candidate |
 | Disqualify the lead | A specific hard requirement in the task that the lead violates | Replace the first slot directly |
 
-**What counts as measured evidence?** Cite a local validation comparison or at least two distinct donor tasks for the same claim. Every cited comparison for that claim needs at least two paired seeds with the same direction and a mean effect at least as large as its own practical margin. The [packet builder](evidence.py) only offers released data. The [ranking function](../../modelgrove/memory/evidence.py) checks the cited numbers and task IDs. Papers can motivate a hypothesis. A paper or a tag match alone cannot promote it.
+**What counts as measured evidence?** Cite a local validation comparison or at least two distinct donor tasks for the same claim. Every cited comparison for that claim needs at least two paired seeds with the same direction and a mean effect at least as large as its own practical margin. The [packet builder](evidence.py) only offers released data. The [ranking function](../../core/memory/evidence.py) checks the cited numbers and task IDs. Papers can motivate a hypothesis. A paper or a tag match alone cannot promote it.
 
 **What remains a judgment?** A reviewer must check the mechanism and its direction, bottleneck, metric, resources and expected advantage over the original choice. Include contrary results when assessing a claim. The code verifies the presence of an explanation and checks that a quoted constraint occurs in the supplied question. It cannot establish whether the explanation is sound, two programs are different in substance or a proposal really violates a quoted requirement. Preserve the packet, review and order for audit.
 
@@ -18,7 +18,7 @@ A researcher submits an independent draft. A plateau opens a review. The reviewe
 This example uses illustrative values. The core requires only Python. Run it in the repository root.
 
 ```python
-from modelgrove.memory.evidence import Challenge, rank
+from core.memory.evidence import Challenge, rank
 
 packet = {
     "task": "sparse-events",
@@ -68,7 +68,7 @@ Install the [CPU benchmark dependencies](../autoresearch/requirements.txt). Run 
 
 ```python
 from benchmark.combined.evidence import discovery, plan
-from modelgrove.memory.evidence import rank
+from core.memory.evidence import rank
 
 
 def review_if_needed(packet, reviewer):

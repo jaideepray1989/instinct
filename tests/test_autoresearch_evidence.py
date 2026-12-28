@@ -3,13 +3,13 @@
 import unittest
 from importlib.util import find_spec
 
-from modelgrove.memory.evidence import Challenge, rank
+from core.memory.evidence import Challenge, rank
 
 HAS_ML = all(find_spec(k) for k in ("torch", "numpy", "scipy", "sklearn"))
 if HAS_ML:
     from benchmark.autoresearch import challenge, engine
     from benchmark.combined import evidence
-    from modelgrove import ExperimentMemory
+    from core import ExperimentMemory
 
 
 class Ranking(unittest.TestCase):

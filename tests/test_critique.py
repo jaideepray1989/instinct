@@ -3,9 +3,20 @@
 import json
 import unittest
 from dataclasses import replace
+from importlib.util import find_spec
 from unittest.mock import patch
 
-from modelgrove import ExperimentMemory, Trial, reflect
+if find_spec("core") is None:
+    from instinct_core import (
+        ExperimentMemory,
+        Trial,
+        autoresearch,
+        cli,
+        critique,
+        reflect,
+    )
+else:
+    from core import ExperimentMemory, Trial, autoresearch, cli, critique, reflect
 
 BASE = Trial(
     "base",
@@ -76,7 +87,7 @@ class Critique(unittest.TestCase):
         return reflect(QUERY, **{**args, **kw})
 
     def test_no_early_retrieval(self):
-        with patch("modelgrove.critique.retrieve") as retrieve:
+        with patch.object(critique, "retrieve") as retrieve:
             for kw in (
                 {"memory": None},
                 {"run": None},
@@ -164,13 +175,11 @@ class Critique(unittest.TestCase):
         import tempfile
         from pathlib import Path
 
-        from modelgrove.cli import parser, run
-
         with tempfile.TemporaryDirectory() as folder:
             file = str(Path(folder) / "memory.db")
             with ExperimentMemory(file) as db:
                 db.ingest(self.db.records())
-            args = parser().parse_args(
+            args = cli.parser().parse_args(
                 [
                     "reflect",
                     "all",
@@ -193,7 +202,7 @@ class Critique(unittest.TestCase):
                     '{"slates":128,"candidates":20}',
                 ]
             )
-            self.assertEqual(run(args), self.review())
+            self.assertEqual(cli.run(args), self.review())
 
     def test_callback_and_minimize(self):
         def choose(packet):
@@ -217,8 +226,6 @@ class Critique(unittest.TestCase):
 
 class Search(unittest.TestCase):
     def run_search(self, assisted):
-        from modelgrove.autoresearch import search
-
         db = ExperimentMemory()
         self.addCleanup(db.close)
         db.seed("tutorial")
@@ -250,7 +257,7 @@ class Search(unittest.TestCase):
             return ideas
 
         scores = iter([0.13, 0.12, 0.14, 0.11, 0.14, 0.09])
-        result = search(
+        result = autoresearch.search(
             QUERY,
             memory=db,
             starter="base",
@@ -271,7 +278,7 @@ class Search(unittest.TestCase):
         self.assertEqual(len(result["trials"]), 7)
 
     def test_no_kb_never_reads_evidence(self):
-        with patch("modelgrove.autoresearch.reflect") as review:
+        with patch.object(autoresearch, "reflect") as review:
             self.run_search(False)
             review.assert_not_called()
 
@@ -279,8 +286,6 @@ class Search(unittest.TestCase):
         self.run_search(True)
 
     def test_failure_is_logged_and_cannot_trigger_retrieval(self):
-        from modelgrove.autoresearch import search
-
         def invalid(_):
             raise RuntimeError("invalid fit")
 
@@ -292,11 +297,11 @@ class Search(unittest.TestCase):
 
         with (
             ExperimentMemory() as db,
-            patch("modelgrove.autoresearch.reflect") as review,
+            patch.object(autoresearch, "reflect") as review,
         ):
             db.add(BASE)
             with self.assertRaisesRegex(RuntimeError, "invalid fit"):
-                search(
+                autoresearch.search(
                     QUERY,
                     memory=db,
                     starter="base",
@@ -309,8 +314,6 @@ class Search(unittest.TestCase):
             self.assertEqual(db.get("base/1").status, "failed")
 
     def test_blind_round_cannot_claim_evidence(self):
-        from modelgrove.autoresearch import search
-
         with ExperimentMemory() as db:
             db.add(BASE)
 
@@ -321,7 +324,7 @@ class Search(unittest.TestCase):
                 ]
 
             with self.assertRaisesRegex(ValueError, "No evidence"):
-                search(
+                autoresearch.search(
                     QUERY, memory=db, starter="base", propose=invalid, evaluate=float
                 )
             self.assertEqual(db.snapshot(), 1)

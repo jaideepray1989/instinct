@@ -8,7 +8,7 @@ Run from the checkout with the [CPU dependencies](../autoresearch/requirements.t
 
 ```bash
 python -m benchmark.combined.discovery --db .grove/experience.db --task discovery.dnn.compatibility
-python -m modelgrove memory --db .grove/experience.db show discovery-independent/discovery.dnn.scarcity/209/T3
+python -m core memory --db .grove/experience.db show discovery-independent/discovery.dnn.scarcity/209/T3
 ```
 
 This demo reads the first two edits and their controls from the 50 archived [independent sessions](../autoresearch/results/discovery-hard/sessions.jsonl). It reads no refits and runs no submitted models. For `compatibility` the first pair stalls. The review offers two papers and summarizes twelve changes from six other DNN tasks. Three changes won, three regressed and six had mixed or small effects. One edit pooled attribute margins on `scarcity`. NDCG declined by 0.00148 and 0.00659 on the two validation seeds. That observation suggests checking whether the new task needs the absolute feature values.
@@ -20,7 +20,7 @@ Use a separate study and database for each independent experiment. The operator 
 ```python
 from benchmark.autoresearch.experience import records
 from benchmark.combined.discovery import review
-from modelgrove import ExperimentMemory
+from core import ExperimentMemory
 
 
 def finish_pair(sessions, through, prior):
@@ -64,7 +64,7 @@ The [Discovery adapter](../autoresearch/experience.py) reads a bounded prefix of
 | Small positive effects, ties or disagreement | Mixed, vote 0 |
 | Fewer than two distinct seeds, duplicate seeds or a failed fit | Count separately and omit from support |
 
-Only the requested study and model family contribute. The [retriever](../../modelgrove/memory/experience.py) excludes the target task and records declaring exposure to it. Use canonical IDs and record related datasets in `exposure` when applicable. Related tasks can still share a corpus. This filter alone cannot establish independence across corpora.
+Only the requested study and model family contribute. The [retriever](../../core/memory/experience.py) excludes the target task and records declaring exposure to it. Use canonical IDs and record related datasets in `exposure` when applicable. Related tasks can still share a corpus. This filter alone cannot establish independence across corpora.
 
 The adapter assigns coarse tags such as pooling and attention from the hypothesis text. For each tag, average votes within each task. Sum those averages and divide by the number of contributing tasks plus two, shrinking sparse evidence toward zero. This prevents a large search on a single dataset from dominating. For each outcome, rank by normalized BM25 relevance to the question and context. Add one quarter of the mean tag support for wins, subtract it for regressions. Retrieve at most one win and one regression, filling a gap with a mixed result when available. Relevance can be weak even within one family. Read the source tasks and seed gains before acting. The tags describe bundles of changes and can include ablations. They cannot identify a causal effect or predict runtime from a quality metric.
 

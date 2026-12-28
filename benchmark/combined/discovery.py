@@ -10,7 +10,7 @@ from benchmark.autoresearch import challenge, study
 from benchmark.autoresearch.discovery_replay import RESULTS
 from benchmark.autoresearch.experience import records
 from benchmark.paper_memory import retrieval
-from modelgrove import ExperimentMemory, reflect
+from core import ExperimentMemory, reflect
 
 from . import protocol
 

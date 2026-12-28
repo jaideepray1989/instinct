@@ -49,7 +49,7 @@ def check_before_training(packet, hypotheses, justification=""):
 * In diagnosis mode ask which assumption the failed experiment challenges. Review the original paper suggestions and at most one regression and one win matched to the unsuccessful edits. In exploration mode ask for a different representation, architectural component or inductive bias. The retriever looks for a prior win with a nonempty set of tags disjoint from all previous edits. When no example qualifies, the agent must invent the alternative. The researcher decides whether a change is substantively new. A tag alone cannot prove novelty.
 * Check the final hypotheses again before training. Archive the warnings, any justification, the actual candidate code and the measured results. Neither policy gets extra fits. After trial 8, record the last pair for future use and lock the validation leader.
 
-The [matching rules](../../modelgrove/memory/selective.py) use coarse mechanism tags derived from hypothesis text. Two descriptions match if they share a tag, or share at least two retained words and have a Jaccard similarity of at least 0.2. A local warning requires an invalid fit or a regression on both seeds. A tie or an inconsistent pair alone does not count as a failure. Different edits can share a tag and an ablation can reverse its meaning. Explain the changed conditions before retrying.
+The [matching rules](../../core/memory/selective.py) use coarse mechanism tags derived from hypothesis text. Two descriptions match if they share a tag, or share at least two retained words and have a Jaccard similarity of at least 0.2. A local warning requires an invalid fit or a regression on both seeds. A tie or an inconsistent pair alone does not count as a failure. Different edits can share a tag and an ablation can reverse its meaning. Explain the changed conditions before retrying.
 
 ### Research plans
 
@@ -63,7 +63,7 @@ One-shot prompts provide no training trajectory. Use an offline replay or an env
 
 ```python
 from benchmark.combined.selective import plan_review
-from modelgrove.memory.selective import lessons
+from core.memory.selective import lessons
 
 
 def review_plan(db, checkpoint, task, family, prompt, drafts, previous_hits, policy):

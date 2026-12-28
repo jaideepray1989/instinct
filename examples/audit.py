@@ -1,9 +1,9 @@
 """A small Python API example. Run python -m examples.audit from the checkout."""
 
-from modelgrove.cli import inference
-from modelgrove.graph import examples, load
-from modelgrove.grow import assess, discover
-from modelgrove.search import Index
+from core.cli import inference
+from core.graph import examples, load
+from core.grow import assess, discover
+from core.search import Index
 
 if __name__ == "__main__":
     graph, rows = load("sequence"), examples("sequence")

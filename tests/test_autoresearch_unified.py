@@ -4,8 +4,8 @@ import json
 import unittest
 from importlib.util import find_spec
 
-from modelgrove.memory.unified import select
-from modelgrove.memory.utility_ranker import Application
+from core.memory.unified import select
+from core.memory.utility_ranker import Application
 
 ML = all(find_spec(k) for k in ("torch", "sklearn", "scipy", "numpy"))
 
@@ -76,7 +76,7 @@ class UnifiedBenchmark(unittest.TestCase):
     def test_credit_all_is_opt_in(self):
         from benchmark.autoresearch.discovery_replay import RESULTS
         from benchmark.combined import utility_ranking as u
-        from modelgrove import ExperimentMemory
+        from core import ExperimentMemory
 
         with (RESULTS / "sessions.jsonl").open() as handle:
             run = json.loads(next(handle))["independent"]

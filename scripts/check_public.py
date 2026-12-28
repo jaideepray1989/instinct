@@ -9,6 +9,7 @@ from scripts.release_kit import selected_paths
 
 RETIRED_PREFIXES = (
     "modelgrove/assets/",
+    "core/assets/",
     "benchmark/proposals/archive/slm/",
     "benchmark/proposals/archive/authoring/",
     "benchmark/proposals/archive/original-rejudge/",

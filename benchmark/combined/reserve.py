@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from modelgrove.memory.complementary import PROMPT, decide
+from core.memory.complementary import PROMPT, decide
 
 
 def apply(packet, response):

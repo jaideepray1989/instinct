@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from benchmark.paper_memory import retrieval
-from modelgrove import ExperimentMemory, Trial, cli, reflect
+from core import ExperimentMemory, Trial, cli, reflect
 
 
 def edits(

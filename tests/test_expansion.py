@@ -5,9 +5,9 @@ import subprocess
 import sys
 import unittest
 
-from modelgrove.graph import EXAMPLES, examples, indexes, load, union_graph
-from modelgrove.impact import MatchedIndex, credit, evaluate, paired
-from modelgrove.search import Index, Vectors
+from core.graph import EXAMPLES, examples, indexes, load, union_graph
+from core.impact import MatchedIndex, credit, evaluate, paired
+from core.search import Index, Vectors
 
 
 class Expansion(unittest.TestCase):
@@ -112,7 +112,7 @@ class Expansion(unittest.TestCase):
             ["ask", "sequence", "learning rate", "--mode", "combined"],
         ]:
             result = subprocess.run(
-                [sys.executable, "-m", "modelgrove", *args],
+                [sys.executable, "-m", "core", *args],
                 capture_output=True,
                 check=True,
                 text=True,

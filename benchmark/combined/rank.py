@@ -4,13 +4,13 @@ import argparse
 import json
 import sys
 
-from modelgrove.memory.evidence import Challenge, rank
+from core.memory.evidence import Challenge, rank
 
 
 def demo(task):
     from benchmark.autoresearch.discovery_replay import RESULTS, proposals
     from benchmark.autoresearch.experience import records
-    from modelgrove import ExperimentMemory
+    from core import ExperimentMemory
 
     from .evidence import discovery
 

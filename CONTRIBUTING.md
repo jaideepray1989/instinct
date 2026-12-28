@@ -6,6 +6,8 @@ A useful change might be a failing example, a correction to a source citation, a
 
 From the repository root, use Python 3.12 on Linux for the full evaluator. The assistant and dependency-free checks also work with Python 3.10+.
 
+Checkout scripts import `core` directly. The [package configuration](pyproject.toml) installs the same code as `instinct_core` and exposes the `instinct` command. Use `python -m core` to run the local CLI before installation.
+
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate

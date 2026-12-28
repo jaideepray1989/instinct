@@ -6,7 +6,7 @@ about: Report an installation, training or scoring failure
 For sensitive issues, follow SECURITY.md. Remove secrets and private workloads.
 
 ## Environment
-- Instinct commit or modelgrove --version
+- Instinct commit or instinct --version
 - OS, Python version and install command
 - Suite, task ID and flags, if relevant
 

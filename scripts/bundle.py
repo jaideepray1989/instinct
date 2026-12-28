@@ -13,8 +13,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from modelgrove import __version__
-from scripts.check_distribution import artifact
+from core import __version__
+from scripts.check_distribution import PACKAGE, artifact
 from scripts.check_docs import ROOT
 
 
@@ -37,19 +37,21 @@ def assemble(directory, revision):
             archive.extractall(source, filter="data")
         dist = source / "dist"
         dist.mkdir()
-        wheel = artifact(directory, f"modelgrove-{__version__}-*.whl")
-        sdist = artifact(directory, f"modelgrove-{__version__}.tar.gz")
+        wheel = artifact(directory, f"{PACKAGE}-{__version__}-*.whl")
+        sdist = artifact(directory, f"{PACKAGE}-{__version__}.tar.gz")
         with ZipFile(wheel) as package:
+            source_package = source / "core"
             expected = {
-                f.relative_to(source).as_posix()
-                for f in (source / "modelgrove").rglob("*")
+                f"{PACKAGE}/{f.relative_to(source_package).as_posix()}": f
+                for f in source_package.rglob("*")
                 if f.is_file()
             }
             included = {
-                name for name in package.namelist() if name.startswith("modelgrove/")
+                name for name in package.namelist() if name.startswith(f"{PACKAGE}/")
             }
-            if included != expected or any(
-                package.read(name) != (source / name).read_bytes() for name in included
+            if included != expected.keys() or any(
+                package.read(name) != path.read_bytes()
+                for name, path in expected.items()
             ):
                 raise ValueError(
                     "Wheel contents differ from the committed source. Rebuild the distributions."

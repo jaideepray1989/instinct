@@ -105,11 +105,11 @@ INCLUDE = {
     "docs/manual/": "home.html manual.css manual.js page.html",
     "docs/report/": "build.py",
     "examples/": "agent_memory.py architecture_example.py audit.py",
-    "modelgrove/": """
+    "core/": """
         __init__.py __main__.py autoresearch.py cli.py combined.py critique.py graph.py grow.py
         harvest.py impact.py reflection.py search.py taxonomy.py tutorial.py
     """,
-    "modelgrove/memory/": """
+    "core/memory/": """
         __init__.py analysis.py cli.py complementary.py coverage.py evidence.py experience.py
         projection.py records.py selective.py store.py transfer.py unified.py utility.py
         utility_ranker.py
@@ -139,8 +139,8 @@ INCLUDE = {
         test_autoresearch_resources.py test_autoresearch_scoring.py
         test_autoresearch_selective.py test_autoresearch_suites.py test_autoresearch_unified.py
         test_autoresearch_utility_ranking.py test_complementary.py test_configure_github.py
-        test_critique.py test_docs.py test_expansion.py test_experience.py test_leaderboard.py
-        test_memory.py test_modelgrove.py test_proposals.py test_proposals_pages.py
+        test_core.py test_critique.py test_docs.py test_expansion.py test_experience.py
+        test_leaderboard.py test_memory.py test_proposals.py test_proposals_pages.py
         test_reflection.py test_release_kit.py test_render_docs.py test_scorecard.py
         test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py
     """,

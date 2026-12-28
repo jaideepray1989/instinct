@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Renamed the `modelgrove` command to `instinct`. The `instinct-core` distribution installs the Python package as `instinct_core`. From a checkout, use `import core` or `python -m core`. [Migration notes](docs/assistant.md#upgrading-an-existing-installation)
+
 ## 0.6.0
 
 * All [240 architecture tasks](benchmark/README.md) run on CPU without a retrieval archive. Two ranking problems now use simulated inputs, with fresh control measurements and new protocol fingerprints. The other 238 task fingerprints are unchanged.

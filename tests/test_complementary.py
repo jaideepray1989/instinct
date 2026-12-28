@@ -3,10 +3,10 @@
 import unittest
 from copy import deepcopy
 
-from modelgrove.memory.complementary import decide, generate
-from modelgrove.memory.coverage import coverage
-from modelgrove.memory.transfer import retrieve
-from modelgrove.memory.utility import utility
+from core.memory.complementary import decide, generate
+from core.memory.coverage import coverage
+from core.memory.transfer import retrieve
+from core.memory.utility import utility
 
 
 class Complementary(unittest.TestCase):

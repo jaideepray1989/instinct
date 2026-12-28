@@ -5,7 +5,7 @@ import unittest
 from importlib.util import find_spec
 from statistics import mean
 
-from modelgrove import ExperimentMemory
+from core import ExperimentMemory
 
 HAS_ML = all(find_spec(name) for name in ("torch", "numpy", "sklearn", "scipy"))
 if HAS_ML:

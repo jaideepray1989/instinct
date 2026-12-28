@@ -7,7 +7,7 @@ from copy import deepcopy
 from importlib.util import find_spec
 
 from benchmark.paper_memory import retrieval
-from modelgrove import cli, reflect
+from core import cli, reflect
 
 HAS_ML = all(find_spec(name) for name in ("torch", "sklearn", "numpy", "scipy"))
 if HAS_ML:

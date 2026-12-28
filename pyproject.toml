@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "modelgrove"
+name = "instinct-core"
 dynamic = ["version"]
 description = "Instinct tools for searching ML implementations and reviewing architecture experiments."
 requires-python = ">=3.10"
@@ -20,19 +20,19 @@ classifiers = [
 [project.readme]
 content-type = "text/markdown"
 text = """
-# Instinct · modelgrove
+# Instinct
 
 Search implementation evidence, record validation trials in SQLite and review
 architecture changes against earlier experiments. The Python package and CLI
 include an offline demo, original examples and simulated validation histories.
 
 ```sh
-modelgrove --version
-modelgrove demo
-modelgrove ask sequence "Which optimizer and learning rate control training?" -k 1
+instinct --version
+instinct demo
+instinct ask sequence "How does learning rate warmup work?" -k 1
 ```
 
-See the [Instinct guide](https://github.com/jaideepray1989/instinct/tree/stable#readme)
+Import `instinct_core` in Python. See the [Instinct guide](https://github.com/jaideepray1989/instinct#readme)
 for the Python API and optional semantic search. Use the `stable` branch to run the
 [AutoResearch training tasks](https://github.com/jaideepray1989/instinct/tree/stable/benchmark/autoresearch)
 or [Research Proposals](https://github.com/jaideepray1989/instinct/tree/stable/benchmark/proposals).
@@ -42,15 +42,16 @@ or [Research Proposals](https://github.com/jaideepray1989/instinct/tree/stable/b
 semantic = ["torch>=2.2", "transformers>=4.44,<5", "safetensors>=0.4"]
 
 [project.urls]
-Documentation = "https://github.com/jaideepray1989/instinct/tree/stable#readme"
+Documentation = "https://github.com/jaideepray1989/instinct#readme"
 Repository = "https://github.com/jaideepray1989/Instinct"
 Issues = "https://github.com/jaideepray1989/Instinct/issues"
 
 [project.scripts]
-modelgrove = "modelgrove.cli:main"
+instinct = "instinct_core.cli:main"
 
 [tool.setuptools]
-packages = ["modelgrove", "modelgrove.memory"]
+package-dir = {instinct_core = "core"}
+packages = ["instinct_core", "instinct_core.memory"]
 
 [tool.setuptools.dynamic]
-version = {attr = "modelgrove.__version__"}
+version = {attr = "instinct_core.__version__"}

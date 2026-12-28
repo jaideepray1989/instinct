@@ -2,8 +2,8 @@
 
 from benchmark.autoresearch import challenge, study
 from benchmark.autoresearch.experience import patterns
-from modelgrove.memory.experience import paired_outcome
-from modelgrove.memory.selective import cautions, gate, lessons, retrieve, screen
+from core.memory.experience import paired_outcome
+from core.memory.selective import cautions, gate, lessons, retrieve, screen
 
 from .discovery import review
 
@@ -126,7 +126,7 @@ def plans(drafts, *, misses, policy, question, peers):
 
 def submit_pair(packet, hypotheses, *, retest=""):
     """Screen the actual pair just before fitting and record any retest rationale."""
-    from modelgrove.memory.selective import require_retest
+    from core.memory.selective import require_retest
 
     if len(hypotheses) != 2 or not all(
         isinstance(h, str) and h.strip() for h in hypotheses
@@ -139,7 +139,7 @@ def submit_pair(packet, hypotheses, *, retest=""):
 
 def plan_review(drafts, *, outcomes, policy, question, peers):
     """Return the applicable advice given the plain and plateau drafts for this plan."""
-    from modelgrove.memory.selective import consecutive_misses, plan_route
+    from core.memory.selective import consecutive_misses, plan_route
 
     outcomes = list(outcomes)
     misses = consecutive_misses(outcomes)
@@ -196,7 +196,7 @@ def demo():
 
     from benchmark.autoresearch.discovery_replay import RESULTS
     from benchmark.autoresearch.experience import records
-    from modelgrove import ExperimentMemory
+    from core import ExperimentMemory
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--policy", choices=("selective", "full"), default="selective")

@@ -1,13 +1,13 @@
 # Quickstart
 
-Use the [`stable` branch](https://github.com/jaideepray1989/instinct/tree/stable) for both the assistant and the architecture benchmarks. Both examples run offline after installation and need no API key.
+Use `main` for the renamed assistant and the [`stable` branch](https://github.com/jaideepray1989/instinct/tree/stable) for the architecture benchmarks. Both examples run offline after installation and need no API key.
 
 | Goal | Environment | What you get |
 |---|---|---|
 | [Try the assistant](#try-the-assistant) | Python 3.10+ and Git | A retrieval decision and supporting code references |
 | [Train and score a model](#train-and-score-a-model) | Linux x86-64, Python 3.12, Git and a CPU | A validation log, a locked choice and three paired test scores |
 
-These commands use Bash. Instinct is the project name. The Python package and CLI are called `modelgrove`.
+These commands use Bash. After installation, run `instinct` or `python -m instinct_core` and import `instinct_core` in Python. From the root of this checkout, use `python -m core` and `import core` without installing anything.
 
 ## From a downloaded bundle
 
@@ -21,7 +21,7 @@ For the full evaluator bundle, extract the ZIP, open `START.html` for the offlin
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --no-index dist/*.whl
-modelgrove demo
+instinct demo
 ```
 
 For training, skip the Git clone and directory change below. The CPU dependency installation requires network access or a local mirror. Treat this bundle as evaluator material because it contains measured outcomes.
@@ -33,13 +33,13 @@ With repository access, install directly from GitHub. If you already have a sour
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@stable'
-modelgrove --version
-modelgrove demo
-modelgrove ask sequence "How does learning rate warmup work?" -k 1
+python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@main'
+instinct --version
+instinct demo
+instinct ask sequence "How does learning rate warmup work?" -k 1
 ```
 
-The demo checks whether adding a topic on sequence leakage helps on four held-out tutorial questions. Run `modelgrove benchmark` to exercise both local catalogs. These examples illustrate retrieval and abstention. [Search your own repository](assistant.md#harvest-another-repository) · [Record and query experiments](../MEMORY.md)
+The demo checks whether adding a topic on sequence leakage helps on four held-out tutorial questions. Run `instinct benchmark` to exercise both local catalogs. These examples illustrate retrieval and abstention. [Search your own repository](assistant.md#harvest-another-repository) · [Record and query experiments](../MEMORY.md)
 
 ## Train and score a model
 
@@ -120,8 +120,8 @@ This replays a different, archived search using validation records. At a stall t
 
 | Symptom | Action |
 |---|---|
-| `modelgrove` is missing from the shell | Activate the environment used for installation. Try `python -m modelgrove --help`. |
-| Python cannot import `benchmark.autoresearch` or find a paper graph | Switch to the checkout root containing `benchmark/` and `modelgrove/`. The assistant wheel alone covers only the first path. |
+| `instinct` is missing from the shell | Activate the environment used for installation. Try `python -m instinct_core --help` or follow the [upgrade instructions](assistant.md#upgrading-an-existing-installation). |
+| Python cannot import `benchmark.autoresearch` or find a paper graph | Switch to the checkout root containing `benchmark/` and `pyproject.toml`. The assistant wheel alone covers only the first path. |
 | pip cannot find a matching CPU wheel | Check `python --version` and `uname -m`. Use Python 3.12 on Linux x86-64 with access to the PyTorch CPU index for installation. |
 | A session is already locked or the evaluation file exists | Retain the original files. Restart at the `mktemp` step to compare a different proposal. |
 | A submitted trial fails | Inspect its `error` in the session. Supply every axis, including unchanged values, exactly as listed by `python -m benchmark.autoresearch show search.dnn.ad-fields`. Invalid or duplicate submissions consume a slot. |

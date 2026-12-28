@@ -17,7 +17,7 @@ The [Hard Discovery profile](../benchmark/autoresearch/SCORING.md#hard-discovery
 ## Research plans and retrieval
 
 * **Plans.** In a 175-case subset of the [178 proposal cases](../benchmark/proposals/cases/README.md), the five original ideas covered 141 documented winners. Existing memory added one. [Plan outcomes](../results/complementary/plans.csv) show which prompts changed. The archive cannot determine whether a previously untested idea would work.
-* **Retrieval.** Run `python -m modelgrove benchmark` to compare retrieval methods on the [assistant's tutorial examples](assistant.md#try-the-modeling-assistant-in-30-seconds). Treat its retrieval metrics as a functional check. The architecture results above use the trainable workloads.
+* **Retrieval.** Run `python -m core benchmark` to compare retrieval methods on the [assistant's tutorial examples](assistant.md#try-the-modeling-assistant-in-30-seconds). Treat its retrieval metrics as a functional check. The architecture results above use the trainable workloads.
 
 ## Reproduce a table
 

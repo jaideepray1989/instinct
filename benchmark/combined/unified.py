@@ -1,7 +1,7 @@
 """Selection adapters for paired experiments and five-idea research plans."""
 
-from modelgrove.memory.records import text
-from modelgrove.memory.unified import POLICIES, select
+from core.memory.records import text
+from core.memory.unified import POLICIES, select
 
 from . import utility_ranking as gate
 

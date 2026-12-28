@@ -3,8 +3,8 @@
 import unittest
 from importlib.util import find_spec
 
-from modelgrove import ExperimentMemory, Trial
-from modelgrove.memory.selective import (
+from core import ExperimentMemory, Trial
+from core.memory.selective import (
     cautions,
     gate,
     lessons,

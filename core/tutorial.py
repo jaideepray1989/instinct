@@ -170,12 +170,16 @@ def questions(name):
     ]
 
 
-def citation(fn):
+def _tutorial_span(first, last):
     path = Path(__file__).resolve()
+    span = Sources(path.parent).cite(path.name, first, last)
+    # The wheel installs this file under instinct_core/, but ledgers cite the checkout.
+    return dict(span, path=f"core/{path.name}")
+
+
+def citation(fn):
     lines, first = inspect.getsourcelines(fn)
-    return Sources(path.parents[1]).cite(
-        "modelgrove/tutorial.py", first, first + len(lines) - 1
-    )
+    return _tutorial_span(first, first + len(lines) - 1)
 
 
 def catalog(name):
@@ -233,9 +237,7 @@ def catalog(name):
             # These functions apply to every token. Their bounds are independent
             # of the window size. Cite only the corresponding return expression.
             last = span["last"]
-            boundary = Sources(Path(__file__).resolve().parents[1]).cite(
-                span["path"], last, last
-            )
+            boundary = _tutorial_span(last, last)
             note = "boundary_" + key
             g["evidence"][note] = {
                 "id": note,

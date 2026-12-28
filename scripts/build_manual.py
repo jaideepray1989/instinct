@@ -5,7 +5,7 @@ import shutil
 from html import escape
 from string import Template
 
-from modelgrove import __version__
+from core import __version__
 from scripts.check_docs import ROOT, check, documents
 from scripts.render_docs import render
 from scripts.scorecard import POLICIES, scorecard

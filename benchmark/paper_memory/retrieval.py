@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from modelgrove import graph, reflect
+from core import graph, reflect
 
 ROOT = Path(__file__).resolve().parent
 PLAN = json.loads((ROOT / "plan.json").read_text())

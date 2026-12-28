@@ -3,9 +3,9 @@
 import unittest
 from pathlib import Path
 
-from modelgrove import ExperimentMemory
-from modelgrove.graph import CATALOG, indexes, load, verify
-from modelgrove.tutorial import (
+from core import ExperimentMemory
+from core.graph import CATALOG, indexes, load, verify
+from core.tutorial import (
     causal_mask,
     learning_rate,
     normalize,
@@ -18,7 +18,7 @@ from modelgrove.tutorial import (
 class Tutorial(unittest.TestCase):
     def test_real_citations(self):
         root = Path(__file__).resolve().parents[1]
-        self.assertFalse((root / "modelgrove/assets").exists())
+        self.assertFalse((root / "core/assets").exists())
         for name in CATALOG:
             g = load(name)
             self.assertEqual(verify(g, root), 1)
@@ -27,7 +27,7 @@ class Tutorial(unittest.TestCase):
             for card in g["evidence"].values():
                 self.assertTrue(card["limit"])
                 for span in card["spans"]:
-                    self.assertEqual(span["path"], "modelgrove/tutorial.py")
+                    self.assertEqual(span["path"], "core/tutorial.py")
                     self.assertEqual(span["sha256"], g["commit"])
 
     def test_validation_is_paired_and_recomputable(self):
@@ -71,7 +71,7 @@ class Tutorial(unittest.TestCase):
                 "socket.socket.connect", side_effect=AssertionError("network access")
             ),
             patch(
-                "modelgrove.search.Vectors.encode",
+                "core.search.Vectors.encode",
                 side_effect=AssertionError("encoder"),
             ),
             ExperimentMemory() as db,

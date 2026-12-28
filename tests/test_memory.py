@@ -6,9 +6,9 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from modelgrove import ExperimentMemory, Sources, Trial
-from modelgrove.graph import load, union_graph, verify
-from modelgrove.search import Index
+from core import ExperimentMemory, Sources, Trial
+from core.graph import load, union_graph, verify
+from core.search import Index
 
 
 def example(**fields):
@@ -203,7 +203,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_cli_ask_and_stdin(self):
         def call(*args, data=None):
-            cmd = [sys.executable, "-m", "modelgrove", *map(str, args)]
+            cmd = [sys.executable, "-m", "core", *map(str, args)]
             return json.loads(
                 subprocess.run(
                     cmd, input=data, text=True, check=True, capture_output=True
@@ -267,7 +267,7 @@ class SyntheticValidation(unittest.TestCase):
             self.db.seed("unavailable-study")
 
     def test_rerun_reproduces_every_row(self):
-        from modelgrove.tutorial import trials
+        from core.tutorial import trials
 
         for orig, stored in zip(trials(), self.db.records(), strict=True):
             self.assertEqual(orig, stored)

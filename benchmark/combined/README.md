@@ -35,7 +35,7 @@ Each researcher could cite one displayed note per submission or ignore the notes
 1. **Identify what failed.** Compare each observed configuration with the best eligible one. Record signed quality changes, elements saved, gate failures and which settings changed. If a miss changed several settings at once, its cause remains uncertain.
 2. **Construct a test.** Use a [family-level mapping](protocol.py) from available settings to concepts in the [paper graphs](../paper_memory/graphs/) and related interventions in other experiments. Discard configurations already measured, settings outside the grid and actions without comparisons. A mapping can be approximate. For example, gated pooling on another task can motivate a test of query pooling.
 3. **Check earlier measurements.** The [history builder](history.py) extracts 544 single-setting comparisons from 51 simulated Search and Transfer tasks, each measured on two validation seeds. It excludes every Plateau task and every real-data source. The direction of each comparison is aligned with the proposed change. A donor task counts once as positive if every relevant change on every seed improved quality, negative if every change hurt, and mixed otherwise. These are analogies. Their scores do not predict the size of an improvement on the target.
-4. **Rank and refresh.** [Combined mode](../../modelgrove/combined.py) adds `(positive − negative) / (donors + 2)` to lexical paper relevance. It subtracts 0.25 for a setting previously tried alongside other changes and another 0.25 if such a trial failed a quality gate. In compression tasks it adds 0.25 for positive mean size savings in the source comparisons. It returns at most two distinct axes from different papers, preserving contradictory evidence. Negative majorities carry a caution. The review runs again after the three new measurements. The agent may abstain even when suggestions exist.
+4. **Rank and refresh.** [Combined mode](../../core/combined.py) adds `(positive − negative) / (donors + 2)` to lexical paper relevance. It subtracts 0.25 for a setting previously tried alongside other changes and another 0.25 if such a trial failed a quality gate. In compression tasks it adds 0.25 for positive mean size savings in the source comparisons. It returns at most two distinct axes from different papers, preserving contradictory evidence. Negative majorities carry a caution. The review runs again after the three new measurements. The agent may abstain even when suggestions exist.
 
 ## An example from the language-model suite
 
@@ -71,7 +71,7 @@ For a custom query, export the scope and use the same API through the CLI. Chang
 
 ```bash
 scope=$(python -m benchmark.combined.inspect_case plateau.slm.statement --output scope)
-python -m modelgrove reflect benchmark/paper_memory/graphs/slm.json \
+python -m core reflect benchmark/paper_memory/graphs/slm.json \
   "Can a different readout preserve earlier line boundaries?" \
   --mode combined --scope "$scope" --dataset plateau.slm.statement \
   --model slm --metric nll --direction min -k 2

@@ -1,10 +1,10 @@
 # Build and verify a distribution
 
-Start from a clean checkout of the exact commit to distribute. The [benchmark kit](kit.md) works from source. The Python distribution installs the `modelgrove` assistant. The larger evaluator bundle includes the rendered manual and local Python distributions. All three use the same source and data policy.
+Start from a clean checkout of the exact commit to distribute. The [benchmark kit](kit.md) works from source. The `instinct-core` distribution installs `core/` as `instinct_core` and provides the `instinct` command. The larger evaluator bundle includes the rendered manual and local Python distributions. All three use the same source and data policy.
 
 ## Verify the source tree
 
-Use Python 3.12 on Linux and a new output directory. Follow the [contributor checks](../CONTRIBUTING.md#set-up-a-development-checkout) and verify the [license inventory](../THIRD_PARTY.md). Check the version in [the package](../modelgrove/__init__.py), [citation](../CITATION.cff) and [changelog](../CHANGELOG.md).
+Use Python 3.12 on Linux and a new output directory. Follow the [contributor checks](../CONTRIBUTING.md#set-up-a-development-checkout) and verify the [license inventory](../THIRD_PARTY.md). Check the version in [the package](../core/__init__.py), [citation](../CITATION.cff) and [changelog](../CHANGELOG.md).
 
 ```bash
 python -m scripts.check_docs

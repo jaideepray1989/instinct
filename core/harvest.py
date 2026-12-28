@@ -131,6 +131,8 @@ def harvest(root, repo=None):
                 limit="Confirm the active model, overrides and runtime behavior.")
             link(graph, book, card, "supported_by", "Static match")
     if not graph["l2"]:
-        raise ValueError("No supported modeling signals. Extend modelgrove/taxonomy.py first.")
+        raise ValueError(
+            "No supported modeling signals. Extend core/taxonomy.py first."
+        )
     validate(graph)
     return graph

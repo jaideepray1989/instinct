@@ -4,7 +4,7 @@
 
 The result on written plans depends on the budget. With five slots, uncertainty and direct selection each found one additional documented winner without displacing a winner. With a sixth slot available, contextual utility found both recoverable misses. These are historical matches. An untested idea can still be valuable without a match.
 
-[Selection code](../../modelgrove/memory/unified.py) · [Benchmark adapter](../../benchmark/combined/unified.py) · [Scorecard](../../scripts/unified_scorecard.py) · [Run data](summary.json)
+[Selection code](../../core/memory/unified.py) · [Benchmark adapter](../../benchmark/combined/unified.py) · [Scorecard](../../scripts/unified_scorecard.py) · [Run data](summary.json)
 
 ## Head-to-head results
 

@@ -79,7 +79,7 @@ def demo():
 
 
 def parser():
-    main = argparse.ArgumentParser(prog="modelgrove", description=__doc__)
+    main = argparse.ArgumentParser(prog="instinct", description=__doc__)
     main.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = main.add_subparsers(dest="command", required=True)
     memory_cli.add_commands(commands)
@@ -307,6 +307,6 @@ def main():
         sqlite3.Error,
         subprocess.CalledProcessError,
     ) as exc:
-        print(f"modelgrove: {exc}", file=sys.stderr)
+        print(f"instinct: {exc}", file=sys.stderr)
         return 2
     return 0

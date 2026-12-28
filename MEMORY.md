@@ -6,15 +6,15 @@ Instinct stores one validation trial per record. An explicit baseline links each
 
 ## Try a decision with conflicting evidence
 
-Run from the repository root, or install with `python -m pip install .` and use `modelgrove` in place of `python -m modelgrove`.
+Run from the repository root, or install with `python -m pip install .` and use `instinct` in place of `python -m core`. The Python example below uses the installed name `instinct_core`; use `core` in an uninstalled checkout.
 
 ```bash
-python -m modelgrove memory seed
-python -m modelgrove memory stats
-python -m modelgrove memory compare --study tutorial --model dnn --config '{"edit":"no_pop"}'
+python -m core memory seed
+python -m core memory stats
+python -m core memory compare --study tutorial --model dnn --config '{"edit":"no_pop"}'
 ```
 
-The [tutorial simulator](modelgrove/tutorial.py) reruns 60 validation measurements locally. Two synthetic populations reward opposite directions of popularity. Each seed generates 128 slates of 20 candidates with a single relevant item. For every slate the simulator compares five scoring functions on identical candidates. The `dnn` and `gr` labels represent two artificial title-noise settings. No neural networks are trained. These results illustrate how memory handles conflicting evidence.
+The [tutorial simulator](core/tutorial.py) reruns 60 validation measurements locally. Two synthetic populations reward opposite directions of popularity. Each seed generates 128 slates of 20 candidates with a single relevant item. For every slate the simulator compares five scoring functions on identical candidates. The `dnn` and `gr` labels represent two artificial title-noise settings. No neural networks are trained. These results illustrate how memory handles conflicting evidence.
 
 | Population | Reference NDCG@10 | Without popularity | Paired change | Seeds improved |
 |---|---:|---:|---:|---:|
@@ -26,10 +26,10 @@ The table uses the `dnn` setting. The shared reference is the noisy title score 
 ## Retrieve evidence before writing code
 
 ```bash
-python -m modelgrove ask ranking "remove popularity bias" --memory .grove/memory.sqlite3 --model dnn -k 2
-python -m modelgrove memory search "description" --study tutorial --model gr -k 1
-python -m modelgrove memory search --outcome regressed --playbook ranking/no_pop
-python -m modelgrove memory show tutorial/synthetic-head/gr/7/no_pop
+python -m core ask ranking "remove popularity bias" --memory .grove/memory.sqlite3 --model dnn -k 2
+python -m core memory search "description" --study tutorial --model gr -k 1
+python -m core memory search --outcome regressed --playbook ranking/no_pop
+python -m core memory show tutorial/synthetic-head/gr/7/no_pop
 ```
 
 `ask --memory` returns the original implementation hits, the ledger snapshot and the experimental evidence. Without the option, `ask` keeps its original output. Experiment search uses BM25 on the proposal, tags, configuration, playbook IDs, outcomes and failure reasons. A matching implementation hit adds 0.15 to the normalized lexical score. The tie breakers are distinct seed count and trial ID. Relevance has no accuracy or confidence interpretation.
@@ -54,7 +54,7 @@ A timeout, late result, rejected proposal or exception consumes its search slot.
 For a durable store use `ExperimentMemory(path)`. With no path it lives in memory for the duration of the session. The following adapter calls your trainer once per proposal. Pass an existing code file to capture its implementation. Keep the same context and seed for the candidate and its reference. Use another run ID for each additional seed.
 
 ```python
-from modelgrove import ExperimentMemory, Sources
+from instinct_core import ExperimentMemory, Sources
 
 def evaluate(fit, *, run, dataset, split_id, model, seed, source_file):
     context = dict(run=run, dataset=dataset, split_id=split_id, model=model,
@@ -82,10 +82,10 @@ The [agent example](examples/agent_memory.py) includes a reusable adapter. Run `
 ### Import and export
 
 ```bash
-python -m modelgrove memory --db .grove/team.sqlite3 init
-python -m modelgrove memory export --study tutorial -o .grove/tutorial.jsonl.gz
-python -m modelgrove memory --db .grove/team.sqlite3 import .grove/tutorial.jsonl.gz --source .
-python -m modelgrove memory --db .grove/team.sqlite3 verify --source .
+python -m core memory --db .grove/team.sqlite3 init
+python -m core memory export --study tutorial -o .grove/tutorial.jsonl.gz
+python -m core memory --db .grove/team.sqlite3 import .grove/tutorial.jsonl.gz --source .
+python -m core memory --db .grove/team.sqlite3 verify --source .
 ```
 
 Use `memory record trial.json` or pipe one JSON object to `memory record`. A minimal completed record looks like this.
@@ -94,7 +94,7 @@ Use `memory record trial.json` or pipe one JSON object to `memory record`. A min
 {"id":"run42/1","run":"run42","step":1,"dataset":"example","split_id":"example-v1","model":"gr","seed":42,"hypothesis":"Starter","score":0.03}
 ```
 
-Use `Trial(...).record()` for a full version 1 record. See [the schema and checks](modelgrove/memory/records.py). Supply a stable fingerprint of the training and validation split as `split_id`. Mark unordered grids with `ordered=false`. Put the variable intervention in `config` and fixed training conditions in `conditions`. Identify other datasets seen during development in `exposure`. Every failed record needs a status, a reason and a null score.
+Use `Trial(...).record()` for a full version 1 record. See [the schema and checks](core/memory/records.py). Supply a stable fingerprint of the training and validation split as `split_id`. Mark unordered grids with `ordered=false`. Put the variable intervention in `config` and fixed training conditions in `conditions`. Identify other datasets seen during development in `exposure`. Every failed record needs a status, a reason and a null score.
 
 Batches commit atomically. Identical IDs and content are safe to import again. Conflicting IDs, changed run context, non-increasing steps and missing or failed references abort the batch. Exports include required baseline chains in insertion order, even when the filters select only a candidate. Use a new filename for each export.
 
@@ -119,10 +119,10 @@ flowchart TD
 ```
 
 ```bash
-python -m modelgrove memory graph --study tutorial -o .grove/tutorial.json
-python -m modelgrove verify .grove/tutorial.json --source .grove
-python -m modelgrove ask .grove/tutorial.json "dnn synthetic head popularity" -k 1
-python -m modelgrove memory verify --source .
+python -m core memory graph --study tutorial -o .grove/tutorial.json
+python -m core verify .grove/tutorial.json --source .grove
+python -m core ask .grove/tutorial.json "dnn synthetic head popularity" -k 1
+python -m core memory verify --source .
 ```
 
 Graph verification checks the exported JSONL file and each cited line. Memory verification checks the original files against whole-file and line-range SHA-256 fingerprints. For compressed logs the range uses decompressed lines. `Sources(root, "owner/repo", commit_sha).cite("fit.py", 10, 40)` adds a pinned GitHub link. Supply the appropriate checkout for the original files. Local trials may be uncited. Verification counts them separately.
@@ -132,7 +132,7 @@ Graph verification checks the exported JSONL file and each cited line. Memory ve
 Start blind assessments with an empty ledger or only permitted prior measurements. Keep the tutorial database separate from benchmark and production experiments.
 
 ```bash
-python -m modelgrove memory export --exclude-dataset synthetic-head -o .grove/transfer.jsonl
+python -m core memory export --exclude-dataset synthetic-head -o .grove/transfer.jsonl
 ```
 
 Freeze a ledger with `cutoff = memory.snapshot()` and pass `as_of=cutoff` to queries or exports. A cutoff is a local insertion sequence, independent of wall time. Restrict the agent to the approved data in an isolated workspace. The schema rejects test splits and explicitly named held-out fields. Check free text, exposure metadata and related datasets yourself.

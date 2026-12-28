@@ -7,7 +7,7 @@ from copy import deepcopy
 HAS_ML = all(find_spec(k) for k in ("torch", "numpy", "scipy", "sklearn"))
 if HAS_ML:
     import json
-    from modelgrove import ExperimentMemory
+    from core import ExperimentMemory
     from benchmark.autoresearch import experience
     from benchmark.autoresearch.discovery_replay import RESULTS
     from benchmark.combined.complementary import discovery, plan

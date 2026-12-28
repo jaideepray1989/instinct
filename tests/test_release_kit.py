@@ -30,6 +30,7 @@ class ReleaseKit(unittest.TestCase):
         )
         forbidden = {
             "modelgrove/assets/minilm.json.gz",
+            "core/assets/minilm.json.gz",
             "benchmark/proposals/archive/run-evidence/raw.json",
             "benchmark/proposals/archive/slm/data/answers.jsonl",
             "benchmark/proposals/archive/release-archives/import.zip",
@@ -60,6 +61,7 @@ class ReleaseKit(unittest.TestCase):
     def test_excludes_retired_paths(self):
         for path in (
             "modelgrove/assets/sample.json",
+            "core/assets/sample.json",
             "benchmark/native/results/users.csv",
             "benchmark/proposals/archive/slm/data/cases.jsonl",
             "nested/input.zip",

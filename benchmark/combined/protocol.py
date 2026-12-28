@@ -6,7 +6,7 @@ from pathlib import Path
 
 from benchmark.autoresearch import engine, plateau, study
 from benchmark.paper_memory import experiment, retrieval
-from modelgrove import reflect
+from core import reflect
 
 from .history import records
 

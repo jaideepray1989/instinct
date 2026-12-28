@@ -2,6 +2,8 @@
 
 For AutoResearch, let the coding agent design and score its first three experiments without seeing the KB. Keep its strongest validation result as the reference for all follow-ups. Give it the option to ignore every suggestion. The same keep rule applies to all ideas.
 
+The Python examples use the [installed package](docs/quickstart.md#try-the-assistant), `instinct_core`. When running directly from this checkout, import `core` instead.
+
 ```mermaid
 flowchart TD
     A["Agent proposes three edits"] --> V["Validate against starter"]
@@ -19,7 +21,7 @@ flowchart TD
 Use the two-round adapter when the harness controls proposals and validation. The caller provides a fresh ordered run with a single completed starter in the ledger. Its config includes `signals`, the active input names. Each proposal is a dictionary with `hypothesis` and `config`, including the signals used. For a full example with fixture scores, see [the search tests](tests/test_critique.py). For real model scoring, see [the matched experiment](benchmark/autoresearch/README.md).
 
 ```python
-from modelgrove.autoresearch import search
+from instinct_core.autoresearch import search
 
 # This mapping belongs to the runner. Keep it out of the first agent prompt.
 scope = {
@@ -44,7 +46,7 @@ print(result["independent_winner"], result["winner"])
 
 ### Using the filter in an existing harness
 
-Call `modelgrove.reflect(..., mode="critique", scope=scope, memory=db, run=run_id, baseline=...)` after the first round. The CLI accepts `--mode critique --scope '<JSON>'`. Use the same dataset, model, metric, direction and conditions as the validation run. Freeze the snapshot with `as_of` for replay. The filter requires an ordered starter followed by three or more distinct completed hypotheses tagged `independent`, paired to that starter. Include `config["signals"]` on every row. Keep KB tags and playbooks out of the blind run.
+Call `instinct_core.reflect(..., mode="critique", scope=scope, memory=db, run=run_id, baseline=...)` after the first round. The CLI accepts `--mode critique --scope '<JSON>'`. Use the same dataset, model, metric, direction and conditions as the validation run. Freeze the snapshot with `as_of` for replay. The filter requires an ordered starter followed by three or more distinct completed hypotheses tagged `independent`, paired to that starter. Include `config["signals"]` on every row. Keep KB tags and playbooks out of the blind run.
 
 * The runner maps a known evidence ID to one signal to add or drop and any required inputs. It supplies the list of usable inputs after checking local constraints such as coverage and cost. Unmapped actions are excluded. The filter sees up to 20 retrieved matches. A relevant action outside that pool can be missed.
 * A new suggestion must be feasible, unexplored in the supplied run and supported by gains on at least two distinct external seeds per matched group with no contrary outcomes. A separate field shows at most one conflicting or unfavorable comparison for an active decision. A warning can motivate an ablation. It cannot be selected as a positive intervention.
@@ -76,7 +78,7 @@ The output includes the local validation gaps, evidence and source links for eac
 
 Use `reflect` to give a coding agent a specific decision. Which piece of evidence applies to this code, and what validation result would change the decision?
 
-Use the [ranking tutorial](modelgrove/tutorial.py) to exercise the decision interface. Its artificial inputs and scores are generated locally. Use a separate ledger with representative measurements to make actual research decisions.
+Use the [ranking tutorial](core/tutorial.py) to exercise the decision interface. Its artificial inputs and scores are generated locally. Use a separate ledger with representative measurements to make actual research decisions.
 
 ```mermaid
 flowchart TD
@@ -95,9 +97,9 @@ flowchart TD
 The following example starts with a fresh [tutorial ledger](MEMORY.md). From the checkout root, obtain a review packet and submit a decision bound to that packet. The example selects the description feature if it is eligible. On your own task, let the agent choose or abstain after reviewing the packet.
 
 ```bash
-python -m modelgrove memory --db .grove/tutorial-review.db seed
+python -m core memory --db .grove/tutorial-review.db seed
 review_ranking() {
-  python -m modelgrove reflect ranking "description brand" \
+  python -m core reflect ranking "description brand" \
     --memory .grove/tutorial-review.db --dataset target --model dnn \
     --baseline '{"edit":"mixed"}' --conditions '{"slates":128,"candidates":20}' -k 3 "$@"
 }
@@ -134,7 +136,7 @@ The validator rejects unknown fields, stale IDs, blocked choices and missing rat
 ## Python API
 
 ```python
-from modelgrove import ExperimentMemory, reflect
+from instinct_core import ExperimentMemory, reflect
 
 def choose_edit(memory, coding_agent, run=None):
     report = reflect(
@@ -173,7 +175,7 @@ Here the base must match the example's target task, 128 slates of 20 candidates,
 
 ## What the packet means
 
-* Use a named graph, `all`, or a trusted implementation graph path. Implementation candidates include parent IDs, the L2 question and guidance, checks, evidence limits and source locators. Memory-only contrasts carry trial IDs for `modelgrove memory show`. Topic links alone do not prove that a playbook caused the result.
+* Use a named graph, `all`, or a trusted implementation graph path. Implementation candidates include parent IDs, the L2 question and guidance, checks, evidence limits and source locators. Memory-only contrasts carry trial IDs for `instinct memory show`. Topic links alone do not prove that a playbook caused the result.
 * Memory is optional. With it, Instinct freezes a ledger snapshot, excludes the target dataset and trials declaring exposure to it, then matches model, metric, direction and any required baseline and condition fields. Use canonical dataset IDs and accurate exposure metadata. Use `--as-of` for reproducible replay. Reuse an old snapshot only when replaying that history. Custom graph content, agent context and input metadata must be screened by the caller.
 * Paired gains are direction adjusted. Positive is better for both loss and ranking metrics. Separate datasets, splits and configurations retain separate estimates and failed attempts. Timing is meaningful only within the recorded cost scope.
 * Only `run` admits local target observations. An explicit `reflect:<id>` pattern links a trial to a decision. For older trials, a single exact match between the linked playbook action and the hypothesis, or the same intervention fingerprint, can supply attribution. Unrelated attempts cannot override a recommendation. A run fixes one seed. Use a separate run to check replication.

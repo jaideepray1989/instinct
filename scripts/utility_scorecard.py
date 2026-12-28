@@ -8,8 +8,8 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 
-from modelgrove.memory.selective import consecutive_misses
-from modelgrove.memory.utility_ranker import POLICIES, reward
+from core.memory.selective import consecutive_misses
+from core.memory.utility_ranker import POLICIES, reward
 from scripts.scorecard import PLAN_COUNT, flag, verify_refits
 
 ROOT = Path(__file__).resolve().parents[1] / "results" / "utility"

@@ -37,12 +37,12 @@ The memory arm gets **up to two notes after the common four-trial history**, bef
 
 Two curators independently covered separate model families without reading the benchmark cases or their solutions. A further compact vision example completes the collection. The 32 short interpretations draw on **30 arXiv abstracts**. DeepFM and the temporal convolution study each have two family-specific notes. The [index](PAPERS.md) links to the arXiv versions. These are manually curated hypotheses. They do not supply validation measurements, benchmark answers, prior participant decisions or verified implementation recipes.
 
-[Retrieval](retrieval.py) selects a family graph, then calls `modelgrove.reflect` in review mode using the public title, problem and architecture axis names. The lexical relevance filter may return fewer than two notes. The operator removes the default policy pick and validates each researcher attribution against the packet ID. No experiment ledger is passed. The stricter critique mode requires matched trial evidence that abstracts alone cannot supply. This test isolates static literature retrieval. It does not evaluate persistent learning across tasks, full-paper reading or a KB populated with prior benchmark outcomes.
+[Retrieval](retrieval.py) selects a family graph, then calls `core.reflect` in review mode using the public title, problem and architecture axis names. The lexical relevance filter may return fewer than two notes. The operator removes the default policy pick and validates each researcher attribution against the packet ID. No experiment ledger is passed. The stricter critique mode requires matched trial evidence that abstracts alone cannot supply. This test isolates static literature retrieval. It does not evaluate persistent learning across tasks, full-paper reading or a KB populated with prior benchmark outcomes.
 
 Try a query offline from the repository root.
 
 ```bash
-python -m modelgrove reflect benchmark/paper_memory/graphs/sets.json \
+python -m core reflect benchmark/paper_memory/graphs/sets.json \
   "How can an encoder preserve permutation invariance and interactions within a set?" \
   --dataset example --model sets --metric rmse --direction min -k 2
 ```

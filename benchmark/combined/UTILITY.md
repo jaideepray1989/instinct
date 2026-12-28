@@ -2,7 +2,7 @@
 
 Utility ranking is an optional second step after evidence screening. It asks whether similar interventions helped in earlier experiments. It changes which eligible idea to try. It leaves experiment budgets, model weights and the final validation selector alone.
 
-[Six-policy comparison and learning curve](../../results/utility/README.md) · [Ranker](../../modelgrove/memory/utility_ranker.py) · [Discovery and proposal adapter](utility_ranking.py)
+[Six-policy comparison and learning curve](../../results/utility/README.md) · [Ranker](../../core/memory/utility_ranker.py) · [Discovery and proposal adapter](utility_ranking.py)
 
 To compare the reserve directly with the independent idea it would replace, see the [unified selection results](../../results/unified/README.md). Use the [unified adapter](unified.py) with a separate ledger and pass `credit_all=True` to `snapshot` to learn from each completed edit. The three policy names are `unified`, `uncertainty` and `exploration`. The default ledger still credits only interventions applied through memory.
 
@@ -11,7 +11,7 @@ To compare the reserve directly with the independent idea it would replace, see 
 This example needs only Python and the source checkout. Two past tasks tried the same intervention. One regressed and one was inconclusive.
 
 ```python
-from modelgrove.memory.utility_ranker import Application, rerank
+from core.memory.utility_ranker import Application, rerank
 
 events = [
     Application("catalog-a", "gr", "pooling", -1),

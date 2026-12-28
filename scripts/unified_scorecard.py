@@ -8,7 +8,7 @@ import math
 import random
 from statistics import mean
 
-from modelgrove.memory.utility_ranker import reward
+from core.memory.utility_ranker import reward
 from scripts import utility_scorecard as utility
 from scripts.scorecard import PLAN_COUNT, flag, verify_refits
 from scripts.utility_scorecard import ORDERS, require, verify_pair

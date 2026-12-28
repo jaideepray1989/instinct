@@ -4,10 +4,10 @@ import json
 from functools import lru_cache
 
 from benchmark.paper_memory.retrieval import CARDS, LABELS
-from modelgrove.memory.analysis import groups
-from modelgrove.memory.coverage import coverage
-from modelgrove.memory.experience import _comparison
-from modelgrove.memory.transfer import retrieve
+from core.memory.analysis import groups
+from core.memory.coverage import coverage
+from core.memory.experience import _comparison
+from core.memory.transfer import retrieve
 from .selective import history
 
 

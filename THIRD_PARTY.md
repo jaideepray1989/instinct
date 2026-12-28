@@ -6,7 +6,7 @@ The [Apache License 2.0](LICENSE) covers original Instinct code. The entries bel
 
 Instinct uses generated problems and data available from locally installed dependencies. Some tasks read sample datasets and Python source from [scikit-learn](https://github.com/scikit-learn/scikit-learn/blob/1.8.0/COPYING). See its [dataset documentation](https://scikit-learn.org/stable/datasets/toy_dataset.html) for individual source credits. Installation obtains these files separately. Review their terms before sharing any exported training packet. The [papers](benchmark/paper_memory/PAPERS.md) have their own authors and licenses. The paper memory uses references and research notes.
 
-The ranking tasks generate simulated features. [Tutorials](modelgrove/tutorial.py) generate their own examples. Neither the assistant package nor the training tasks need the former third-party search graphs, GitHub issue titles, source indexes, embedding caches or recommendation histories.
+The ranking tasks generate simulated features. [Tutorials](core/tutorial.py) generate their own examples. Neither the assistant package nor the training tasks need the former third-party search graphs, GitHub issue titles, source indexes, embedding caches or recommendation histories.
 
 ## Research Proposals
 

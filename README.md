@@ -6,7 +6,7 @@
 
 **Measure how well a research agent improves ML architectures under a fixed experiment budget.** Give it a task and validation feedback. Lock its choice, retrain it against a baseline on matched seeds, and inspect where the change holds up.
 
-**Use the [`stable` branch](https://github.com/jaideepray1989/instinct/tree/stable) for installations and benchmark runs.** For reproducible results, record the commit with `git rev-parse HEAD`.
+**Use the [`stable` branch](https://github.com/jaideepray1989/instinct/tree/stable) for benchmark runs.** The [renamed assistant](#install-the-modeling-assistant) below uses `main`. For reproducible results, record the commit with `git rev-parse HEAD`.
 
 [Quickstart](docs/quickstart.md) · [Leaderboard](LEADERBOARD.md) · [Technical report (PDF)](docs/instinct-report.pdf) · [Documentation](docs/index.md) · [Evaluate your agent](docs/evaluation.md) · [Contribute](CONTRIBUTING.md)
 
@@ -93,16 +93,18 @@ python benchmark/proposals/archive/verify.py
 
 ## Install the modeling assistant
 
-Use the lightweight package to search implementation evidence, record validation outcomes in SQLite and review new ideas. The Python import and CLI remain `modelgrove`. From a fresh Python 3.10+ environment with Git installed, run
+Use the lightweight package to search implementation evidence, record validation outcomes in SQLite and review new ideas. From a fresh Python 3.10+ environment with Git installed, run
 
 ```bash
-python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@stable'
-modelgrove demo
-modelgrove memory seed
-modelgrove memory search --outcome regressed --model gr -k 1
+python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@main'
+instinct demo
+instinct memory seed
+instinct memory search --outcome regressed --model gr -k 1
 ```
 
-The assistant runs offline after installation. The training suites and proposal evaluator run from a checkout or the extracted benchmark kit. For repeatable installs, replace `stable` with a full commit SHA. [Assistant guide](docs/assistant.md) · [Python API](MEMORY.md#record-a-new-experiment) · [Connect an agent](REFLECT.md) · [Complementary generation](benchmark/combined/COMPLEMENTARY.md)
+The `instinct-core` distribution provides the `instinct` command and `import instinct_core`. From this checkout or the extracted kit, use `python -m core demo` and `import core` without installing the package.
+
+The assistant runs offline after installation. The training suites and proposal evaluator run from a checkout or the extracted benchmark kit. For repeatable installs, replace `main` with a full commit SHA. [Assistant guide](docs/assistant.md) · [Python API](MEMORY.md#record-a-new-experiment) · [Connect an agent](REFLECT.md) · [Complementary generation](benchmark/combined/COMPLEMENTARY.md)
 
 ## Cite Instinct
 

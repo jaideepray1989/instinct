@@ -8,8 +8,8 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from modelgrove import ExperimentMemory, Trial, reflect
-from modelgrove.graph import load, save
+from core import ExperimentMemory, Trial, reflect
+from core.graph import load, save
 
 TASK = {"question": "description brand", "dataset": "music", "model": "dnn"}
 BASE = Trial(
@@ -314,7 +314,7 @@ class AgentReview(unittest.TestCase):
             cmd = [
                 sys.executable,
                 "-m",
-                "modelgrove",
+                "core",
                 "reflect",
                 "all",
                 TASK["question"],
@@ -372,5 +372,5 @@ class TutorialReview(unittest.TestCase):
                     self.assertEqual(evidence["dataset"], "synthetic-tail")
                     self.assertEqual(evidence["seeds"], 3)
                     self.assertEqual(
-                        evidence["source"]["path"], "modelgrove/tutorial.py"
+                        evidence["source"]["path"], "core/tutorial.py"
                     )

@@ -223,7 +223,7 @@ def cli():
             task_ids,
         )
     except ModuleNotFoundError as error:
-        if error.name and error.name.startswith(("benchmark.", "modelgrove")):
+        if error.name and error.name.partition(".")[0] in {"benchmark", "core"}:
             raise
         parser.error(
             f"AutoResearch requires the CPU environment (missing {error.name}). "

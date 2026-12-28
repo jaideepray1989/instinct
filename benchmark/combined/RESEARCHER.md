@@ -33,7 +33,7 @@ import json
 from benchmark.autoresearch.discovery_replay import RESULTS
 from benchmark.autoresearch.experience import records
 from benchmark.combined.researcher import state
-from modelgrove import ExperimentMemory
+from core import ExperimentMemory
 
 with (RESULTS / "sessions.jsonl").open() as f:
     runs = [json.loads(line)["independent"] for line in f]
@@ -72,7 +72,7 @@ Two prior consecutive first-choice misses in the same family permit one external
 ```python
 from benchmark.combined.evidence import plan
 from benchmark.combined.researcher import plan_order
-from modelgrove.memory.evidence import Challenge
+from core.memory.evidence import Challenge
 
 packet = plan(
     task="session-history", family="gr", track="quality",

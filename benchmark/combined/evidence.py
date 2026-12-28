@@ -1,7 +1,7 @@
 """Build evidence-gated ranking packets without revealing any new outcomes."""
 
 from benchmark.autoresearch import challenge
-from modelgrove.memory.selective import consecutive_misses, lessons, _terms
+from core.memory.selective import consecutive_misses, lessons, _terms
 
 from .discovery import review
 from .selective import history, idea

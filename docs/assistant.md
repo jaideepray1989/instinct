@@ -6,30 +6,32 @@ Search implementation evidence, compare experiments and test whether a new quest
 
 ## Try the modeling assistant in 30 seconds
 
-From the repository root, run these commands. No API key, model download or training job is required.
+From the repository root, run these commands. With the installed package, substitute `instinct` for `python -m core`. No API key, model download or training job is required.
 
 ```bash
-python -m modelgrove demo
-python -m modelgrove benchmark
-python -m modelgrove impact
-python -m modelgrove ask sequence "How does learning rate warmup work?" -k 1
-python -m modelgrove ask ranking "How can I remove popularity bias?" -k 1
+python -m core demo
+python -m core benchmark
+python -m core impact
+python -m core ask sequence "How does learning rate warmup work?" -k 1
+python -m core ask ranking "How can I remove popularity bias?" -k 1
 ```
 
-Both catalogs come from [small local functions](../modelgrove/tutorial.py). The assistant computes the index, code references and similarity features when you call it. It ships no external source index, issue archive, encoder weights or experiment logs. Use `sequence` for attention decisions, `ranking` for scorer ablations, or `all` for a joint query.
+Both catalogs come from [small local functions](../core/tutorial.py). The assistant computes the index, code references and similarity features when you call it. It ships no external source index, issue archive, encoder weights or experiment logs. Use `sequence` for attention decisions, `ranking` for scorer ablations, or `all` for a joint query.
 
 The demo finds incomplete answers about sequence leakage on four discovery questions. A proposed topic links three checks for causality, padding and context length. The lexical search improves from three to four complete answers on four separate evaluation questions. The other modes keep the original graph because they found only two groups of misses on discovery. All these questions are hand-authored teaching examples. They cannot establish a ranking advantage on new repositories.
 
 ### Upgrading an existing installation
+
+If you used `modelgrove`, [install the new distribution](quickstart.md#try-the-assistant) in a fresh environment. Replace the old command with `instinct` and change installed Python imports to `instinct_core`. The default ledger is still `.grove/memory.sqlite3`. New tutorial citations point to `core/tutorial.py`; verify older citations against their original checkout.
 
 Version 0.6 replaces the old repository names with `sequence` and `ranking`. Pass your own graph path to inspect another implementation. The only built-in seed study is `tutorial`. Existing SQLite ledgers stay on your machine and remain readable. Installing the package leaves earlier records untouched. Review any old ledger before sharing it, and use a new database for the tutorial.
 
 ## Inspect outcomes with a local ledger
 
 ```bash
-python -m modelgrove memory --db .grove/tutorial.db seed
-python -m modelgrove memory --db .grove/tutorial.db compare --model dnn --config '{"edit":"no_pop"}'
-python -m modelgrove reflect ranking "description brand" --dataset target --model dnn --memory .grove/tutorial.db
+python -m core memory --db .grove/tutorial.db seed
+python -m core memory --db .grove/tutorial.db compare --model dnn --config '{"edit":"no_pop"}'
+python -m core reflect ranking "description brand" --dataset target --model dnn --memory .grove/tutorial.db
 ```
 
 The [tutorial](../MEMORY.md) runs a synthetic ranking simulation on your machine. Removing the popularity feature improves accuracy on one population and hurts it on another. The [review API](../REFLECT.md) preserves both outcomes. Keep this example database separate from your own measurements.
@@ -58,25 +60,25 @@ Run these commands from a source checkout to try the harvester on the local exam
 
 ```bash
 mkdir -p .grove/source
-cp modelgrove/tutorial.py .grove/source/model.py
-python -m modelgrove harvest .grove/source -o .grove/draft.json
-python -m modelgrove verify .grove/draft.json --source .grove/source
-python -m modelgrove ask .grove/draft.json "learning rate" -k 2
+cp core/tutorial.py .grove/source/model.py
+python -m core harvest .grove/source -o .grove/draft.json
+python -m core verify .grove/draft.json --source .grove/source
+python -m core ask .grove/draft.json "learning rate" -k 2
 ```
 
 The harvester reads committed blobs at Git roots and local files in plain directories. Add `--repo OWNER/REPO` at a Git root for commit permalinks. Use the same revision to verify the result. Choose a new output path on every run.
 
-The harvester parses Python syntax and scans configuration keys using [decision templates](../modelgrove/taxonomy.py). It never imports the target project. Check the effective model, runtime overrides and validation budget before following a draft action. Keep harvested graphs local unless you have rights to share their contents.
+The harvester parses Python syntax and scans configuration keys using [decision templates](../core/taxonomy.py). It never imports the target project. Check the effective model, runtime overrides and validation budget before following a draft action. Keep harvested graphs local unless you have rights to share their contents.
 
 ## Test a new topic
 
 ```bash
-python -m modelgrove propose sequence --mode lexical -o .grove/leakage.json
-python -m modelgrove assess sequence .grove/leakage.json --mode routed
-python -m modelgrove assess sequence .grove/leakage.json --mode lexical -o .grove/accepted.json
+python -m core propose sequence --mode lexical -o .grove/leakage.json
+python -m core assess sequence .grove/leakage.json --mode routed
+python -m core assess sequence .grove/leakage.json --mode lexical -o .grove/accepted.json
 ```
 
-A graph contains topics, decisions and source cards. Proposals add a topic above existing decisions. The [promotion rules](../modelgrove/grow.py) require at least three decisions, five evidence cards and three groups of discovery misses for one decision. Near-duplicate topics fail. Evaluation must improve the count of questions where all target decisions appear in the top three. At most 1% of evaluation questions may regress. The `--out` option writes a new graph only after promotion.
+A graph contains topics, decisions and source cards. Proposals add a topic above existing decisions. The [promotion rules](../core/grow.py) require at least three decisions, five evidence cards and three groups of discovery misses for one decision. Near-duplicate topics fail. Evaluation must improve the count of questions where all target decisions appear in the top three. At most 1% of evaluation questions may regress. The `--out` option writes a new graph only after promotion.
 
 For your own graph pass `--queries PATH` to `evaluate`, `propose` or `assess`. Supply a JSON list of objects containing unique `id`, query text in `query` and a list of decision IDs in `required`. Use `split` values `discovery` or `evaluation` and keep related queries in a common `group` on a single split.
 
@@ -84,7 +86,7 @@ For your own graph pass `--queries PATH` to `evaluate`, `propose` or `assess`. S
 
 * **Lexical** ranks questions, actions and evidence using BM25. This is the default for `ask`.
 * **Hybrid** mixes lexical and cosine similarity. By default the vectors count words and character trigrams. **Routed** also scores the parent topic.
-* **Code**, **flat** and **combined** compare the tutorial function bodies, decision text and an equal-weight mix of code and hybrid scores. Run `python -m modelgrove impact --json` for paired results on the same decisions.
+* **Code**, **flat** and **combined** compare the tutorial function bodies, decision text and an equal-weight mix of code and hybrid scores. Run `python -m core impact --json` for paired results on the same decisions.
 * For optional MiniLM features, install `python -m pip install '.[semantic]'` and use `--mode hybrid --encoder online` or `--encoder /path/to/local/model`. The online option downloads the pinned encoder. All queries and documents in a search use the same encoder. The default offline modes require only the standard library.
 
 Try [the audit script](../examples/audit.py) or [the memory example](../examples/agent_memory.py) to inspect these operations in Python.

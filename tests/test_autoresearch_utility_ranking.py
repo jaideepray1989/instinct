@@ -3,7 +3,7 @@
 import unittest
 from importlib.util import find_spec
 
-from modelgrove.memory.utility_ranker import Application, estimate, rerank, reward
+from core.memory.utility_ranker import Application, estimate, rerank, reward
 
 ML = all(find_spec(k) for k in ("torch", "sklearn", "scipy", "numpy"))
 
@@ -120,7 +120,7 @@ class AdapterTest(unittest.TestCase):
 
         from benchmark.autoresearch.discovery_replay import RESULTS
         from benchmark.combined import utility_ranking as u
-        from modelgrove import ExperimentMemory
+        from core import ExperimentMemory
 
         with (RESULTS / "sessions.jsonl").open() as f:
             run = json.loads(next(f))["independent"]

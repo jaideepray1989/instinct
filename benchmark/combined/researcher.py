@@ -1,7 +1,7 @@
 """Evidence-gated research decisions before the next architecture experiment."""
 
 from benchmark.autoresearch import challenge, study
-from modelgrove.memory.evidence import rank
+from core.memory.evidence import rank
 
 from . import evidence
 from .selective import history

@@ -5,8 +5,8 @@ from copy import deepcopy
 from importlib.util import find_spec
 from statistics import mean
 
-from modelgrove import ExperimentMemory
-from modelgrove.memory.evidence import Challenge
+from core import ExperimentMemory
+from core.memory.evidence import Challenge
 
 HAS_ML = all(find_spec(k) for k in ("torch", "numpy", "scipy", "sklearn"))
 if HAS_ML:

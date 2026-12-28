@@ -14,4 +14,4 @@ After installing the [CPU environment](docs/quickstart.md#train-and-score-a-mode
 
 ## Assistant retrieval
 
-`python -m modelgrove benchmark` uses original tutorial questions. It checks whether the search returns the expected supporting material. These small examples carry no evidence about performance on outside repositories. See [the assistant guide](docs/assistant.md) and [usage terms](THIRD_PARTY.md).
+`python -m core benchmark` uses original tutorial questions. It checks whether the search returns the expected supporting material. These small examples carry no evidence about performance on outside repositories. See [the assistant guide](docs/assistant.md) and [usage terms](THIRD_PARTY.md).

@@ -3,8 +3,8 @@
 import hashlib
 import re
 
-from modelgrove import Trial
-from modelgrove.memory.records import text
+from core import Trial
+from core.memory.records import text
 
 from . import challenge, engine, incumbents, study
 

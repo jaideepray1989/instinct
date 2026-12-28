@@ -4,12 +4,12 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from benchmark.autoresearch import challenge, engine, experience
-from modelgrove.memory.analysis import groups
-from modelgrove.memory.coverage import mechanisms
-from modelgrove.memory.evidence import Challenge, rank
-from modelgrove.memory.records import text
-from modelgrove.memory.utility_ranker import POLICIES, Application, rerank, reward
-from modelgrove.search import BM25, terms
+from core.memory.analysis import groups
+from core.memory.coverage import mechanisms
+from core.memory.evidence import Challenge, rank
+from core.memory.records import text
+from core.memory.utility_ranker import POLICIES, Application, rerank, reward
+from core.search import BM25, terms
 
 from .complementary import _papers
 from .selective import history
@@ -312,7 +312,7 @@ def plan(
 
     Keep all five independent ideas. Never train utility on proposal matches.
     """
-    from modelgrove.memory.selective import consecutive_misses
+    from core.memory.selective import consecutive_misses
 
     if track not in ("quality", "performance") or len(draft) != 5:
         raise ValueError("Expected five ideas and a known objective")

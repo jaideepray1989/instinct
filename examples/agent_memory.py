@@ -1,6 +1,6 @@
 """A validation-only agent read, experiment and write cycle. No model dependencies."""
 
-from modelgrove import ExperimentMemory
+from core import ExperimentMemory
 
 
 def run_trial(
