@@ -1,0 +1,27 @@
+{
+  "protocol": {
+    "protocol": "hard",
+    "batch": 12,
+    "packets": "ad7e1a953d508bac82c6d0221c5e008504aa1bfd4f6a14e19dbbfa00dbfe4d68"
+  },
+  "control": {
+    "protocol": "control",
+    "batch": 12,
+    "packets": "8d83d9c0b454f54b4bbd435b9f310812656b0e7cb5b85892ebe9764c593830ab"
+  },
+  "source": "87f40f37931b2bfa83f4db8b70fc90337b6bfc5001b43e02feb0ca945610d831",
+  "catalog": "d41bfadf736faa2c703422e323bfd257d244bf9cf74a12182bfcdf07ddd26b9f",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "budget": 192,
+  "seeds": [
+    17,
+    41,
+    73
+  ],
+  "metric": "Exact source decision and two gateway fields",
+  "methods": [
+    "gepa",
+    "harness2"
+  ]
+}

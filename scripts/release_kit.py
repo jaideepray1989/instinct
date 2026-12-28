@@ -46,6 +46,9 @@ INCLUDE = {
         scoring.py sources.py suite.py
     """,
     "benchmark/harnesses/oss/results/": "plan.json",
+    "benchmark/harnesses/oss/hard/": """
+        __init__.py contracts.py helpers.py judge.py protocol.py study.json tasks.py
+    """,
     "benchmark/autoresearch/": """
         BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
         __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
