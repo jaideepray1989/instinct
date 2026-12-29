@@ -1,0 +1,82 @@
+# Research memory for ML architecture questions
+
+This is a standalone evidence reader for Instinct. It keeps the reusable library separate from candidate code, case shortlists, evaluation questions and held-out outcomes. It supports two distinct sources.
+
+- Literature notes describe a mechanism, its intended setting, a proposed test, a limitation and a paper URL. The 66 notes refer to 64 arXiv papers. Two papers have separate domain-specific notes.
+- Synthetic experiment records come from 51 Search and Transfer tasks. The loader turns 544 paired validation comparisons into 255 groups with a common task, intervention and option pair. The groups keep per-seed gains and trial IDs, including negative evidence.
+
+No model training, hosted memory service or API credentials are needed to inspect evidence or replay the diagnostic. A semantic reader is required to answer new free-text questions. The Python library does not contact a provider. You can supply your own coding agent, or connect a callback. Different readers can give different results.
+
+## Researcher interface
+
+The [Hard Discovery agent](../researchers/AGENT.md) gets two calls. It supplies a question to `recall` and passes the resulting snapshot-bound evidence to `reflect`. The agent owns the experiment history, design, code checks and replacement decision.
+
+```python
+from core.memory.research import ResearchMemory
+
+
+def evidence_for(question, complete_json):
+    memory = ResearchMemory("examples/research_memory/data", reader=complete_json)
+    recalled = memory.recall(question)
+    return memory.reflect(recalled)
+```
+
+Give each reader call a fresh context with just its JSON packet and return the parsed JSON response. For the installed package, import `ResearchMemory` from `instinct_core.memory.research`. The two evidence files live in this checkout. The older experiment ledger remains a separate facility.
+
+## Operator tools for inspecting packets
+
+The following low-level commands are for inspecting the frozen diagnostic protocol. Researchers only need the interface above.
+
+```sh
+KB=examples/research_memory/data
+python -m core.memory.knowledge "$KB" record partial
+python -m core.memory.knowledge "$KB" record H019
+python -m core.memory.knowledge "$KB" record -- -H019
+python -m core.memory.knowledge "$KB" request "How could I fill irregular image holes without treating placeholder zeros as real pixels?" > request.json
+```
+
+Give a fresh reader only `request.json` and save its returned JSON object as `selection.json`. Selection can be empty. The request contains the complete directory of mechanisms and available interventions, without measured outcomes. The following creates a compact second packet containing only selected evidence.
+
+```sh
+python -m core.memory.knowledge "$KB" review request.json selection.json > review.json
+```
+
+Give another fresh reader only `review.json` and save its response as `reflection.json`. The final step checks the request and citations against the snapshot and attaches the original evidence.
+
+```sh
+python -m core.memory.knowledge "$KB" resolve request.json selection.json review.json reflection.json
+```
+
+Keep training data and test results out of the collection. Rebuild the snapshot and repeat the diagnostic after changing the KB.
+
+## Understand the evidence
+
+A historical ID such as `H019` is local to its snapshot. Prefix it with a minus sign for the reverse comparison. The stable source identity uses task, axis and canonical options. Reversal swaps the options, trial IDs and wins and losses, and negates the paired gains. A win requires both validation seeds to improve. A loss requires both to worsen. A tie or disagreement is mixed. Raw gains are signed so positive means better, including when the original metric is a loss. The alternative configurations may share trials. Counts describe these comparisons, never the chance of success on a new task.
+
+The loader rejects duplicate trial pairs, nonfinite values and incomplete seed pairs. The response checker rejects unfamiliar IDs, duplicate or reversed duplicates, stale packets and sources borrowed from another question. Checksums detect accidental changes, they do not authenticate an author or execution time. A passing structural check cannot establish that a written claim is true or that subsequent model code implements the stated mechanism.
+
+## Reproduce the diagnostic
+
+```sh
+python -m examples.research_memory.diagnose --out results-local
+python -m unittest discover -s tests -p 'test_knowledge.py'
+python -m unittest discover -s tests -p 'test_memory_diagnostic.py'
+```
+
+This recomputes BM25, source matching, answer checks, confidence intervals and the strict score from frozen selections, answers and model judgments. It does not ask a model to regenerate the answers. The output includes one CSV row per question and full evidence in `traces.json`.
+
+For a fresh run, use an empty folder and export packets in order. Give each packet to a fresh session. Save its raw JSON response as `output.json` alongside that packet before exporting the next stage.
+
+```sh
+python -m examples.research_memory.packets recall fresh
+python -m examples.research_memory.packets reflect fresh
+python -m examples.research_memory.packets grade fresh
+```
+
+Once all three stages have responses, score them with `python -m examples.research_memory.diagnose --fresh fresh --out fresh-results`.
+
+The folders beginning with `r`, `f` and `g` contain retrieval, reflection and post-lock grading packets respectively. Never show a reader the diagnostic directory or a grading packet. The grading step uses the hidden rubric and belongs to the evaluation operator. See the [fixed protocol](diagnostics/protocol.md) for denominators and limitations. The agent sessions in this run shared model infrastructure and relied on instructions for isolation across the 25 questions in a packet.
+
+## Provenance
+
+The KB is the same frozen source snapshot used in the preceding Astra and Luna studies, with no prior Discovery task answers or generated source code. The empirical records were checked against [Instinct's verified synthetic archive](https://github.com/jaideepray1989/instinct/blob/9fadf3187880469f9781c8f4a592dc0fef54e02b/benchmark/combined/history.py). The original research remains with its respective authors. Each card links its source. Proposed ablations and transfer limitations are interpretations. See [the license](../../LICENSE) and [third-party notices](../../THIRD_PARTY.md).

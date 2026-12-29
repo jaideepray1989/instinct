@@ -1,0 +1,1988 @@
+{
+ "Q001": {
+  "query": "For a lidar classifier I'm weighing PointNet++ against EdgeConv. How does each build local features, and how should I stress-test uneven point density versus lots of equal neighbor distances?",
+  "ids": [
+   "pointnext",
+   "edge"
+  ],
+  "rubric": "PointNet++ uses nested multiscale neighborhoods, testable with uneven thinning. EdgeConv forms local graph pair features, which can be unstable when distances tie. Check graph sensitivity or compare with global pooling.",
+  "kind": "comparison",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q002": {
+  "query": "I split an ad conversion model into several predictors behind a learned router. Held-out loss barely moved and two predictors saw almost no traffic. What should I diagnose before expanding this architecture?",
+  "ids": [
+   "experts"
+  ],
+  "rubric": "Conditional routing is meant to let predictors specialize. Check for routing collapse or insufficient examples per predictor and compare with a single shared predictor.",
+  "kind": "application",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q003": {
+  "query": "How did a recurrent history encoder fare against the mean on our lesson sequence task? I need a starting point for the rerun.",
+  "ids": [
+   "search.gr.lessons|history|mean|recurrent"
+  ],
+  "rubric": "The recurrent encoder beat the mean in three settings, with zero losses and no mixed outcomes. Start with recurrence while retaining the mean as a control.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q004": {
+  "query": "For the cross-store history encoder, what did we measure when we replaced attention with a recurrent encoder?",
+  "ids": [],
+  "rubric": "The cross-store comparisons lack a recurrent versus attention trial. Results for recurrence on other histories cannot establish the outcome here.",
+  "kind": "unsupported",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q005": {
+  "query": "For demand cycle forecasting, did the seasonal residual head beat direct output on the longest forecast horizon specifically?",
+  "ids": [],
+  "rubric": "No horizon-specific breakdown is available for the two demand outputs. The aggregate comparisons cannot identify the longest horizon result.",
+  "kind": "unsupported",
+  "family": "temporal",
+  "author": "history"
+ },
+ "Q006": {
+  "query": "Why does grouped-query attention change the size of the key-value cache during decoding?",
+  "ids": [],
+  "rubric": "The references do not describe grouping of query heads, sharing of key and value heads or the resulting cache size.",
+  "kind": "unsupported",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q007": {
+  "query": "I'm encoding a high-cardinality category for a boosted tree. How does CatBoost's ordered target statistic keep a row's own label out of its feature?",
+  "ids": [],
+  "rubric": "There is no description of ordered target encoding, the permutation used or how labels enter each row's statistic.",
+  "kind": "unsupported",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q008": {
+  "query": "How could a question vector change an existing visual feature map inside the network? I'd like to measure what FiLM adds over simply appending the question features.",
+  "ids": [
+   "film"
+  ],
+  "rubric": "Use the context to predict feature scales and shifts. Hold the visual trunk fixed and compare the modulation with concatenation.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q009": {
+  "query": "My BERT4Rec evaluator replaces the purchase at noon with a mask and leaves the afternoon clicks in the input. I need to report live next-item performance at noon. What exactly is wrong and how should the evaluation example be rebuilt?",
+  "ids": [
+   "bert4rec"
+  ],
+  "rubric": "Bidirectional training can use both sides of a hidden item, leaking future evidence here. Append a terminal mask to the observed prefix and discard all later events.",
+  "kind": "application",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q010": {
+  "query": "A forecaster folds vibration readings into rows of estimated cycles and runs 2D convolutions. It worked at constant motor speed and failed during acceleration. What's the likely representation issue, and how should I split my diagnostic?",
+  "ids": [
+   "timesnet"
+  ],
+  "rubric": "Folding aligns within-cycle and across-cycle patterns only when periods are reliable. Compare against temporal convolutions on stable and drifting intervals separately.",
+  "kind": "application",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q011": {
+  "query": "Our click model now rescales field embeddings and uses a bilinear interaction layer. We replaced both at once and credited the entire gain to field importance. How would you correct that attribution with one more run?",
+  "ids": [
+   "fibinet"
+  ],
+  "rubric": "Identify squeeze-and-excitation as the field reweighting step. Set its gates to one and retain the bilinear calculation to isolate the contribution.",
+  "kind": "application",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q012": {
+  "query": "Did we get better rotated stamp recognition with eight views than with four? I need the head-to-head result for that change.",
+  "ids": [],
+  "rubric": "The stamp trials contain no eight versus four view comparison. Test eight views directly before extrapolating from smaller view counts.",
+  "kind": "unsupported",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q013": {
+  "query": "What does a masked autoencoder send to its vision encoder during pretraining, and when do missing patch tokens enter the decoder?",
+  "ids": [],
+  "rubric": "The material lacks a masked image pretraining procedure specifying encoder inputs and decoder token insertion.",
+  "kind": "unsupported",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q014": {
+  "query": "We implemented Deep Sets as score(mean(encode(x) for x in bag)). Doubling every entry in a bag should change the label, but our scores stay identical. Which line of the design should change and what property must survive?",
+  "ids": [
+   "deepsets"
+  ],
+  "rubric": "Sum the shared element encodings before scoring to preserve multiplicities lost by the mean. Verify shuffle invariance and compare pooling choices across bag sizes.",
+  "kind": "application",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q015": {
+  "query": "We want to encode repeated visits as a directed session graph. In SR-GNN, how are incoming and outgoing transition weights normalized before a gated update?",
+  "ids": [],
+  "rubric": "No SR-GNN transition normalization or session graph update is specified. Recurrent session ranking alone cannot determine the adjacency weights.",
+  "kind": "unsupported",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q016": {
+  "query": "For a neural representation of a rapidly varying signal, why put a sine function in the hidden layers? What needs care when setting up the network?",
+  "ids": [
+   "periodic"
+  ],
+  "rubric": "Use periodic activations such as a sinusoid in a hidden layer. High frequencies require careful scaling and initialization. A fixed spectral projection is a useful control.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q017": {
+  "query": "Our decoder runs out of memory on long generations. How does grouped-query attention assign query heads to shared key and value heads, and how does its cache size scale with the group count?",
+  "ids": [],
+  "rubric": "Missing grouped-query head assignments and key-value cache scaling. Ordinary attention and positional encodings leave those choices open.",
+  "kind": "unsupported",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q018": {
+  "query": "A shopper browses both shoes and cameras. Can I tailor their history summary to each ad we might show? We score hundreds of candidates per request.",
+  "ids": [
+   "din"
+  ],
+  "rubric": "A local activation unit weights past behavior by relevance to the candidate ad. Time the extra work per candidate across slate sizes, ideally against mean pooling.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q019": {
+  "query": "How does soft-DTW make the alignment loss between two sensor traces differentiable?",
+  "ids": [],
+  "rubric": "There is no evidence on the dynamic time warping recurrence or its differentiable relaxation.",
+  "kind": "unsupported",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q020": {
+  "query": "My convolutional language model can theoretically see the whole paragraph. How do I check whether it uses distant tokens when comparing it with an RNN?",
+  "ids": [
+   "tcn"
+  ],
+  "rubric": "A wide receptive field does not establish effective memory. Remove progressively more of the prefix and compare loss changes across the two models.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q021": {
+  "query": "We want to trim the batch defect detector. How often did a shallow projection hold up when we replaced the deep one?",
+  "ids": [
+   "search.sets.batch-defect|projection|deep|shallow"
+  ],
+  "rubric": "Shallow in place of deep had zero wins, three losses and one mixed or tied case. Do not count that case as evidence that the smaller projection is safe.",
+  "kind": "history",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q022": {
+  "query": "To cut response time I cached one pooled click history per shopper. Our ad team says this broke the local activation unit in DIN. What needs to change in the cache design, and how can I put a number on the cost?",
+  "ids": [
+   "din"
+  ],
+  "rubric": "The history weights depend on the proposed ad, so a single final vector loses that dependence. Benchmark conditioned and mean pooling as the candidate count grows.",
+  "kind": "application",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q023": {
+  "query": "Our super-resolution output has a faint checkerboard. How could a subpixel upsampler working on a coarse grid introduce that pattern, and what baseline would help diagnose it?",
+  "ids": [
+   "phase"
+  ],
+  "rubric": "It predicts separate spatial phases whose disagreement can produce checkerboards. Compare against interpolation followed by a shared convolution.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q024": {
+  "query": "When training an image denoiser, what would I ask it to predict if I want to keep the noisy input as a starting point? How should I evaluate that choice under heavy corruption?",
+  "ids": [
+   "residual"
+  ],
+  "rubric": "Learn the correction to the corrupted image. Compare with direct reconstruction under the same loss because a strong corruption can make the input shortcut harmful.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q025": {
+  "query": "Can I justify using gaps instead of products in the bundle network on the strength of our earlier comparisons?",
+  "ids": [
+   "search.dnn.bundle|features|gaps|products"
+  ],
+  "rubric": "Gaps beat products in both matched settings, with two wins, zero losses and no mixed results. Prefer gaps for a repeat of this task while keeping width fixed.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q026": {
+  "query": "Why can the original Transformer train on many translation positions at once? Does the same argument tell us how fast it will generate one token at a time?",
+  "ids": [
+   "attention"
+  ],
+  "rubric": "Attention handles interactions without a recurrent training step at each position. Incremental decoding latency needs its own measurement.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q027": {
+  "query": "Why can reordering my points leave PointNet's classification unchanged while rotating them doesn't?",
+  "ids": [
+   "pointnet"
+  ],
+  "rubric": "It aggregates raw point coordinates or their features independently of input order. Rotation invariance does not follow. Test shuffling and rotation separately.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q028": {
+  "query": "What can I tune in the cross layers of DCN V2 if the ranking service has a tight latency budget and depth is fixed?",
+  "ids": [
+   "dcn"
+  ],
+  "rubric": "The cross network can mix low-rank components. Vary rank and track validation loss and latency on the intended serving workload.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q029": {
+  "query": "My segmentation code samples a fixed grid with gaps between kernel taps. The design doc calls this deformable convolution. What would actually have to change for sampling to follow a curved object, and what can go wrong with each grid?",
+  "ids": [
+   "dilated",
+   "geometry"
+  ],
+  "rubric": "Dilation spaces fixed samples to increase context while preserving resolution but can leave gaps. Deformable convolution learns offsets that adapt to geometry, adding cost or overfitting risk.",
+  "kind": "comparison",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q030": {
+  "query": "We're comparing a recurrent session ranker to a model that stacks recent item vectors like a small image. How does each use the click sequence, and what tests would separate the value of history from a change in ranking loss or static user preference?",
+  "ids": [
+   "gru4rec",
+   "caser"
+  ],
+  "rubric": "GRU4Rec recurrently summarizes sessions and uses a ranking objective. Compare full with last-item inputs at fixed loss. Caser convolves over recent time and embedding dimensions. Shuffle recent items with users and candidates fixed.",
+  "kind": "comparison",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q031": {
+  "query": "I'm borrowing squeeze-and-excitation from a vision backbone for a FiBiNET click model. What is being reweighted in each domain, and how can I separate the benefit of reweighting from the click model's bilinear interaction layer?",
+  "ids": [
+   "channel",
+   "fibinet"
+  ],
+  "rubric": "Vision gates recalibrate feature channels from global statistics. FiBiNET gates field importance and models interactions bilinearly. Replace learned weights with ones while keeping the bilinear layer.",
+  "kind": "comparison",
+  "family": "cross",
+  "author": "practice"
+ },
+ "Q032": {
+  "query": "For a regression surface on continuous coordinates, our code applies sinusoids to the inputs once and then uses an ordinary MLP. The draft describes it as a network with sinusoidal hidden activations. How should I distinguish the two, and what training sensitivity belongs in the comparison?",
+  "ids": [
+   "periodic",
+   "fourier"
+  ],
+  "rubric": "An input Fourier map supplies spectral features before the predictor. Periodic hidden units apply sinusoids internally and can require careful scaling and initialization. Compare the hidden layer with a fixed spectral projection.",
+  "kind": "comparison",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q033": {
+  "query": "How can a segmentation filter see more of the scene without shrinking the output grid, and why might it still miss pixels along an edge?",
+  "ids": [
+   "dilated"
+  ],
+  "rubric": "Dilation spaces kernel taps farther apart at fixed stride. Some rates leave gaps. Inspect coverage and boundary errors when changing dilation.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q034": {
+  "query": "A convolutional translation decoder trained better after we introduced both gated linear units and attention at every decoder layer. How would I test the claim that the gates improved gradient flow deep in the stack?",
+  "ids": [
+   "convseq"
+  ],
+  "rubric": "Change only the convolutional activation, preserving decoder attention, and track gradient norms by layer. The joint change alone leaves attention as a competing explanation.",
+  "kind": "application",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q035": {
+  "query": "The decoder in our U-Net segments large structures but misses fine detail. Which features do the encoder links bring back? Suggest a controlled test.",
+  "ids": [
+   "skip"
+  ],
+  "rubric": "Encoder skips combine fine features with decoder context. Disable the links while keeping the decoder fixed. They may also pass through corruption.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q036": {
+  "query": "In a convolutional translator, what was meant to help gradients through the stack? I'd like to check that separately from attention in the decoder.",
+  "ids": [
+   "convseq"
+  ],
+  "rubric": "Gated linear units aid gradient flow through convolutions. Swap the activation alone, keep per-layer decoder attention and inspect gradient norms by depth.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q037": {
+  "query": "Our demand forecasts have a slow trend and a seasonal component. What signal assumption makes FEDformer's frequency processing plausible, and how could we test its contribution alone?",
+  "ids": [
+   "fedformer"
+  ],
+  "rubric": "It separates trend and seasonality and exploits energy concentrated in a few frequencies. Hold decomposition fixed while removing frequency processing. Broadband detail may be lost.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q038": {
+  "query": "I'm distilling a causal language model. How should the teacher and student logits enter a temperature-scaled KL loss and how should I rescale its gradient as temperature changes?",
+  "ids": [],
+  "rubric": "The snapshot lacks language model distillation targets and temperature-dependent gradient scaling. Ranking temperature does not establish either.",
+  "kind": "unsupported",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q039": {
+  "query": "When we tried the marked sequence task, did using just the final state instead of the gated readout work out?",
+  "ids": [
+   "search.slm.marked|readout|gated|last"
+  ],
+  "rubric": "The final state replacing the gate had zero wins, one loss and no mixed results. Keep the gate as a control since only one comparison was recorded.",
+  "kind": "history",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q040": {
+  "query": "Our ranking proposal calls two changes a mixture of experts. One combines low-rank components inside explicit feature crosses, the other chooses among specialized predictors for each request. How do their goals differ and how could each fail in production?",
+  "ids": [
+   "dcn",
+   "experts"
+  ],
+  "rubric": "DCN-V2 controls cross-layer expressiveness and cost via rank, whose latency benefit depends on workload. Input routing aims for predictor specialization and may collapse or starve experts.",
+  "kind": "comparison",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q041": {
+  "query": "For the ad fields model, I’m deciding whether to replace the bounded features with log transforms. How consistently did that help when we tried it?",
+  "ids": [
+   "search.dnn.ad-fields|features|bounded|log"
+  ],
+  "rubric": "Switching from bounded to log features gave one win, no losses and one mixed or tied result. Retest the uncertain case before making log transforms the default.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q042": {
+  "query": "A table contains signed measurements near zero. How would a neural arithmetic unit handle both sums and products, and where could a ratio feature get me into trouble?",
+  "ids": [
+   "arithmetic"
+  ],
+  "rubric": "Use separate additive and multiplicative paths. Preserve signs and guard logs or reciprocals near zero. Test a stable ratio or product against an additive baseline.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q043": {
+  "query": "Why might instance normalization wash out brightness differences during stylization?",
+  "ids": [
+   "instance"
+  ],
+  "rubric": "Normalizing each instance can strip away global style statistics including useful brightness and contrast. Test a path that restores the original statistics.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q044": {
+  "query": "What would a relation network compute on a bag of objects before making a prediction about the whole bag? Could that step become a bottleneck on large inputs?",
+  "ids": [
+   "relations"
+  ],
+  "rubric": "Apply the same function to pairs before pooling their representations. Enumerating every pair costs quadratic time and irrelevant pairs may overwhelm the summary.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q045": {
+  "query": "We're adapting DeepFM to a regression table of continuous lab measurements. How should the two branches see the columns, and what evidence would justify keeping both here?",
+  "ids": [
+   "table-deepfm"
+  ],
+  "rubric": "Give the factorization machine and deep net shared inputs to capture complementary interactions. Ablate each branch on held-out rows because click results need not transfer to dense measurements.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q046": {
+  "query": "I'm classifying short messages with unusual spellings and repeated multiword phrases. Where would convolution act in a character-aware word encoder versus a sentence CNN with several window widths? Which clues could disappear under global max pooling?",
+  "ids": [
+   "char",
+   "ngram"
+  ],
+  "rubric": "Character convolutions and gated transforms compose spelling patterns before sequence modeling. Filters of different widths detect motifs across a sentence, while global max discards frequency and position.",
+  "kind": "comparison",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q047": {
+  "query": "Our benchmark declares a feature Transformer the default for all business tables after tuning it extensively while leaving boosted trees at defaults. How should I repair the comparison and what other neural baseline belongs in it?",
+  "ids": [
+   "ft"
+  ],
+  "rubric": "Use identical splits and matched tuning budgets for the feature Transformer, a residual network and boosted trees. Evidence supports no universal winner.",
+  "kind": "application",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q048": {
+  "query": "My point cloud generator outputs a different number of coordinates from the reference scan. How do I implement a bidirectional Chamfer reconstruction loss for that case, including normalization by the two set sizes?",
+  "ids": [],
+  "rubric": "No bidirectional Chamfer loss or reduction over unequal point counts is documented. Shape encoders do not specify this reconstruction objective.",
+  "kind": "unsupported",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q049": {
+  "query": "How does PatchTST keep attention maps manageable for long multivariate histories? Would it learn dependencies between my temperature and pressure channels directly?",
+  "ids": [
+   "patchtst"
+  ],
+  "rubric": "It groups adjacent samples into tokens and runs a shared Transformer separately for each channel. This shortens the token sequence but can miss cross-channel relations.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q050": {
+  "query": "I need a tabular predictor where I can plot how the score varies with each input. How does a neural additive model make that possible, and what dependencies does it leave out?",
+  "ids": [
+   "nam"
+  ],
+  "rubric": "Jointly fit a separate network for each feature and combine outputs linearly. The additive form omits direct interactions. Test pairwise terms on held-out rows.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q051": {
+  "query": "We feed XYZ coordinates directly to PointNet. The classifier is stable under row shuffles but fails when the object is turned sideways. My colleague thinks this disproves permutation invariance. How should I correct the diagnosis?",
+  "ids": [
+   "pointnet"
+  ],
+  "rubric": "Symmetric point aggregation addresses order, while rotation changes coordinates. Test shuffles separately from rigid rotations.",
+  "kind": "application",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q052": {
+  "query": "The receptive field of my convolutional token predictor reaches the start of each document. Does that establish better memory than our recurrent baseline? I'd like a diagnostic based on token loss.",
+  "ids": [
+   "tcn"
+  ],
+  "rubric": "Reach alone cannot establish effective use of context. Truncate prefixes at increasing distances and compare loss changes between the convolutional and recurrent predictors.",
+  "kind": "application",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q053": {
+  "query": "What did the routing language model experiments show when we doubled the expert count from four to eight?",
+  "ids": [],
+  "rubric": "No matched four versus eight expert comparison is recorded for routing. Vary expert count while holding the routing method fixed.",
+  "kind": "unsupported",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q054": {
+  "query": "For the session turn experiment, was there much support for summarizing just the last three events in place of attention?",
+  "ids": [
+   "search.gr.session-turn|history|attention|last-three"
+  ],
+  "rubric": "The last three in place of attention yielded one win, no losses and no mixed cases. Another matched setting would help establish robustness.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q055": {
+  "query": "I replaced each dense spatial convolution with a 1×1 convolution and called that a MobileNet block. Spatial detail deteriorated. What did I omit, and how should I check whether the corrected design helps on the phone?",
+  "ids": [
+   "mobile"
+  ],
+  "rubric": "Depthwise spatial filtering per channel precedes pointwise mixing. Test device latency and accuracy against dense convolution at matched resolution since runtime is hardware dependent.",
+  "kind": "application",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q056": {
+  "query": "My MLP fits the slow part of a waveform but misses fast ripples. What mapping of the input time coordinate could I test before changing the hidden layers?",
+  "ids": [
+   "fourier"
+  ],
+  "rubric": "Map time to Fourier features that expose high frequencies. Compare raw coordinates with a small frequency bank or check whether a wider range aliases the signal or fits noise.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q057": {
+  "query": "When is it sensible to tie a language model's input and output embeddings?",
+  "ids": [
+   "tie"
+  ],
+  "rubric": "Tie input and output embedding weights to share learned information. Verify compatible axes and token correspondence or compare with untied weights on the shared vocabulary.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q058": {
+  "query": "I have images with diffuse sensor noise and others with known irregular dropouts. What's the difference between training a network to predict the corruption and changing each convolution to use the hole mask? What control fits each defect?",
+  "ids": [
+   "residual",
+   "partial"
+  ],
+  "rubric": "Residual denoising predicts a correction and can be compared with direct reconstruction at equal loss. Partial convolution normalizes valid pixels and updates the mask, testable against zero filling.",
+  "kind": "comparison",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q059": {
+  "query": "We have two phone deployment constraints, download size and inference time. Is the small model size reported for SqueezeNet evidence that it will run faster than a network built from depthwise and pointwise convolutions? How should I compare them?",
+  "ids": [
+   "squeeze",
+   "mobile"
+  ],
+  "rubric": "SqueezeNet reduces parameters and compression can shrink storage further. MobileNet separates channelwise spatial filtering from pointwise mixing. Compare uncompressed counts and accuracy, then measure device latency at fixed resolution.",
+  "kind": "comparison",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q060": {
+  "query": "I'm keeping the MLP for our tabular model. What alternatives to feeding it raw numerical columns could I try before the first layer mixes features?",
+  "ids": [
+   "numemb"
+  ],
+  "rubric": "Try piecewise linear encodings or periodic activations for each numeric feature. Keep the downstream model and splits fixed or check for distant values that periodic encodings map together.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q061": {
+  "query": "For material grades, I’m thinking of moving away from soft routing and training separate models. What do we have from the earlier comparison?",
+  "ids": [
+   "transfer.tabular.material-grades|sharing|separate|soft-routing"
+  ],
+  "rubric": "Separate models versus soft routing produced two wins, zero losses and zero mixed results. Check the resource cost before choosing separate models.",
+  "kind": "history",
+  "family": "tabular",
+  "author": "history"
+ },
+ "Q062": {
+  "query": "In a sparsely gated mixture, why might a few predictors see almost no training examples? What should I check before adding more experts?",
+  "ids": [
+   "experts"
+  ],
+  "rubric": "A router assigns examples to specialized predictors and can collapse onto just a few. Inspect routing counts or compare a small conditional mixture with one shared predictor.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q063": {
+  "query": "Does a high SASRec attention weight prove an old purchase drove today's recommendation?",
+  "ids": [
+   "sasrec"
+  ],
+  "rubric": "Self-attention selects past actions at each step. Weights alone do not show causal influence. Mask older actions and check the ranking, optionally by history density.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q064": {
+  "query": "In our material grade trials, how did a hard router compare with soft routing when both had the same capacity?",
+  "ids": [],
+  "rubric": "There is no matched hard versus soft router experiment for material grades. Separate models do not establish the result of hard routing.",
+  "kind": "unsupported",
+  "family": "tabular",
+  "author": "history"
+ },
+ "Q065": {
+  "query": "I’d like to cap history at the last three events instead of averaging the whole thing. How did that tradeoff go in our tail size, uneven timing and weekly runs?",
+  "ids": [
+   "transfer.gr.tail-sizes|history|last-three|mean",
+   "transfer.gr.uneven-time|history|last-three|mean",
+   "transfer.gr.weekly|history|last-three|mean"
+  ],
+  "rubric": "For the last three over the mean, wins, losses and mixed or tied cases were 0/2/0 for tail sizes, 2/0/0 for uneven timing and 0/1/0 for weekly. Choose by task and check the thin weekly evidence.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q066": {
+  "query": "Our generative recommender sometimes emits a code that doesn't resolve to a product. How is TIGER supposed to get from an action history to a catalog item?",
+  "ids": [
+   "tiger"
+  ],
+  "rubric": "A Transformer decodes a sequence of semantic codewords autoregressively. This requires a catalog mapping. Track invalid sequences separately from recall, especially for new items.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q067": {
+  "query": "Were explicit x and y coordinates worth adding to the beacon images, compared with giving the model no coordinate channels?",
+  "ids": [
+   "transfer.vision.beacon|coordinates|none|xy"
+  ],
+  "rubric": "Adding x and y channels gave zero wins, three losses and one mixed or tied result. Start without them for this task and avoid claiming every comparison was a loss.",
+  "kind": "history",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q068": {
+  "query": "A colleague wants to replace our ad-conditioned history pooling with a branch that looks at the other ads on the page. Are they modeling the same dependence? Describe one change to the candidate list that could distinguish the two effects.",
+  "ids": [
+   "din",
+   "slate"
+  ],
+  "rubric": "DIN weights past behaviors for the focal ad, while slate context conditions its score on other candidates. Hold the focal ad and history fixed and vary companion ads, checking incidental ordering.",
+  "kind": "comparison",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q069": {
+  "query": "I need features for irregular timestamps. One proposal augments a linear time term with learned cycles, another maps the timestamp through a fixed frequency bank before a simple head. How do their biases differ, and what would you check with only a short recording?",
+  "ids": [
+   "time",
+   "fourier"
+  ],
+  "rubric": "Time2Vec combines a linear term and learned periods, risking spurious cycles in short windows. Fourier features expose high frequencies but broad banks can alias or fit noise. Compare with raw time or signed lags.",
+  "kind": "comparison",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q070": {
+  "query": "For ad clicks, should I learn interactions with a factorization branch beside an MLP or build them through repeated attention across fields? Explain the path from raw fields to interactions in each and how to see whether the attention model just got bigger.",
+  "ids": [
+   "deepfm",
+   "autoint"
+  ],
+  "rubric": "DeepFM shares raw inputs between the factorization machine and deep branch. AutoInt projects fields into a common space and stacks residual multi-head attention. Use a parameter-matched perceptron with the same projections.",
+  "kind": "comparison",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q071": {
+  "query": "Two prior results are being used to pick a long-context token model. One compares gated recurrent cells on speech and music, the other compares effective memory of convolution and recurrence. What does each result support and how would you check transfer to token prediction?",
+  "ids": [
+   "tcn",
+   "gru"
+  ],
+  "rubric": "Similar GRU and LSTM results on signals leave token transfer open. Convolutions had longer effective memory on studied tasks. Match cell parameter counts and truncation or compare token loss as prefixes are shortened.",
+  "kind": "comparison",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q072": {
+  "query": "I want a sentence CNN to notice both short cues and longer phrases. How should I choose the filters, and what information does global max pooling throw away?",
+  "ids": [
+   "ngram"
+  ],
+  "rubric": "Use several kernel widths to detect different motif lengths. A global maximum loses where and how often the motif occurs. Compare local and global readouts.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q073": {
+  "query": "Looking back at the run with uneven time between events, would you use elapsed time to encode history instead of taking the mean?",
+  "ids": [
+   "transfer.gr.uneven-time|history|elapsed|mean"
+  ],
+  "rubric": "Elapsed time versus the mean had two wins, zero losses and zero mixed results. Try elapsed time first and keep the mean as a matched control.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q074": {
+  "query": "Our retrieval decoder keeps producing sequences of semantic item codes that don't resolve to a product. The dashboard only reports recall on items already seen during training. How do I investigate this failure and check behavior on new products?",
+  "ids": [
+   "tiger"
+  ],
+  "rubric": "Autoregressively decoded codes require a valid code-to-item mapping. Check invalid code sequences and report recall separately for new and previously seen items.",
+  "kind": "application",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q075": {
+  "query": "I’m trying to make sense of the product features on the load coupling task. How did they fare against no interaction terms, the cross layer and bilinear interactions, one baseline at a time?",
+  "ids": [
+   "transfer.tabular.load-coupling|interactions|none|products",
+   "transfer.tabular.load-coupling|interactions|cross|products",
+   "transfer.tabular.load-coupling|interactions|bilinear|products"
+  ],
+  "rubric": "For products, wins, losses and mixed or tied cases were 2/0/0 against none, 1/0/1 against cross and 0/1/1 against bilinear. Keep bilinear in contention despite the clear win over no interactions.",
+  "kind": "history",
+  "family": "tabular",
+  "author": "history"
+ },
+ "Q076": {
+  "query": "Do our pulse direction trials justify widening the kernel from 3 to 7, and how often was the result clear?",
+  "ids": [
+   "transfer.temporal.pulse-direction|kernel|3|7"
+  ],
+  "rubric": "Moving from 3 to 7 gave three wins, zero losses and one mixed or tied case. Favor 7 but do not report a sweep.",
+  "kind": "history",
+  "family": "temporal",
+  "author": "history"
+ },
+ "Q077": {
+  "query": "How does AutoInt learn higher-order combinations of numeric and categorical fields? I'm concerned that adding more layers just gives it more parameters.",
+  "ids": [
+   "autoint"
+  ],
+  "rubric": "Project both field types into a common space and stack residual multi-head attention over fields. Compare a perceptron of similar size with the same projections.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q078": {
+  "query": "If I swap the last event for a history average, would the basket compression and lesson experiments point me the same way? What evidence did we have on each?",
+  "ids": [
+   "search.gr.basket-compression|history|last|mean",
+   "search.gr.lessons|history|last|mean"
+  ],
+  "rubric": "Mean over last gave two wins for baskets and one loss for lessons, with no other results for either. The directions differ and the lesson evidence is only one comparison.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q079": {
+  "query": "Should shifting every position index by 500 change RoPE attention logits? Why?",
+  "ids": [
+   "rope"
+  ],
+  "rubric": "Absolute rotations make the position contribution depend on relative offsets, which the common shift preserves. Compare logits for identical tokens under both indexings.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q080": {
+  "query": "For ad clicks, why would DeepFM run the same impression through a factorization machine and a deep network? Suggest an ablation for the first branch.",
+  "ids": [
+   "deepfm"
+  ],
+  "rubric": "Both the factorization machine and the deep net use the same features to capture different interaction orders. Drop the factorization machine while keeping preprocessing and the deep net fixed.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q081": {
+  "query": "We normalized every photograph independently to reduce style differences between cameras. Performance fell on the classes that differ mainly in contrast. How do I check whether normalization removed the label signal?",
+  "ids": [
+   "instance"
+  ],
+  "rubric": "Per-instance normalization can erase informative brightness and contrast. Compare normalized features with a path that restores the original statistics.",
+  "kind": "application",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q082": {
+  "query": "My next-product experiment compares SASRec with a model trained to recover hidden purchases using both sides of a sequence. How does access to history differ, and what data can the second model see for a fair online-style evaluation?",
+  "ids": [
+   "sasrec",
+   "bert4rec"
+  ],
+  "rubric": "SASRec attends to relevant history at a prediction step. BERT4Rec uses surrounding interactions for masked training. Evaluate with a terminal mask on the same observed prefix and no future interactions.",
+  "kind": "comparison",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q083": {
+  "query": "For forecasts at multiple quantiles, how does conformalized quantile regression turn a held-out calibration set into a corrected prediction interval, and what exchangeability assumption am I relying on?",
+  "ids": [],
+  "rubric": "Missing conformal calibration scores, interval correction and coverage assumptions. Forecasting architectures alone provide no calibration guarantee.",
+  "kind": "unsupported",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q084": {
+  "query": "For the irregular time series run, did using plain age improve on log age as the clock? I’m deciding which one to keep.",
+  "ids": [
+   "transfer.temporal.irregular|clock|age|log-age"
+  ],
+  "rubric": "Plain age in place of log age produced two wins, no losses and one mixed or tied outcome. Prefer plain age provisionally and check the uncertain setting.",
+  "kind": "history",
+  "family": "temporal",
+  "author": "history"
+ },
+ "Q085": {
+  "query": "For a scene represented by unordered detections, one proposal sums independent object embeddings and then predicts a label. Another scores pairs before pooling to detect object relationships. How do their costs and available evidence differ, and what makes a fair control for the pair module?",
+  "ids": [
+   "relations",
+   "deepsets"
+  ],
+  "rubric": "Deep Sets sums shared unary encodings before a final readout. Shared pair processing exposes relations directly but all pairs cost quadratic time and irrelevant pairs may dominate. Compare with a matched unary encoder or verify pair alignment.",
+  "kind": "comparison",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q086": {
+  "query": "Do the register, relative position and switch language experiments all support replacing the final state readout with a gate? Give me the results separately.",
+  "ids": [
+   "transfer.slm.register|readout|gated|last",
+   "transfer.slm.relative|readout|gated|last",
+   "transfer.slm.switch|readout|gated|last"
+  ],
+  "rubric": "For a gate over the last state, wins, losses and mixed or tied cases were 2/0/0 on register, 1/1/0 on relative and 0/0/1 on switch. Only register gave consistent support.",
+  "kind": "history",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q087": {
+  "query": "Could we simplify basket history compression by just averaging instead of attending to the history? What do our paired runs tell us?",
+  "ids": [
+   "search.gr.basket-compression|history|attention|mean"
+  ],
+  "rubric": "Mean instead of attention had zero wins, zero losses and two mixed or tied outcomes. This does not establish equivalence. Repeat the comparison if accuracy matters.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q088": {
+  "query": "How could I isolate the effect of ResNet's shortcut on training a deep classifier?",
+  "ids": [
+   "resnet"
+  ],
+  "rubric": "A block adds a learned correction to its input. Compare equal-depth networks with shortcuts toggled, tracking training loss and validation error. Direct addition needs compatible shapes.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q089": {
+  "query": "Did the price gap feature in our price band experiment beat both the over-budget indicator and raw inputs in direct comparisons? How many comparisons back each conclusion?",
+  "ids": [
+   "transfer.dnn.price-band|features|over-budget|price-gap",
+   "transfer.dnn.price-band|features|price-gap|raw"
+  ],
+  "rubric": "Price gap had two wins over the budget indicator and three over raw inputs, with zero losses and zero mixed cases against either. Prefer it on this task without inferring a gain magnitude.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q090": {
+  "query": "Would a switch from max to mean pooling be a reasonable first change for the particle counter? How strong was the historical evidence?",
+  "ids": [
+   "transfer.vision.particle-count|pool|max|mean"
+  ],
+  "rubric": "Mean versus max had two wins, zero losses and two mixed or tied results. It is worth testing, but half of the comparisons were inconclusive.",
+  "kind": "history",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q091": {
+  "query": "Can a bidirectional recommender train on both sides of a purchase without seeing the target itself? Walk me through a fair next-purchase evaluation too.",
+  "ids": [
+   "bert4rec"
+  ],
+  "rubric": "Hide the item and predict it from its neighbors during training. At evaluation append a mask to the observed prefix and withhold all later events.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q092": {
+  "query": "How could I isolate variable selection in a Temporal Fusion Transformer?",
+  "ids": [
+   "gate"
+  ],
+  "rubric": "Use gates to select variables over time. Remove the per-variable gates while preserving the local encoder.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q093": {
+  "query": "Does Caser's convolution see the order of recent items? I'd like a sanity check that separates sequence patterns from the user's usual tastes.",
+  "ids": [
+   "caser"
+  ],
+  "rubric": "Filters act on recent item embeddings laid out by time and latent dimension. Shuffle recent items within histories while fixing user features and candidates.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q094": {
+  "query": "A set classifier uses attention between all detections in a scene and runs out of memory in crowded frames. How could I use a small learned intermediate set, and what errors might I miss if I benchmark only memory?",
+  "ids": [
+   "transformer-set"
+  ],
+  "rubric": "Use inducing points to reduce attention cost. Compare against full attention on increasing set sizes, tracking validation error because rare interactions may be lost.",
+  "kind": "application",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q095": {
+  "query": "When we tested the duplicate detector, how did top-k averaging compare with max pooling on the same sets?",
+  "ids": [],
+  "rubric": "There is no top-k average versus max comparison for duplicate detection. A plain mean comparison cannot answer this question.",
+  "kind": "unsupported",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q096": {
+  "query": "In an inpainting model, how can a convolution distinguish a real black pixel from a zero we put in a hole? What happens to the validity mask deeper in the network?",
+  "ids": [
+   "partial"
+  ],
+  "rubric": "Partial convolution conditions on valid pixels and updates the mask as reconstruction proceeds. Check that the mask is available without labels or compare against simple zero filling.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q097": {
+  "query": "After a cache refactor the token positions in our RoFormer block can start at 500 instead of zero. Which internal quantity can I compare on the identical token sequence to catch a broken rotation implementation?",
+  "ids": [
+   "rope"
+  ],
+  "rubric": "Rotations encode positions so attention scores can depend on relative offsets. Compare attention logits after shifting all indices equally with token inputs held fixed.",
+  "kind": "application",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q098": {
+  "query": "Our bag classifier confuses two kinds of inputs. Some bags have the same mean but very different spread. Others are exact repetitions of a smaller bag. Would adding min, max and dispersion solve both? Suggest a second change and a way to test its downside.",
+  "ids": [
+   "pool",
+   "expressive"
+  ],
+  "rubric": "Complementary statistics can expose spread but may remain unchanged on exact replication. Compare normalized summaries with sums or explicit counts across sizes and check for shifts on longer bags.",
+  "kind": "comparison",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q099": {
+  "query": "My sensor model embeds time patches with one Transformer reused for every sensor. I'm considering global channel attention because one sensor sometimes gets noisy. What dependence is missing now, what would the gates add, and when might they miss a fault?",
+  "ids": [
+   "patchtst",
+   "channel"
+  ],
+  "rubric": "PatchTST processes channels independently despite sharing weights. Global statistics can drive input-dependent channel recalibration, but may obscure localized noise. Compare with fixed channel fusion.",
+  "kind": "comparison",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q100": {
+  "query": "A deeper image classifier is fitting the training set worse. I tried y = x + block(x) and hit a shape error where the channel count doubles. What's wrong with that shortcut, and how do I test if shortcuts help optimization?",
+  "ids": [
+   "resnet"
+  ],
+  "rubric": "Adding a learned correction needs compatible spatial and channel dimensions. Use shape-compatible shortcuts and compare equal-depth networks with and without them, tracking training loss and validation error.",
+  "kind": "application",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q101": {
+  "query": "How does EdgeConv build a point's features from its neighbors? I'm seeing unstable results on scans where lots of points are equally far apart.",
+  "ids": [
+   "edge"
+  ],
+  "rubric": "It encodes local pairwise relations on a neighborhood graph. Distance ties can destabilize neighborhood selection. Check the graph against a global pooling baseline or inspect tied neighbors.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q102": {
+  "query": "For a session recommender with sampled softmax, how do I correct the item logits when negatives are drawn in proportion to popularity?",
+  "ids": [],
+  "rubric": "No evidence specifies a sampled-softmax correction or how the negative sampling distribution enters the logits.",
+  "kind": "unsupported",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q103": {
+  "query": "Would squeeze-and-excitation notice noise confined to one corner of a frame? Why?",
+  "ids": [
+   "channel"
+  ],
+  "rubric": "Global statistics drive input-dependent channel weights. A global weight may miss localized noise. Compare to fixed channel fusion.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q104": {
+  "query": "For a short text window whose starting index keeps changing, how do relative distances to the prediction boundary differ from rotating query and key positions? Can I test shift sensitivity without assuming recurrence across segments will help?",
+  "ids": [
+   "relative",
+   "rope"
+  ],
+  "rubric": "Relative distances anchor tokens to the boundary, whereas rotary encoding turns absolute indices into rotations with relative dependence in attention. Shift indices at fixed tokens and compare logits, or contrast relative and absolute positions. A single window offers little use for segment recurrence.",
+  "kind": "comparison",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q105": {
+  "query": "For the sequence repair model, did rotary position embeddings beat learned positions in our runs?",
+  "ids": [],
+  "rubric": "The repair experiments lack a rotary versus learned position comparison. Omitting positions is a different control.",
+  "kind": "unsupported",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q106": {
+  "query": "A reranker must return an entry from a variable-length candidate list. How can I score the list directly, especially when the same product appears twice?",
+  "ids": [
+   "pointer"
+  ],
+  "rubric": "Use attention to predict probabilities over input positions and combine the probability mass of duplicate products. A pure pointer cannot return anything outside the list.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q107": {
+  "query": "Our search ranker treats a document with few impressions and no clicks as irrelevant. A teammate claims that adding a separate impression predictor would prove a causal effect on relevance. What can this experiment actually tell us, and how should we run it?",
+  "ids": [
+   "exposure"
+  ],
+  "rubric": "Exposure can be confounded with relevance. Ablate the exposure branch in a controlled comparison and avoid causal or propensity identification claims from predictive gains.",
+  "kind": "application",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q108": {
+  "query": "My EdgeConv classifier is unstable on voxelized point sets where many neighbors are exactly the same distance away. What could be changing between runs, and how can I check whether the local graph is worth keeping?",
+  "ids": [
+   "edge"
+  ],
+  "rubric": "Local pairwise features depend on neighbor selection, which can be unstable at distance ties. Inspect neighborhoods built on meaningful coordinates and contrast with global pooling.",
+  "kind": "application",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q109": {
+  "query": "When we tested lead and lag, did correlation improve on both convolution and contrast as ways of comparing the signals? How much paired evidence did we collect against each?",
+  "ids": [
+   "transfer.temporal.lead-lag|comparison|convolution|correlation",
+   "transfer.temporal.lead-lag|comparison|contrast|correlation"
+  ],
+  "rubric": "Correlation had two wins over convolution and two over contrast, with no losses or mixed results against either. Try correlation first without ranking the two alternatives against one another.",
+  "kind": "history",
+  "family": "temporal",
+  "author": "history"
+ },
+ "Q110": {
+  "query": "Could we standardize on SiLU in place of ReLU for both disk masks and particle counting? What did the activation swaps look like in those two experiments?",
+  "ids": [
+   "transfer.vision.disk-mask|activation|relu|silu",
+   "transfer.vision.particle-count|activation|relu|silu"
+  ],
+  "rubric": "SiLU over ReLU gave one win, two losses and no mixed cases for masks, then no wins, three losses and one mixed or tied case for counting. Retain ReLU as the common baseline and check the mask exception.",
+  "kind": "history",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q111": {
+  "query": "Full self-attention is eating up memory on large unordered collections. What does the Set Transformer put between elements to cut the cost, and what might get lost?",
+  "ids": [
+   "transformer-set"
+  ],
+  "rubric": "Inducing points mediate attention between elements. Too few can obscure rare interactions. Compare memory and error against full attention as set size grows.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q112": {
+  "query": "Can we drop from 24 to 16 on the induction language model without losing quality? What happened in the previous width comparison?",
+  "ids": [
+   "transfer.slm.induction|width|16|24"
+  ],
+  "rubric": "Narrowing from 24 to 16 yielded no wins, no losses and one mixed or tied result. That single case cannot certify no degradation.",
+  "kind": "history",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q113": {
+  "query": "Our click model is calibrated on the training mix, but we downsampled non-clicks. How do I convert its probabilities back to the original class prior?",
+  "ids": [],
+  "rubric": "The snapshot has no probability correction for class-dependent sampling or derivation using the original and sampled priors.",
+  "kind": "unsupported",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q114": {
+  "query": "Can a convolution learn where to sample along a curved object? I'm weighing a deformable layer against a fixed directional filter on a small image dataset.",
+  "ids": [
+   "geometry"
+  ],
+  "rubric": "Learn sampling offsets that adapt to input geometry. Compare with a fixed directional kernel and check overfitting or added cost.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q115": {
+  "query": "How does MobileNet split up a convolution? I'm checking latency on a phone.",
+  "ids": [
+   "mobile"
+  ],
+  "rubric": "Filter channels independently in space, then mix them pointwise. Compare with dense convolution at fixed resolution, measuring accuracy and actual phone latency.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q116": {
+  "query": "For a customer table with distinct subpopulations, one colleague wants examples to select columns at successive steps, another wants examples to select among entire predictors. What changes with each choice, and what kind of underuse should I watch for?",
+  "ids": [
+   "select",
+   "experts"
+  ],
+  "rubric": "Sequential feature attention selects subsets and may suppress jointly useful columns. Conditional routing specializes predictors but can collapse, leaving experts with too few examples.",
+  "kind": "comparison",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q117": {
+  "query": "I'm choosing between a GRU and an LSTM for a small token predictor. How much can I infer from the recurrent cell comparisons on speech and music?",
+  "ids": [
+   "gru"
+  ],
+  "rubric": "GRU and LSTM performed similarly on the studied signals. Transfer to tokens is open. Match parameter counts and truncation for a token-level comparison.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q118": {
+  "query": "How would I wire up a simple Deep Sets classifier for a bag of events where repetitions count? Could I just average the event vectors?",
+  "ids": [
+   "deepsets"
+  ],
+  "rubric": "Encode each event with shared weights, sum the vectors and classify the sum. Averaging can erase multiplicity. Compare pooling choices on bags of different sizes.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q119": {
+  "query": "Did the cross interaction layer earn its place over the bilinear one in the load coupling tables? I’d like to know how decisive the comparisons were.",
+  "ids": [
+   "transfer.tabular.load-coupling|interactions|bilinear|cross"
+  ],
+  "rubric": "Cross versus bilinear recorded zero wins, one loss and one mixed or tied case. Keep bilinear as a baseline, since the evidence against cross is limited.",
+  "kind": "history",
+  "family": "tabular",
+  "author": "history"
+ },
+ "Q120": {
+  "query": "Our translation report calls a gated convolutional decoder with a separate attention module per layer a standard Transformer. How should I correct that description and check a claim that parallel training guarantees faster token-by-token decoding?",
+  "ids": [
+   "attention",
+   "convseq"
+  ],
+  "rubric": "In the convolutional decoder, gated convolutions model sequences and each layer also attends. The Transformer uses attention for sequence interactions and parallel training. Benchmark incremental decoding latency separately.",
+  "kind": "comparison",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q121": {
+  "query": "For a recommender with irregular visits, how does Time2Vec represent both elapsed time and recurring habits? I've only logged a few weeks of activity.",
+  "ids": [
+   "time"
+  ],
+  "rubric": "Combine linear time terms with learned periodic components. Compare against signed relative lags because cycles learned over a short window may be spurious.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q122": {
+  "query": "We're adding a summary of the other results to each candidate's score to make a more coherent top ten. A data loader change reversed the incoming list and rankings shifted. How can I check whether the reranker relies on incidental input order?",
+  "ids": [
+   "slate"
+  ],
+  "rubric": "The context branch conditions a score on the rest of the slate. Permute input order while tracking item identities and compare with pointwise scoring.",
+  "kind": "application",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q123": {
+  "query": "In the intent strength model, did making the slots local hurt compared with sharing them? Were there exceptions?",
+  "ids": [
+   "transfer.gr.intent-strength|slot|local|shared"
+  ],
+  "rubric": "Moving from shared to local gave no wins, three losses and one mixed or tied case. Retain sharing as the baseline without treating the fourth case as a loss.",
+  "kind": "history",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q124": {
+  "query": "My segmentation data includes touching cells. How does the original Mask R-CNN use RoIAlign to sample fractional box coordinates, and which mask channel is supervised for each region?",
+  "ids": [],
+  "rubric": "No RoIAlign sampling rule or class-specific instance mask objective is supplied. Dense feature and edge methods do not specify proposal supervision.",
+  "kind": "unsupported",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q125": {
+  "query": "Our session recommender switched from a last-click model to GRU4Rec and changed the loss at the same time. How does the new model use earlier clicks, and how do we isolate their effect?",
+  "ids": [
+   "gru4rec"
+  ],
+  "rubric": "It recurrently encodes the session and trains for item ranking. Compare full and last-item histories under the same ranking loss.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q126": {
+  "query": "Before changing the MLP on my customer table, I'd like to try alternatives to feeding each numerical column in as a single scalar. Which two column encodings are worth comparing and how can I keep the test fair?",
+  "ids": [
+   "numemb"
+  ],
+  "rubric": "Compare piecewise linear and periodic features with raw values before column mixing, using identical splits and the same downstream network. Periodic features can confuse distant values.",
+  "kind": "application",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q127": {
+  "query": "Our set encoder has expensive all-pairs attention and a single final weighted average that seems to hide minority groups. Someone suggested adding several learned summaries instead of introducing inducing points. Which problem does each idea address and how would you detect a bad approximation or redundancy?",
+  "ids": [
+   "multiview",
+   "transformer-set"
+  ],
+  "rubric": "Inducing points reduce interaction cost but may miss rare interactions, so compare error and memory with full attention across sizes. Multiple summaries target distinct parts of the input but may collapse, so compare against one matched summary.",
+  "kind": "comparison",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q128": {
+  "query": "In a long sensor forecast I increased the number of consecutive readings per PatchTST token and the memory issue went away. My teammate says this also lets pressure attend to temperature. Can you correct that and propose a fair patch-size experiment?",
+  "ids": [
+   "patchtst"
+  ],
+  "rubric": "Larger patches shorten attention maps within each channel. Sharing the Transformer across channels does not supply cross-channel interactions. Vary patch length at fixed history, measuring memory and error.",
+  "kind": "application",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q129": {
+  "query": "When forecasting demand from a dozen signals, is normalizing activations inside each example equivalent to selecting variables with learned gates over time? I need to preserve total volume as a predictor. What should I ablate?",
+  "ids": [
+   "norm",
+   "gate"
+  ],
+  "rubric": "Within-example normalization stabilizes activations without batch statistics but may discard scale, so preserve a raw bypass. Variable gates choose inputs over time. Disable them separately with the local encoder fixed.",
+  "kind": "comparison",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q130": {
+  "query": "What did the disk mask experiments say about increasing dilation from 1 to 2? Was it a safe default?",
+  "ids": [
+   "transfer.vision.disk-mask|dilation|1|2"
+  ],
+  "rubric": "Dilation 2 versus 1 had two wins, one loss and no mixed results. Check the target configuration because the improvement was inconsistent.",
+  "kind": "history",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q131": {
+  "query": "My region classifier for a missing word uses a bag of tokens from the end of the left context and the start of the right context. It confuses examples with the same words on opposite sides. How can I test whether the region representation caused this?",
+  "ids": [
+   "order"
+  ],
+  "rubric": "A bag erases local order, including the distinction between sides of a gap. Compare order-preserving and bag encoders under the same classification head.",
+  "kind": "application",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q132": {
+  "query": "For beacon localization, how many pixels of error did we save on average by going from a 1 by 1 kernel to a 3 by 3 kernel?",
+  "ids": [],
+  "rubric": "The beacon comparisons give no mean pixel error delta. Matched error measurements are needed to quantify any saving.",
+  "kind": "unsupported",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q133": {
+  "query": "On the promotion model, did randomly masking the promo features during training beat dropping them altogether in our experiments?",
+  "ids": [],
+  "rubric": "There is no matched trial of random promo masking versus dropping the features. Run that ablation before making a claim about masking.",
+  "kind": "unsupported",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q134": {
+  "query": "We need to keep explicit feature crosses in a production ranker. Widening the cross layers improved validation loss but breached our serving budget. Which DCN-V2 setting could we sweep before removing a layer, and what should we plot?",
+  "ids": [
+   "dcn"
+  ],
+  "rubric": "Use the rank of low-rank cross components in a mixture at fixed depth. Record validation loss against latency under the intended serving load.",
+  "kind": "application",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q135": {
+  "query": "For a repeat-order app, I can select a position in the basket history or decode the next item's semantic identifier one code at a time. Compare which products either method can return and the validity checks each needs.",
+  "ids": [
+   "tiger",
+   "pointer"
+  ],
+  "rubric": "Pointers select observed positions and should combine duplicate mass. Autoregressive semantic codes can address items beyond the history via a catalog mapping, so check invalid codes and new-item recall.",
+  "kind": "comparison",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q136": {
+  "query": "I'm implementing BPR for implicit purchases. What exact pairwise probability and regularized objective should I use for an observed product and a sampled unobserved one?",
+  "ids": [],
+  "rubric": "Missing the Bayesian personalized ranking likelihood and regularizer. References to ranking objectives do not specify this loss.",
+  "kind": "unsupported",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q137": {
+  "query": "We use a high-cardinality hospital identifier. How does CatBoost form an ordered target statistic for each training row without including its own outcome, and how is the statistic computed at inference?",
+  "ids": [],
+  "rubric": "Missing CatBoost's ordered categorical statistics and inference rule. A comparison involving boosted trees does not define the encoding.",
+  "kind": "unsupported",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q138": {
+  "query": "What was the track record of a GRU replacing attention as the mixer for the motif language model?",
+  "ids": [
+   "search.slm.motif|mixer|attention|gru"
+  ],
+  "rubric": "The GRU had one win over attention, no losses and no mixed results. Check more settings before treating this as a general mixer advantage.",
+  "kind": "history",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q139": {
+  "query": "On the lead and lag task, was scaling each channel separately a reliable upgrade from raw values?",
+  "ids": [
+   "transfer.temporal.lead-lag|scale|per-channel|raw"
+  ],
+  "rubric": "Per-channel scaling versus raw had two wins, two losses and no mixed results. The settings disagree, so compare both under the intended model.",
+  "kind": "history",
+  "family": "temporal",
+  "author": "history"
+ },
+ "Q140": {
+  "query": "To save parameters I shared the token lookup matrix with the language model's output layer. Both have the same shape, but the output vocabulary is sorted by frequency and the input vocabulary is alphabetical. How should I fix and validate this change?",
+  "ids": [
+   "tie"
+  ],
+  "rubric": "Sharing requires correspondence between input and output axes, including token identities. Align vocabulary indices and compare tied with untied factors.",
+  "kind": "application",
+  "family": "slm",
+  "author": "practice"
+ },
+ "Q141": {
+  "query": "Our super-resolution model predicts several output channels per coarse pixel and rearranges them onto a finer grid. Flat walls acquire a checkerboard texture. Which part should I suspect and what upsampling control would help?",
+  "ids": [
+   "phase"
+  ],
+  "rubric": "Subpixel convolution predicts separate spatial phases that can disagree. Compare with interpolation followed by a shared convolution.",
+  "kind": "application",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q142": {
+  "query": "Our demand model sees the signed age of each observation. I want to let it learn a weekly rhythm too, but we only have a few weeks. How would you enrich that scalar and test for a real benefit?",
+  "ids": [
+   "time"
+  ],
+  "rubric": "Combine a linear time term with learned periodic components. Compare against signed lags alone because short windows can support spurious cycles.",
+  "kind": "application",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q143": {
+  "query": "How do character-aware language models turn spelling patterns into features before processing the sentence? I'm considering that front end for byte classification.",
+  "ids": [
+   "char"
+  ],
+  "rubric": "Character convolutions and gated transformations compose local spelling features. The source objective was word-level. Keep the character path and ablate longer context on the new task.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q144": {
+  "query": "A load series has a few strong spectral peaks in winter and drifts between daily schedules in summer. Compare decomposing trend from seasonality and processing frequencies with folding estimated cycles into a 2D grid. Which failure patterns should I check for each?",
+  "ids": [
+   "fedformer",
+   "timesnet"
+  ],
+  "rubric": "FEDformer relies on concentrated frequency content after trend separation, so selected frequencies can lose broadband detail. TimesNet convolves across and within folded cycles, which may misalign under drift.",
+  "kind": "comparison",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q145": {
+  "query": "In a next-item recommender the largest self-attention weights often fall on purchases from months ago. Is that evidence those events drive the ranking? I can rerun scoring on both occasional and frequent shoppers.",
+  "ids": [
+   "sasrec"
+  ],
+  "rubric": "Attention selects history at each prediction step but its weights do not prove causal influence. Mask older interactions and measure ranking changes separately by history density.",
+  "kind": "application",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q146": {
+  "query": "Does layer normalization on tabular features need large batches? What might it discard?",
+  "ids": [
+   "norm"
+  ],
+  "rubric": "Normalize activations within each example. Compare the residual path with and without normalization and allow raw values to bypass it to test the importance of magnitude.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q147": {
+  "query": "A control input affects a sensor several hundred ticks later. Our causal convolution beats a recurrent forecaster for short delays, and I need to know how far that advantage holds. What should I vary, and where is there a hard limit?",
+  "ids": [
+   "tcn-time"
+  ],
+  "rubric": "Compare causal convolution with recurrence as the signal-to-target lag increases. The convolutional receptive field bounds reach, and reported longer effective memory need not hold at every delay.",
+  "kind": "application",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q148": {
+  "query": "For freight, I’m weighing the mean plus the item count against a plain mean, a sum and the additive model. How often did the version with the count come out ahead or behind each alternative?",
+  "ids": [
+   "transfer.sets.freight|aggregation|mean|mean-count",
+   "transfer.sets.freight|aggregation|mean-count|sum",
+   "transfer.sets.freight|aggregation|additive|mean-count"
+  ],
+  "rubric": "Mean plus count had two wins against mean, two losses against sum and two losses against additive, with all remaining counts zero. Adding count helped over mean but left two stronger candidates.",
+  "kind": "history",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q149": {
+  "query": "In the complements experiment we could save some feature engineering by going back to raw inputs. What happened when we did that in place of products?",
+  "ids": [
+   "transfer.dnn.complements|features|products|raw"
+  ],
+  "rubric": "Raw inputs versus products had one win, zero losses and two mixed or tied outcomes. A simplification trial is reasonable, but most comparisons were inconclusive.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q150": {
+  "query": "I’m revisiting the binding task. Did adding learned positions help compared with leaving positions out?",
+  "ids": [
+   "transfer.slm.binding|position|learned|none"
+  ],
+  "rubric": "Learned positions versus none scored one win, zero losses and zero mixed outcomes. Repeat at another matched setting to check the single result.",
+  "kind": "history",
+  "family": "slm",
+  "author": "history"
+ },
+ "Q151": {
+  "query": "How does the Hungarian matching step in DETR assign an unordered set of object predictions to boxes for training, and what happens to unmatched predictions?",
+  "ids": [],
+  "rubric": "The evidence does not cover bipartite assignment of detections or the loss for unmatched predictions.",
+  "kind": "unsupported",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q152": {
+  "query": "Can TabNet pick different columns for each row? What could it miss?",
+  "ids": [
+   "select"
+  ],
+  "rubric": "Sequential attention chooses feature subsets for each row. Selection can hide jointly useful fields. Compare with fixed groups of columns.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q153": {
+  "query": "In a graph classifier, duplicating every neighbor seems to leave the node representation unchanged. How might the aggregator explain that, and how can I check for lost multiplicity?",
+  "ids": [
+   "expressive"
+  ],
+  "rubric": "A normalized summary can map different multisets to the same representation. Compare sums, normalization and explicit counts across neighborhood sizes. Watch for a size shift at deployment.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q154": {
+  "query": "An ad-ranking team showed me AutoInt and now wants to make attention the default on every tabular benchmark. How does AutoInt build higher-order crosses, and what does the broader comparison of feature Transformers, residual nets and boosted trees justify?",
+  "ids": [
+   "autoint",
+   "ft"
+  ],
+  "rubric": "AutoInt stacks residual multi-head attention over fields projected into a shared space. Tabular comparisons found competitive neural baselines but no consistent winner. Use matched tuning budgets and identical splits.",
+  "kind": "comparison",
+  "family": "cross",
+  "author": "practice"
+ },
+ "Q155": {
+  "query": "Where does HRNet keep fine spatial detail while the network is learning coarser features? I'm budgeting GPU memory for keypoint localization.",
+  "ids": [
+   "hrnet"
+  ],
+  "rubric": "A fine-resolution stream stays active and repeatedly exchanges features with coarser parallel streams. Compare peak memory and localization error with late upsampling.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q156": {
+  "query": "Which neural baselines should I benchmark fairly against boosted trees on tabular data?",
+  "ids": [
+   "ft"
+  ],
+  "rubric": "Include a residual net and a feature Transformer. Use the same splits and tuning budgets for all three families. The study found no universal winner.",
+  "kind": "mechanism",
+  "family": "tabular",
+  "author": "concepts"
+ },
+ "Q157": {
+  "query": "For edge detection, how can I use broader scene context to judge local edge responses if the benchmark loss has to stay fixed?",
+  "ids": [
+   "contour"
+  ],
+  "rubric": "Fuse local edge features and contextual features across spatial scales under the original objective. Auxiliary edge labels may define boundaries differently.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q158": {
+  "query": "Did switching the relation from a difference to a distance give a clear improvement in our duplicate detection runs?",
+  "ids": [
+   "transfer.sets.duplicate|relation|difference|distance"
+  ],
+  "rubric": "Distance in place of difference gave no wins, no losses and two mixed or tied results. Neither a clear improvement nor equivalence follows.",
+  "kind": "history",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q159": {
+  "query": "How risky was it to replace direct prediction with a seasonal residual in the demand cycle forecasts? Did the same choice win every time?",
+  "ids": [
+   "search.temporal.demand-cycle|output|direct|seasonal-residual"
+  ],
+  "rubric": "Seasonal residuals versus direct prediction had one win, two losses and zero mixed outcomes. Keep direct prediction as the baseline and investigate the exception.",
+  "kind": "history",
+  "family": "temporal",
+  "author": "history"
+ },
+ "Q160": {
+  "query": "I'm adding a product and ratio branch to a pricing network that currently learns sums. Discounts can be negative, and the denominator is occasionally almost zero. What can go wrong in a log-based implementation and how would you test the added branch?",
+  "ids": [
+   "arithmetic"
+  ],
+  "rubric": "Multiplicative paths can complement additive ones. Preserve signs and guard near-zero logarithms or reciprocals, then compare a stable product or ratio feature with the additive baseline.",
+  "kind": "application",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q161": {
+  "query": "With a sliding context window, how does Transformer-XL keep track of how far back a token is? Is its recurrence useful if each example fits in a single short segment?",
+  "ids": [
+   "relative"
+  ],
+  "rubric": "Represent offsets relative to the prediction boundary and contrast with absolute indices. Segment recurrence has little opportunity to help with just one short context.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q162": {
+  "query": "On very short telemetry windows our multi-horizon predictor learns sharply peaked weights over sensor variables. How can I tell whether that selection mechanism adds anything beyond the local encoder?",
+  "ids": [
+   "gate"
+  ],
+  "rubric": "Disable per-variable gates while keeping the local encoder unchanged. Strong weights alone cannot establish benefit, and direct lag statistics may suffice on short series.",
+  "kind": "application",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q163": {
+  "query": "Our TabNet-style credit model picks a fresh subset of columns at each decision step. It often discards one of two fields that are informative only together. What baseline can expose whether adaptive selection is hurting us?",
+  "ids": [
+   "select"
+  ],
+  "rubric": "Sequential attention can hide jointly useful variables. Compare example-dependent feature selection with a fixed partition of the columns into panels.",
+  "kind": "application",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q164": {
+  "query": "Can I turn off field weighting in FiBiNET while keeping its interaction layer intact?",
+  "ids": [
+   "fibinet"
+  ],
+  "rubric": "Squeeze-and-excitation gates weight fields. Set the gates to one and keep the bilinear interactions intact.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q165": {
+  "query": "How should I update conformal prediction intervals for a rolling demand forecast when the residuals drift over time?",
+  "ids": [],
+  "rubric": "The material does not describe a conformal calibration rule or how to adapt the calibration window to drift.",
+  "kind": "unsupported",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q166": {
+  "query": "How should I interpret SqueezeNet's small file size? I want to separate the architectural savings from what happened during compression before picking a classifier for our device.",
+  "ids": [
+   "squeeze"
+  ],
+  "rubric": "The design used fewer parameters at comparable accuracy on the reported classification task. Compression reduced storage further. Compare counts and accuracy before compression and measure device latency separately.",
+  "kind": "mechanism",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q167": {
+  "query": "How can a summarizer repeat a rare name from the article and still produce words absent from it? I'm trying to debug one that almost never uses new words.",
+  "ids": [
+   "copy"
+  ],
+  "rubric": "Mix copying from the source and vocabulary generation with a learned gate. Check for saturation toward copying or disable each branch separately.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q168": {
+  "query": "One sensor responds to a control pulse after a variable delay. How can I test whether causal convolutions or recurrence retain the pulse for longer, and where does the convolution run out of history?",
+  "ids": [
+   "tcn-time"
+  ],
+  "rubric": "Measure how predictions change as the pulse-to-target delay grows for both models. A temporal convolution's receptive field caps accessible history.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ },
+ "Q169": {
+  "query": "We're considering embedding distance to score whether someone who bought A will buy B. What happens to this score if we swap A and B, and how do we test whether that matters?",
+  "ids": [
+   "metric"
+  ],
+  "rubric": "Distance encodes similarity but a symmetric metric discards direction. Compare it with an ordered concatenation score using the same objective.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q170": {
+  "query": "For the contaminated sets, how much support did our runs give for learning the weights instead of using uniform weights?",
+  "ids": [
+   "transfer.sets.contaminated|weights|learned|uniform"
+  ],
+  "rubric": "Learned versus uniform weights had two wins, one loss and one mixed or tied outcome. Test under the intended anchor choice before committing.",
+  "kind": "history",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q171": {
+  "query": "The far side of our 3D scans is sampled much more sparsely than the near side. How does PointNet++ organize local geometry in that situation?",
+  "ids": [
+   "pointnext"
+  ],
+  "rubric": "It nests neighborhoods of nearby points and combines features at several scales. Test by thinning selected regions or verify that the distance metric reflects meaningful proximity.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q172": {
+  "query": "A session contains two clicks on the same product. Our decoder attends over positions, but it also needs to recommend something outside the session. Would a plain pointer or a pointer-generator fit? Explain how to score the repeated product and what could still go wrong.",
+  "ids": [
+   "pointer",
+   "copy"
+  ],
+  "rubric": "A pointer sums position mass for a repeated item but cannot select outside the input. A learned copy/generate mixture can also produce new items, though a saturated gate can suppress generation.",
+  "kind": "comparison",
+  "family": "gr",
+  "author": "practice"
+ },
+ "Q173": {
+  "query": "We’re considering a common width for the bundle, ad fields and slate scale models. Did moving from 16 to 32 work equally well in those three runs? Please break it down by task.",
+  "ids": [
+   "search.dnn.bundle|width|16|32",
+   "search.dnn.ad-fields|width|16|32",
+   "transfer.dnn.slate-scale|width|16|32"
+  ],
+  "rubric": "For 32 over 16, wins, losses and mixed or tied cases were 3/0/0 for bundle, 1/1/0 for ad fields and 0/1/2 for slate scale. The bundle result alone cannot justify a common upgrade.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q174": {
+  "query": "For the fabric images, should I use energy statistics instead of the mean based on the old results?",
+  "ids": [
+   "transfer.vision.fabric|statistics|energy|mean"
+  ],
+  "rubric": "Energy replacing the mean had four wins, no losses and no mixed outcomes. Use energy as the first choice and keep the mean as a control for new data.",
+  "kind": "history",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q175": {
+  "query": "We're adapting a tabular predictor to several collection sites. Does normalizing each record's hidden activations do the same job as letting a site embedding supply scales and shifts? How do I test the site conditioning without changing the trunk?",
+  "ids": [
+   "film",
+   "norm"
+  ],
+  "rubric": "Within-example normalization uses the record's statistics and may lose magnitude. FiLM uses context-dependent affine modulation. Compare with context concatenation while holding the trunk fixed.",
+  "kind": "comparison",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q176": {
+  "query": "On the creative transfer task, did routing buy us anything over the two-score representation? How much evidence was there?",
+  "ids": [
+   "transfer.dnn.creative|features|routed|two-scores"
+  ],
+  "rubric": "Routing in place of two scores won three times, with no losses or mixed cases. It is a strong candidate on this task, though the counts do not measure the size of the gains.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q177": {
+  "query": "In a diffusion denoiser, how does predicting velocity change the training target compared with predicting the added noise at each timestep?",
+  "ids": [],
+  "rubric": "The notes lack a diffusion noising schedule and the relation between velocity and noise targets.",
+  "kind": "unsupported",
+  "family": "vision",
+  "author": "concepts"
+ },
+ "Q178": {
+  "query": "I've been inpainting irregular holes by setting missing pixels to zero. We know the hole mask, but black is also a real value. How should convolutions use that mask as the reconstruction progresses and what is a fair baseline?",
+  "ids": [
+   "partial"
+  ],
+  "rubric": "Partial convolution normalizes over valid pixels and updates the validity mask. Compare with ordinary zero filling on the same holes.",
+  "kind": "application",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q179": {
+  "query": "On the freight sets, is there a performance case for going from width 8 to 16? I’m trying to decide whether to budget for the wider model.",
+  "ids": [
+   "transfer.sets.freight|width|16|8"
+  ],
+  "rubric": "Width 16 versus 8 won four times with no losses or mixed outcomes. Favor 16 for quality and measure the extra cost separately.",
+  "kind": "history",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q180": {
+  "query": "Our click and post-click conversion towers are trained on different populations. How does ESMM construct its two supervised probabilities over all impressions, and how would I recover the conditional conversion estimate?",
+  "ids": [],
+  "rubric": "Missing ESMM's event probability factorization and training targets for post-click conversion. General click interaction models do not supply this evidence.",
+  "kind": "unsupported",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q181": {
+  "query": "Our image-caption matcher averages all the region vectors and all the words before comparing them. How could it check which words match which regions first?",
+  "ids": [
+   "align"
+  ],
+  "rubric": "Cross-attention compares local elements of the two representations before summarization. Compare against pooled embeddings or check whether one alignment head obscures negative evidence.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q182": {
+  "query": "I need a trainable median-like readout of an unordered point sample. My soft sorting layer gives blurry ranks near ties, and making it sharper seems to stall learning. What knob should I vary and what reference should I compare against?",
+  "ids": [
+   "sort"
+  ],
+  "rubric": "Continuous ranking uses temperature to trade rank resolution for gradient quality. Sweep temperature and compare with hard order statistics, particularly near ties.",
+  "kind": "application",
+  "family": "sets",
+  "author": "practice"
+ },
+ "Q183": {
+  "query": "In a state-space forecaster inspired by Mamba, which state update parameters should depend on the current observation, and what makes a selective scan possible during training?",
+  "ids": [],
+  "rubric": "No selective state-space update or scan algorithm is available. Convolutional memory studies cannot establish the input-dependent state equations.",
+  "kind": "unsupported",
+  "family": "temporal",
+  "author": "practice"
+ },
+ "Q184": {
+  "query": "What was the measured reduction in serving latency when we shared slots instead of keeping them local for query history?",
+  "ids": [],
+  "rubric": "The query history records lack serving latency measurements for shared and local slots. A timed comparison under matching loads is needed.",
+  "kind": "unsupported",
+  "family": "gr",
+  "author": "history"
+ },
+ "Q185": {
+  "query": "For query–offer matching I can score the distance between two learned vectors or let the query terms attend to the offer fields before pooling. Which one loses direction, and how could I test the value of local matches?",
+  "ids": [
+   "metric",
+   "align"
+  ],
+  "rubric": "A symmetric distance between embeddings loses direction. Cross-attention compares elements before summarizing. Compare local alignments with a pooled score under the same objective.",
+  "kind": "comparison",
+  "family": "dnn",
+  "author": "practice"
+ },
+ "Q186": {
+  "query": "Our text classifier treats ‘dog bites man’ and ‘man bites dog’ alike within a short window. What change to the region encoder would let me test whether local order helps?",
+  "ids": [
+   "order"
+  ],
+  "rubric": "Preserve word order inside each region and compare with a bag of words over the same region using an unchanged classification head.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q187": {
+  "query": "I’m considering doubling the novelty model’s width from 16 to 32. Did the earlier trials agree about that change?",
+  "ids": [
+   "transfer.dnn.novelty|width|16|32"
+  ],
+  "rubric": "Going to 32 from 16 produced one win, one loss and one mixed or tied result. Check which other settings changed the outcome before choosing a width.",
+  "kind": "history",
+  "family": "dnn",
+  "author": "history"
+ },
+ "Q188": {
+  "query": "For detecting defective batches, how did log-mean-exp pooling do against ordinary averaging and against attention? I’m looking for direct evidence on each.",
+  "ids": [
+   "search.sets.batch-defect|pool|logmeanexp|mean",
+   "search.sets.batch-defect|pool|attention|logmeanexp"
+  ],
+  "rubric": "Log-mean-exp over mean yielded two wins, no losses and no mixed results. Over attention it had no wins or losses and two mixed or tied cases. The advantage over mean does not settle the attention comparison.",
+  "kind": "history",
+  "family": "sets",
+  "author": "history"
+ },
+ "Q189": {
+  "query": "On a dense table of lab measurements I can fit a sum of per-feature networks or borrow DeepFM from click prediction. What kind of feature dependence does each support, and how could I check whether the borrowed interaction model earns its complexity here?",
+  "ids": [
+   "nam",
+   "table-deepfm"
+  ],
+  "rubric": "Neural additive scores combine feature curves linearly without direct interactions. DeepFM shares inputs across factorization and deep branches to model complementary interactions. Remove each branch in turn and test held-out error on the dense data.",
+  "kind": "comparison",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q190": {
+  "query": "Our reranker scores each result in isolation. How could an item's score reflect which other results made the shortlist without depending on the accidental order they arrived in?",
+  "ids": [
+   "slate"
+  ],
+  "rubric": "Condition the item score on a summary of the other candidates. Check behavior after permuting the input slate, comparing against independent scores.",
+  "kind": "mechanism",
+  "family": "gr",
+  "author": "concepts"
+ },
+ "Q191": {
+  "query": "I need gradients through a rank statistic on an unordered batch of scores. What is NeuralSort approximating, and what should I watch when adjusting the temperature?",
+  "ids": [
+   "sort"
+  ],
+  "rubric": "Continuous comparisons approximate sorting. Soft ranks blur ties and very sharp settings can suppress gradients. Vary temperature against the raw order statistic.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q192": {
+  "query": "I’m going back to our marker order model. What happened when we flattened the representation instead of reading it out by columns?",
+  "ids": [
+   "transfer.vision.marker-order|readout|columns|flatten"
+  ],
+  "rubric": "Flattening instead of using columns produced one win, one loss and two mixed or tied outcomes. Recheck both readouts under the chosen settings.",
+  "kind": "history",
+  "family": "vision",
+  "author": "history"
+ },
+ "Q193": {
+  "query": "The most frequently displayed products also get the most clicks. If I add a branch that models exposure, can I interpret the resulting relevance scores causally?",
+  "ids": [
+   "exposure"
+  ],
+  "rubric": "Showing an item affects the observed feedback and may confound relevance. Ablate the exposure branch. Predictive correction alone cannot identify propensities or causal effects.",
+  "kind": "mechanism",
+  "family": "dnn",
+  "author": "concepts"
+ },
+ "Q194": {
+  "query": "For thin vessel boundaries, three proposals are getting lumped together. How does a U-Net skip differ from maintaining parallel resolutions throughout or fusing edge evidence at several scales? I need a fair boundary experiment without changing supervision.",
+  "ids": [
+   "skip",
+   "hrnet",
+   "contour"
+  ],
+  "rubric": "Skips pass encoder detail to the decoder. HRNet repeatedly exchanges features with an active high-resolution stream. Multiscale edge fusion combines local boundary and contextual cues. Keep the loss and boundary definition fixed or ablate skips with the decoder fixed.",
+  "kind": "comparison",
+  "family": "vision",
+  "author": "practice"
+ },
+ "Q195": {
+  "query": "I want to tune only low-rank adapters on the attention projections of a frozen language model. How does LoRA merge those updates into the weights for serving?",
+  "ids": [],
+  "rubric": "The references lack a low-rank adapter parameterization and a merge rule for a frozen projection.",
+  "kind": "unsupported",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q196": {
+  "query": "How often did we pay a quality penalty for cutting the material grade network from width 24 to 10?",
+  "ids": [
+   "transfer.tabular.material-grades|width|10|24"
+  ],
+  "rubric": "Width 10 versus 24 had no wins, four losses and no mixed cases. Retain 24 as the quality reference when trying cheaper designs.",
+  "kind": "history",
+  "family": "tabular",
+  "author": "history"
+ },
+ "Q197": {
+  "query": "How can self-attention produce several distinct summaries of one sentence?",
+  "ids": [
+   "multiview"
+  ],
+  "rubric": "Use multiple attention summaries of the sequence. Check for duplicate summaries across heads or compare with a single summary at similar capacity.",
+  "kind": "mechanism",
+  "family": "slm",
+  "author": "concepts"
+ },
+ "Q198": {
+  "query": "Our auditors want a response curve for each input to a loan score. I trained one small network per column and combined their outputs linearly. My teammate says joint training means the age curve can already depend on income. Is that right, and how could I test what we're losing?",
+  "ids": [
+   "nam"
+  ],
+  "rubric": "The additive form restricts each curve to its own feature despite joint training. Inspect the curves and test pairwise terms for lower held-out error.",
+  "kind": "application",
+  "family": "tabular",
+  "author": "practice"
+ },
+ "Q199": {
+  "query": "Two graph neighborhoods can have the same mean feature and wildly different spreads. How could a single readout distinguish them, and what if a few neighbors are noisy?",
+  "ids": [
+   "pool"
+  ],
+  "rubric": "Combine complementary summaries such as mean, dispersion and extrema. Outliers can distort extrema. Ablate the statistics separately in the same readout.",
+  "kind": "mechanism",
+  "family": "sets",
+  "author": "concepts"
+ },
+ "Q200": {
+  "query": "What breaks in TimesNet's 2D layout when the period keeps drifting?",
+  "ids": [
+   "timesnet"
+  ],
+  "rubric": "It estimates periods and folds cycles into a grid for convolutions within and across cycles. Drift can misalign cycles. Evaluate stable and drifting segments separately.",
+  "kind": "mechanism",
+  "family": "temporal",
+  "author": "concepts"
+ }
+}

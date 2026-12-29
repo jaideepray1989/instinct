@@ -80,6 +80,8 @@ The [scoring rules](benchmark/autoresearch/SCORING.md) define every threshold.
 
 ## Does memory improve the next experiment?
 
+Try the [Hard Discovery implementation agent](examples/researchers/AGENT.md). It calls `recall` and `reflect`, builds a trainable correction to the current validation leader and checks the candidate before spending an experiment slot. The historical comparisons below used earlier policies.
+
 **So far the results are mixed.** Four GPT-6.3 Astra Max policies worked on the same 50 Hard Discovery tasks with six edits each. They also ranked ideas for [175 research plans](results/README.md).
 
 | Policy | Confirmed improvements | Mean points | Plans with a documented winner |

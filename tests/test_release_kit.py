@@ -36,6 +36,9 @@ class ReleaseKit(unittest.TestCase):
             "benchmark/proposals/archive/release-archives/import.zip",
             "benchmark/autoresearch/results/pack/manifest.json",
             "benchmark/autoresearch/results/private.jsonl",
+            "examples/research_memory/diagnostics/new-run.json",
+            "examples/research_memory/results-local/traces.json",
+            "examples/researchers/results/decisions.json",
             "results/unified/drafts.csv",
             "benchmark/native/results/users.csv",
         }
@@ -43,6 +46,16 @@ class ReleaseKit(unittest.TestCase):
         self.assertFalse(names & forbidden)
         self.assertIn("benchmark/proposals/oss/data/measurements.jsonl", names)
         self.assertIn("examples/architecture_example.py", names)
+        self.assertIn("core/memory/research.py", names)
+        self.assertIn("examples/research_memory/data/cards.json", names)
+        self.assertIn("examples/research_memory/diagnostics/design.sha256", names)
+        self.assertIn("examples/researchers/agent.py", names)
+        self.assertIn("examples/researchers/burst.py", names)
+        self.assertIn("examples/researchers/grounding.py", names)
+        self.assertIn("examples/researchers/planning.py", names)
+        self.assertIn("examples/researchers/selection.py", names)
+        for module in ("__init__", "dnn", "gr", "sets", "slm", "tabular"):
+            self.assertIn(f"examples/researchers/specialists/{module}.py", names)
         self.assertEqual(
             sum(
                 n.startswith("benchmark/autoresearch/")
