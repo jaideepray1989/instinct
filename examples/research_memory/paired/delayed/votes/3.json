@@ -1,0 +1,161 @@
+{
+  "P01": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Frequency gates retain successful ReLU features while letting susceptibility reverse repetition effects."
+  ],
+  "P02": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Shallow wrapped crosses preserve the strongest features and model flexibility directly."
+  ],
+  "P03": [
+    [
+      1,
+      3,
+      2
+    ],
+    "Wide shallow crosses combine reliable geometry with separate alignment and delay costs."
+  ],
+  "P04": [
+    [
+      1,
+      2
+    ],
+    "Explicit gaps ease narrow compression, and smooth bottleneck scoring preserved eligibility."
+  ],
+  "P05": [
+    [
+      1,
+      2
+    ],
+    "Wide log-count gates can personalize uncertainty discounts despite weaker narrow shrinkage gates."
+  ],
+  "P06": [
+    [
+      2,
+      1
+    ],
+    "Narrow shared attention preserves compatibility transfer while both richer event encoders regressed."
+  ],
+  "P07": [
+    [
+      1,
+      2
+    ],
+    "Factorized slots retain strong additive attention while accommodating series-specific rereading."
+  ],
+  "P08": [
+    [
+      1,
+      2
+    ],
+    "Keep reliable positive-event attention and allow group-specific slot preferences through factorization."
+  ],
+  "P09": [
+    [
+      1,
+      3,
+      2
+    ],
+    "Crossed presence can suppress other viewers cheaply while avoiding attention overhead."
+  ],
+  "P10": [
+    [
+      1,
+      2,
+      3
+    ],
+    "Both leading runs favor crossed attention, with local slots testing replacement exceptions."
+  ],
+  "P11": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Stacking improved both seeds, and narrower distance attention retains worst-pair selection."
+  ],
+  "P12": [
+    [
+      1,
+      2
+    ],
+    "Bounded cutoffs retain winning supply moments while approximating the marginal bid."
+  ],
+  "P13": [
+    [
+      1,
+      2,
+      3
+    ],
+    "Narrow contrast encoders preserve equal votes and avoid the observed depth penalty."
+  ],
+  "P14": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Wider dilated filters can bind governing markers directly without extra decoder complexity."
+  ],
+  "P15": [
+    [
+      2,
+      3,
+      1
+    ],
+    "Dilated suffixes expose recent style transitions independently of recurrent position sensitivity."
+  ],
+  "P16": [
+    [
+      1,
+      2
+    ],
+    "Residual decoding could rescue marginal speaker separation while keeping local convolutions compact."
+  ],
+  "P17": [
+    [
+      3,
+      1,
+      2
+    ],
+    "Wide dilation helped both seeds, and linear decoding may generalize rare suffixes."
+  ],
+  "P18": [
+    [
+      2,
+      1
+    ],
+    "Query pooling improved both seeds and can retrieve informative earlier statement boundaries."
+  ],
+  "P19": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Compact gates retain concentration differences while avoiding the struggling linear skip."
+  ],
+  "P20": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Narrower bilinear units preserve congestion interactions after widening hurt both seeds."
+  ],
+  "P21": [
+    [
+      2,
+      1
+    ],
+    "Confidence sorting may exploit the reliable vendor more consistently across seeds."
+  ]
+}

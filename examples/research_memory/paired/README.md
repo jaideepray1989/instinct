@@ -1,5 +1,7 @@
 # Astra Max on Plateau and Interactions
 
+[Follow-up study · Delay Plateau ranking until the fourth rescue](delayed/README.md)
+
 **Extra generation without memory tied for the most confirmed rescues and had the most correct interaction predictions.** It scored 38/63 on Plateau, tied with paper reflection, and 57/84 on Interactions. Combined reflection scored 37/63 and 53/84. There is no statistically significant advantage for any policy. This study does not establish equivalence.
 
 We ran 49 tasks across five architecture families with three independent draws and four paired policies per draw. The 588 sessions used all 2,016 edits. Instinct validated all locks and accepted every trial. The two endpoint types are reported separately. Higher is better for each.
