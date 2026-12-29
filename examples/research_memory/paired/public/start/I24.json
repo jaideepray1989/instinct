@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.token-mixture",
+ "protocol": "7bba9d82de8efb24d41233f075f3e471e19ff5cd512d967b8b0d85c55ca128e0",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "salience": "off",
+     "recency": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 1.5078776478767395,
+    "parameters": 1142,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.5093717575073242,
+      "parameters": 1142,
+      "buffers": 0,
+      "loss": [
+       1.862246,
+       1.61393,
+       1.347033
+      ],
+      "cpu_seconds": 0.09841
+     },
+     {
+      "seed": 331,
+      "score": 1.5063835382461548,
+      "parameters": 1142,
+      "buffers": 0,
+      "loss": [
+       1.810282,
+       1.498215,
+       1.540292
+      ],
+      "cpu_seconds": 0.11999
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Research memory for ML architecture questions
 
+[Paired Astra Max evaluation](paired/README.md) · [Run or replay Plateau and Interactions](paired/runbook.md) · [Results for each of 49 tasks](paired/tables/paired.csv)
+
 This is a standalone evidence reader for Instinct. It keeps the reusable library separate from candidate code, case shortlists, evaluation questions and held-out outcomes. It supports two distinct sources.
 
 - Literature notes describe a mechanism, its intended setting, a proposed test, a limitation and a paper URL. The 66 notes refer to 64 arXiv papers. Two papers have separate domain-specific notes.

@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.call-boundary",
+ "protocol": "f90698701008b4f5b064881f6067303e2ce4ced65bc726cd7bd1220c71b97f7a",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "ignore_pad": "off",
+     "local_conv": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.6251556873321533,
+    "parameters": 7010,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.6407740712165833,
+      "parameters": 7010,
+      "buffers": 0,
+      "loss": [
+       0.688902,
+       0.634204,
+       0.565017
+      ],
+      "cpu_seconds": 0.0971
+     },
+     {
+      "seed": 331,
+      "score": 0.6095373034477234,
+      "parameters": 7010,
+      "buffers": 0,
+      "loss": [
+       0.692641,
+       0.635104,
+       0.579476
+      ],
+      "cpu_seconds": 0.11142
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

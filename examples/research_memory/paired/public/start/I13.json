@@ -1,0 +1,52 @@
+{
+ "task": "interactions.sets.bag-proportions",
+ "protocol": "b9b41b0e01ed3690ca1cf5032f2f256245e2d3bef141ca2b52629ec223429e83",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "contrast": "off",
+     "instance_sigmoid": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.16911183297634125,
+    "parameters": 2113,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.15764208137989044,
+      "parameters": 2113,
+      "buffers": 0,
+      "loss": [
+       0.097995,
+       0.028125,
+       0.014171
+      ],
+      "cpu_seconds": 0.07239
+     },
+     {
+      "seed": 331,
+      "score": 0.18058158457279205,
+      "parameters": 2113,
+      "buffers": 0,
+      "loss": [
+       0.211106,
+       0.027807,
+       0.021574
+      ],
+      "cpu_seconds": 0.072
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

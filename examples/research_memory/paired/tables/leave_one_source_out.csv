@@ -1,0 +1,409 @@
+suite,draws,omitted,comparison,n,net,delta_pp
+plateau,1,Digits,B-A,20,0,0.0
+plateau,1,Digits,C-A,20,0,0.0
+plateau,1,Digits,D-A,20,-1,-5.0
+plateau,1,Digits,C-B,20,0,0.0
+plateau,1,Digits,D-B,20,-1,-5.0
+plateau,1,Digits,D-C,20,-1,-5.0
+plateau,1,Python,B-A,19,0,0.0
+plateau,1,Python,C-A,19,0,0.0
+plateau,1,Python,D-A,19,0,0.0
+plateau,1,Python,C-B,19,0,0.0
+plateau,1,Python,D-B,19,0,0.0
+plateau,1,Python,D-C,19,0,0.0
+plateau,1,Wine,B-A,20,0,0.0
+plateau,1,Wine,C-A,20,0,0.0
+plateau,1,Wine,D-A,20,-1,-5.0
+plateau,1,Wine,C-B,20,0,0.0
+plateau,1,Wine,D-B,20,-1,-5.0
+plateau,1,Wine,D-C,20,-1,-5.0
+plateau,1,dnn simulation,B-A,16,0,0.0
+plateau,1,dnn simulation,C-A,16,0,0.0
+plateau,1,dnn simulation,D-A,16,-1,-6.25
+plateau,1,dnn simulation,C-B,16,0,0.0
+plateau,1,dnn simulation,D-B,16,-1,-6.25
+plateau,1,dnn simulation,D-C,16,-1,-6.25
+plateau,1,gr simulation,B-A,16,0,0.0
+plateau,1,gr simulation,C-A,16,0,0.0
+plateau,1,gr simulation,D-A,16,-1,-6.25
+plateau,1,gr simulation,C-B,16,0,0.0
+plateau,1,gr simulation,D-B,16,-1,-6.25
+plateau,1,gr simulation,D-C,16,-1,-6.25
+plateau,1,sets simulation,B-A,19,0,0.0
+plateau,1,sets simulation,C-A,19,0,0.0
+plateau,1,sets simulation,D-A,19,-1,-5.2631578947368425
+plateau,1,sets simulation,C-B,19,0,0.0
+plateau,1,sets simulation,D-B,19,-1,-5.2631578947368425
+plateau,1,sets simulation,D-C,19,-1,-5.2631578947368425
+plateau,1,slm simulation,B-A,18,0,0.0
+plateau,1,slm simulation,C-A,18,0,0.0
+plateau,1,slm simulation,D-A,18,-1,-5.555555555555555
+plateau,1,slm simulation,C-B,18,0,0.0
+plateau,1,slm simulation,D-B,18,-1,-5.555555555555555
+plateau,1,slm simulation,D-C,18,-1,-5.555555555555555
+plateau,1,tabular simulation,B-A,19,0,0.0
+plateau,1,tabular simulation,C-A,19,0,0.0
+plateau,1,tabular simulation,D-A,19,-1,-5.2631578947368425
+plateau,1,tabular simulation,C-B,19,0,0.0
+plateau,1,tabular simulation,D-B,19,-1,-5.2631578947368425
+plateau,1,tabular simulation,D-C,19,-1,-5.2631578947368425
+plateau,2,Digits,B-A,20,1,5.0
+plateau,2,Digits,C-A,20,1,5.0
+plateau,2,Digits,D-A,20,1,5.0
+plateau,2,Digits,C-B,20,0,0.0
+plateau,2,Digits,D-B,20,0,0.0
+plateau,2,Digits,D-C,20,0,0.0
+plateau,2,Python,B-A,19,0,0.0
+plateau,2,Python,C-A,19,0,0.0
+plateau,2,Python,D-A,19,0,0.0
+plateau,2,Python,C-B,19,0,0.0
+plateau,2,Python,D-B,19,0,0.0
+plateau,2,Python,D-C,19,0,0.0
+plateau,2,Wine,B-A,20,1,5.0
+plateau,2,Wine,C-A,20,1,5.0
+plateau,2,Wine,D-A,20,1,5.0
+plateau,2,Wine,C-B,20,0,0.0
+plateau,2,Wine,D-B,20,0,0.0
+plateau,2,Wine,D-C,20,0,0.0
+plateau,2,dnn simulation,B-A,16,1,6.25
+plateau,2,dnn simulation,C-A,16,1,6.25
+plateau,2,dnn simulation,D-A,16,1,6.25
+plateau,2,dnn simulation,C-B,16,0,0.0
+plateau,2,dnn simulation,D-B,16,0,0.0
+plateau,2,dnn simulation,D-C,16,0,0.0
+plateau,2,gr simulation,B-A,16,1,6.25
+plateau,2,gr simulation,C-A,16,1,6.25
+plateau,2,gr simulation,D-A,16,1,6.25
+plateau,2,gr simulation,C-B,16,0,0.0
+plateau,2,gr simulation,D-B,16,0,0.0
+plateau,2,gr simulation,D-C,16,0,0.0
+plateau,2,sets simulation,B-A,19,1,5.2631578947368425
+plateau,2,sets simulation,C-A,19,1,5.2631578947368425
+plateau,2,sets simulation,D-A,19,1,5.2631578947368425
+plateau,2,sets simulation,C-B,19,0,0.0
+plateau,2,sets simulation,D-B,19,0,0.0
+plateau,2,sets simulation,D-C,19,0,0.0
+plateau,2,slm simulation,B-A,18,1,5.555555555555555
+plateau,2,slm simulation,C-A,18,1,5.555555555555555
+plateau,2,slm simulation,D-A,18,1,5.555555555555555
+plateau,2,slm simulation,C-B,18,0,0.0
+plateau,2,slm simulation,D-B,18,0,0.0
+plateau,2,slm simulation,D-C,18,0,0.0
+plateau,2,tabular simulation,B-A,19,1,5.2631578947368425
+plateau,2,tabular simulation,C-A,19,1,5.2631578947368425
+plateau,2,tabular simulation,D-A,19,1,5.2631578947368425
+plateau,2,tabular simulation,C-B,19,0,0.0
+plateau,2,tabular simulation,D-B,19,0,0.0
+plateau,2,tabular simulation,D-C,19,0,0.0
+plateau,3,Digits,B-A,20,0,0.0
+plateau,3,Digits,C-A,20,0,0.0
+plateau,3,Digits,D-A,20,0,0.0
+plateau,3,Digits,C-B,20,0,0.0
+plateau,3,Digits,D-B,20,0,0.0
+plateau,3,Digits,D-C,20,0,0.0
+plateau,3,Python,B-A,19,0,0.0
+plateau,3,Python,C-A,19,0,0.0
+plateau,3,Python,D-A,19,0,0.0
+plateau,3,Python,C-B,19,0,0.0
+plateau,3,Python,D-B,19,0,0.0
+plateau,3,Python,D-C,19,0,0.0
+plateau,3,Wine,B-A,20,0,0.0
+plateau,3,Wine,C-A,20,0,0.0
+plateau,3,Wine,D-A,20,0,0.0
+plateau,3,Wine,C-B,20,0,0.0
+plateau,3,Wine,D-B,20,0,0.0
+plateau,3,Wine,D-C,20,0,0.0
+plateau,3,dnn simulation,B-A,16,0,0.0
+plateau,3,dnn simulation,C-A,16,0,0.0
+plateau,3,dnn simulation,D-A,16,0,0.0
+plateau,3,dnn simulation,C-B,16,0,0.0
+plateau,3,dnn simulation,D-B,16,0,0.0
+plateau,3,dnn simulation,D-C,16,0,0.0
+plateau,3,gr simulation,B-A,16,0,0.0
+plateau,3,gr simulation,C-A,16,0,0.0
+plateau,3,gr simulation,D-A,16,0,0.0
+plateau,3,gr simulation,C-B,16,0,0.0
+plateau,3,gr simulation,D-B,16,0,0.0
+plateau,3,gr simulation,D-C,16,0,0.0
+plateau,3,sets simulation,B-A,19,0,0.0
+plateau,3,sets simulation,C-A,19,0,0.0
+plateau,3,sets simulation,D-A,19,0,0.0
+plateau,3,sets simulation,C-B,19,0,0.0
+plateau,3,sets simulation,D-B,19,0,0.0
+plateau,3,sets simulation,D-C,19,0,0.0
+plateau,3,slm simulation,B-A,18,0,0.0
+plateau,3,slm simulation,C-A,18,0,0.0
+plateau,3,slm simulation,D-A,18,0,0.0
+plateau,3,slm simulation,C-B,18,0,0.0
+plateau,3,slm simulation,D-B,18,0,0.0
+plateau,3,slm simulation,D-C,18,0,0.0
+plateau,3,tabular simulation,B-A,19,0,0.0
+plateau,3,tabular simulation,C-A,19,0,0.0
+plateau,3,tabular simulation,D-A,19,0,0.0
+plateau,3,tabular simulation,C-B,19,0,0.0
+plateau,3,tabular simulation,D-B,19,0,0.0
+plateau,3,tabular simulation,D-C,19,0,0.0
+plateau,123,Digits,B-A,60,1,1.6666666666666667
+plateau,123,Digits,C-A,60,1,1.6666666666666667
+plateau,123,Digits,D-A,60,0,0.0
+plateau,123,Digits,C-B,60,0,0.0
+plateau,123,Digits,D-B,60,-1,-1.6666666666666667
+plateau,123,Digits,D-C,60,-1,-1.6666666666666667
+plateau,123,Python,B-A,57,0,0.0
+plateau,123,Python,C-A,57,0,0.0
+plateau,123,Python,D-A,57,0,0.0
+plateau,123,Python,C-B,57,0,0.0
+plateau,123,Python,D-B,57,0,0.0
+plateau,123,Python,D-C,57,0,0.0
+plateau,123,Wine,B-A,60,1,1.6666666666666667
+plateau,123,Wine,C-A,60,1,1.6666666666666667
+plateau,123,Wine,D-A,60,0,0.0
+plateau,123,Wine,C-B,60,0,0.0
+plateau,123,Wine,D-B,60,-1,-1.6666666666666667
+plateau,123,Wine,D-C,60,-1,-1.6666666666666667
+plateau,123,dnn simulation,B-A,48,1,2.0833333333333335
+plateau,123,dnn simulation,C-A,48,1,2.0833333333333335
+plateau,123,dnn simulation,D-A,48,0,0.0
+plateau,123,dnn simulation,C-B,48,0,0.0
+plateau,123,dnn simulation,D-B,48,-1,-2.0833333333333335
+plateau,123,dnn simulation,D-C,48,-1,-2.0833333333333335
+plateau,123,gr simulation,B-A,48,1,2.0833333333333335
+plateau,123,gr simulation,C-A,48,1,2.0833333333333335
+plateau,123,gr simulation,D-A,48,0,0.0
+plateau,123,gr simulation,C-B,48,0,0.0
+plateau,123,gr simulation,D-B,48,-1,-2.0833333333333335
+plateau,123,gr simulation,D-C,48,-1,-2.0833333333333335
+plateau,123,sets simulation,B-A,57,1,1.7543859649122806
+plateau,123,sets simulation,C-A,57,1,1.7543859649122806
+plateau,123,sets simulation,D-A,57,0,0.0
+plateau,123,sets simulation,C-B,57,0,0.0
+plateau,123,sets simulation,D-B,57,-1,-1.7543859649122806
+plateau,123,sets simulation,D-C,57,-1,-1.7543859649122806
+plateau,123,slm simulation,B-A,54,1,1.8518518518518519
+plateau,123,slm simulation,C-A,54,1,1.8518518518518519
+plateau,123,slm simulation,D-A,54,0,0.0
+plateau,123,slm simulation,C-B,54,0,0.0
+plateau,123,slm simulation,D-B,54,-1,-1.8518518518518519
+plateau,123,slm simulation,D-C,54,-1,-1.8518518518518519
+plateau,123,tabular simulation,B-A,57,1,1.7543859649122806
+plateau,123,tabular simulation,C-A,57,1,1.7543859649122806
+plateau,123,tabular simulation,D-A,57,0,0.0
+plateau,123,tabular simulation,C-B,57,0,0.0
+plateau,123,tabular simulation,D-B,57,-1,-1.7543859649122806
+plateau,123,tabular simulation,D-C,57,-1,-1.7543859649122806
+interactions,1,16-token,B-A,26,1,3.8461538461538463
+interactions,1,16-token,C-A,26,0,0.0
+interactions,1,16-token,D-A,26,-1,-3.8461538461538463
+interactions,1,16-token,C-B,26,-1,-3.8461538461538463
+interactions,1,16-token,D-B,26,-2,-7.6923076923076925
+interactions,1,16-token,D-C,26,-1,-3.8461538461538463
+interactions,1,Breast cancer,B-A,27,0,0.0
+interactions,1,Breast cancer,C-A,27,-1,-3.7037037037037037
+interactions,1,Breast cancer,D-A,27,-2,-7.407407407407407
+interactions,1,Breast cancer,C-B,27,-1,-3.7037037037037037
+interactions,1,Breast cancer,D-B,27,-2,-7.407407407407407
+interactions,1,Breast cancer,D-C,27,-1,-3.7037037037037037
+interactions,1,Diabetes,B-A,27,1,3.7037037037037037
+interactions,1,Diabetes,C-A,27,0,0.0
+interactions,1,Diabetes,D-A,27,-1,-3.7037037037037037
+interactions,1,Diabetes,C-B,27,-1,-3.7037037037037037
+interactions,1,Diabetes,D-B,27,-2,-7.407407407407407
+interactions,1,Diabetes,D-C,27,-1,-3.7037037037037037
+interactions,1,Digits,B-A,27,1,3.7037037037037037
+interactions,1,Digits,C-A,27,0,0.0
+interactions,1,Digits,D-A,27,-1,-3.7037037037037037
+interactions,1,Digits,C-B,27,-1,-3.7037037037037037
+interactions,1,Digits,D-B,27,-2,-7.407407407407407
+interactions,1,Digits,D-C,27,-1,-3.7037037037037037
+interactions,1,Python,B-A,22,1,4.545454545454546
+interactions,1,Python,C-A,22,0,0.0
+interactions,1,Python,D-A,22,0,0.0
+interactions,1,Python,C-B,22,-1,-4.545454545454546
+interactions,1,Python,D-B,22,-1,-4.545454545454546
+interactions,1,Python,D-C,22,0,0.0
+interactions,1,Wine,B-A,26,1,3.8461538461538463
+interactions,1,Wine,C-A,26,0,0.0
+interactions,1,Wine,D-A,26,-1,-3.8461538461538463
+interactions,1,Wine,C-B,26,-1,-3.8461538461538463
+interactions,1,Wine,D-B,26,-2,-7.6923076923076925
+interactions,1,Wine,D-C,26,-1,-3.8461538461538463
+interactions,1,dnn simulation,B-A,22,1,4.545454545454546
+interactions,1,dnn simulation,C-A,22,0,0.0
+interactions,1,dnn simulation,D-A,22,-1,-4.545454545454546
+interactions,1,dnn simulation,C-B,22,-1,-4.545454545454546
+interactions,1,dnn simulation,D-B,22,-2,-9.090909090909092
+interactions,1,dnn simulation,D-C,22,-1,-4.545454545454546
+interactions,1,gr simulation,B-A,22,0,0.0
+interactions,1,gr simulation,C-A,22,0,0.0
+interactions,1,gr simulation,D-A,22,0,0.0
+interactions,1,gr simulation,C-B,22,0,0.0
+interactions,1,gr simulation,D-B,22,0,0.0
+interactions,1,gr simulation,D-C,22,0,0.0
+interactions,1,sets simulation,B-A,25,2,8.0
+interactions,1,sets simulation,C-A,25,1,4.0
+interactions,1,sets simulation,D-A,25,-1,-4.0
+interactions,1,sets simulation,C-B,25,-1,-4.0
+interactions,1,sets simulation,D-B,25,-3,-12.0
+interactions,1,sets simulation,D-C,25,-2,-8.0
+interactions,2,16-token,B-A,26,0,0.0
+interactions,2,16-token,C-A,26,0,0.0
+interactions,2,16-token,D-A,26,-1,-3.8461538461538463
+interactions,2,16-token,C-B,26,0,0.0
+interactions,2,16-token,D-B,26,-1,-3.8461538461538463
+interactions,2,16-token,D-C,26,-1,-3.8461538461538463
+interactions,2,Breast cancer,B-A,27,0,0.0
+interactions,2,Breast cancer,C-A,27,0,0.0
+interactions,2,Breast cancer,D-A,27,-1,-3.7037037037037037
+interactions,2,Breast cancer,C-B,27,0,0.0
+interactions,2,Breast cancer,D-B,27,-1,-3.7037037037037037
+interactions,2,Breast cancer,D-C,27,-1,-3.7037037037037037
+interactions,2,Diabetes,B-A,27,0,0.0
+interactions,2,Diabetes,C-A,27,0,0.0
+interactions,2,Diabetes,D-A,27,-1,-3.7037037037037037
+interactions,2,Diabetes,C-B,27,0,0.0
+interactions,2,Diabetes,D-B,27,-1,-3.7037037037037037
+interactions,2,Diabetes,D-C,27,-1,-3.7037037037037037
+interactions,2,Digits,B-A,27,0,0.0
+interactions,2,Digits,C-A,27,0,0.0
+interactions,2,Digits,D-A,27,-1,-3.7037037037037037
+interactions,2,Digits,C-B,27,0,0.0
+interactions,2,Digits,D-B,27,-1,-3.7037037037037037
+interactions,2,Digits,D-C,27,-1,-3.7037037037037037
+interactions,2,Python,B-A,22,0,0.0
+interactions,2,Python,C-A,22,0,0.0
+interactions,2,Python,D-A,22,-1,-4.545454545454546
+interactions,2,Python,C-B,22,0,0.0
+interactions,2,Python,D-B,22,-1,-4.545454545454546
+interactions,2,Python,D-C,22,-1,-4.545454545454546
+interactions,2,Wine,B-A,26,0,0.0
+interactions,2,Wine,C-A,26,0,0.0
+interactions,2,Wine,D-A,26,-1,-3.8461538461538463
+interactions,2,Wine,C-B,26,0,0.0
+interactions,2,Wine,D-B,26,-1,-3.8461538461538463
+interactions,2,Wine,D-C,26,-1,-3.8461538461538463
+interactions,2,dnn simulation,B-A,22,0,0.0
+interactions,2,dnn simulation,C-A,22,0,0.0
+interactions,2,dnn simulation,D-A,22,0,0.0
+interactions,2,dnn simulation,C-B,22,0,0.0
+interactions,2,dnn simulation,D-B,22,0,0.0
+interactions,2,dnn simulation,D-C,22,0,0.0
+interactions,2,gr simulation,B-A,22,0,0.0
+interactions,2,gr simulation,C-A,22,0,0.0
+interactions,2,gr simulation,D-A,22,-1,-4.545454545454546
+interactions,2,gr simulation,C-B,22,0,0.0
+interactions,2,gr simulation,D-B,22,-1,-4.545454545454546
+interactions,2,gr simulation,D-C,22,-1,-4.545454545454546
+interactions,2,sets simulation,B-A,25,0,0.0
+interactions,2,sets simulation,C-A,25,0,0.0
+interactions,2,sets simulation,D-A,25,-1,-4.0
+interactions,2,sets simulation,C-B,25,0,0.0
+interactions,2,sets simulation,D-B,25,-1,-4.0
+interactions,2,sets simulation,D-C,25,-1,-4.0
+interactions,3,16-token,B-A,26,0,0.0
+interactions,3,16-token,C-A,26,-2,-7.6923076923076925
+interactions,3,16-token,D-A,26,-1,-3.8461538461538463
+interactions,3,16-token,C-B,26,-2,-7.6923076923076925
+interactions,3,16-token,D-B,26,-1,-3.8461538461538463
+interactions,3,16-token,D-C,26,1,3.8461538461538463
+interactions,3,Breast cancer,B-A,27,1,3.7037037037037037
+interactions,3,Breast cancer,C-A,27,-2,-7.407407407407407
+interactions,3,Breast cancer,D-A,27,-1,-3.7037037037037037
+interactions,3,Breast cancer,C-B,27,-3,-11.11111111111111
+interactions,3,Breast cancer,D-B,27,-2,-7.407407407407407
+interactions,3,Breast cancer,D-C,27,1,3.7037037037037037
+interactions,3,Diabetes,B-A,27,0,0.0
+interactions,3,Diabetes,C-A,27,-1,-3.7037037037037037
+interactions,3,Diabetes,D-A,27,-1,-3.7037037037037037
+interactions,3,Diabetes,C-B,27,-1,-3.7037037037037037
+interactions,3,Diabetes,D-B,27,-1,-3.7037037037037037
+interactions,3,Diabetes,D-C,27,0,0.0
+interactions,3,Digits,B-A,27,-1,-3.7037037037037037
+interactions,3,Digits,C-A,27,-2,-7.407407407407407
+interactions,3,Digits,D-A,27,-1,-3.7037037037037037
+interactions,3,Digits,C-B,27,-1,-3.7037037037037037
+interactions,3,Digits,D-B,27,0,0.0
+interactions,3,Digits,D-C,27,1,3.7037037037037037
+interactions,3,Python,B-A,22,0,0.0
+interactions,3,Python,C-A,22,-2,-9.090909090909092
+interactions,3,Python,D-A,22,-1,-4.545454545454546
+interactions,3,Python,C-B,22,-2,-9.090909090909092
+interactions,3,Python,D-B,22,-1,-4.545454545454546
+interactions,3,Python,D-C,22,1,4.545454545454546
+interactions,3,Wine,B-A,26,0,0.0
+interactions,3,Wine,C-A,26,-2,-7.6923076923076925
+interactions,3,Wine,D-A,26,-1,-3.8461538461538463
+interactions,3,Wine,C-B,26,-2,-7.6923076923076925
+interactions,3,Wine,D-B,26,-1,-3.8461538461538463
+interactions,3,Wine,D-C,26,1,3.8461538461538463
+interactions,3,dnn simulation,B-A,22,0,0.0
+interactions,3,dnn simulation,C-A,22,-2,-9.090909090909092
+interactions,3,dnn simulation,D-A,22,-1,-4.545454545454546
+interactions,3,dnn simulation,C-B,22,-2,-9.090909090909092
+interactions,3,dnn simulation,D-B,22,-1,-4.545454545454546
+interactions,3,dnn simulation,D-C,22,1,4.545454545454546
+interactions,3,gr simulation,B-A,22,0,0.0
+interactions,3,gr simulation,C-A,22,-2,-9.090909090909092
+interactions,3,gr simulation,D-A,22,0,0.0
+interactions,3,gr simulation,C-B,22,-2,-9.090909090909092
+interactions,3,gr simulation,D-B,22,0,0.0
+interactions,3,gr simulation,D-C,22,2,9.090909090909092
+interactions,3,sets simulation,B-A,25,0,0.0
+interactions,3,sets simulation,C-A,25,-1,-4.0
+interactions,3,sets simulation,D-A,25,-1,-4.0
+interactions,3,sets simulation,C-B,25,-1,-4.0
+interactions,3,sets simulation,D-B,25,-1,-4.0
+interactions,3,sets simulation,D-C,25,0,0.0
+interactions,123,16-token,B-A,78,1,1.2820512820512822
+interactions,123,16-token,C-A,78,-2,-2.5641025641025643
+interactions,123,16-token,D-A,78,-3,-3.8461538461538463
+interactions,123,16-token,C-B,78,-3,-3.8461538461538463
+interactions,123,16-token,D-B,78,-4,-5.128205128205129
+interactions,123,16-token,D-C,78,-1,-1.2820512820512822
+interactions,123,Breast cancer,B-A,81,1,1.2345679012345678
+interactions,123,Breast cancer,C-A,81,-3,-3.7037037037037037
+interactions,123,Breast cancer,D-A,81,-4,-4.938271604938271
+interactions,123,Breast cancer,C-B,81,-4,-4.938271604938271
+interactions,123,Breast cancer,D-B,81,-5,-6.172839506172839
+interactions,123,Breast cancer,D-C,81,-1,-1.2345679012345678
+interactions,123,Diabetes,B-A,81,1,1.2345679012345678
+interactions,123,Diabetes,C-A,81,-1,-1.2345679012345678
+interactions,123,Diabetes,D-A,81,-3,-3.7037037037037037
+interactions,123,Diabetes,C-B,81,-2,-2.4691358024691357
+interactions,123,Diabetes,D-B,81,-4,-4.938271604938271
+interactions,123,Diabetes,D-C,81,-2,-2.4691358024691357
+interactions,123,Digits,B-A,81,0,0.0
+interactions,123,Digits,C-A,81,-2,-2.4691358024691357
+interactions,123,Digits,D-A,81,-3,-3.7037037037037037
+interactions,123,Digits,C-B,81,-2,-2.4691358024691357
+interactions,123,Digits,D-B,81,-3,-3.7037037037037037
+interactions,123,Digits,D-C,81,-1,-1.2345679012345678
+interactions,123,Python,B-A,66,1,1.5151515151515151
+interactions,123,Python,C-A,66,-2,-3.0303030303030303
+interactions,123,Python,D-A,66,-2,-3.0303030303030303
+interactions,123,Python,C-B,66,-3,-4.545454545454546
+interactions,123,Python,D-B,66,-3,-4.545454545454546
+interactions,123,Python,D-C,66,0,0.0
+interactions,123,Wine,B-A,78,1,1.2820512820512822
+interactions,123,Wine,C-A,78,-2,-2.5641025641025643
+interactions,123,Wine,D-A,78,-3,-3.8461538461538463
+interactions,123,Wine,C-B,78,-3,-3.8461538461538463
+interactions,123,Wine,D-B,78,-4,-5.128205128205129
+interactions,123,Wine,D-C,78,-1,-1.2820512820512822
+interactions,123,dnn simulation,B-A,66,1,1.5151515151515151
+interactions,123,dnn simulation,C-A,66,-2,-3.0303030303030303
+interactions,123,dnn simulation,D-A,66,-2,-3.0303030303030303
+interactions,123,dnn simulation,C-B,66,-3,-4.545454545454546
+interactions,123,dnn simulation,D-B,66,-3,-4.545454545454546
+interactions,123,dnn simulation,D-C,66,0,0.0
+interactions,123,gr simulation,B-A,66,0,0.0
+interactions,123,gr simulation,C-A,66,-2,-3.0303030303030303
+interactions,123,gr simulation,D-A,66,-1,-1.5151515151515151
+interactions,123,gr simulation,C-B,66,-2,-3.0303030303030303
+interactions,123,gr simulation,D-B,66,-1,-1.5151515151515151
+interactions,123,gr simulation,D-C,66,1,1.5151515151515151
+interactions,123,sets simulation,B-A,75,2,2.6666666666666665
+interactions,123,sets simulation,C-A,75,0,0.0
+interactions,123,sets simulation,D-A,75,-3,-4.0
+interactions,123,sets simulation,C-B,75,-2,-2.6666666666666665
+interactions,123,sets simulation,D-B,75,-5,-6.666666666666667
+interactions,123,sets simulation,D-C,75,-3,-4.0

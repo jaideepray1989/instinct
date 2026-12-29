@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.byte-bigrams",
+ "protocol": "7c25749220783477f6f061383ef677b6bd0ae1b0a0bf43e9dfd3af4eb521ac74",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "bigrams": "off",
+     "last_skip": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 3.200907349586487,
+    "parameters": 8153,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 3.2107090950012207,
+      "parameters": 8153,
+      "buffers": 0,
+      "loss": [
+       4.826569,
+       3.172192,
+       2.75878
+      ],
+      "cpu_seconds": 0.13942
+     },
+     {
+      "seed": 331,
+      "score": 3.191105604171753,
+      "parameters": 8153,
+      "buffers": 0,
+      "loss": [
+       4.858115,
+       2.884569,
+       3.234516
+      ],
+      "cpu_seconds": 0.14002
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

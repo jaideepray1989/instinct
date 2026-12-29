@@ -1,0 +1,772 @@
+{
+  "P01": [
+    [
+      "31111",
+      "Frequency features and a wide ReLU network can separate an initial recall benefit from fatigue at heavy exposure."
+    ],
+    [
+      "21212",
+      "Keep the promising decay transform and use smooth cross terms to let susceptibility change the effect of recent impressions."
+    ],
+    [
+      "32312",
+      "A smaller gate could learn which customers experience fatigue without fitting a separate response curve for every exposure count."
+    ],
+    [
+      "31221",
+      "A shallow cross layer tests whether the frequency features already capture enough curvature to avoid overfitting."
+    ]
+  ],
+  "P02": [
+    [
+      "31111",
+      "Wrapped differences remove midnight discontinuities. Wide ReLU layers can learn distinct penalties for rigid and flexible schedules."
+    ],
+    [
+      "31312",
+      "A smooth gate on wrapped time features can continuously attenuate the lateness penalty for flexible customers."
+    ],
+    [
+      "31211",
+      "Explicit products of wrapped mismatch and flexibility could learn their interaction faster than an implicit gate."
+    ],
+    [
+      "21111",
+      "A wide phase encoder retains direction and absolute time if early and late offers have different costs."
+    ]
+  ],
+  "P03": [
+    [
+      "31111",
+      "Geometry supplies the route information. Two ReLU layers can learn where a detour outweighs high driver ratings."
+    ],
+    [
+      "31322",
+      "A smooth gate can modulate the alignment benefit by pickup distance while a shallow scorer limits variance."
+    ],
+    [
+      "31212",
+      "Increase width and depth over the incumbent to capture nonlinear interactions between distance, alignment and delay."
+    ],
+    [
+      "32122",
+      "A small smooth additive scorer may generalize best if geometric features already encode the dispatch rule."
+    ]
+  ],
+  "P04": [
+    [
+      "33121",
+      "Eight plain ReLU units should suffice when the weakest skill is explicit, eliminating the incumbent's extra projection."
+    ],
+    [
+      "23121",
+      "Retain all three gaps and approximate the worst shortfall with a few rectified units in one layer."
+    ],
+    [
+      "33122",
+      "A smooth bottleneck penalty can preserve rankings near proficiency ties at the same small width."
+    ],
+    [
+      "33321",
+      "If novelty compensates for a weak skill, a narrow gated bottleneck scorer can model that tradeoff cheaply."
+    ]
+  ],
+  "P05": [
+    [
+      "31111",
+      "Shrinkage should stabilize ratings from few reviews. Two wide layers can use the uncertainty signal more effectively than the shallow gate."
+    ],
+    [
+      "21211",
+      "Cross log review count with uncertainty aversion while keeping the incumbent's width and depth to learn shopper-specific penalties."
+    ],
+    [
+      "31112",
+      "A smooth deep scorer may calibrate small differences in shrunk ratings without assigning extreme probabilities to large shops."
+    ],
+    [
+      "21312",
+      "A wide gate could condition the contribution of log review count on shopper aversion while keeping shipping effects smooth."
+    ]
+  ],
+  "P06": [
+    [
+      "4321",
+      "Cross event features let purchase confidence modulate device identity. Attention and a shared slot head then transfer compatibility across groups."
+    ],
+    [
+      "2321",
+      "Gate noisy browsing before attention while retaining a common compatibility decoder and maximum width."
+    ],
+    [
+      "1322",
+      "Lower width may reduce attention to incidental age differences while leaving enough capacity to copy a standard across device groups."
+    ],
+    [
+      "1331",
+      "Factorized slots allow exceptions to the shared standard without losing the strong additive attention signal."
+    ]
+  ],
+  "P07": [
+    [
+      "4321",
+      "Widen the winning encoder so channel selection and within-series advancement can use separate dimensions."
+    ],
+    [
+      "1321",
+      "Attention over additive events can select the latest matching channel directly, preserving a clean shared representation of installment order."
+    ],
+    [
+      "2321",
+      "A gate can suppress the other serial while attention tracks recency. Shared slots pool evidence for advancement."
+    ],
+    [
+      "4331",
+      "A factorized decoder can accommodate different reread rates by series while cross features retain channel context."
+    ]
+  ],
+  "P08": [
+    [
+      "4321",
+      "Feedback crossed with item embeddings can actively suppress disliked items while attention selects positive evidence for the shared decoder."
+    ],
+    [
+      "1321",
+      "Wider additive attention should separate highly rated products with similar histories while retaining the incumbent's shared slot transfer."
+    ],
+    [
+      "2321",
+      "Gating before attention may remove repeated negative exposures without reversing useful slot evidence from other groups."
+    ],
+    [
+      "4331",
+      "Factorized slots can distinguish opposite reactions to the same slot in different groups after attention filters feedback."
+    ]
+  ],
+  "P09": [
+    [
+      "2323",
+      "Keep the narrow gated attention encoder and share slot weights when viewer preferences transfer across genres."
+    ],
+    [
+      "1323",
+      "Attention alone may distinguish viewers from presence scores while preserving both group and slot embeddings at minimum width."
+    ],
+    [
+      "4323",
+      "Crossing presence with genre and subgenre can offset the loss of genre-specific classifiers in a compact shared decoder."
+    ],
+    [
+      "2333",
+      "A narrow factorized decoder retains genre dependence if fully shared subgenre weights lose ranking quality."
+    ]
+  ],
+  "P10": [
+    [
+      "4321",
+      "Crossed event features and attention could jointly recognize age near the service interval and forward the corresponding item to shared slots."
+    ],
+    [
+      "2321",
+      "A wide gated encoder may better separate overdue and premature events before attention compares replacement urgency."
+    ],
+    [
+      "4331",
+      "Factorized decoding can preserve group-specific replacement patterns after cross features guide attention toward matching ages."
+    ],
+    [
+      "1322",
+      "A narrower additive attention model may learn the age comparison more reliably by reducing incidental item-specific effects."
+    ]
+  ],
+  "P11": [
+    [
+      "43211",
+      "Pairwise distance removes orientation dependence. Stacked attention can concentrate on the smallest clearance adjusted for both vehicles' motion."
+    ],
+    [
+      "43111",
+      "A single wide encoder may suffice for the distance, radius and speed tradeoff, making extreme pair selection easier to optimize."
+    ],
+    [
+      "43221",
+      "Bounded hidden activations may limit distraction from faraway pairs while stacked layers discriminate small differences in unsafe clearances."
+    ],
+    [
+      "42211",
+      "Distance moments can estimate the lower tail of safety margins if attention cannot reliably isolate the closest pair."
+    ]
+  ],
+  "P12": [
+    [
+      "43211",
+      "Soft supply exposes cumulative quantity. A stacked attention scorer can isolate bids whose cumulative share straddles the target."
+    ],
+    [
+      "42211",
+      "Combine the incumbent's moments and depth with soft supply to estimate price dispersion around the quantity threshold."
+    ],
+    [
+      "43111",
+      "Single-layer attention could locate the marginal bid faster if soft supply already encodes most of the comparison."
+    ],
+    [
+      "41221",
+      "A bounded stacked encoder can aggregate estimated supply below the threshold without allowing a few extreme bids to dominate."
+    ]
+  ],
+  "P13": [
+    [
+      "21211",
+      "A stacked encoder can separate digit shapes after contrast normalization. Equal pooling matches each scan's contribution to the target."
+    ],
+    [
+      "21111",
+      "Remove learned weighting from the strong contrast model to avoid overweighting high-confidence scans in mixed bags."
+    ],
+    [
+      "22211",
+      "Contrast and stacked features with moments could distinguish heterogeneous bags from uniformly ambiguous scans."
+    ],
+    [
+      "23211",
+      "A second layer before attention may resolve hard digit pairs while retaining the incumbent's contrast scaling."
+    ]
+  ],
+  "P14": [
+    [
+      "13112",
+      "Local convolutions can bind an introducer to its noun. Query pooling can select the governing phrase irrespective of intervening length."
+    ],
+    [
+      "23212",
+      "Intermediate width may improve the small dilated query model's calibration while avoiding absolute position shortcuts."
+    ],
+    [
+      "23111",
+      "A wide position-free dilated encoder can detect role cues while a linear head limits overconfidence on inconsistent surface forms."
+    ],
+    [
+      "13211",
+      "A compact convolution and query may generalize when nearby role markers suffice and the ending is mostly a noisy copy."
+    ]
+  ],
+  "P15": [
+    [
+      "41112",
+      "A wide recurrent state can infer style from transitions. Removing absolute positions encourages reuse of evidence throughout the stream."
+    ],
+    [
+      "41111",
+      "A linear readout of the wide final GRU state may calibrate uncertain style switches better than an extra nonlinear head."
+    ],
+    [
+      "41212",
+      "Remove position embeddings alone to test whether the incumbent can share its transition estimates across all prefix locations."
+    ],
+    [
+      "31112",
+      "A wide dilated final representation may identify style quickly from several recent transitions when older words belong to another style."
+    ]
+  ],
+  "P16": [
+    [
+      "11311",
+      "Ten convolution channels can count nearby speaker and response combinations. Mean pooling retains repeated preference evidence with minimal parameters."
+    ],
+    [
+      "11312",
+      "A small residual head may combine speaker identity with pooled response counts more effectively than the narrow linear readout."
+    ],
+    [
+      "11321",
+      "Learned positions can mark the announced speaker in a compact mean model if pooling otherwise obscures the request."
+    ],
+    [
+      "13311",
+      "A narrow query can emphasize informative speaker and response pairs when uniform averaging dilutes the signal."
+    ]
+  ],
+  "P17": [
+    [
+      "21112",
+      "Widen the successful dilated model to distinguish more combinations of local syntax and earlier unmatched delimiters."
+    ],
+    [
+      "21111",
+      "A linear head on a wide dilated final state may improve calibration when normalized identifiers leave genuine ambiguity."
+    ],
+    [
+      "41112",
+      "A wide GRU with a residual head can retain nesting context while using the last token to narrow candidate operators."
+    ],
+    [
+      "21211",
+      "Keeping intermediate width but simplifying the output tests whether the residual head memorizes rare operator contexts."
+    ]
+  ],
+  "P18": [
+    [
+      "22122",
+      "A residual head can combine the incumbent's dilated statement patterns with position cues to distinguish control flow from ordinary continuation."
+    ],
+    [
+      "12122",
+      "Local convolutions can detect line boundaries and nearby token types while position embeddings identify the most recent statement in the mean."
+    ],
+    [
+      "32121",
+      "Simplifying the wide attention head may reduce overconfidence while retaining global evidence about preceding statement types."
+    ],
+    [
+      "22112",
+      "Removing positions tests whether reusable multi-token patterns across statements transfer better than cues tied to statement length."
+    ]
+  ],
+  "P19": [
+    [
+      "21111",
+      "Compress extreme measurements while retaining the starter's smooth dense block to reduce sensitivity to clipping without introducing extra interactions."
+    ],
+    [
+      "11121",
+      "Tanh can regularize influential samples while preserving the linear scale of moderately unusual chemical readings."
+    ],
+    [
+      "21223",
+      "A narrow tanh correction on top of compressed linear trends may generalize well with few wine samples."
+    ],
+    [
+      "12113",
+      "A small smooth gate could infer cultivar-dependent relationships without a high-dimensional expansion of the measurements."
+    ]
+  ],
+  "P20": [
+    [
+      "32211",
+      "Harmonic features and a linear path capture periodic demand. A smooth gate can vary the congestion penalty with time."
+    ],
+    [
+      "33211",
+      "A wider bilinear block with SiLU can express multiple time and market interactions without saturating on extreme indicators."
+    ],
+    [
+      "33223",
+      "Narrowing the incumbent may stabilize probabilities if only a few congestion interactions matter after fitting the periodic trend."
+    ],
+    [
+      "31212",
+      "A smooth dense correction to linear harmonics may avoid spurious interactions while preserving continuity at clock boundaries."
+    ]
+  ],
+  "P21": [
+    [
+      "31113",
+      "Precision weighting could remove most vendor noise before a minimal dense SiLU block estimates quality from the fused measurements."
+    ],
+    [
+      "33113",
+      "If the quality rule contains products, an eight-unit bilinear block can model them cheaply after precision weighting."
+    ],
+    [
+      "31213",
+      "Add a linear shortcut to the narrow precision model to capture additive effects quickly while reserving hidden units for nonlinear corrections."
+    ],
+    [
+      "43113",
+      "Halve the winning bilinear width while preserving confidence order if a single reliable vendor dominates precision averaging."
+    ]
+  ],
+  "I01": [
+    [
+      "N",
+      "Products and small coordinate gaps both identify compatible pairs. Their separate ranking gains should overlap unless magnitude carries distinct information."
+    ],
+    [
+      "S",
+      "If products reward large mismatched coordinates, gap penalties could correct those specific errors and make products more useful."
+    ],
+    [
+      "Z",
+      "If the baseline already estimates inner products, explicit products may change little with or without the distance projection."
+    ]
+  ],
+  "I02": [
+    [
+      "N",
+      "If the budget kink is gradual enough for SiLU, ratio prices should capture much of the penalty that positive excess would otherwise add."
+    ],
+    [
+      "S",
+      "If the slope change is sharp, normalizing excess by budget could make one hinge coefficient transfer across spend levels."
+    ],
+    [
+      "Z",
+      "If budgets vary little, the ratio barely changes the hinge gradient and both arms may rank similarly."
+    ]
+  ],
+  "I03": [
+    [
+      "S",
+      "Dividing by small slate deviations can magnify offsets. Centering should help more after scaling unless SiLU learns nearly constant slopes."
+    ],
+    [
+      "N",
+      "If centering already stabilizes the more predictive channel, scaling may correct fewer ranking errors after centering."
+    ],
+    [
+      "Z",
+      "A nearly linear head cancels constant slate offsets in comparisons, making the scaling gain largely independent of centering."
+    ]
+  ],
+  "I04": [
+    [
+      "S",
+      "Routing removes distractor products before projection, so similarity weights should work better unless the routed baseline learns the trusted dot product itself."
+    ],
+    [
+      "N",
+      "If routing already enables the SiLU scorer to estimate the trusted dot product, explicit products could mostly duplicate its gains."
+    ],
+    [
+      "Z",
+      "If the unreliable embedding has little variance, products may add comparable information under both routing choices."
+    ]
+  ],
+  "I05": [
+    [
+      "S",
+      "SiLU can partially compensate for extreme channel scales. Normalization should favor the linear scorer unless interactions between normalized signals matter."
+    ],
+    [
+      "N",
+      "If calibrated overlap scores expose nonlinear interactions with semantic similarity, removing SiLU will hurt more after normalization."
+    ],
+    [
+      "Z",
+      "If the fitted scorer is effectively affine on both input ranges, normalization should improve calibration similarly for both heads."
+    ]
+  ],
+  "I06": [
+    [
+      "N",
+      "If density differences are large, maximum subtraction drives many features into SiLU's flat negative tail and weakens relevance discrimination."
+    ],
+    [
+      "S",
+      "If maximum subtraction suppresses common topic effects, a density projection may more clearly distinguish isolated relevant stories from repeated coverage."
+    ],
+    [
+      "Z",
+      "If the scorer shrinks its initial weights, shifted SiLU can remain nearly linear and preserve the same density benefit."
+    ]
+  ],
+  "I07": [
+    [
+      "S",
+      "The pooled clock adds an age bias. Unless the decoder ignores it quickly, decay should reduce interference from large old ages."
+    ],
+    [
+      "Z",
+      "If output weights quickly ignore the pooled clock direction, the decay advantage should persist unchanged."
+    ],
+    [
+      "N",
+      "If mean age predicts which products matter after long gaps, decay may remove useful variation from the clock feature."
+    ]
+  ],
+  "I08": [
+    [
+      "N",
+      "If optimization depends on signal size, normalization should help diffuse histories more than concentrated weekday matches that it can actually shrink."
+    ],
+    [
+      "Z",
+      "If matching makes one item dominant and decoder biases remain small, changing vector length may barely alter either ranking."
+    ],
+    [
+      "S",
+      "When match counts vary widely, fixing vector length could improve group and slot calibration more for weighted histories."
+    ]
+  ],
+  "I09": [
+    [
+      "N",
+      "Shared slot training should help weak lesson signals more than a clear final lesson, provided the mean still reveals some progression."
+    ],
+    [
+      "S",
+      "If advancement is nearly invisible in unordered histories, a clear last lesson could unlock transfer of the successor rule across subjects."
+    ],
+    [
+      "Z",
+      "If local heads already learn equally well, the extra slot predictor changes little under either history summary."
+    ]
+  ],
+  "I10": [
+    [
+      "N",
+      "Category matching already concentrates the requested group embedding. Adding it again could dilute brand differences unless matching purchases are scarce."
+    ],
+    [
+      "S",
+      "For sparse categories the query could fix remaining group mistakes while matching isolates the correct brand, making both changes necessary for top rank."
+    ],
+    [
+      "Z",
+      "If demand is already concentrated in one category, query injection may be redundant even before matching."
+    ]
+  ],
+  "I11": [
+    [
+      "N",
+      "Save weighting can reveal the preferred slot directly. Sharing should help noisy browsing histories more unless browsing suggests a conflicting slot."
+    ],
+    [
+      "S",
+      "If browsing and saving favor opposing slots, the shared classifier may only find a transferable slot signal after weighting saves."
+    ],
+    [
+      "Z",
+      "If saves repeat an already dominant product, slot sharing may leave the ordering unchanged in both summaries."
+    ]
+  ],
+  "I12": [
+    [
+      "S",
+      "A content gate cannot date events. Restriction to the active playlist should reduce mistakes from globally favored artists unless exploratory plays dominate."
+    ],
+    [
+      "N",
+      "If exploratory songs resemble favorites, learned content biases may disrupt an otherwise reliable four-play average more than the broad history."
+    ],
+    [
+      "Z",
+      "If artists are exchangeable, the learned gate may stay close to uniform across both history lengths."
+    ]
+  ],
+  "I13": [
+    [
+      "N",
+      "Sigmoid averaging already centers early predictions near a typical fraction. Contrast should help the linear head more unless raw sigmoid gradients are too weak."
+    ],
+    [
+      "S",
+      "If raw strokes produce weak gradients through the sigmoid, contrast may let instance probabilities separate digit classes within the short training budget."
+    ],
+    [
+      "Z",
+      "If most instance logits remain small, averaging sigmoid outputs approximates a rescaled linear mean and preserves the contrast gain."
+    ]
+  ],
+  "I14": [
+    [
+      "N",
+      "If a single extreme reading indicates failure, max pooling already isolates it and leaves little benefit for gating ordinary parts."
+    ],
+    [
+      "S",
+      "If defects require several simultaneous deviations, the gate may detect their conjunction and max pooling can preserve one rare failure."
+    ],
+    [
+      "Z",
+      "If gates converge to similar constants across parts, the classifier can absorb their scale with either pooling rule."
+    ]
+  ],
+  "I15": [
+    [
+      "S",
+      "Centering makes radius independent of camera translation. Its projection should reveal shape more effectively unless centered coordinates already separate classes."
+    ],
+    [
+      "N",
+      "If average squared radius separates classes, centered SiLU features may already capture it and leave little benefit for an explicit radius."
+    ],
+    [
+      "Z",
+      "If both shapes have similar radial statistics, adding radius may barely help regardless of the reference frame."
+    ]
+  ],
+  "I16": [
+    [
+      "N",
+      "Unless valid locations often exceed the bound, clipping and the median should overlap in reducing the influence of faulty readings."
+    ],
+    [
+      "S",
+      "If valid locations often exceed the bound, clipping absolute positions induces bias that disappears when only centered sensor errors are bounded."
+    ],
+    [
+      "Z",
+      "If faulty and reliable readings mostly stay within the smooth bound, clipping may have little influence in either coordinate frame."
+    ]
+  ],
+  "I17": [
+    [
+      "S",
+      "The skip exposes the mixed suffix pair directly while uniform pooling dilutes it. This helps unless the last byte alone predicts most transitions."
+    ],
+    [
+      "N",
+      "If adjacency mainly predicts formatting already obvious from the final byte, the skip may reduce its benefit."
+    ],
+    [
+      "Z",
+      "A short training run over many byte classes may learn only common single-byte transitions, making the bigram increment small."
+    ]
+  ],
+  "I18": [
+    [
+      "S",
+      "Masking emphasizes short names' convolutional cues. The convolution still detects line boundaries, partly recovering lost length information when padding is common."
+    ],
+    [
+      "N",
+      "If the convolution already suppresses padding, explicit masking may mainly amplify noisy fragments while removing useful line-length evidence."
+    ],
+    [
+      "Z",
+      "If most informative names occur after 24 bytes, the convolution works on nearly identical windows under both pooling choices."
+    ]
+  ],
+  "I19": [
+    [
+      "N",
+      "If short expressions dominate, recency already exposes the relevant opener and reduces the value of adjacent patterns elsewhere in the line."
+    ],
+    [
+      "S",
+      "If recent slices and calls differ mainly in two-byte sequences, recency could amplify the informative pairs that uniform averaging dilutes."
+    ],
+    [
+      "Z",
+      "If adjacent bytes mostly identify syntax throughout a line, their gain may persist under moderate changes to positional weighting."
+    ]
+  ],
+  "I20": [
+    [
+      "N",
+      "Max pooling exposes a rare colon anywhere. This overlaps with emphasizing the final position unless internal colons are frequent."
+    ],
+    [
+      "S",
+      "If internal colons are frequent, a learned gain at the final position could help max pooling distinguish suite openings from slices."
+    ],
+    [
+      "Z",
+      "If almost every colon is terminal, positional gains may add little to either pooling method within the training budget."
+    ]
+  ],
+  "I21": [
+    [
+      "S",
+      "Matching and shifting jointly retrieve the answer under its repeated key. Neither alone binds them, and success requires a concentrated attention weight."
+    ],
+    [
+      "Z",
+      "If query norms are unusually small, nearly uniform attention could persist and shifting may still provide only global value counts."
+    ],
+    [
+      "N",
+      "If some unrelated embeddings dominate the dot products, shifting could amplify incorrect successors and lose useful value-frequency information."
+    ]
+  ],
+  "I22": [
+    [
+      "S",
+      "Shifting places the random answer under the marker's score. Retrieval should become reliable if training concentrates attention on that marker."
+    ],
+    [
+      "Z",
+      "If optimization fails to distinguish the marker, shifted values still resemble a bag of distractors and the interaction stays small."
+    ],
+    [
+      "N",
+      "If a common distractor captures attention early, shifting might repeatedly select irrelevant successors and suppress the weak bag-frequency signal."
+    ]
+  ],
+  "I23": [
+    [
+      "N",
+      "Gating attenuates both factors in the suffix product. Unless the head compensates quickly, learning last-letter transitions should slow more than learning marginal frequencies."
+    ],
+    [
+      "Z",
+      "If the head rapidly compensates for gate magnitudes, the final embedding can convey nearly the same suffix information either way."
+    ],
+    [
+      "S",
+      "If the gate learns to suppress padding selectively, the suffix product could encode informative prefix letters instead of mostly repeating the final symbol."
+    ]
+  ],
+  "I24": [
+    [
+      "Z",
+      "Recency should dominate because identity cannot distinguish occurrences of six common categories, unless some nearby categories are systematically more informative."
+    ],
+    [
+      "S",
+      "If nearby delimiters reveal the next category especially well, content scores could emphasize them only after recency removes older occurrences."
+    ],
+    [
+      "N",
+      "If every final token is predictive, globally favored categories could override the most recent symbol and undermine positional weighting."
+    ]
+  ],
+  "I25": [
+    [
+      "S",
+      "Signed logarithms reduce extreme squared values' leverage, so the extra projection should overfit less unless high concentrations genuinely identify different cultivars."
+    ],
+    [
+      "N",
+      "If high chemical concentrations distinguish cultivars, compression could remove curvature information that makes squared measurements predictive."
+    ],
+    [
+      "Z",
+      "If fitted quadratic weights remain small, most predictions rely on first-order measurements and compression helps similarly either way."
+    ]
+  ],
+  "I26": [
+    [
+      "N",
+      "Gating attenuates normalized vectors whose total scale is fixed. Unless the output weights compensate quickly, correct classifications may stay underconfident."
+    ],
+    [
+      "S",
+      "If gating suppresses informative but weak activations, normalization could stabilize their scale and make sample-specific selection easier."
+    ],
+    [
+      "Z",
+      "If both variants reach large classification margins, the gate may change few probabilities enough to affect average loss."
+    ]
+  ],
+  "I27": [
+    [
+      "S",
+      "If some blocks are partially observed, inverse coverage can amplify noise. Missingness projections let the network discount the most amplified readings."
+    ],
+    [
+      "N",
+      "If missingness features already compensate for attenuated blocks, rescaling could duplicate that correction and increase confidence on sparse outliers."
+    ],
+    [
+      "Z",
+      "If entire blocks are usually present or entirely absent, division changes few nonzero values and scarcely affects the missingness benefit."
+    ]
+  ],
+  "I28": [
+    [
+      "N",
+      "Tanh near its origin can learn linear trends directly. Unless it saturates, a shortcut should help rectified models needing paired units more."
+    ],
+    [
+      "Z",
+      "If the shortcut mostly accelerates early fitting, both activations may reach comparable linear solutions before evaluation."
+    ],
+    [
+      "S",
+      "If tanh saturates on high-risk patients, a raw linear path may restore sensitivity there more effectively than in the unbounded ReLU model."
+    ]
+  ]
+}

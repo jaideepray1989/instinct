@@ -1,0 +1,1198 @@
+[
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "32",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 1,
+    "gains": [
+      0.086051344871521,
+      -0.033589065074920654
+    ],
+    "metric": "nll",
+    "to_trial": 3
+  },
+  {
+    "after": "8",
+    "axis": "width",
+    "before": "32",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 1,
+    "gains": [
+      0.07817113399505615,
+      0.07426926493644714
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "log",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 1,
+    "gains": [
+      0.23127418756484985,
+      0.12600761651992798
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "raw",
+    "axis": "features",
+    "before": "log",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 2,
+    "gains": [
+      -0.15981364250183105,
+      -0.054542213678359985
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "bounded",
+    "axis": "features",
+    "before": "log",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 2,
+    "gains": [
+      -0.02319425344467163,
+      -0.017199158668518066
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "8",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 2,
+    "gains": [
+      -0.00434604287147522,
+      -0.0028102993965148926
+    ],
+    "metric": "nll",
+    "to_trial": 7
+  },
+  {
+    "after": "32",
+    "axis": "width",
+    "before": "8",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 2,
+    "gains": [
+      -0.0067105889320373535,
+      -0.0028038620948791504
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "8",
+    "axis": "width",
+    "before": "16",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 3,
+    "gains": [
+      -0.007880210876464844,
+      0.1078583300113678
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "bounded",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 3,
+    "gains": [
+      0.13079577684402466,
+      0.1451340615749359
+    ],
+    "metric": "nll",
+    "to_trial": 5
+  },
+  {
+    "after": "log",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 3,
+    "gains": [
+      0.147587388753891,
+      0.1595902442932129
+    ],
+    "metric": "nll",
+    "to_trial": 7
+  },
+  {
+    "after": "bounded",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 4,
+    "gains": [
+      0.13661938905715942,
+      0.03734305500984192
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "8",
+    "axis": "width",
+    "before": "16",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 5,
+    "gains": [
+      -0.002056598663330078,
+      6.732344627380371e-05
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "log",
+    "axis": "features",
+    "before": "bounded",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 5,
+    "gains": [
+      0.016791611909866333,
+      0.014456182718276978
+    ],
+    "metric": "nll",
+    "to_trial": 7
+  },
+  {
+    "after": "32",
+    "axis": "width",
+    "before": "16",
+    "donor": "search.dnn.ad-fields",
+    "from_trial": 7,
+    "gains": [
+      -0.002364546060562134,
+      6.4373016357421875e-06
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "32",
+    "donor": "search.dnn.bundle",
+    "from_trial": 1,
+    "gains": [
+      -0.00508452075599497,
+      -1.863326472772986e-05
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 4
+  },
+  {
+    "after": "8",
+    "axis": "width",
+    "before": "32",
+    "donor": "search.dnn.bundle",
+    "from_trial": 1,
+    "gains": [
+      -0.06921247656225082,
+      -0.06190704936860858
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "8",
+    "donor": "search.dnn.bundle",
+    "from_trial": 2,
+    "gains": [
+      0.005689900967687955,
+      0.00981350452641927
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 3
+  },
+  {
+    "after": "products",
+    "axis": "features",
+    "before": "gaps",
+    "donor": "search.dnn.bundle",
+    "from_trial": 2,
+    "gains": [
+      -0.0680392603087564,
+      -0.0560673561584869
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 5
+  },
+  {
+    "after": "raw",
+    "axis": "features",
+    "before": "gaps",
+    "donor": "search.dnn.bundle",
+    "from_trial": 2,
+    "gains": [
+      -0.04675322497255685,
+      -0.0356354706337455
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "squares",
+    "axis": "features",
+    "before": "gaps",
+    "donor": "search.dnn.bundle",
+    "from_trial": 2,
+    "gains": [
+      0.027470733164812966,
+      0.03325616563198375
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 7
+  },
+  {
+    "after": "raw",
+    "axis": "features",
+    "before": "gaps",
+    "donor": "search.dnn.bundle",
+    "from_trial": 3,
+    "gains": [
+      0.011684829866011048,
+      0.016439440943716077
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 4
+  },
+  {
+    "after": "squares",
+    "axis": "features",
+    "before": "gaps",
+    "donor": "search.dnn.bundle",
+    "from_trial": 3,
+    "gains": [
+      0.017104453197394953,
+      0.024583434277138272
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "8",
+    "axis": "width",
+    "before": "16",
+    "donor": "search.dnn.bundle",
+    "from_trial": 4,
+    "gains": [
+      -0.06412795580625585,
+      -0.06188841610388085
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "squares",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.bundle",
+    "from_trial": 4,
+    "gains": [
+      0.005419623331383905,
+      0.008143993333422195
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "raw",
+    "axis": "features",
+    "before": "products",
+    "donor": "search.dnn.bundle",
+    "from_trial": 5,
+    "gains": [
+      0.02128603533619955,
+      0.0204318855247414
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "squares",
+    "axis": "features",
+    "before": "products",
+    "donor": "search.dnn.bundle",
+    "from_trial": 5,
+    "gains": [
+      0.09550999347356937,
+      0.08932352179047065
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 7
+  },
+  {
+    "after": "squares",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.bundle",
+    "from_trial": 6,
+    "gains": [
+      0.07422395813736982,
+      0.06889163626572925
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 7
+  },
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "8",
+    "donor": "search.dnn.bundle",
+    "from_trial": 7,
+    "gains": [
+      -0.0046763789997300576,
+      0.0011407731715737945
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "4",
+    "axis": "width",
+    "before": "32",
+    "donor": "search.dnn.support-search",
+    "from_trial": 1,
+    "gains": [
+      0.003792405128479004,
+      -0.023638486862182617
+    ],
+    "metric": "nll",
+    "to_trial": 3
+  },
+  {
+    "after": "linear",
+    "axis": "width",
+    "before": "32",
+    "donor": "search.dnn.support-search",
+    "from_trial": 1,
+    "gains": [
+      -0.4251748323440552,
+      -0.4795231819152832
+    ],
+    "metric": "nll",
+    "to_trial": 5
+  },
+  {
+    "after": "linear",
+    "axis": "width",
+    "before": "12",
+    "donor": "search.dnn.support-search",
+    "from_trial": 2,
+    "gains": [
+      -0.11983585357666016,
+      -0.15388953685760498
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "standardized",
+    "axis": "features",
+    "before": "ranks",
+    "donor": "search.dnn.support-search",
+    "from_trial": 2,
+    "gains": [
+      0.060831665992736816,
+      0.05494236946105957
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "linear",
+    "axis": "width",
+    "before": "4",
+    "donor": "search.dnn.support-search",
+    "from_trial": 3,
+    "gains": [
+      -0.4289672374725342,
+      -0.4558846950531006
+    ],
+    "metric": "nll",
+    "to_trial": 5
+  },
+  {
+    "after": "standardized",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.support-search",
+    "from_trial": 3,
+    "gains": [
+      0.08661377429962158,
+      0.09258627891540527
+    ],
+    "metric": "nll",
+    "to_trial": 7
+  },
+  {
+    "after": "raw",
+    "axis": "features",
+    "before": "ranks",
+    "donor": "search.dnn.support-search",
+    "from_trial": 4,
+    "gains": [
+      -0.34236109256744385,
+      -0.33849895000457764
+    ],
+    "metric": "nll",
+    "to_trial": 5
+  },
+  {
+    "after": "standardized",
+    "axis": "features",
+    "before": "ranks",
+    "donor": "search.dnn.support-search",
+    "from_trial": 4,
+    "gains": [
+      0.1723926067352295,
+      0.21058225631713867
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "standardized",
+    "axis": "features",
+    "before": "raw",
+    "donor": "search.dnn.support-search",
+    "from_trial": 5,
+    "gains": [
+      0.5147536993026733,
+      0.5490812063217163
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "4",
+    "axis": "width",
+    "before": "12",
+    "donor": "search.dnn.support-search",
+    "from_trial": 6,
+    "gains": [
+      -0.007447600364685059,
+      0.0011401176452636719
+    ],
+    "metric": "nll",
+    "to_trial": 7
+  },
+  {
+    "after": "linear",
+    "axis": "width",
+    "before": "12",
+    "donor": "search.dnn.support-search",
+    "from_trial": 6,
+    "gains": [
+      -0.00827491283416748,
+      0.001750349998474121
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "linear",
+    "axis": "width",
+    "before": "4",
+    "donor": "search.dnn.support-search",
+    "from_trial": 7,
+    "gains": [
+      -0.0008273124694824219,
+      0.0006102323532104492
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "counts",
+    "axis": "copy",
+    "before": "none",
+    "donor": "search.gr.basket-compression",
+    "from_trial": 1,
+    "gains": [
+      0.002823902058483596,
+      0.005757298667240951
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 3
+  },
+  {
+    "after": "attention",
+    "axis": "history",
+    "before": "mean",
+    "donor": "search.gr.basket-compression",
+    "from_trial": 3,
+    "gains": [
+      -0.0019287441882119838,
+      -0.002190714102358049
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 5
+  },
+  {
+    "after": "4",
+    "axis": "width",
+    "before": "24",
+    "donor": "search.gr.basket-compression",
+    "from_trial": 3,
+    "gains": [
+      0.012878389985415795,
+      -0.0007895813683176378
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "attention",
+    "axis": "history",
+    "before": "mean",
+    "donor": "search.gr.basket-compression",
+    "from_trial": 7,
+    "gains": [
+      -0.013759904881953222,
+      -0.00010393081291526496
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "recurrent",
+    "axis": "history",
+    "before": "mean",
+    "donor": "search.gr.lessons",
+    "from_trial": 1,
+    "gains": [
+      0.283932855319167,
+      0.24305617250416733
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 2
+  },
+  {
+    "after": "12",
+    "axis": "width",
+    "before": "24",
+    "donor": "search.gr.lessons",
+    "from_trial": 1,
+    "gains": [
+      -0.038590768946762055,
+      -0.08669590681624995
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 4
+  },
+  {
+    "after": "12",
+    "axis": "width",
+    "before": "24",
+    "donor": "search.gr.lessons",
+    "from_trial": 2,
+    "gains": [
+      -0.009874772523602804,
+      -0.00646032791588147
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "recurrent",
+    "axis": "history",
+    "before": "last",
+    "donor": "search.gr.lessons",
+    "from_trial": 3,
+    "gains": [
+      0.07120894828716007,
+      0.07381697354812133
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 5
+  },
+  {
+    "after": "24",
+    "axis": "width",
+    "before": "12",
+    "donor": "search.gr.lessons",
+    "from_trial": 3,
+    "gains": [
+      -0.004269924595116992,
+      -0.001649492903180727
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "mean",
+    "axis": "history",
+    "before": "last",
+    "donor": "search.gr.lessons",
+    "from_trial": 3,
+    "gains": [
+      -0.18894073141331003,
+      -0.16487268157460677
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 7
+  },
+  {
+    "after": "shared",
+    "axis": "slot",
+    "before": "local",
+    "donor": "search.gr.lessons",
+    "from_trial": 4,
+    "gains": [
+      0.0628875429148319,
+      0.0967881136083455
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 7
+  },
+  {
+    "after": "recurrent",
+    "axis": "history",
+    "before": "mean",
+    "donor": "search.gr.lessons",
+    "from_trial": 4,
+    "gains": [
+      0.31264885174232626,
+      0.3232917514045358
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "mean",
+    "axis": "history",
+    "before": "recurrent",
+    "donor": "search.gr.lessons",
+    "from_trial": 5,
+    "gains": [
+      -0.2601496797004701,
+      -0.2386896551227281
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 7
+  },
+  {
+    "after": "local",
+    "axis": "slot",
+    "before": "shared",
+    "donor": "search.gr.lessons",
+    "from_trial": 5,
+    "gains": [
+      -0.010388370872975727,
+      -0.01218601732653779
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "shared",
+    "axis": "slot",
+    "before": "local",
+    "donor": "search.gr.session-turn",
+    "from_trial": 1,
+    "gains": [
+      -0.0026745383382478505,
+      0.001858114754028306
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "last-three",
+    "axis": "history",
+    "before": "mean",
+    "donor": "search.gr.session-turn",
+    "from_trial": 1,
+    "gains": [
+      0.6945040244508477,
+      0.7085870164293855
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "none",
+    "axis": "copy",
+    "before": "counts",
+    "donor": "search.gr.session-turn",
+    "from_trial": 2,
+    "gains": [
+      -0.0038147037613949775,
+      0.0009296944829939036
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 6
+  },
+  {
+    "after": "none",
+    "axis": "copy",
+    "before": "counts",
+    "donor": "search.gr.session-turn",
+    "from_trial": 3,
+    "gains": [
+      0.001416544833110489,
+      -0.00037758562804779405
+    ],
+    "metric": "ndcg@10",
+    "to_trial": 8
+  },
+  {
+    "after": "deep",
+    "axis": "projection",
+    "before": "shallow",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 1,
+    "gains": [
+      0.044921875,
+      0.037109375
+    ],
+    "metric": "accuracy",
+    "to_trial": 4
+  },
+  {
+    "after": "logmeanexp",
+    "axis": "pool",
+    "before": "mean",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 1,
+    "gains": [
+      0.046875,
+      0.033203125
+    ],
+    "metric": "accuracy",
+    "to_trial": 5
+  },
+  {
+    "after": "attention",
+    "axis": "pool",
+    "before": "mean",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 1,
+    "gains": [
+      0.048828125,
+      0.0390625
+    ],
+    "metric": "accuracy",
+    "to_trial": 7
+  },
+  {
+    "after": "max",
+    "axis": "pool",
+    "before": "mean",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 1,
+    "gains": [
+      0.033203125,
+      0.03515625
+    ],
+    "metric": "accuracy",
+    "to_trial": 8
+  },
+  {
+    "after": "logmeanexp",
+    "axis": "pool",
+    "before": "attention",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 2,
+    "gains": [
+      0.005859375,
+      0.0
+    ],
+    "metric": "accuracy",
+    "to_trial": 3
+  },
+  {
+    "after": "mean",
+    "axis": "pool",
+    "before": "attention",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 2,
+    "gains": [
+      0.005859375,
+      0.0
+    ],
+    "metric": "accuracy",
+    "to_trial": 4
+  },
+  {
+    "after": "max",
+    "axis": "pool",
+    "before": "attention",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 2,
+    "gains": [
+      -0.00390625,
+      -0.00390625
+    ],
+    "metric": "accuracy",
+    "to_trial": 6
+  },
+  {
+    "after": "shallow",
+    "axis": "projection",
+    "before": "deep",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 2,
+    "gains": [
+      0.009765625,
+      0.001953125
+    ],
+    "metric": "accuracy",
+    "to_trial": 7
+  },
+  {
+    "after": "mean",
+    "axis": "pool",
+    "before": "logmeanexp",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 3,
+    "gains": [
+      0.0,
+      0.0
+    ],
+    "metric": "accuracy",
+    "to_trial": 4
+  },
+  {
+    "after": "shallow",
+    "axis": "projection",
+    "before": "deep",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 3,
+    "gains": [
+      0.001953125,
+      -0.00390625
+    ],
+    "metric": "accuracy",
+    "to_trial": 5
+  },
+  {
+    "after": "max",
+    "axis": "pool",
+    "before": "logmeanexp",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 3,
+    "gains": [
+      -0.009765625,
+      -0.00390625
+    ],
+    "metric": "accuracy",
+    "to_trial": 6
+  },
+  {
+    "after": "max",
+    "axis": "pool",
+    "before": "mean",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 4,
+    "gains": [
+      -0.009765625,
+      -0.00390625
+    ],
+    "metric": "accuracy",
+    "to_trial": 6
+  },
+  {
+    "after": "attention",
+    "axis": "pool",
+    "before": "logmeanexp",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 5,
+    "gains": [
+      0.001953125,
+      0.005859375
+    ],
+    "metric": "accuracy",
+    "to_trial": 7
+  },
+  {
+    "after": "max",
+    "axis": "pool",
+    "before": "logmeanexp",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 5,
+    "gains": [
+      -0.013671875,
+      0.001953125
+    ],
+    "metric": "accuracy",
+    "to_trial": 8
+  },
+  {
+    "after": "shallow",
+    "axis": "projection",
+    "before": "deep",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 6,
+    "gains": [
+      -0.001953125,
+      0.001953125
+    ],
+    "metric": "accuracy",
+    "to_trial": 8
+  },
+  {
+    "after": "max",
+    "axis": "pool",
+    "before": "attention",
+    "donor": "search.sets.batch-defect",
+    "from_trial": 7,
+    "gains": [
+      -0.015625,
+      -0.00390625
+    ],
+    "metric": "accuracy",
+    "to_trial": 8
+  },
+  {
+    "after": "gru",
+    "axis": "mixer",
+    "before": "conv",
+    "donor": "search.slm.alerts",
+    "from_trial": 1,
+    "gains": [
+      -0.14299815893173218,
+      -0.09627479314804077
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "attention",
+    "axis": "mixer",
+    "before": "conv",
+    "donor": "search.slm.alerts",
+    "from_trial": 2,
+    "gains": [
+      0.20671099424362183,
+      0.25013667345046997
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "attention",
+    "axis": "mixer",
+    "before": "gru",
+    "donor": "search.slm.alerts",
+    "from_trial": 3,
+    "gains": [
+      -0.28252482414245605,
+      -0.14661681652069092
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "learned",
+    "axis": "position",
+    "before": "none",
+    "donor": "search.slm.alerts",
+    "from_trial": 5,
+    "gains": [
+      0.08760100603103638,
+      0.06263953447341919
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "last",
+    "axis": "readout",
+    "before": "mean",
+    "donor": "search.slm.alerts",
+    "from_trial": 7,
+    "gains": [
+      -0.14860576391220093,
+      0.03205680847167969
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "12",
+    "axis": "width",
+    "before": "24",
+    "donor": "search.slm.nesting",
+    "from_trial": 1,
+    "gains": [
+      -0.004776895046234131,
+      -0.023248642683029175
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "24",
+    "donor": "search.slm.nesting",
+    "from_trial": 1,
+    "gains": [
+      0.07667115330696106,
+      -0.009768784046173096
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "attention",
+    "axis": "mixer",
+    "before": "gru",
+    "donor": "search.slm.nesting",
+    "from_trial": 2,
+    "gains": [
+      -0.21903882920742035,
+      -0.25432954728603363
+    ],
+    "metric": "nll",
+    "to_trial": 7
+  },
+  {
+    "after": "mean",
+    "axis": "readout",
+    "before": "gated",
+    "donor": "search.slm.nesting",
+    "from_trial": 3,
+    "gains": [
+      -0.09958893060684204,
+      -0.09197759628295898
+    ],
+    "metric": "nll",
+    "to_trial": 4
+  },
+  {
+    "after": "last",
+    "axis": "readout",
+    "before": "gated",
+    "donor": "search.slm.nesting",
+    "from_trial": 3,
+    "gains": [
+      -0.32988131046295166,
+      -0.4466993510723114
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "gru",
+    "axis": "mixer",
+    "before": "conv",
+    "donor": "search.slm.nesting",
+    "from_trial": 4,
+    "gains": [
+      0.056846439838409424,
+      -0.05866488814353943
+    ],
+    "metric": "nll",
+    "to_trial": 5
+  },
+  {
+    "after": "16",
+    "axis": "width",
+    "before": "12",
+    "donor": "search.slm.nesting",
+    "from_trial": 4,
+    "gains": [
+      0.08144804835319519,
+      0.013479858636856079
+    ],
+    "metric": "nll",
+    "to_trial": 6
+  },
+  {
+    "after": "last",
+    "axis": "readout",
+    "before": "mean",
+    "donor": "search.slm.nesting",
+    "from_trial": 4,
+    "gains": [
+      -0.23029237985610962,
+      -0.3547217547893524
+    ],
+    "metric": "nll",
+    "to_trial": 8
+  },
+  {
+    "after": "crossed",
+    "axis": "body",
+    "before": "dense",
+    "donor": "search.tabular.tariff",
+    "from_trial": 3,
+    "gains": [
+      -0.02352750301361084,
+      0.006219536066055298
+    ],
+    "metric": "rmse",
+    "to_trial": 5
+  },
+  {
+    "after": "8",
+    "axis": "width",
+    "before": "16",
+    "donor": "search.tabular.tariff",
+    "from_trial": 3,
+    "gains": [
+      -0.07006046175956726,
+      -0.0017131268978118896
+    ],
+    "metric": "rmse",
+    "to_trial": 8
+  },
+  {
+    "after": "dense",
+    "axis": "body",
+    "before": "additive",
+    "donor": "search.tabular.tariff",
+    "from_trial": 4,
+    "gains": [
+      -0.05686408281326294,
+      0.041799306869506836
+    ],
+    "metric": "rmse",
+    "to_trial": 8
+  },
+  {
+    "after": "32",
+    "axis": "width",
+    "before": "16",
+    "donor": "search.tabular.tariff",
+    "from_trial": 5,
+    "gains": [
+      0.049455851316452026,
+      -0.028819769620895386
+    ],
+    "metric": "rmse",
+    "to_trial": 6
+  },
+  {
+    "after": "bins",
+    "axis": "encoding",
+    "before": "periodic",
+    "donor": "search.tabular.tariff",
+    "from_trial": 7,
+    "gains": [
+      -0.06103569269180298,
+      0.015568017959594727
+    ],
+    "metric": "rmse",
+    "to_trial": 8
+  }
+]

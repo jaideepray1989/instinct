@@ -1,0 +1,52 @@
+{
+ "task": "interactions.gr.save-transfer",
+ "protocol": "51a43a8556f43dd44b335c71e5715a34a06c1758da45e25c28effcfd53dbc040",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "save_gate": "off",
+     "shared_slots": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.818465645163455,
+    "parameters": 2184,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.8245613363050597,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.357827,
+       2.739363,
+       2.126921
+      ],
+      "cpu_seconds": 0.12874
+     },
+     {
+      "seed": 331,
+      "score": 0.8123699540218503,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.499599,
+       2.571179,
+       1.810737
+      ],
+      "cpu_seconds": 0.1198
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

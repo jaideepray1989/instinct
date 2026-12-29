@@ -1,0 +1,196 @@
+{
+ "task": "plateau.gr.accessory",
+ "protocol": "7fddaf2f0ec38a45b5c8f9af9d3e318e1ea0462cf1431aeafab70b67ddfb81c8",
+ "plateau": "1ccb55e96b636ee46bd50c123765e81bb2a5b0fde0ca1530dd263f66a62b1a80",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "candidate": {
+    "config": {
+     "events": "add",
+     "summary": "average",
+     "slots": "local",
+     "width": "24"
+    }
+   },
+   "validation": {
+    "score": 0.608744249335696,
+    "parameters": 2256,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5994524071400688,
+      "parameters": 2256,
+      "buffers": 0,
+      "loss": [
+       4.487997,
+       3.279435,
+       2.686451
+      ],
+      "cpu_seconds": 1.35591
+     },
+     {
+      "seed": 331,
+      "score": 0.6180360915313233,
+      "parameters": 2256,
+      "buffers": 0,
+      "loss": [
+       4.516988,
+       3.079983,
+       2.355869
+      ],
+      "cpu_seconds": 0.15895
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0,
+   "trial": 1,
+   "hypothesis": "Measure the unchanged starter."
+  },
+  {
+   "candidate": {
+    "config": {
+     "events": "add",
+     "summary": "attention",
+     "slots": "shared",
+     "width": "24"
+    }
+   },
+   "validation": {
+    "score": 0.9396181735439113,
+    "parameters": 1257,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.9393047543957304,
+      "parameters": 1257,
+      "buffers": 0,
+      "loss": [
+       4.420374,
+       1.444826,
+       0.769556
+      ],
+      "cpu_seconds": 0.22184
+     },
+     {
+      "seed": 331,
+      "score": 0.9399315926920924,
+      "parameters": 1257,
+      "buffers": 0,
+      "loss": [
+       4.450518,
+       0.993944,
+       0.558423
+      ],
+      "cpu_seconds": 0.22186
+     }
+    ]
+   },
+   "quality_gain": 0.33087392420821526,
+   "size_saving": 0.44281914893617025,
+   "eligible": true,
+   "gain": 0.33087392420821526,
+   "trial": 2,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  },
+  {
+   "candidate": {
+    "config": {
+     "events": "cross",
+     "summary": "attention",
+     "slots": "local",
+     "width": "24"
+    }
+   },
+   "validation": {
+    "score": 0.9366922187277169,
+    "parameters": 2641,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.9374295756175539,
+      "parameters": 2641,
+      "buffers": 0,
+      "loss": [
+       4.300364,
+       2.905456,
+       0.800205
+      ],
+      "cpu_seconds": 0.1914
+     },
+     {
+      "seed": 331,
+      "score": 0.9359548618378798,
+      "parameters": 2641,
+      "buffers": 0,
+      "loss": [
+       4.268455,
+       2.09678,
+       0.591717
+      ],
+      "cpu_seconds": 0.28186
+     }
+    ]
+   },
+   "quality_gain": 0.32794796939202087,
+   "size_saving": -0.17065602836879434,
+   "eligible": true,
+   "gain": 0.32794796939202087,
+   "trial": 3,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  },
+  {
+   "candidate": {
+    "config": {
+     "events": "gated",
+     "summary": "recent",
+     "slots": "local",
+     "width": "24"
+    }
+   },
+   "validation": {
+    "score": 0.5282126482098477,
+    "parameters": 2256,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5235699182481265,
+      "parameters": 2256,
+      "buffers": 0,
+      "loss": [
+       4.523361,
+       3.239438,
+       2.756582
+      ],
+      "cpu_seconds": 0.14692
+     },
+     {
+      "seed": 331,
+      "score": 0.5328553781715689,
+      "parameters": 2256,
+      "buffers": 0,
+      "loss": [
+       4.671703,
+       2.90576,
+       2.35334
+      ],
+      "cpu_seconds": 0.19358
+     }
+    ]
+   },
+   "quality_gain": -0.08053160112584834,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": -0.08053160112584834,
+   "trial": 4,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  }
+ ]
+}

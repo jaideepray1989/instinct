@@ -1,0 +1,31 @@
+{
+  "distinct_new_validation": {
+    "programs": 238,
+    "fits": 476,
+    "cpu_seconds": 118.629
+  },
+  "distinct_private": {
+    "programs": 584,
+    "fits": 1752,
+    "cpu_seconds": 354.568
+  },
+  "fresh_starter": {
+    "programs": 28,
+    "fits": 56,
+    "cpu_seconds": 5.823
+  },
+  "contexts": {
+    "plain": 3,
+    "proposers": 9,
+    "reviewers": 9,
+    "continuations": 3
+  },
+  "researcher_model": "gpt-6.3-astra",
+  "reasoning_effort": "max",
+  "policy_response_bytes": {
+    "B": 101305,
+    "C": 99720,
+    "D": 102193
+  },
+  "followups": 108
+}

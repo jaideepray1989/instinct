@@ -1,0 +1,52 @@
+{
+ "task": "interactions.dnn.market-calibration",
+ "protocol": "90e0d1b73a6c0a6b78e248aaecd12e6ec84f1ad9b9f0f09c3d2d8c1fb982f7d4",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "center": "off",
+     "scale": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.6822932556880206,
+    "parameters": 97,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.6839118898862094,
+      "parameters": 97,
+      "buffers": 0,
+      "loss": [
+       3.007546,
+       1.99247,
+       1.605364
+      ],
+      "cpu_seconds": 0.07928
+     },
+     {
+      "seed": 331,
+      "score": 0.6806746214898317,
+      "parameters": 97,
+      "buffers": 0,
+      "loss": [
+       2.902126,
+       2.017497,
+       1.991831
+      ],
+      "cpu_seconds": 0.07168
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

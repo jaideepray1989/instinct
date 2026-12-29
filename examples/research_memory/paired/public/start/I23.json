@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.suffix-gates",
+ "protocol": "c245340712736e7e8fbf7ba9f0e5cae1d67f284a653be5e648e564e38ca1ae29",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "symbol_gate": "off",
+     "end_product": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 2.8470946550369263,
+    "parameters": 7802,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 2.846670389175415,
+      "parameters": 7802,
+      "buffers": 0,
+      "loss": [
+       3.23026,
+       2.744392,
+       2.721443
+      ],
+      "cpu_seconds": 0.14908
+     },
+     {
+      "seed": 331,
+      "score": 2.8475189208984375,
+      "parameters": 7802,
+      "buffers": 0,
+      "loss": [
+       3.237377,
+       2.889668,
+       2.818022
+      ],
+      "cpu_seconds": 0.15987
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

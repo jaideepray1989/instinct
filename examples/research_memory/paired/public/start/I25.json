@@ -1,0 +1,52 @@
+{
+ "task": "interactions.tabular.assay-curvature",
+ "protocol": "893aa7a274f971ac8f37a69b05853012cc867e680e47d3f43c6e2260eca6ae30",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "signed_log": "off",
+     "squares": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.6092684268951416,
+    "parameters": 337,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5709660649299622,
+      "parameters": 337,
+      "buffers": 0,
+      "loss": [
+       1.071755,
+       0.48283,
+       0.362826
+      ],
+      "cpu_seconds": 0.05276
+     },
+     {
+      "seed": 331,
+      "score": 0.647570788860321,
+      "parameters": 337,
+      "buffers": 0,
+      "loss": [
+       1.041566,
+       0.390913,
+       0.283093
+      ],
+      "cpu_seconds": 0.052
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

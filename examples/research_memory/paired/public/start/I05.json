@@ -1,0 +1,52 @@
+{
+ "task": "interactions.dnn.playbook-scale",
+ "protocol": "880a54e795ee7859f1a0019b426779042f887393803d883f385aa371d938fe51",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "rms_norm": "off",
+     "linear": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 1.6090110540390015,
+    "parameters": 169,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.595711350440979,
+      "parameters": 169,
+      "buffers": 0,
+      "loss": [
+       2.622084,
+       2.127912,
+       1.440076
+      ],
+      "cpu_seconds": 0.08588
+     },
+     {
+      "seed": 331,
+      "score": 1.622310757637024,
+      "parameters": 169,
+      "buffers": 0,
+      "loss": [
+       2.631112,
+       2.210119,
+       1.623213
+      ],
+      "cpu_seconds": 0.07597
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

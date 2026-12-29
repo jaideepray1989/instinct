@@ -1,0 +1,352 @@
+{
+  "P01-3c77b1": [
+    [
+      "31312",
+      "Gating frequency by susceptibility could separate recall gains from fatigue in frequent viewers."
+    ],
+    [
+      "31211",
+      "ReLU crosses may capture sharper fatigue thresholds while retaining the leading frequency features."
+    ]
+  ],
+  "P01-78255d": [
+    [
+      "21212",
+      "Decay features could improve recency sensitivity while retaining the strongest smooth cross architecture."
+    ],
+    [
+      "31312",
+      "Smooth gates may let susceptibility reverse the effect of repeated impressions."
+    ]
+  ],
+  "P02-02cb6c": [
+    [
+      "31212",
+      "Smooth wrapped time crosses can scale scheduling penalties continuously with customer flexibility."
+    ],
+    [
+      "31311",
+      "Widening the successful wrapped gate could capture sharper tolerance thresholds for inflexible customers."
+    ]
+  ],
+  "P03-95724f": [
+    [
+      "32322",
+      "A narrower gate may retain route alignment preferences while regularizing driver rating effects."
+    ],
+    [
+      "31122",
+      "Explicit geometry could make simple smooth scoring sufficient for ranking nearby drivers."
+    ]
+  ],
+  "P03-de66d9": [
+    [
+      "32322",
+      "Keep the strongest shallow width and gate distance penalties by route alignment."
+    ],
+    [
+      "32121",
+      "Plain ReLU scoring can exploit explicit geometry without fitting unnecessary coordinate interactions."
+    ]
+  ],
+  "P04-2ce613": [
+    [
+      "33122",
+      "SiLU keeps the minimum size while smoothing how weak skills discourage attempts."
+    ],
+    [
+      "23121",
+      "Compact plain gap features retain skill deficits that the small raw network missed."
+    ]
+  ],
+  "P04-76acfe": [
+    [
+      "23122",
+      "Both smallest bottleneck variants ran already, so test smooth scoring of individual gaps."
+    ],
+    [
+      "23121",
+      "ReLU can isolate negative skill gaps cheaply after removing the successful gap crosses."
+    ]
+  ],
+  "P04-bae1f9": [
+    [
+      "33122",
+      "Smooth the weakest skill penalty at the same minimum size as the incumbent."
+    ],
+    [
+      "23122",
+      "The compact gap network qualified, and SiLU may stabilize borderline exercise rankings."
+    ]
+  ],
+  "P05-a5feb7": [
+    [
+      "31212",
+      "Crossing shrunken review estimates with uncertainty aversion could improve sparse shop rankings."
+    ],
+    [
+      "21312",
+      "Keep strong log counts and gate review influence according to shopper uncertainty aversion."
+    ]
+  ],
+  "P06-42279d": [
+    [
+      "1311",
+      "Local slots helped crossed events, so test group specificity with additive purchase attention."
+    ],
+    [
+      "1331",
+      "Factorized slots could share compatibility patterns while allowing departures for particular accessory groups."
+    ]
+  ],
+  "P07-3ee54b": [
+    [
+      "1321",
+      "Additive events let wide attention isolate channel recency while sharing installment transitions."
+    ],
+    [
+      "4331",
+      "Factorized slots could capture series-specific rereading while retaining strong crossed channel attention."
+    ]
+  ],
+  "P07-b23ca4": [
+    [
+      "2321",
+      "Gating by channel before attention could stabilize selection of the latest relevant installment."
+    ],
+    [
+      "1331",
+      "Factorized decoding lets serials differ in reread rates while retaining additive attention."
+    ]
+  ],
+  "P08-4b2023": [
+    [
+      "2321",
+      "Gate product embeddings by feedback before wide attention to suppress repeatedly disliked products."
+    ],
+    [
+      "1331",
+      "Retain stable additive attention while factorized slots model group-specific product preferences."
+    ]
+  ],
+  "P09-d482cb": [
+    [
+      "2123",
+      "Average gated events to retain viewer relevance without the cost of learned attention."
+    ],
+    [
+      "4123",
+      "Crossing viewer presence with genre before averaging could cheaply preserve personalized rankings."
+    ]
+  ],
+  "P10-2cb54b": [
+    [
+      "4322",
+      "Narrowing the successful crossed attention network may regularize the age and interval comparison."
+    ],
+    [
+      "4331",
+      "Factorized slots may distinguish group-specific replacement patterns while retaining crossed timing cues."
+    ]
+  ],
+  "P11-5eae8e": [
+    [
+      "43221",
+      "Bounded encodings could stabilize attention on close pairs with unusually high speeds."
+    ],
+    [
+      "43212",
+      "Moderate width may reduce seed sensitivity while retaining stacked pairwise clearance estimation."
+    ]
+  ],
+  "P12-7cdf8f": [
+    [
+      "43111",
+      "A simpler encoder may help attention directly isolate bids near the cumulative supply target."
+    ],
+    [
+      "43221",
+      "Tanh could sharpen the transition around the filling threshold in soft supply features."
+    ]
+  ],
+  "P13-12950f": [
+    [
+      "21121",
+      "Bounded contrast responses could approximate per-scan digit membership before averaging equally across scans."
+    ],
+    [
+      "21211",
+      "Stacked contrast features may distinguish similar digits while mean pooling preserves bag proportions."
+    ]
+  ],
+  "P13-a828f3": [
+    [
+      "21121",
+      "Single-layer tanh may saturate confident digit responses before the proportion is averaged."
+    ],
+    [
+      "21112",
+      "Narrower contrast encoding could regularize digit evidence while preserving equal scan weights."
+    ]
+  ],
+  "P14-02d7cf": [
+    [
+      "13111",
+      "Local convolutions could bind introducers to nouns before query selection, avoiding distractor interference."
+    ],
+    [
+      "23211",
+      "A narrower dilated query may regularize noisy agreement cues without adding residual complexity."
+    ]
+  ],
+  "P14-04416c": [
+    [
+      "13111",
+      "Combine strong local phrase detection with the stable linear query decoder for agreement."
+    ],
+    [
+      "23121",
+      "Learned positions could separate governing nouns from intervening ones with a simpler linear head."
+    ]
+  ],
+  "P15-1d5c96": [
+    [
+      "21111",
+      "A linear readout may better calibrate local successor probabilities near style switches."
+    ],
+    [
+      "31112",
+      "Dilation can gather extra evidence about style from earlier transitions while retaining the final word."
+    ]
+  ],
+  "P16-59ff47": [
+    [
+      "11312",
+      "A small residual decoder may recover speaker preferences from inexpensive averaged local responses."
+    ],
+    [
+      "13311",
+      "Query pooling could emphasize the announced speaker while keeping narrow local convolutions."
+    ]
+  ],
+  "P16-d95457": [
+    [
+      "11321",
+      "Positions can distinguish the final speaker cue cheaply while preserving successful mean pooling."
+    ],
+    [
+      "13311",
+      "A narrow query could focus on relevant speaker exchanges and replace the residual head."
+    ]
+  ],
+  "P17-16c340": [
+    [
+      "21122",
+      "Add position cues to strong dilated features to distinguish nested operators by distance."
+    ],
+    [
+      "21111",
+      "A linear head might stabilize operator probabilities when repeated syntax patterns vary across files."
+    ]
+  ],
+  "P17-8e955a": [
+    [
+      "21122",
+      "Learned offsets may improve the residual decoder by locating nearby unmatched Python delimiters."
+    ],
+    [
+      "41112",
+      "A wider recurrent decoder could track open expressions across variable distances before predicting operators."
+    ]
+  ],
+  "P18-17c65a": [
+    [
+      "23111",
+      "Removing absolute positions may help the dilated query recognize line boundaries at varying offsets."
+    ],
+    [
+      "23122",
+      "Residual decoding could combine selected control keywords with nearby indentation and boundary cues."
+    ]
+  ],
+  "P18-b8f1eb": [
+    [
+      "23111",
+      "Keep query selection and linear decoding while removing sensitivity to absolute statement lengths."
+    ],
+    [
+      "13121",
+      "Local convolutions could expose distinct boundary patterns for positional queries to select across lines."
+    ]
+  ],
+  "P19-6e4171": [
+    [
+      "12123",
+      "Use the successful small gate directly on standardized wine measurements to preserve cultivar contrasts."
+    ],
+    [
+      "22122",
+      "Moderately wider signed-log gates may model additional cultivar interactions without amplifying clipped readings."
+    ]
+  ],
+  "P19-d48844": [
+    [
+      "12113",
+      "Combine raw SiLU features with compact gates to capture relationships among wine measurements."
+    ],
+    [
+      "22223",
+      "A linear skip may preserve broad alcohol trends while signed-log gates handle clipping."
+    ]
+  ],
+  "P20-475153": [
+    [
+      "23222",
+      "Moderate width helped harmonic interactions and may likewise regularize simpler cyclic congestion effects."
+    ],
+    [
+      "22221",
+      "Cyclic gates may let congestion shift the strength of smooth daily demand peaks."
+    ]
+  ],
+  "P20-6c7853": [
+    [
+      "23222",
+      "Narrower cyclic bilinear terms could preserve time and congestion interactions with less overfitting."
+    ],
+    [
+      "22221",
+      "Smooth bounded gates can modulate daily demand by congestion without extra harmonics."
+    ]
+  ],
+  "P21-087af9": [
+    [
+      "31213",
+      "A small linear skip could stabilize precision-weighted estimates across seeds while retaining SiLU."
+    ],
+    [
+      "21113",
+      "Compact consensus features might capture agreement cheaply when both vendors report similar uncertainty."
+    ]
+  ],
+  "P21-126bb7": [
+    [
+      "31213",
+      "Retain precision weighting and add a cheap direct path for reliable vendor measurements."
+    ],
+    [
+      "21113",
+      "A narrow consensus model could combine vendor readings cheaply if uncertainty estimates fluctuate."
+    ]
+  ],
+  "P21-b93744": [
+    [
+      "31213",
+      "A cheap skip could preserve reliable precision-weighted quantities across varying vendor confidence."
+    ],
+    [
+      "21113",
+      "Consensus features may reduce sensitivity to vendor ordering while keeping the dense encoder narrow."
+    ]
+  ]
+}

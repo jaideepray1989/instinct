@@ -1,0 +1,52 @@
+{
+ "task": "interactions.dnn.media-routing",
+ "protocol": "4bf1f96322024dcf29ad08086c0f747d31b346bb17799484a4cce6386b90adae",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "route": "off",
+     "similarity": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.5108811640876192,
+    "parameters": 361,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5246207818897036,
+      "parameters": 361,
+      "buffers": 0,
+      "loss": [
+       2.770069,
+       2.699304,
+       2.472104
+      ],
+      "cpu_seconds": 0.07163
+     },
+     {
+      "seed": 331,
+      "score": 0.4971415462855347,
+      "parameters": 361,
+      "buffers": 0,
+      "loss": [
+       2.818789,
+       2.730644,
+       2.541638
+      ],
+      "cpu_seconds": 0.07973
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

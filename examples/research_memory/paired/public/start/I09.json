@@ -1,0 +1,52 @@
+{
+ "task": "interactions.gr.lesson-transfer",
+ "protocol": "5485e99894d90bf7aac07b9ff78069e2ab4a00a9b35511323f686a2170d293d8",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "last_skip": "off",
+     "shared_slots": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.49398404070194923,
+    "parameters": 2184,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.4890198616859419,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.496765,
+       2.663491,
+       2.196901
+      ],
+      "cpu_seconds": 0.18205
+     },
+     {
+      "seed": 331,
+      "score": 0.49894821971795655,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.311163,
+       2.286201,
+       2.524456
+      ],
+      "cpu_seconds": 0.204
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

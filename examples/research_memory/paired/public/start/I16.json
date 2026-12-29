@@ -1,0 +1,52 @@
+{
+ "task": "interactions.sets.robust-location",
+ "protocol": "c4e68e246b469cd613ce952ccb11fbe19e262fa340661a25fb4230f1e7435135",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "median_skip": "off",
+     "clip": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.1707564741373062,
+    "parameters": 162,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.1737578809261322,
+      "parameters": 162,
+      "buffers": 0,
+      "loss": [
+       0.98628,
+       0.038027,
+       0.039396
+      ],
+      "cpu_seconds": 0.11338
+     },
+     {
+      "seed": 331,
+      "score": 0.16775506734848022,
+      "parameters": 162,
+      "buffers": 0,
+      "loss": [
+       1.221841,
+       0.051783,
+       0.029353
+      ],
+      "cpu_seconds": 0.07111
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "P01": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Decay crosses model susceptibility while covering recency effects the frequency lead misses."
+ ],
+ "P02": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Smooth gating varies penalties by flexibility and complements the lead’s rectified thresholds."
+ ],
+ "P03": [
+  [
+   1,
+   2,
+   3
+  ],
+  "Widening stable shallow crosses preserves geometry while testing capacity independently of depth."
+ ],
+ "P04": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Eight smooth units retain the compact bottleneck and hedge sharp threshold errors."
+ ],
+ "P05": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Gated log counts preserve strong smooth features while conditioning evidence on aversion."
+ ],
+ "P06": [
+  [
+   1,
+   2,
+   3
+  ],
+  "Gating suppresses browsing upstream while retaining attention and transferable compatibility slots."
+ ],
+ "P07": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Additive attention can isolate recent matches without distorting the shared progression signal."
+ ],
+ "P08": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Widening reliable additive attention hedges against excessive suppression from crossed feedback."
+ ],
+ "P09": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Factorization preserves genre differences if fully shared slots miss the eligibility margin."
+ ],
+ "P10": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Gating offers another timing nonlinearity while retaining the strongest shared attention decoder."
+ ],
+ "P11": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Explicit distance simplifies clearance estimation, reducing the need for stacked encoding."
+ ],
+ "P12": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Moments retain the incumbent’s stable aggregation if attention misses the marginal bid."
+ ],
+ "P13": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Equal weights reflect scan contributions while preserving the successful shallow contrast encoder."
+ ],
+ "P14": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Wider dilated queries retain role evidence across distractors without absolute position dependence."
+ ],
+ "P15": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Widening the established recurrent model preserves positional cues for recent style switches."
+ ],
+ "P16": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Position can highlight the announcing speaker cheaply while retaining narrow local convolutions."
+ ],
+ "P17": [
+  [
+   1,
+   3,
+   2
+  ],
+  "Position cues distinguish delimiter distances while preserving the reliable intermediate model width."
+ ],
+ "P18": [
+  [
+   1,
+   2,
+   3
+  ],
+  "Query pooling can prioritize the latest boundary over distracting earlier statement patterns."
+ ],
+ "P19": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Bounded activations limit extreme influence while preserving measurement scale before projection."
+ ],
+ "P20": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Wider bounded products preserve the strongest periodic interactions across extreme congestion levels."
+ ],
+ "P21": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Confidence sorting offers compact protection against miscalibrated uncertainties distorting precision weights."
+ ],
+ "I01": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Both projections reward compatible coordinates, so many corrected rankings should overlap."
+ ],
+ "I02": [
+  [
+   1,
+   3,
+   2
+  ],
+  "Budget normalization aligns the kink, letting smooth units approximate excess penalties independently."
+ ],
+ "I03": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Scaling magnifies offsets on narrow slates, making centering particularly useful before SiLU."
+ ],
+ "I04": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Routing eliminates spurious viewer products before noisy modalities can distort similarity scores."
+ ],
+ "I05": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Linear scoring lacks adaptive slopes to moderate extreme channel scales across queries."
+ ],
+ "I06": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Large density spreads push shifted SiLU inputs into regions with weak gradients."
+ ],
+ "I07": [
+  [
+   1,
+   3,
+   2
+  ],
+  "Decay reduces the large pooled age bias from projecting old events."
+ ],
+ "I08": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Normalization boosts diffuse histories more than histories concentrated on matching weekdays."
+ ],
+ "I09": [
+  [
+   3,
+   1,
+   2
+  ],
+  "The final lesson supplies a clear input for learning shared successor mappings."
+ ],
+ "I10": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Matched purchases already emphasize the requested category, duplicating the query shortcut."
+ ],
+ "I11": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Save weighting directly exposes preferred slots, reducing gains from pooling slot evidence."
+ ],
+ "I12": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Restricting the window prevents content scores from amplifying stale playlist preferences."
+ ],
+ "I13": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Sigmoid averaging supplies a useful initial fraction, reducing reliance on standardized scans."
+ ],
+ "I14": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Maxima already expose unusual parts, reducing the benefit of selective gating."
+ ],
+ "I15": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Centering removes translation noise from radius, making radial spread informative about shape."
+ ],
+ "I16": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Median anchoring and clipping both reduce location errors from remote faulty readings."
+ ],
+ "I17": [
+  [
+   1,
+   3,
+   2
+  ],
+  "The skip directly exposes the final mixed byte pair to the decoder."
+ ],
+ "I18": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Masking amplifies short identifier motifs while convolution still detects line boundaries."
+ ],
+ "I19": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Recent weighting emphasizes local byte pairs that distinguish slices from empty calls."
+ ],
+ "I20": [
+  [
+   1,
+   3,
+   2
+  ],
+  "Maxima detect rare colons directly, overlapping with gains from highlighting suffixes."
+ ],
+ "I21": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Only shifted values place the answer under the repeated key’s attention peak."
+ ],
+ "I22": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Shifting aligns the random answer with the marker’s learnable pooling score."
+ ],
+ "I23": [
+  [
+   1,
+   2,
+   3
+  ],
+  "Gates attenuate both product factors, slowing learning of suffix transitions disproportionately."
+ ],
+ "I24": [
+  [
+   3,
+   2,
+   1
+  ],
+  "Content scores cannot distinguish repeated category occurrences, leaving position as the main cue."
+ ],
+ "I25": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Log compression reduces the leverage of extreme squared assays in small samples."
+ ],
+ "I26": [
+  [
+   3,
+   1,
+   2
+  ],
+  "Gating reduces already constrained normalized margins, risking underconfidence within the training budget."
+ ],
+ "I27": [
+  [
+   2,
+   1,
+   3
+  ],
+  "Whole missing blocks remain zero while fully observed blocks keep unit scaling."
+ ],
+ "I28": [
+  [
+   2,
+   3,
+   1
+  ],
+  "Near-linear tanh responses approximate signed trends more directly than rectified units."
+ ]
+}
