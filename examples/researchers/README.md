@@ -4,6 +4,8 @@ Does switching strategies after two unsuccessful experiments help? **Ada** makes
 
 Run these commands from the checkout root. The policies are Python programs written from the [role prompts below](#role-prompts). They include task-specific hypotheses. Running them needs no model API or GPU.
 
+Try [ranked memory](../../docs/ranked-memory.md) to preserve five independent experiments and let a paper-inspired candidate compete for the sixth. The walkthrough includes the measured architecture blocks and an offline training example.
+
 For Hard Discovery, see how the agent [uses both research plans to recall, adapt and filter ideas](AGENT.md#how-the-agent-uses-both-research-plans) at [opening](AGENT.md#generate-one-paper-grounded-opening-experiment) or [after a stall](AGENT.md#when-thread-burst-memory-is-used).
 
 ## Inspect the 240-task comparison

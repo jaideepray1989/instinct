@@ -1,0 +1,173 @@
+# Ranked memory for architecture research
+
+A Hard Discovery researcher has six chances to improve an incumbent model. Suppose a paper suggests a promising alternative to the first plan. Is it worth spending an experiment on it?
+
+Instinct’s **`stable_ranked`** policy separates when the agent finds an idea from when it decides to train it. The agent consults memory once, using both opening plans. It saves eligible implementations, runs four independent experiments and then compares the alternatives with the researcher’s sixth draft. **Only edit 6 can change.** Validation still decides which model to keep.
+
+![Two opening plans guide recall and reflection. The agent saves filtered options for review after four edits. Both final choices are made before edit 5 runs. Validation selects one model.](figures/ranked-memory.svg)
+
+[Run the example](#run-it-locally) · [Follow one decision](#predicting-normalized-load) · [Connect a researcher](#connect-your-own-researcher) · [Check the results](#what-the-35-task-study-measured)
+
+## Run it locally
+
+From the repository root, use Python 3.12 on Linux for the recorded example. Review the [draft programs and recorded replies](../examples/researchers/results/ranked_memory/normalized-load.json) and [tabular blocks](../examples/researchers/ranked_blocks/tabular.py) first. The CPU runner executes Python from the checkout.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r benchmark/autoresearch/requirements.txt
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m examples.researchers.ranked_demo
+```
+
+The [demo](../examples/researchers/ranked_demo.py) uses recorded Astra Max decisions for one task and trains the six public experiments locally. It needs no API key. Look for `film.direct` as the sixth experiment, validation RMSE near **0.03554**, and `Selected edit 6`. Small numerical differences can occur across CPUs. The archived program identifiers depend on Python’s syntax tree representation.
+
+To check the study tables without training or installing packages, run the following command with Python 3.10 or later.
+
+```bash
+python examples/researchers/results/ranked_memory/summarize.py
+```
+
+### Inspect any of the 108 programs
+
+With the CPU dependencies installed, the [source inspector](../examples/researchers/results/ranked_memory/programs.py) lists the choices for a task in their original rank order. Add an option name to print its verified Python source. For example, inspect the blend used for letter case.
+
+```bash
+python -m examples.researchers.results.ranked_memory.programs discovery.slm.letter-case
+python -m examples.researchers.results.ranked_memory.programs discovery.slm.letter-case ngram.blend
+```
+
+The inspector combines the [reviewed blocks](../examples/researchers/ranked_blocks/) with the public incumbent or the [archived drafts](../examples/researchers/results/ranked_memory/drafts.json) as needed. It checks each source against its recorded digest without training. Only the normalized-load demo includes the full six-edit history and decision replies.
+
+## How a paper becomes a candidate
+
+### 1. Ask about both plans
+
+The independent researcher proposes a lead and a backup before either has run. The [question builder](../examples/researchers/planning.py) sends the idea and hypothesis of **both** drafts, the public problem, input shape, metric, training and size limits, and the incumbent’s trial and hypothesis. It withholds the draft source. At this point there are no new validation outcomes.
+
+The [memory interface](../core/memory/research.py) has two calls.
+
+```python
+recalled = memory.recall(question)
+reflection = memory.reflect(recalled)
+```
+
+`recall` asks a reader to select evidence IDs from the [knowledge base](../examples/research_memory/README.md). `reflect` checks the question and snapshot, gives the reader the selected evidence and returns the retained records, interpretation and proposed check. A signed comparison from an earlier experiment can inform the interpretation. A paper record and a compatible implementation are required to build a candidate.
+
+The agent owns experiment history, code, filtering and ranking. The memory snapshot stays fixed throughout the session. A stall never triggers a second query under this policy.
+
+### 2. Adapt the evidence to a specific gap
+
+[Grounding checks](../examples/researchers/grounding.py) verify the question, snapshot, retained records, paper fingerprints and architecture family. The operator supplies reviewed `Correction` modules. The [agent](../examples/researchers/reserve.py) offers only blocks whose paper mechanism is eligible. The decision callback selects a named block from that menu. It cannot add arbitrary Python through the reply.
+
+The live adaptation request contains no training examples. If the designer needs descriptive evidence, prepare a summary from the public training split and supply it to the adaptation callback. The demo replays the recorded summary.
+
+Every design identifies a `target` opening plan, an `intent` to strengthen, complement or challenge it, and the proposed `change`. It also records a `gap`, `prediction`, `failure` condition and descriptive `evidence` from the training data. A paper supports the general mechanism. The chosen features, initialization and attachment are local hypotheses to test.
+
+Each block yields two implementations. Let `C(x)` denote the new branch, `P(x)` the targeted opening draft and `I(x)` the original incumbent architecture.
+
+| Families in this study | First implementation | Second implementation |
+|---|---|---|
+| [DNN ranking](../examples/researchers/ranked_blocks/dnn.py), [generative retrieval](../examples/researchers/ranked_blocks/gr.py), [tabular](../examples/researchers/ranked_blocks/tabular.py) | Standalone `C(x)` | Residual `I(x) + C(x)` with the correction initially zero |
+| [Small language models](../examples/researchers/ranked_blocks/slm.py), [sets](../examples/researchers/ranked_blocks/sets.py) | Standalone `C(x)` | Equal blend `0.5 × (P(x) + C(x))` |
+
+Both branches in a composite train together from scratch. The blend averages logits for byte prediction and scalar predictions for sets. Retrieval uses normalized log probabilities and a zero-initialized gate on the residual pointer. The parent of a residual remains the opening incumbent even if another trial subsequently takes the validation lead.
+
+### 3. Filter the compiled programs
+
+A separate reviewer reads each actual implementation and checks three things.
+
+| Check | What must be true |
+|---|---|
+| `task_fit` | The implementation addresses the requested prediction and metric. |
+| `plan_fit` | It tests the claimed change to the named opening plan. |
+| `mechanism_fit` | The code implements the mechanism within the paper’s stated scope. |
+
+All three checks must pass for that implementation. A malformed or incomplete verdict discards the batch. A complete verdict can reject just one variant. For example, on [panel match](../benchmark/autoresearch/discovery/quality/tabular/panel-match.md), zeroing the residual readout erased the intended initial contrast. The filter retained the standalone version.
+
+The [probe](../examples/researchers/agent_run.py) uses eight unlabeled training inputs. It checks outputs, gradient flow, response to a readout perturbation and relevant structural properties such as set order invariance. It takes no optimization step. Surviving programs stay in a session-local collection.
+
+### 4. Choose the last experiment
+
+The first two pairs run independently. After edit 4, the researcher drafts edits 5 and 6 from the released results. The fifth draft is fixed. The agent drops programs already tried or identical to either new draft, then assigns neutral labels to the remaining programs and the sixth draft in program-hash order.
+
+The reviewer sees the public task, validation history, leader, fifth draft, training observations and labeled source. The label mapping and paper titles are withheld. For SLM and sets it also sees output scale, peak magnitude and variation across three initializations on the same 64 unlabeled training rows. These profiles flag unstable behavior. They cannot estimate accuracy.
+
+The reviewer returns a full `order`, a Boolean `clear` and a reason for every label. **First place gets edit 6.** The `clear` flag records confidence only. Abstention with `{}`, an invalid vote, no eligible options or a failed initialization check keeps the independent sixth draft. Both edits are chosen before either runs.
+
+### 5. Let validation decide
+
+[Validation](../benchmark/autoresearch/study.py) selects the best eligible model across the incumbent and all six edits using the suite’s tie rule. Trial 2 is the incumbent. Trials 3–8 correspond to edits 1–6. A sixth experiment can lose to a much earlier edit. The evaluator receives the locked choice and runs [held-out scoring](evaluation.md) separately.
+
+## Predicting normalized load
+
+[The task](../benchmark/autoresearch/discovery/quality/tabular/normalized-load.md) gives 16 measurements in four panels. Predict demand when one panel measures utilization and another measures available capacity. The opening lead tried ratios of mean absolute readings. Its backup mixed powers to model capacity.
+
+**What did those plans miss?** Two panels can have the same mean absolute reading and different concentration. For example, `[1, 1, 1, 1]` and `[4, 0, 0, 0]` both average 1 in absolute value. Their root mean squares are 1 and 2. The researcher observed that this variation still predicted demand within a narrow range of mean absolute readings.
+
+The reader recalled [FiLM](https://arxiv.org/abs/1709.07871), where one signal controls the scale and shift of another. The agent chose a specific test. Let the capacity panel scale the utilization panel, keep the shift at zero and learn a positive floor to limit amplification at low capacity.
+
+![The first two panels provide utilization and capacity RMS. A positive inverse gain from capacity scales utilization. A learned readout predicts demand, either directly or as a correction.](figures/ranked-film.svg)
+
+The [reviewed block](../examples/researchers/ranked_blocks/tabular.py) uses `f = 0.5 × exp(log_floor)` and gain `(1 + f) / (capacity + f)`. At unit capacity the gain is 1 for any floor. With all capacity readings zero, the initial floor of 0.5 gives a gain near 3. The implementation adds 10⁻⁸ before each square root. The learned readout can adjust the overall scale separately.
+
+None of the first four edits beat the incumbent’s validation RMSE of 0.06603. The reviewer ranked the direct implementation first. The two RMS measurements had strong, opposite associations with demand, the floor stabilized the ratio, and draft 5 stopped short of testing RMS. The residual retained other panel features whose additional value was unclear. The sixth draft still used mean absolute readings.
+
+| Rank | Sixth experiment | Validation RMSE ↓ | Model selected | Held-out points ↑ |
+|---|---|---:|---|---:|
+| 1 | `film.direct` | 0.03554 | Edit 6 | 54.24 |
+| 2 | `film.residual` | 0.05012 | Edit 6 | 27.72 |
+| 3 | Independent backup | 0.08557 | Incumbent | 0.00 |
+
+Only the first row ran in the ranked session. The stress test evaluated each other option in its own six-edit session with the same first five edits. The backup row scores zero because validation kept the incumbent. The ranker saw none of these sixth-edit measurements.
+
+## Connect your own researcher
+
+Use this pattern from a checkout with a trusted draft generator and two JSON callbacks.
+
+```python
+from core.memory.research import ResearchMemory
+from examples.researchers import agent_run, ranked_blocks
+
+
+def run_ranked(task_id, reader, decide, draft):
+    return agent_run.run(
+        task_id,
+        policy="stable_ranked",
+        memory=ResearchMemory(agent_run.DATA, reader=reader),
+        decide=decide,
+        draft=draft,
+        reviewed_blocks=ranked_blocks.BLOCKS[task_id],
+    )
+```
+
+- `draft(task_id, released)` returns two trusted dictionaries with `idea`, `hypothesis` and executable `source` defining `build(task)`. Keep this generator the same for your plain control.
+- `reader(packet)` answers the [recall and reflection requests](../examples/research_memory/README.md#researcher-interface). `decide(packet)` dispatches on `packet["stage"]` for `adapt`, `filter` and `review`. Give each stage a fresh context. See the [recorded JSON](../examples/researchers/results/ranked_memory/normalized-load.json) for exact response shapes.
+- [The 37 blocks](../examples/researchers/ranked_blocks/) are frozen inputs designed for the 35 known tasks. For a new task, supply your own reviewed blocks. The default empty collection leaves the independent proposals intact. `agent_run.run` defaults to [thread-burst memory](../examples/researchers/AGENT.md#when-thread-burst-memory-is-used), so select `stable_ranked` explicitly.
+- Inspect `result["decisions"][0]` for reflection, designs, grounding, filter votes, rejections and probes. Inspect `result["decisions"][2]` for the labels, ranking and final action. Decode the validation winner with `result["run"]["lock"]["selected"] - 2`.
+
+**Operational limits.** The general ranker validates vote structure. A stale vote can still use the right labels for the wrong programs. The demo checks the recorded context and program keys before reusing its vote. For a live integration, bind cached replies to the full request, validate profile outputs and handle transport failures in the callbacks. An unhandled `ConnectionError` can interrupt a session. Run untrusted programs in an isolated environment with no secrets or evaluator access. See [security guidance](../SECURITY.md).
+
+## What the 35-task study measured
+
+Astra Max supplied the original plans and decisions for seven tasks in each of five families. The stress test held those decisions fixed and used four new evaluations per task. Each evaluation used two held-out panels and three paired refit seeds per panel. Average the four scores per task, then weight all 35 tasks equally. The repeated evaluations share tasks and plans.
+
+| Sixth-experiment policy | Mean points | Wins / ties / losses vs plain |
+|---|---:|---:|
+| Plain Max, keep the independent backup | 10.266 | — |
+| Uniform draw among filtered memory options | 15.717 | 20 / 10 / 5 |
+| Ranked memory, include the backup in review | 16.371 | 18 / 13 / 4 |
+
+The [108 rows](../examples/researchers/results/ranked_memory/options.csv) comprise 35 backups and 73 memory options. Of 74 compiled variants, one failed the relevance check. The study evaluated every survivor in a separate path. The [summary script](../examples/researchers/results/ranked_memory/summarize.py) computes the exact expectation of a uniform draw within each task. The extra paths belong to the analysis. A live researcher trains six edits in total.
+
+| Question | Result |
+|---|---|
+| Did a memory candidate beat the independent sixth draft on raw validation? | 53 of 73 candidates, including 29 of the 34 memory candidates ranked first |
+| Did the sixth experiment become the final architecture? | 34 of 73 memory paths and 3 of 35 plain paths |
+| Did the final model beat the plain session on held-out points? | 26 wins, 37 ties and 10 losses across the 73 memory paths |
+
+In the CSV, `rank` is the original review order, `validation` is the sixth program’s two-seed mean, and `points` measures the model selected on that path. `selected_edit=0` denotes the incumbent. `sixth_program` is the submitted candidate’s study digest. The table supports aggregate verification. Repeating the private measurements requires the evaluator’s sealed data.
+
+**How much did ranking add?** Uniform selection retained 89.3% of the observed gain over plain Max. Ranking contributed an additional 0.654 points on average. This comparison includes the option to keep the backup. It cannot isolate the effect of retrieval from the work of designing, reviewing and filtering extra candidates. A stronger control would give a memory-free researcher the same candidate count and review budget.
+
+**Where did it fail?** SLM and tabular accounted for 96.4% of the net improvement over plain Max. On [literal style](../benchmark/autoresearch/discovery/quality/slm/literal-style.md), a clear first choice improved both validation seeds but lost 15.71 points against plain Max on held-out data. The other memory candidate did even worse. Confidence and validation agreement can both miss a generalization failure. These results describe previously studied tasks. They do not establish transfer to new architectures.

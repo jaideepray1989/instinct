@@ -54,6 +54,8 @@ Each trusted entry contains `card`, `name`, `description` and `source`. Supply a
 
 ## Check stability before the final experiment
 
+The [ranked memory walkthrough](../../docs/ranked-memory.md) traces this policy through a complete six-edit run. Try `python -m examples.researchers.ranked_demo` with the CPU dependencies to replay the normalized-load example. The [study blocks](ranked_blocks/) supply the reviewed inputs for the 35 evaluated tasks.
+
 Pass `policy="stable_ranked"` to the same `agent_run.run` call above. Outside SLM and sets this follows `protected_ranked` exactly. In the two target families, supply trusted blocks with meaningful standalone predictions. Keep the `adapt` reply format and give each review stage its own context.
 
 1. **Design for the input.** For short byte windows, identify the relevant boundary, share features across positions and avoid overconfident logits on ambiguous examples. For sensor sets, prefer symmetric statistics with a natural scale and small, trainable adjustments. The reviewed paper supports the mechanism. The adaptation and its initialization are local hypotheses.

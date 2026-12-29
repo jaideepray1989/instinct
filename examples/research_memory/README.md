@@ -9,6 +9,8 @@ No model training, hosted memory service or API credentials are needed to inspec
 
 ## Researcher interface
 
+[Follow a FiLM example](../../docs/ranked-memory.md#predicting-normalized-load) from a two-plan question through reflection, implementation, ranking and validation.
+
 The [Hard Discovery agent](../researchers/AGENT.md) gets two calls. It supplies a question to `recall` and passes the resulting snapshot-bound evidence to `reflect`. The agent owns the experiment history, design, code checks and replacement decision.
 
 ```python

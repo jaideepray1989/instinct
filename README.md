@@ -80,7 +80,9 @@ The [scoring rules](benchmark/autoresearch/SCORING.md) define every threshold.
 
 ## Does memory improve the next experiment?
 
-Try the [Hard Discovery implementation agent](examples/researchers/AGENT.md). It calls `recall` and `reflect`, builds a trainable correction to the current validation leader and checks the candidate before spending an experiment slot. The historical comparisons below used earlier policies.
+[Ranked memory](docs/ranked-memory.md) uses both opening plans to find paper mechanisms, then saves the resulting architectures for the sixth experiment. Follow the diagrams, run the [offline FiLM example](examples/researchers/ranked_demo.py) or [check all 108 candidate outcomes](docs/ranked-memory.md#what-the-35-task-study-measured). The [agent guide](examples/researchers/AGENT.md) covers alternative policies, including intervention after a plateau.
+
+The historical comparisons below use earlier policies on a different task set.
 
 **So far the results are mixed.** Four GPT-6.3 Astra Max policies worked on the same 50 Hard Discovery tasks with six edits each. They also ranked ideas for [175 research plans](results/README.md).
 

@@ -39,6 +39,7 @@ class ReleaseKit(unittest.TestCase):
             "examples/research_memory/diagnostics/new-run.json",
             "examples/research_memory/results-local/traces.json",
             "examples/researchers/results/decisions.json",
+            "examples/researchers/results/ranked_memory/raw.json",
             "results/unified/drafts.csv",
             "benchmark/native/results/users.csv",
         }
@@ -54,8 +55,21 @@ class ReleaseKit(unittest.TestCase):
         self.assertIn("examples/researchers/grounding.py", names)
         self.assertIn("examples/researchers/planning.py", names)
         self.assertIn("examples/researchers/selection.py", names)
+        self.assertIn("docs/ranked-memory.md", names)
+        self.assertIn("examples/researchers/ranked_demo.py", names)
+        for filename in (
+            "options.csv",
+            "normalized-load.json",
+            "drafts.json",
+            "programs.py",
+            "summarize.py",
+        ):
+            self.assertIn(
+                f"examples/researchers/results/ranked_memory/{filename}", names
+            )
         for module in ("__init__", "dnn", "gr", "sets", "slm", "tabular"):
             self.assertIn(f"examples/researchers/specialists/{module}.py", names)
+            self.assertIn(f"examples/researchers/ranked_blocks/{module}.py", names)
         self.assertEqual(
             sum(
                 n.startswith("benchmark/autoresearch/")

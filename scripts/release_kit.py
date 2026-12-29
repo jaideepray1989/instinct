@@ -126,12 +126,12 @@ INCLUDE = {
     """,
     "docs/": """
         architecture-example.md assistant.md evaluation.md github-settings.md index.md
-        instinct-report.pdf kit.md quickstart.md release.md requirements.txt results.md
+        instinct-report.pdf kit.md quickstart.md ranked-memory.md release.md requirements.txt results.md
         technical-report.md
     """,
     "docs/figures/": """
         blind-transfer.svg experiment.svg paired-gains.svg paired-refits.svg
-        policy-comparison.svg proposal-f.svg
+        policy-comparison.svg proposal-f.svg ranked-film.svg ranked-memory.svg
     """,
     "docs/manual/": "home.html manual.css manual.js page.html",
     "docs/report/": "build.py",
@@ -144,7 +144,13 @@ INCLUDE = {
     """,
     "examples/researchers/": """
         AGENT.md README.md __init__.py __main__.py agent.py agent_run.py burst.py corrections.py
-        grounding.py paired.csv planning.py reserve.py router.py runner.py scorecard.py selection.py variants.py
+        grounding.py paired.csv planning.py ranked_demo.py reserve.py router.py runner.py scorecard.py selection.py variants.py
+    """,
+    "examples/researchers/ranked_blocks/": """
+        __init__.py dnn.py gr.py sets.py slm.py tabular.py
+    """,
+    "examples/researchers/results/ranked_memory/": """
+        drafts.json normalized-load.json options.csv programs.py summarize.py
     """,
     "examples/researchers/specialists/": """
         __init__.py dnn.py gr.py sets.py slm.py tabular.py
@@ -181,6 +187,7 @@ INCLUDE = {
         test_autoresearch_combined.py test_autoresearch_complementary.py
         test_autoresearch_evidence.py test_autoresearch_experience.py
         test_autoresearch_models.py test_autoresearch_paper_memory.py
+        test_autoresearch_ranked_blocks.py test_autoresearch_ranked_demo.py
         test_autoresearch_reserve.py test_autoresearch_variants.py test_autoresearch_pilot.py test_autoresearch_planning.py test_autoresearch_plateau.py test_autoresearch_quickstart.py
         test_autoresearch_research.py test_autoresearch_researcher.py
         test_autoresearch_researchers.py
@@ -193,7 +200,7 @@ INCLUDE = {
         test_harnesses_decoding.py test_harnesses_hard.py test_harnesses_helpers.py
         test_harnesses_resilience.py test_harnesses_resilience_policy.py
         test_knowledge.py test_leaderboard.py test_memory.py test_memory_diagnostic.py
-        test_proposals.py test_proposals_pages.py test_reflection.py test_release_kit.py
+        test_ranked_memory_results.py test_proposals.py test_proposals_pages.py test_reflection.py test_release_kit.py
         test_render_docs.py test_research_memory.py test_scorecard.py
         test_tutorial.py test_unified_scorecard.py test_utility_scorecard.py
     """,

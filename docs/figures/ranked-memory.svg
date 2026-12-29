@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="510" viewBox="0 0 860 510"
+     font-family="Liberation Sans, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">One memory consultation, six training experiments</title>
+  <desc id="desc">Two opening plans feed recall and reflection. The agent adapts the evidence, filters the implementations and probes candidates without fitting. It holds survivors while the independent researcher runs four edits. Before the last pair runs, the reviewer selects the sixth experiment. Validation can still select any eligible edit or the incumbent.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#89e5cc"/>
+    </marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#ffc184"/>
+    </marker>
+  </defs>
+  <rect width="860" height="510" rx="16" fill="#102f3a"/>
+  <g fill="#89e5cc" font-size="15" font-weight="700" letter-spacing="1.4">
+    <text x="26" y="35">BEFORE TRAINING</text>
+    <text x="26" y="213">TRAIN FOUR, THEN REVIEW</text>
+    <text x="26" y="394">FINAL PAIR</text>
+  </g>
+  <g stroke="#466773" stroke-width="1.5">
+    <path d="M203 30H834M278 208H500M151 389H555"/>
+  </g>
+  <!-- Each arrow carries information. Only the bottom two cards spend the last training slots. -->
+  <g stroke="#89e5cc" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M196 109H222"/>
+    <path d="M398 109H424"/>
+    <path d="M630 109H656"/>
+    <path d="M111 158V187H12V286H23"/>
+    <path d="M196 286H222"/>
+    <path d="M398 286H424"/>
+    <path d="M310 336V371H13V451H23"/>
+    <path d="M608 451H634"/>
+  </g>
+  <g stroke="#ffc184" stroke-width="2.5" fill="none" marker-end="url(#gold)">
+    <path d="M747 158V186H529V233"/>
+    <path d="M630 286H656"/>
+    <path d="M747 336V373H517V414"/>
+    <path d="M196 451H222"/>
+  </g>
+  <g fill="#193f4c" stroke="#5a8290">
+    <rect x="26" y="59" width="170" height="99" rx="10"/>
+    <rect x="226" y="59" width="172" height="99" rx="10" fill="#174f4c" stroke="#89e5cc"/>
+    <rect x="428" y="59" width="202" height="99" rx="10"/>
+    <rect x="660" y="59" width="174" height="99" rx="10"/>
+    <rect x="26" y="237" width="170" height="99" rx="10"/>
+    <rect x="226" y="237" width="172" height="99" rx="10"/>
+    <rect x="428" y="237" width="202" height="99" rx="10"/>
+    <rect x="660" y="237" width="174" height="99" rx="10" fill="#ffc184" stroke="#ffc184"/>
+    <rect x="26" y="417" width="170" height="68" rx="10"/>
+    <rect x="226" y="417" width="382" height="68" rx="10" fill="#ffc184" stroke="#ffc184"/>
+    <rect x="638" y="417" width="196" height="68" rx="10" fill="#174f4c" stroke="#89e5cc"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="20" font-weight="700" fill="#fff">
+      <text x="111" y="88">Two plans</text>
+      <text x="312" y="88">Memory</text>
+      <text x="529" y="88">Agent</text>
+      <text x="747" y="88">Save options</text>
+      <text x="111" y="266">Edits 1–4</text>
+      <text x="312" y="266">Draft 5 + 6</text>
+      <text x="529" y="266">Review</text>
+      <text x="747" y="266" fill="#102f3a">Pick edit 6</text>
+      <text x="111" y="445">Train edit 5</text>
+      <text x="417" y="445" fill="#102f3a">Train edit 6</text>
+      <text x="736" y="445">Lock one model</text>
+    </g>
+    <g font-size="17" fill="#d1e5eb">
+      <text x="111" y="116">Lead and backup<tspan x="111" dy="22">for edits 1 and 2</tspan></text>
+      <text x="312" y="116">Recall once<tspan x="312" dy="22">Reflect once</tspan></text>
+      <text x="529" y="116">Adapt, filter, probe<tspan x="529" dy="22">without training</tspan></text>
+      <text x="747" y="116">Keep survivors<tspan x="747" dy="22">for this task</tspan></text>
+      <text x="111" y="294">Train two pairs<tspan x="111" dy="22">independently</tspan></text>
+      <text x="312" y="294">Use released<tspan x="312" dy="22">validation results</tspan></text>
+      <text x="529" y="294">Compare options to<tspan x="529" dy="22">the new backup</tspan></text>
+      <text x="747" y="294" fill="#102f3a">Before training<tspan x="747" dy="22">either final edit</tspan></text>
+      <text x="111" y="469">Fixed lead</text>
+      <text x="417" y="469" fill="#102f3a">One challenger or the sixth draft</text>
+      <text x="736" y="469">Best on validation</text>
+    </g>
+  </g>
+</svg>

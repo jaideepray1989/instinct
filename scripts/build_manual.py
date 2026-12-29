@@ -30,6 +30,7 @@ NAVIGATION = {
         ("Assistant", "docs/assistant.html"),
         ("Python API", "MEMORY.html"),
         ("Reflection", "REFLECT.html"),
+        ("Ranked memory", "docs/ranked-memory.html"),
         ("Complementary ideas", "benchmark/combined/COMPLEMENTARY.html"),
         ("Astra Max results", "results/complementary/README.html"),
         ("Utility ranking", "benchmark/combined/UTILITY.html"),

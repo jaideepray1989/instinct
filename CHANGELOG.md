@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Added [ranked memory](docs/ranked-memory.md) for Hard Discovery, with plan-aware recall, paper-grounded architectures, an offline FiLM example and a 35-task comparison. The six-edit budget and scoring rules are unchanged.
+
 * Added [Resilience](benchmark/harnesses/oss/resilience/README.md) as the default OSS comparison. The same decision must survive an update, with two model proposals and one helper call per request. Use `--difficulty hard` to replay earlier single-plan runs.
 
 * Normalized unambiguous JSON wrappers before policy selection, reran [the hard OSS comparison](benchmark/harnesses/oss/hard/README.md) on the same Luna low responses, and renamed the baseline to **Unoptimized**. The CLI accepts `--method unoptimized` and the old `--method starter` alias. The public `show` field is now `unoptimized`.
