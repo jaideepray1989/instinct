@@ -496,6 +496,48 @@ The trusted `draft` callback supplies a pair of plans for each of the three roun
 
 Inspect `result["decisions"][-1]`. Its `evidence` includes the exact question, snapshot, two records, reflection and check. The independent author receives no supplied evidence. Its `author` and `review` entries preserve the submitted design, decisions and reasons. See the [paired results and evidence](../examples/researchers/results/contrast_ranked/README.md).
 
+### Train the original plan alongside a challenger
+
+The [routing researcher](../examples/researchers/evidence_blocks/routing.py) tests whether a challenger helps when it shares one experiment with the independent sixth plan. Use the same trusted draft function, reviewed source digests and two-paper protocol as above. Choose one mode before the run. This experimental strategy does not change the default researcher.
+
+```python
+from examples.researchers.evidence_blocks import routing
+
+result = routing.run(
+    task_id,
+    draft=draft,
+    author=author,
+    decide=decide,
+    approved_sources=reviewed_operator_hashes,
+    memory=memory,  # Use None for the independent author
+    mode="adaptive",  # Use "fixed" to keep equal weights
+)
+decision = result["decisions"][-1]["review"]
+```
+
+```mermaid
+flowchart LR
+    A[Four measured edits] --> B[Two final plans]
+    B --> C[Author and screen a challenger]
+    C --> D{Eligible alternative and valid ranking?}
+    D -->|No| E[Original sixth proposal]
+    D -->|Yes| F[Best ranked alternative]
+    B --> G[Original sixth proposal]
+    F --> H[One jointly trained architecture]
+    G --> H
+    H --> I[Use the usual validation lock]
+    E --> I
+```
+
+Keep edit five unchanged. Rank each standalone and residual option against the original sixth proposal. Take the highest-ranked **alternative** even when the original proposal ranks first. A residual may itself contain the earlier validation leader. The two components have separate fresh parameters and share a loss, optimizer, minibatches and the 80-step budget. The combination receives one score. The original sixth model never gets its own fit on that path. This can sacrifice a strong plan.
+
+* **DNN** mixes centered slate scores. The gate uses each model's maximum class probability, its summed squared probabilities and the absolute probability differences summed across the slate. These five inputs are detached from the two predictors. The operation draws on [instance-specific coefficients](https://arxiv.org/abs/1806.07538) and [weighted utilities](https://arxiv.org/abs/2010.11644).
+* **GR** attends over events using the four continuous signals and the frequency of the event's group and slot. A second projection predicts the weights for two normalized item distributions. The implementation uses a log-space sum, inspired by [RepeatNet](https://arxiv.org/abs/1812.02646). Both branches may assign probability to the same item.
+
+The features, components and initial weights are local design choices. Both arms use this same architecture code. Only the memory author sees retrieved records. A fixed mixture uses equal weights. The adaptive gate starts there and adds 12 DNN or 20 GR parameters. Before training, the host checks relative score gradients through both experts on unlabeled inputs. A zero initial gate gradient is allowed when both experts agree. No new memory methods are needed. The decision records the original vote, component identities, source provenance and probe. On abstention or failed checks it records the reason for keeping the original pair.
+
+Read the [controlled comparison and worked examples](../examples/researchers/results/routing/README.md) before using this option. The adaptive gate failed the development criteria. Keep the original policies as defaults.
+
 ### Check training gradient agreement
 
 The optional [training diagnostic](../examples/researchers/evidence_blocks/agreement.py) takes the anonymous sixth-edit vote and tests whether another option has stronger initial rankings and more consistent gradient directions. It lowered the average validation score for both authors in the [public menu audit](../examples/researchers/results/agreement/README.md). Keep it disabled for ordinary comparisons.
