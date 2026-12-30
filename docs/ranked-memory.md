@@ -568,6 +568,41 @@ Use one `shared_review` instance per paired draw. Identical complete screen and 
 
 The [paired public study](../examples/researchers/results/matched_library/README.md) includes decisions, per-task means and sensitivity to individual tasks. Existing defaults remain unchanged.
 
+### Show the author how the scoring layer responds
+
+The optional [readout researcher](../examples/researchers/evidence_blocks/readout.py) gives the two authors the same summary of every standalone block before they choose what to implement. It keeps the earlier opening consultation, plan checks, blind screening and ranking. The screen and final reviewer never see these summaries. Only the host has access to training labels.
+
+For each initialization the host adds and subtracts the same random change to the final linear weight matrix. It repeats this for twelve directions without changing any saved weights. If one direction reliably puts the target near the top across four disjoint batches, the block may expose useful features to its output layer. The statistic below measures consistency across batches, using NDCG@10 credit at each direction averaged over 64 rows. Items tied at the target share the mean credit of their ranks.
+
+1. Subtract each batch's average credit over the 24 signed directions.
+2. Multiply those centered values for each distinct pair of batches at the same direction and initialization. Average over pairs, directions and three initializations to obtain `alignment`.
+3. Add the square root of positive alignment to the mean perturbed credit to obtain `priority`. The author also sees unperturbed credit. Priority can exceed one. It has no interpretation as fitted performance.
+
+This heuristic can favor a GR model that gives all previously seen items a head start. It can miss useful features that only emerge during training. The author can reject a high-priority option on those grounds. Each task requires 1,800 forward passes on 256 public training rows for the full catalogue. The summaries can be shared across arms and draws under the same training split, implementation and runtime. No optimizer steps or extra validation fits enter the researcher.
+
+Supply SHA-256 approvals for the **full standalone programs**, after reviewing the output of `reserve.compose({"family": family}, block, "direct")` for every block. Pin the hashes independently of the code being executed. The [study manifest](../examples/researchers/results/readout/approved-direct.json) records the checked versions for this study. These hashes detect changes. They do not make arbitrary Python safe. Both draft and residual sources also require review.
+
+```python
+import json
+from pathlib import Path
+
+from benchmark.autoresearch import engine
+from examples.researchers.evidence_blocks import readout
+
+manifest = Path("examples/researchers/results/readout/approved-direct.json")
+approvals = json.loads(manifest.read_text())[engine.TASKS[task_id].family]
+# Use the callback factories from the matched example above.
+judge = matched.shared_review(blind_reviewer)
+runs = {}
+for arm, memory in (("U", None), ("K", expanded_ranked.memory(reader))):
+    runs[arm] = readout.run(
+        task_id, draft=make_draft(), author=make_author(), decide=judge,
+        approved_programs=set(approvals.values()), memory=memory,
+    )
+```
+
+The [paired study](../examples/researchers/results/readout/README.md) reports the actual six-edit outcomes separately from a retrospective analysis of 49 possible final edits per history. The latter uses additional validation fits and cannot be used as a live selection policy.
+
 ### Check training gradient agreement
 
 The optional [training diagnostic](../examples/researchers/evidence_blocks/agreement.py) takes the anonymous sixth-edit vote and tests whether another option has stronger initial rankings and more consistent gradient directions. It lowered the average validation score for both authors in the [public menu audit](../examples/researchers/results/agreement/README.md). Keep it disabled for ordinary comparisons.
