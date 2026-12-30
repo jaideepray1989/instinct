@@ -9,8 +9,8 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parent
 
 
-def table(name, fields):
-    with (ROOT / f"{name}.csv").open(newline="", encoding="utf-8") as f:
+def table(name, fields, root=ROOT):
+    with (root / f"{name}.csv").open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     keyed = {tuple(row[k] for k in fields.split()): row for row in rows}
     if len(rows) != len(keyed):
@@ -28,14 +28,19 @@ def match(x, y):
 
 
 def verify():
-    pairs = table("paired", "task draw")
-    backup = table("backup", "task draw")
-    choices = table("decisions", "task draw arm")
-    attempts = table("attempts", "task draw arm edit")
-    tasks = table("tasks", "task")
-    families = table("families", "group")
-    draws = table("draws", "draw")
-    flow = table("flow", "arm group")
+    return verify_tables(table, tie_tolerance=0)
+
+
+def verify_tables(load, *, tie_tolerance):
+    """Check a paired authoring study under its declared tie rule."""
+    pairs = load("paired", "task draw")
+    backup = load("backup", "task draw")
+    choices = load("decisions", "task draw arm")
+    attempts = load("attempts", "task draw arm edit")
+    tasks = load("tasks", "task")
+    families = load("families", "group")
+    draws = load("draws", "draw")
+    flow = load("flow", "arm group")
     ids = sorted(t for (t,) in tasks)
     check(
         len(ids) == 14
@@ -204,7 +209,11 @@ def verify():
         gains = [float(z["gain"]) for z in rows]
         check(
             [int(r[k]) for k in ("wins", "ties", "losses")]
-            == [sum(v > 0 for v in gains), gains.count(0), sum(v < 0 for v in gains)],
+            == [
+                sum(v > tie_tolerance for v in gains),
+                sum(abs(v) <= tie_tolerance for v in gains),
+                sum(v < -tie_tolerance for v in gains),
+            ],
             "Wrong win counts",
         )
         match(r["changed"], sum(int(z["changed"]) for z in rows))

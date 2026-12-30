@@ -452,6 +452,50 @@ Use separate researcher contexts for the author, the reviewer receiving `stage="
 
 Read `result["decisions"][-1]["author"]` for the design, source digest, rejection reasons and passing branches. Read `["review"]` on that decision for the ranking and `result["run"]["lock"]` for the validation winner. The [paired study](../examples/researchers/results/authored_ranked/README.md) reports the comparison and the [predeclared conditions](../examples/researchers/results/authored_ranked/PLAN.md) for moving forward.
 
+### Compare two papers after the fourth edit
+
+The [two-paper researcher](../examples/researchers/evidence_blocks/contrast.py) starts from a trusted independent researcher's preferred pair of untrained final plans. The second author can challenge the sixth plan. On the memory path the agent now asks which two paper-backed operations would address gaps in both final plans. This query also includes the opening hypotheses and the four released results, with seed changes expressed relative to the current validation leader. Draft code and unreleased scores stay outside the query.
+
+```mermaid
+flowchart TD
+    A[Four measured edits] --> B[Independent Max proposes edits five and six]
+    B --> C{Give the second author evidence?}
+    C -->|Yes| D[Recall and reflect over two papers]
+    D --> E{Two supported records?}
+    E -->|Yes| F[Compare both and implement one]
+    E -->|No| G[Keep the original Max choice]
+    C -->|No| H[Compare two independent ideas and implement one]
+    F --> I[Review relevance and exact source]
+    H --> I
+    I -->|No eligible variant| G
+    I -->|Eligible| J[Rank standalone and residual variants against Max]
+    J --> K[Train fixed fifth and chosen sixth]
+    G --> K
+    K --> L[Lock highest public validation score]
+```
+
+The library stays read-only. The agent verifies the complete normalized mechanism catalogue against a pinned digest. It accepts two retained records for the same family, with different paper URLs and distinct computations. There are 610 records marked `paper` among the 700 mechanisms. A record's citation, scope, locator, limitation and suggested control travel with the selected design. The digest verifies record identity. The independent screen must still check how the submitted operation relates to the paper and both plans. Code execution requires separate source approval.
+
+```python
+from examples.researchers import expanded_ranked
+from examples.researchers.evidence_blocks import contrast
+
+
+def challenge_max(task, draft, author, decide, approved, reader=None):
+    return contrast.run(
+        task,
+        draft=draft,
+        author=author,
+        decide=decide,
+        approved_sources=approved,
+        memory=expanded_ranked.memory(reader) if reader is not None else None,
+    )
+```
+
+The trusted `draft` callback supplies a pair of plans for each of the three rounds. Give both arms exactly the same plans. The final pair should contain the original Max choice for edit six, selected before either final experiment has trained. A residual attaches to the **measured leader after four edits**. If the additional author abstains, the original Max choice stays available. An eligible challenger still needs the top rank. Use the same approval, CPU isolation and independent review precautions as in the preceding section.
+
+Inspect `result["decisions"][-1]`. Its `evidence` includes the exact question, snapshot, two records, reflection and check. The independent author receives no supplied evidence. Its `author` and `review` entries preserve the submitted design, decisions and reasons. See the [paired results and evidence](../examples/researchers/results/contrast_ranked/README.md).
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
