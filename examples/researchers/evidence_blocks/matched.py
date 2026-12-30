@@ -168,10 +168,14 @@ def _complete(verdict):
     )
 
 
-def prepare(task, state, opening, final, evidence, *, author, decide):
-    """One adaptation, then a source-only relevance screen. Trust local code only."""
+def _probe(task, source):
     from ..agent_run import probe
 
+    return probe(task, source)
+
+
+def prepare(task, state, opening, final, evidence, *, author, decide):
+    """One adaptation, then a source-only relevance screen. Trust local code only."""
     if task.family != state["family"] or task.problem != state["problem"]:
         raise ValueError("Mismatched task")
     trace = {"admitted": [], "rejected": {}}
@@ -233,7 +237,7 @@ def prepare(task, state, opening, final, evidence, *, author, decide):
             trace["rejected"][mode] = "Duplicate source"
             continue
         try:
-            probe(task, source)
+            _probe(task, source)
         except (
             ValueError,
             RuntimeError,
