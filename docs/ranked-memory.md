@@ -257,6 +257,8 @@ The trusted `draft(task_id, released)` callback supplies two distinct independen
 
 The researcher logs the source record and local adaptation in `result["decisions"][0]["grounding"]` when a design is proposed. Inspect the review, program fingerprints and any fourth-edit retirement in later decisions. See [operator checks and recorded coverage](../examples/researchers/results/evidence_blocks/README.md) for limitations.
 
+In a [transfer study on 14 separately authored problems](../examples/researchers/results/operator_transfer/README.md), the memory agent scored 36.156 versus 43.854 for matched Max. Only three operator IDs were available across 42 openings. None of the nine trained memory challengers became a finalist. Keep this policy experimental.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
