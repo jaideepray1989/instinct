@@ -603,6 +603,32 @@ for arm, memory in (("U", None), ("K", expanded_ranked.memory(reader))):
 
 The [paired study](../examples/researchers/results/readout/README.md) reports the actual six-edit outcomes separately from a retrospective analysis of 49 possible final edits per history. The latter uses additional validation fits and cannot be used as a live selection policy.
 
+### Estimate what a correction adds to the leader
+
+A strong standalone block can reproduce a ranking the leader already knows. The [complement researcher](../examples/researchers/evidence_blocks/complement.py) gives the author an extra table of training signals at the four-edit decision. It leaves the original plans, memory calls, off-topic screen, blind vote and six-edit lock in place. This is an opt-in development experiment.
+
+The benchmark supplies the leader's source and scores. Its trained weights are unavailable. The host builds an untrained copy of the same architecture at each of three seeds. On 2,048 public training rows it centers each row of item scores and estimates 12 directions in which small changes to the model can move those scores. It uses those directions and the initial scores to construct an orthonormal basis before looking at labels.
+
+The host then perturbs the output weights of each candidate correction, centering its scores in the same way. For GR it probes the pointer with the outer gate open. It projects each score change away from the leader's basis and measures two quantities.
+
+- **Novelty** is the fraction of squared length left after projection. A block can be novel and irrelevant.
+- **Signal** rewards remaining changes that consistently favor training targets. Normalize by the original root mean square change, then subtract the expected change under the leader's initial probabilities from the change at the correct item. Average over 256 examples per batch. Multiply the averages for each pair of distinct batches. Finally average across the eight batches' pairs, signed directions and initializations. A direction useful in opposite ways on different batches can give a negative score. The procedure retains no direction or fitted model.
+
+Both authors also see the standalone table. The signals only inform their choice. The reviewer sees the same program and history fields as in the matched study. Interpret the table as evidence about initialization. The [public replay](../examples/researchers/results/complement/README.md) separately checks the ranking against all measured residuals.
+
+Use the matched example's callbacks with the following call. The host must first review the full programs. Pin SHA-256 hashes of the leader source and all full sources returned by `complement.programs(state)` in addition to the standalone approvals. This requires reviewing potential leaders in advance, or supplying the approvals on the host before adaptation. Keep the authors away from the approval set. Run trusted Python on an isolated CPU host. Hashes ensure identity and cannot guarantee safety.
+
+```python
+from examples.researchers.evidence_blocks import complement
+
+judge = matched.shared_review(blind_reviewer)
+for arm, memory in (("U", None), ("K", expanded_ranked.memory(reader))):
+    runs[arm] = complement.run(
+        task_id, draft=make_draft(), author=make_author(), decide=judge,
+        approved_programs=reviewed_sha256, memory=memory,
+    )
+```
+
 ### Check training gradient agreement
 
 The optional [training diagnostic](../examples/researchers/evidence_blocks/agreement.py) takes the anonymous sixth-edit vote and tests whether another option has stronger initial rankings and more consistent gradient directions. It lowered the average validation score for both authors in the [public menu audit](../examples/researchers/results/agreement/README.md). Keep it disabled for ordinary comparisons.
