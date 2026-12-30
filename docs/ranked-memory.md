@@ -496,6 +496,35 @@ The trusted `draft` callback supplies a pair of plans for each of the three roun
 
 Inspect `result["decisions"][-1]`. Its `evidence` includes the exact question, snapshot, two records, reflection and check. The independent author receives no supplied evidence. Its `author` and `review` entries preserve the submitted design, decisions and reasons. See the [paired results and evidence](../examples/researchers/results/contrast_ranked/README.md).
 
+### Check training gradient agreement
+
+The optional [training diagnostic](../examples/researchers/evidence_blocks/agreement.py) takes the anonymous sixth-edit vote and tests whether another option has stronger initial rankings and more consistent gradient directions. It lowered the average validation score for both authors in the [public menu audit](../examples/researchers/results/agreement/README.md). Keep it disabled for ordinary comparisons.
+
+Use it only when public training targets are available to the host. The model sees inputs alone. At three fixed initializations the host computes NDCG@10 and cross-entropy derivatives on four consecutive 64-example batches from the training split. It averages the six pairwise gradient cosines, assigning zero to a pair containing a zero vector. A lower-ranked candidate must beat the top vote on both measures by more than 10⁻¹² and have positive gradient agreement on two or more matched initializations. The earliest qualifying alternative in the vote wins. No optimizer step, validation measurement or new memory call is involved.
+
+```python
+from benchmark.autoresearch import engine
+from examples.researchers.evidence_blocks import agreement, contrast
+
+reports = []
+reviewer = agreement.reviewer(
+    engine.TASKS[task_id],
+    decide,
+    approved_programs=reviewed_full_program_hashes,
+    report=reports.append,
+)
+result = contrast.run(
+    task_id,
+    draft=draft,
+    author=author,
+    decide=reviewer,
+    approved_sources=reviewed_operator_hashes,
+    memory=memory,
+)
+```
+
+Both approval sets are specific to the current task. The operator hashes cover raw branch code. The full-program set contains SHA-256 hashes of the exact UTF-8 Python sources for all approved menu choices, including the trusted independent plan. Supply hashes of independently reviewed sources only. If any full program lacks approval, the wrapper keeps the original vote without running the diagnostic. The local report preserves that vote and, when available, the measurements and support counts. Model code runs directly on the CPU and needs a trusted execution environment.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import

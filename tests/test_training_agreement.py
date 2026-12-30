@@ -257,3 +257,50 @@ class AgreementReviewerTests(unittest.TestCase):
         self.assertEqual(trace["action"], "promote")
         self.assertEqual(trace["programs"], self.digests)
         self.assertEqual(trace["vote"]["order"], ["C1", "C2"])
+
+
+@unittest.skipUnless(HAS_TORCH, "Requires PyTorch")
+class PublicDiagnosticTest(unittest.TestCase):
+    def test_never_fits_or_reads_validation(self):
+        from benchmark.autoresearch import engine
+
+        task = SimpleNamespace(
+            id="synthetic", family="dnn", suite="discovery", metric="ndcg@10"
+        )
+        x = torch.randn(280, 16, 3)
+        initial = x.clone()
+        y = torch.arange(len(x)) % 16
+        instances = []
+
+        class Net(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.linear = torch.nn.Linear(3, 1, bias=False)
+                self.inputs = []
+
+            def forward(self, batch):
+                self.inputs.append(batch.clone())
+                return self.linear(batch).squeeze(-1)
+
+        def build(*args):
+            net = Net()
+            instances.append((net, net.linear.weight.detach().clone()))
+            return net
+
+        rng = torch.random.get_rng_state()
+        with (
+            patch.object(engine, "public_data", return_value=(x, y)) as data,
+            patch.object(engine, "build", side_effect=build),
+            patch.object(engine, "evaluate", side_effect=AssertionError("No fits")),
+        ):
+            report = agreement.profile(task, {"X": "synthetic", "Y": "same"})
+        data.assert_called_once_with(task.id, "train")
+        self.assertEqual(report["X"], report["Y"])
+        self.assertEqual(len(instances), 6)
+        self.assertTrue(torch.equal(rng, torch.random.get_rng_state()))
+        self.assertTrue(torch.equal(initial, x))
+        for net, w in instances:
+            self.assertIsNone(net.linear.weight.grad)
+            self.assertTrue(torch.equal(net.linear.weight, w))
+            self.assertEqual(len(net.inputs), 4)
+            self.assertTrue(torch.equal(torch.cat(net.inputs), initial[:256]))
