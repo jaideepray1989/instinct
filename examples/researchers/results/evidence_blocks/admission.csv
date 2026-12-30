@@ -1,0 +1,43 @@
+task,draw,recalled,retained,available,count
+discovery.dnn.catalog-center,1,deepsets dcn ds-prototype-loo ds-edge-rank,deepsets dcn,,0
+discovery.dnn.compatibility,1,dcn deepsets dx-cross-matrix ds-taste-mnl,dcn dx-cross-matrix deepsets,dx-cross-matrix,1
+discovery.dnn.distinctiveness,1,deepsets dcn ds-deepset-center ds-relation-row,deepsets ds-deepset-center dcn,ds-deepset-center,1
+discovery.dnn.scarcity,1,deepsets dcn ds-deepset-exclusive ds-fspool-channel,deepsets ds-deepset-exclusive dcn,ds-deepset-exclusive,1
+discovery.dnn.specialist,1,dcn deepsets ds-scan-lse dx-pair-attention,dcn deepsets ds-scan-lse,ds-scan-lse,1
+discovery.dnn.substitutes,1,dcn deepsets metric ds-lattice-calibrator,dcn deepsets metric,,0
+discovery.dnn.veto,1,dcn deepsets ds-order-shortfall ds-order-bottleneck,dcn deepsets ds-order-shortfall ds-order-bottleneck,ds-order-bottleneck ds-order-shortfall,2
+discovery.gr.comeback,1,pointer gru4rec gh-copy-pointer gh-copy-scatter,pointer gru4rec gh-copy-pointer gh-copy-scatter,gh-copy-pointer gh-copy-scatter,2
+discovery.gr.coupled-signals,1,pointer gru4rec gh-position-mlp gh-copy-scatter,pointer gru4rec gh-position-mlp gh-copy-scatter,gh-copy-scatter gh-position-mlp,2
+discovery.gr.follow-through,1,pointer gru4rec gh-left-padding gh-copy-scatter,pointer gru4rec gh-copy-scatter,gh-copy-scatter,1
+discovery.gr.intent-blend,1,pointer gru4rec gh-multi-query-pool gh-gated-coordinate-max,pointer gru4rec gh-multi-query-pool,gh-multi-query-pool,1
+discovery.gr.organic-click,1,pointer gru4rec exposure gh-attention-event-bias,pointer gru4rec exposure gh-attention-event-bias,gh-attention-event-bias,1
+discovery.gr.price-fit,1,pointer gru4rec gh-attention-event-bias gh-copy-scatter,pointer gru4rec gh-attention-event-bias gh-copy-scatter,gh-attention-event-bias gh-copy-scatter,2
+discovery.gr.return-window,1,pointer gru4rec gh-right-aligned gh-copy-scatter,pointer gru4rec gh-right-aligned gh-copy-scatter,gh-copy-scatter gh-right-aligned,2
+discovery.dnn.catalog-center,2,deepsets dcn ds-prototype-loo ds-fspool-trim,deepsets dcn ds-prototype-loo,ds-prototype-loo,1
+discovery.dnn.compatibility,2,dcn deepsets dx-cross-matrix ds-metric-unit,dcn dx-cross-matrix deepsets,dx-cross-matrix,1
+discovery.dnn.distinctiveness,2,deepsets dcn ds-pna-flat ds-edge-rank,deepsets ds-pna-flat dcn,ds-pna-flat,1
+discovery.dnn.scarcity,2,deepsets dcn ds-deepset-exclusive ds-fspool-channel,deepsets ds-deepset-exclusive dcn,ds-deepset-exclusive,1
+discovery.dnn.specialist,2,dcn deepsets ds-scan-lse dx-pair-attention,dcn deepsets ds-scan-lse,ds-scan-lse,1
+discovery.dnn.substitutes,2,dcn deepsets ds-lattice-peak dx-cross-matrix,dcn dx-cross-matrix deepsets ds-lattice-peak,dx-cross-matrix,1
+discovery.dnn.veto,2,dcn deepsets ds-order-shortfall ds-order-bottleneck,deepsets ds-order-shortfall ds-order-bottleneck dcn,ds-order-bottleneck ds-order-shortfall,2
+discovery.gr.comeback,2,pointer gru4rec gh-copy-pointer gh-session-reset,pointer gh-copy-pointer gru4rec gh-session-reset,gh-copy-pointer,1
+discovery.gr.coupled-signals,2,pointer gru4rec gh-position-mlp gh-copy-scatter,pointer gh-copy-scatter gru4rec gh-position-mlp,gh-copy-scatter gh-position-mlp,2
+discovery.gr.follow-through,2,pointer gru4rec gh-left-padding gh-copy-scatter,pointer gh-copy-scatter gru4rec gh-left-padding,gh-copy-scatter gh-left-padding,2
+discovery.gr.intent-blend,2,pointer gru4rec gh-multi-query-pool copy,pointer gru4rec gh-multi-query-pool copy,gh-multi-query-pool,1
+discovery.gr.organic-click,2,pointer gru4rec exposure gh-attention-event-bias,pointer gru4rec exposure gh-attention-event-bias,gh-attention-event-bias,1
+discovery.gr.price-fit,2,pointer gru4rec gh-position-mlp,pointer gru4rec gh-position-mlp,gh-position-mlp,1
+discovery.gr.return-window,2,pointer gru4rec gh-right-aligned gh-copy-scatter,pointer gru4rec gh-right-aligned gh-copy-scatter,gh-copy-scatter gh-right-aligned,2
+discovery.dnn.catalog-center,3,deepsets dcn ds-prototype-loo ds-relation-row,deepsets dcn ds-relation-row,ds-relation-row,1
+discovery.dnn.compatibility,3,dcn deepsets ds-taste-mnl ds-metric-unit,dcn deepsets ds-taste-mnl,ds-taste-mnl,1
+discovery.dnn.distinctiveness,3,deepsets dcn ds-deepset-center ds-edge-rank,deepsets dcn ds-deepset-center ds-edge-rank,ds-deepset-center ds-edge-rank,2
+discovery.dnn.scarcity,3,deepsets dcn ds-deepset-exclusive ds-fspool-channel,deepsets dcn ds-deepset-exclusive,ds-deepset-exclusive,1
+discovery.dnn.specialist,3,dcn deepsets ds-scan-lse dx-pair-attention,dcn deepsets ds-scan-lse,ds-scan-lse,1
+discovery.dnn.substitutes,3,dcn deepsets ds-relation-symmetric metric,dcn deepsets metric,,0
+discovery.dnn.veto,3,dcn deepsets ds-order-shortfall ds-order-bottleneck,dcn deepsets ds-order-shortfall ds-order-bottleneck,ds-order-bottleneck ds-order-shortfall,2
+discovery.gr.comeback,3,pointer gru4rec gh-copy-pointer gh-category-filter,pointer gru4rec gh-copy-pointer,gh-copy-pointer,1
+discovery.gr.coupled-signals,3,pointer gru4rec gh-attention-event-bias gh-copy-scatter,pointer gru4rec gh-copy-scatter,gh-copy-scatter,1
+discovery.gr.follow-through,3,gru4rec pointer gh-left-padding gg-directional-session-channels,gru4rec pointer gh-left-padding,gh-left-padding,1
+discovery.gr.intent-blend,3,pointer gru4rec gh-multi-query-pool gg-autoregressive-item-spelling,pointer gru4rec gh-multi-query-pool gg-autoregressive-item-spelling,gh-multi-query-pool,1
+discovery.gr.organic-click,3,pointer gru4rec exposure gh-attention-event-bias,pointer gru4rec exposure gh-attention-event-bias,gh-attention-event-bias,1
+discovery.gr.price-fit,3,pointer gru4rec metric gh-copy-scatter,pointer gru4rec metric gh-copy-scatter,gh-copy-scatter,1
+discovery.gr.return-window,3,pointer gru4rec gh-decayed-support gh-copy-scatter,pointer gru4rec gh-copy-scatter gh-decayed-support,gh-copy-scatter gh-decayed-support,2

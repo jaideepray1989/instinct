@@ -1,0 +1,1037 @@
+{
+  "arithmetic-units": {
+    "kind": "paper",
+    "title": "Neural Arithmetic Units",
+    "url": "https://arxiv.org/abs/2001.05016",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Neural Arithmetic Units use separate constrained components for signed sums and products of selected inputs, with sparsity encouraging discrete choices.",
+    "limit": "A multiplicative unit can amplify scale differences between measurements and make training sensitive to initialization.",
+    "check": "Compare a product unit with a dense layer across several seeds and evaluate separately inside and outside the training range.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "attention-mil": {
+    "kind": "paper",
+    "title": "Attention-based Deep Multiple Instance Learning",
+    "url": "https://arxiv.org/abs/1802.04712",
+    "families": [
+      "sets"
+    ],
+    "idea": "Attention-based multiple instance learning assigns learned weights to instances and pools them into one order-invariant representation for bag classification.",
+    "limit": "A weight learned from a bag label need not measure the reliability of an individual observation.",
+    "check": "Replace attention with uniform weights while holding the instance encoder fixed and compare errors by bag size.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "byt5": {
+    "kind": "paper",
+    "title": "ByT5: Towards a token-free future with pre-trained byte-to-byte models",
+    "url": "https://arxiv.org/abs/2105.13626",
+    "families": [
+      "slm"
+    ],
+    "idea": "ByT5 adapts a Transformer to operate directly on byte sequences, exposing spelling and punctuation without a learned subword vocabulary.",
+    "limit": "A fixed sequence budget may cover less text with bytes, especially for multibyte characters.",
+    "check": "Compare byte and subword encoders on identical text spans and record both sequence lengths and inference time.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "byte-bpe": {
+    "kind": "blog",
+    "title": "How to train a new language model from scratch using Transformers and Tokenizers",
+    "url": "https://huggingface.co/blog/how-to-train",
+    "families": [
+      "slm"
+    ],
+    "idea": "The Hugging Face tutorial starts byte-pair encoding from all individual bytes and learns merges to represent frequent sequences with fewer tokens.",
+    "limit": "A merge across a prediction boundary can conceal which bytes are available as context.",
+    "check": "Train merges on training text only and compare raw bytes with segments tokenized independently on each side of a gap.",
+    "publisher": "Hugging Face",
+    "section": "2. Train a tokenizer"
+  },
+  "canine": {
+    "kind": "paper",
+    "title": "CANINE: Pre-training an Efficient Tokenization-Free Encoder for Language Representation",
+    "url": "https://arxiv.org/abs/2103.06874",
+    "families": [
+      "slm"
+    ],
+    "idea": "CANINE downsamples a character sequence before applying a deep Transformer to the shorter representation.",
+    "limit": "A compressed representation can obscure a one-character change that determines the label.",
+    "check": "Compare two downsampling strides on pairs differing in one character and vary its position within each stride.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "char-convnet": {
+    "kind": "paper",
+    "title": "Character-level Convolutional Networks for Text Classification",
+    "url": "https://arxiv.org/abs/1509.01626",
+    "families": [
+      "slm"
+    ],
+    "idea": "A character-level convolutional classifier learns local patterns directly from character sequences without requiring word segmentation.",
+    "limit": "Pooling can erase where a useful character pattern falls relative to the prediction site.",
+    "check": "Compare global pooling with a readout centered on the prediction site using identical character filters.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "character-rnn": {
+    "kind": "blog",
+    "title": "The Unreasonable Effectiveness of Recurrent Neural Networks",
+    "url": "https://karpathy.github.io/2015/05/21/rnn-effectiveness/",
+    "families": [
+      "slm"
+    ],
+    "idea": "Karpathy visualizes recurrent activations alongside next-character predictions to identify cells that may track whether text lies inside quotation marks.",
+    "limit": "Activation patterns alone cannot establish that a cell causes a particular prediction.",
+    "check": "Find a cell associated with quotation state on development text, then ablate it and a random control cell separately on held-out text.",
+    "publisher": "Andrej Karpathy",
+    "section": "Visualizing the predictions and the “neuron” firings in the RNN"
+  },
+  "choice-residual": {
+    "kind": "paper",
+    "title": "Theory-based residual neural networks: A synergy of discrete choice models and deep neural networks",
+    "url": "https://arxiv.org/abs/2010.11644",
+    "families": [
+      "dnn"
+    ],
+    "idea": "A weighted sum combines a specified choice utility with a neural utility, allowing the network to capture effects the simpler formula omits.",
+    "limit": "One branch can dominate through a larger output scale even with equal mixture weights.",
+    "check": "Fit both branches alone and together. Compare the within-slate spread of each contribution as the mixture weight changes.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "code2seq": {
+    "kind": "paper",
+    "title": "code2seq: Generating Sequences from Structured Representations of Code",
+    "url": "https://arxiv.org/abs/1808.01400",
+    "families": [
+      "slm"
+    ],
+    "idea": "Code2seq encodes a program as paths through its abstract syntax tree and lets a decoder attend to the paths relevant to each output.",
+    "limit": "Short or incomplete fragments may lack a valid parse, and syntax trees can discard formatting cues.",
+    "check": "Compare a byte encoder with and without syntax paths on parseable inputs and report the fraction of fragments that fail to parse.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "context-dependent-choice": {
+    "kind": "paper",
+    "title": "Discovering Context Effects from Raw Choice Data",
+    "url": "https://arxiv.org/abs/1902.03266",
+    "families": [
+      "dnn"
+    ],
+    "idea": "The context dependent random utility model sums the directed effects of all other alternatives on each candidate before applying a choice softmax.",
+    "limit": "An effect that appears only when two specific rivals occur together may escape an additive pair model.",
+    "check": "Keep two focal items fixed. Add two rivals separately and together, then test whether the changes in the focal log odds add up.",
+    "publisher": "arXiv",
+    "section": "Abstract and equation (1)"
+  },
+  "controlled-lattice": {
+    "kind": "blog",
+    "title": "TensorFlow Lattice: Flexible, controlled and interpretable ML",
+    "url": "https://blog.tensorflow.org/2020/02/tensorflow-lattice-flexible-controlled-and-interpretable-ML.html",
+    "families": [
+      "tabular",
+      "dnn"
+    ],
+    "idea": "Calibrators and lattice interactions can constrain responses to follow monotone trends, express a preferred range, or make a feature more influential as confidence rises.",
+    "limit": "The direction of a trust relationship is a modeling assumption.",
+    "check": "Compare an unconstrained interaction with a trust constraint while sweeping confidence and keeping the signal fixed.",
+    "publisher": "TensorFlow Blog",
+    "section": "Monotonicity and pairwise trust"
+  },
+  "controller-search": {
+    "kind": "paper",
+    "title": "Neural Architecture Search with Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1611.01578",
+    "families": [
+      "dnn",
+      "gr",
+      "sets",
+      "slm",
+      "tabular"
+    ],
+    "idea": "A recurrent controller samples model descriptions and uses validation accuracy as the reward for updating its search distribution.",
+    "limit": "A short search can reward easy optimization or validation noise instead of useful structure.",
+    "check": "Compare the controller with equal-budget independent proposals and evaluate the chosen models on new samples.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "copynet": {
+    "kind": "paper",
+    "title": "Incorporating Copying Mechanism in Sequence-to-Sequence Learning",
+    "url": "https://arxiv.org/abs/1603.06393",
+    "families": [
+      "gr"
+    ],
+    "idea": "CopyNet lets a decoder generate a token from its vocabulary or select it from the input sequence.",
+    "limit": "A repeated token can occur at several positions, while an item ranking requires one score per identity.",
+    "check": "Compare summing copy probabilities over matching positions with using only the most recent occurrence. Check that the final distribution sums to one.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "covisit": {
+    "kind": "blog",
+    "title": "Build Efficient Recommender Systems with Co-Visitation Matrices and NVIDIA cuDF",
+    "url": "https://developer.nvidia.com/blog/build-efficient-recommender-systems-with-co-visitation-matrices-and-rapids-cudf/",
+    "families": [
+      "gr"
+    ],
+    "idea": "The co-visitation example weights pairs by temporal proximity and gives more influence to candidates associated with recent session items.",
+    "limit": "Ordinal position cannot recover elapsed time when event timestamps are missing.",
+    "check": "Compare uniform counts, pairwise time decay and session recency weighting separately. Build counts from training sessions only.",
+    "publisher": "NVIDIA Technical Blog",
+    "section": "Going further"
+  },
+  "cyclical-basis": {
+    "kind": "blog",
+    "title": "Three Approaches to Encoding Time Information as Features for ML Models",
+    "url": "https://developer.nvidia.com/blog/three-approaches-to-encoding-time-information-as-features-for-ml-models/",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Repeating radial basis functions encode a cyclic variable by its distance to evenly spaced phase centers, giving a linear predictor local control over the cycle.",
+    "limit": "A misspecified period causes observations from different phases to share similar features.",
+    "check": "Compare repeating radial bases with a sine and cosine pair at the same period and inspect error near the cycle boundary.",
+    "publisher": "NVIDIA Technical Blog",
+    "section": "Approach #3: radial basis functions"
+  },
+  "deep-retrieval": {
+    "kind": "paper",
+    "title": "Deep Retrieval: Learning A Retrievable Structure for Large-Scale Recommendations",
+    "url": "https://arxiv.org/abs/2007.07203",
+    "families": [
+      "gr"
+    ],
+    "idea": "Deep Retrieval jointly learns discrete item codes and model parameters from interactions, then searches code paths with a beam to find candidates for reranking.",
+    "limit": "Popular interactions can dominate code learning and leave rare items on poorly supported paths.",
+    "check": "Hold beam width and reranker fixed and compare learned codes with a fixed assignment. Measure candidate recall by item frequency.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "deeper-gcn": {
+    "kind": "paper",
+    "title": "DeeperGCN: All You Need to Train Deeper GCNs",
+    "url": "https://arxiv.org/abs/2006.07739",
+    "families": [
+      "sets"
+    ],
+    "idea": "DeeperGCN uses differentiable aggregation functions that span mean-like and max-like pooling of neighboring messages.",
+    "limit": "Pooling that favors the largest response can amplify an isolated noisy measurement.",
+    "check": "Hold message normalization fixed and compare learned pooling with a mean and a maximum as noise increases.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "dien": {
+    "kind": "paper",
+    "title": "Deep Interest Evolution Network for Click-Through Rate Prediction",
+    "url": "https://arxiv.org/abs/1809.03672",
+    "families": [
+      "gr"
+    ],
+    "idea": "DIEN supervises intermediate interest states with an auxiliary loss and uses candidate-aware attention to update those interests over time.",
+    "limit": "Repeating the interest update for every candidate can make full-catalog scoring expensive.",
+    "check": "Replace candidate-aware attention with a shared session update while retaining auxiliary supervision. Compare ranking quality and scoring time.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "diverse-metric": {
+    "kind": "paper",
+    "title": "Improved Diversity-Promoting Collaborative Metric Learning for Recommendation",
+    "url": "https://arxiv.org/abs/2409.01012",
+    "families": [
+      "dnn"
+    ],
+    "idea": "Several vectors represent a user’s interests. An item takes its distance from the nearest vector, with a regularizer controlling diversity among the vectors.",
+    "limit": "Several interest vectors may collapse to the same location or rarely win a match.",
+    "check": "Compare one and several interest vectors at a fixed total embedding size. Count how often each vector supplies the minimum distance.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "doordash-substitutions": {
+    "kind": "blog",
+    "title": "Evolving DoorDash’s Substitution Recommendations Algorithm",
+    "url": "https://careersatdoordash.com/blog/evolving-doordashs-substitution-recommendations-algorithm/",
+    "families": [
+      "dnn"
+    ],
+    "idea": "DoorDash combines item embeddings with an encoding of dense features, computes explicit feature interactions and passes them to a network that scores substitutions.",
+    "limit": "Semantic proximity alone may overlook a mismatch in a practical constraint such as package size.",
+    "check": "Remove the explicit interactions while retaining the same embeddings. Inspect errors on pairs with similar descriptions and different quantities.",
+    "publisher": "DoorDash Engineering",
+    "section": "Phase 3: Deep learning recommendations model"
+  },
+  "dsi": {
+    "kind": "paper",
+    "title": "Transformer Memory as a Differentiable Search Index",
+    "url": "https://arxiv.org/abs/2202.06991",
+    "families": [
+      "gr"
+    ],
+    "idea": "The Differentiable Search Index trains a sequence model to emit a document identifier directly from a text query.",
+    "limit": "An arbitrary identifier scheme may offer little structure for generalizing across related items.",
+    "check": "Compare atomic item identifiers with multi-token codes at equal training budgets. Count invalid codes separately from incorrect valid predictions.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "dual-propensity": {
+    "kind": "paper",
+    "title": "Unbiased Learning to Rank with Unbiased Propensity Estimation",
+    "url": "https://arxiv.org/abs/1804.05938",
+    "families": [
+      "dnn",
+      "gr"
+    ],
+    "idea": "Dual learning fits a relevance ranker and a propensity model together from click data, using each model to correct the training signal for the other.",
+    "limit": "When exposure and relevance move together, click logs alone may give weak evidence about which caused a click.",
+    "check": "Keep the ranker architecture fixed and compare learned propensities with known examination rates on synthetic click logs.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "egnn": {
+    "kind": "paper",
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "url": "https://arxiv.org/abs/2102.09844",
+    "families": [
+      "sets"
+    ],
+    "idea": "E(n)-equivariant graph networks update geometric representations so that rotations, translations, reflections and node permutations transform outputs consistently.",
+    "limit": "A fully rotation-invariant scalar readout cannot preserve dependence on a specific coordinate axis.",
+    "check": "Rotate the coordinates while preserving pairwise distances and test whether the change in prediction matches the intended symmetry.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "fill-middle": {
+    "kind": "paper",
+    "title": "Efficient Training of Language Models to Fill in the Middle",
+    "url": "https://arxiv.org/abs/2207.14255",
+    "families": [
+      "slm"
+    ],
+    "idea": "Fill-in-the-middle training moves a missing span after its prefix and suffix so a causal language model can condition on both sides.",
+    "limit": "This transformation assumes access to the suffix at inference and cannot supply future evidence in ordinary continuation.",
+    "check": "On held-out gaps, mask only the suffix and compare the probability of the missing span against the full-context prediction.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "fossil": {
+    "kind": "paper",
+    "title": "Fusing Similarity Models with Markov Chains for Sparse Sequential Recommendation",
+    "url": "https://arxiv.org/abs/1609.09152",
+    "families": [
+      "gr"
+    ],
+    "idea": "Fossil combines item similarity over a user’s history with a Markov model of recent transitions.",
+    "limit": "A short session may provide little independent evidence of long-term taste.",
+    "check": "Remove each score component in turn and compare next-item ranks when recent items differ from the earlier history.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "fspool": {
+    "kind": "paper",
+    "title": "FSPool: Learning Set Representations with Featurewise Sort Pooling",
+    "url": "https://arxiv.org/abs/1906.02795",
+    "families": [
+      "sets"
+    ],
+    "idea": "FSPool sorts each feature across the set before pooling, making ranks available without relying on input order.",
+    "limit": "Sorting channels separately loses which feature values occurred together unless the encoder captures that relationship first.",
+    "check": "Shuffle one channel independently of the others and compare sorting before and after a joint row encoder.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "gami-net": {
+    "kind": "paper",
+    "title": "GAMI-Net: An Explainable Neural Network based on Generalized Additive Models with Structured Interactions",
+    "url": "https://arxiv.org/abs/2003.07132",
+    "families": [
+      "tabular"
+    ],
+    "idea": "GAMI-Net first fits separate effects of individual features and then trains pairwise subnetworks on the remaining residuals.",
+    "limit": "Requiring a main effect before admitting an interaction can miss pairs that matter only together.",
+    "check": "Compare the interaction selection rule with unrestricted pairs on centered inputs whose product drives the response.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "gated-conv-lm": {
+    "kind": "paper",
+    "title": "Language Modeling with Gated Convolutional Networks",
+    "url": "https://arxiv.org/abs/1612.08083",
+    "families": [
+      "slm"
+    ],
+    "idea": "Gated convolutional language models stack finite-context filters and learn which responses to pass to the next layer.",
+    "limit": "Cues outside the receptive field cannot affect a prediction even when present in the input.",
+    "check": "Replace the gates with pointwise activations at the same receptive field and compare errors by cue distance.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "gated-state": {
+    "kind": "blog",
+    "title": "Understanding LSTM Networks",
+    "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+    "families": [
+      "gr",
+      "slm"
+    ],
+    "idea": "An LSTM carries a cell state across steps. Gates control retention, newly written information and exposure of the state.",
+    "limit": "Replacing explicit event access with a single state can make it hard to recover a precise repeated occurrence.",
+    "check": "Compare a gated summary with direct attention over the same sequence and separately examine long gaps.",
+    "publisher": "Christopher Olah",
+    "section": "Step-by-Step LSTM Walk Through"
+  },
+  "graph-message-passing": {
+    "kind": "blog",
+    "title": "Graph neural networks in TensorFlow",
+    "url": "https://research.google/blog/graph-neural-networks-in-tensorflow/",
+    "families": [
+      "sets"
+    ],
+    "idea": "Repeated message passing lets a node collect information from progressively more distant neighbors before a prediction is made.",
+    "limit": "Additional rounds expand the neighborhood and can mix observations from distinct clusters.",
+    "check": "Compare one and two rounds on a fixed graph, then inspect errors for nodes near the boundaries of clusters.",
+    "publisher": "Google Research",
+    "section": "GNNs: Making predictions for an object in context"
+  },
+  "groupwise-scoring": {
+    "kind": "paper",
+    "title": "Learning Groupwise Multivariate Scoring Functions Using Deep Neural Networks",
+    "url": "https://arxiv.org/abs/1811.04415",
+    "families": [
+      "dnn"
+    ],
+    "idea": "A shared network scores several candidates jointly. Each candidate collects the scores it receives across the groups that contain it.",
+    "limit": "Enumerating every ordered group becomes expensive as group size grows.",
+    "check": "Keep the ranking loss fixed and compare singleton scoring with all ordered pairs. Measure latency and the effect of removing a close rival.",
+    "publisher": "arXiv",
+    "section": "Abstract and Figure 1"
+  },
+  "hgn": {
+    "kind": "paper",
+    "title": "Hierarchical Gating Networks for Sequential Recommendation",
+    "url": "https://arxiv.org/abs/1906.09217",
+    "families": [
+      "gr"
+    ],
+    "idea": "Hierarchical Gating Networks select features within historical items and then select whole items, alongside explicit item-to-item products.",
+    "limit": "A gate on an entire event can discard useful attributes along with noisy ones.",
+    "check": "Disable the feature and event gates one at a time, keeping the item products fixed. Test cases where engagement signals disagree.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "hstu": {
+    "kind": "paper",
+    "title": "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations",
+    "url": "https://arxiv.org/abs/2402.17152",
+    "families": [
+      "gr"
+    ],
+    "idea": "HSTU applies a pointwise nonlinearity to attention scores and normalizes after aggregating values, allowing the amount of matching history to affect the pooled signal.",
+    "limit": "Repeated accidental exposures can also increase the amount of matching history.",
+    "check": "Compare pointwise and softmax attention with identical projections. Duplicate a low-engagement event and track the change in its item score.",
+    "publisher": "arXiv",
+    "section": "Section 3.1, Pointwise aggregated attention"
+  },
+  "hypernetworks": {
+    "kind": "paper",
+    "title": "HyperNetworks",
+    "url": "https://arxiv.org/abs/1609.09106",
+    "families": [
+      "tabular"
+    ],
+    "idea": "A hypernetwork generates the weights of another network and both networks learn jointly through backpropagation.",
+    "limit": "Generating a full weight matrix from a small conditioning vector can add more parameters than a shared predictor needs.",
+    "check": "Compare a context-generated final layer with a fixed layer that receives the same context as additional inputs at similar parameter counts.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "implicit-mnar": {
+    "kind": "paper",
+    "title": "Unbiased Recommender Learning from Missing-Not-At-Random Implicit Feedback",
+    "url": "https://arxiv.org/abs/1909.03601",
+    "families": [
+      "gr"
+    ],
+    "idea": "The authors model clicks as partially observed preferences and clip a relevance loss estimator to trade some bias for lower variance.",
+    "limit": "A placement feature alone does not establish the probability that a user saw an item.",
+    "check": "On logs with known exposure probabilities, vary clipping strength and report loss variability and ranking quality by exposure level.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "instance-selection": {
+    "kind": "paper",
+    "title": "Learning to Explain: An Information-Theoretic Perspective on Model Interpretation",
+    "url": "https://arxiv.org/abs/1802.07814",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Learning to Explain trains a selector to choose features for each example by estimating how much they reveal about an existing model’s response.",
+    "limit": "A selector trained to mimic a model can preserve the model’s mistakes.",
+    "check": "Compare example-specific selections with a fixed subset of the same size and measure both agreement with the model and error against labels.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "janossy": {
+    "kind": "paper",
+    "title": "Janossy Pooling: Learning Deep Permutation-Invariant Functions for Variable-Size Inputs",
+    "url": "https://arxiv.org/abs/1811.01900",
+    "families": [
+      "sets"
+    ],
+    "idea": "Janossy pooling averages an order-sensitive model over input permutations and can restrict interactions to small tuples to reduce cost.",
+    "limit": "A finite random sample of permutations can leave the prediction sensitive to row order.",
+    "check": "On small sets, compare exact averaging with sampled permutations and measure output variation across input shuffles.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "lag-embeddings": {
+    "kind": "blog",
+    "title": "How to Build a Winning Deep Learning Powered Recommender System-Part 3",
+    "url": "https://developer.nvidia.com/blog/how-to-build-a-winning-deep-learning-powered-recommender-system-part-3/",
+    "families": [
+      "gr"
+    ],
+    "idea": "NVIDIA’s trip model shares city and country embedding tables across lags and concatenates the recent embeddings in a fixed order before a feedforward network.",
+    "limit": "The fixed window omits earlier visits, and changing the order of lag fields changes the model input.",
+    "check": "Compare an ordered lag vector with a pooled history using the same embedding tables. Vary the window while tracking performance on delayed returns.",
+    "publisher": "NVIDIA Technical Blog",
+    "section": "MLP with Session-based Matrix Factorization head (MLP-SMF)"
+  },
+  "lattice-calibration": {
+    "kind": "blog",
+    "title": "TensorFlow Lattice: Flexibility Empowered by Prior Knowledge",
+    "url": "https://research.google/blog/tensorflow-lattice-flexibility-empowered-by-prior-knowledge/",
+    "families": [
+      "tabular"
+    ],
+    "idea": "A calibrated lattice transforms each numerical input separately before interpolating a multidimensional table that can enforce monotonicity along chosen axes.",
+    "limit": "An incorrect monotonicity constraint rules out responses that peak inside the observed range.",
+    "check": "Sweep one feature with the others fixed and compare the same lattice with and without the monotonicity constraint.",
+    "publisher": "Google Research",
+    "section": "Pre-built Estimators"
+  },
+  "lattice-monotone": {
+    "kind": "paper",
+    "title": "Deep Lattice Networks and Partial Monotonic Functions",
+    "url": "https://arxiv.org/abs/1709.06680",
+    "families": [
+      "dnn",
+      "tabular"
+    ],
+    "idea": "Stack calibrated scalar inputs, linear embeddings and lattice ensembles. Constrain the paths of selected features to preserve order.",
+    "limit": "A signed preference can flip a feature’s effect. Only impose shape constraints when the direction is justified.",
+    "check": "Hold capacity fixed and sweep the constrained features under different conditioning values.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "linear-context-logit": {
+    "kind": "paper",
+    "title": "Learning Interpretable Feature Context Effects in Discrete Choice",
+    "url": "https://arxiv.org/abs/2009.03417",
+    "families": [
+      "dnn"
+    ],
+    "idea": "Linear context logit adjusts attribute weights with a learned matrix applied to the mean feature vector of the available options.",
+    "limit": "Two slates with identical means can contain very different clusters of competitors.",
+    "check": "Keep the focal items and slate mean unchanged while spreading the remaining items apart. Compare with a model that also observes dispersion.",
+    "publisher": "arXiv",
+    "section": "Section 3.1, Linear Context Logit"
+  },
+  "listwise-context": {
+    "kind": "paper",
+    "title": "Learning a Deep Listwise Context Model for Ranking Refinement",
+    "url": "https://arxiv.org/abs/1804.05936",
+    "families": [
+      "dnn"
+    ],
+    "idea": "A recurrent encoder reads the leading results of a first ranking to build a local query context for rescoring them.",
+    "limit": "The encoder can inherit arbitrary ordering among tied results.",
+    "check": "Randomize the order within tied groups and compare score variation against an order-independent context encoder.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "low-rank-adapters": {
+    "kind": "paper",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "families": [
+      "slm",
+      "gr"
+    ],
+    "idea": "Represent a trainable change to a frozen pretrained matrix as a product of two small matrices.",
+    "limit": "A residual tower that retrains the parent is a different intervention. A low rank can constrain useful directions.",
+    "check": "Compare adapter ranks at a fixed parameter budget and verify that the base weights remain frozen.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "megabyte": {
+    "kind": "paper",
+    "title": "MEGABYTE: Predicting Million-byte Sequences with Multiscale Transformers",
+    "url": "https://arxiv.org/abs/2305.07185",
+    "families": [
+      "slm"
+    ],
+    "idea": "MEGABYTE groups bytes into patches and splits autoregressive modeling between a global network across patches and a local network inside each patch.",
+    "limit": "For short sequences, patch boundaries can split a useful pattern with little computational benefit.",
+    "check": "Shift a fixed byte pattern across a patch boundary and compare its prediction with that of a flat byte decoder.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "merlin-sessions": {
+    "kind": "blog",
+    "title": "Transformers4Rec: Building Session-Based Recommendations with an NVIDIA Merlin Library",
+    "url": "https://developer.nvidia.com/blog/transformers4rec-building-session-based-recommendations-with-an-nvidia-merlin-library/",
+    "families": [
+      "gr"
+    ],
+    "idea": "The Merlin pipeline sorts interactions by time within sessions and reuses the same categorical mappings and numerical normalization at training and serving.",
+    "limit": "Sorting or transforming event fields separately can detach engagement values from the items that produced them.",
+    "check": "Replay the same raw session through both pipelines and compare ordered item IDs, aligned numeric values and output logits.",
+    "publisher": "NVIDIA Technical Blog",
+    "section": "Steps for building an end-to-end, session-based recommendation pipeline using NVIDIA Merlin"
+  },
+  "mind-routing": {
+    "kind": "paper",
+    "title": "Multi-Interest Network with Dynamic Routing for Recommendation at Tmall",
+    "url": "https://arxiv.org/abs/1904.08030",
+    "families": [
+      "gr"
+    ],
+    "idea": "MIND uses capsule routing to cluster past behavior into multiple interest vectors and label-aware attention to train the representations.",
+    "limit": "Short histories may leave several interest vectors redundant or unsupported.",
+    "check": "Compare one and several interests at the same total embedding width. Measure similarity between interest vectors and overlap between their retrieved items.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "mixed-entity-ranking": {
+    "kind": "blog",
+    "title": "Homepage Recommendation with Exploitation and Exploration",
+    "url": "https://careersatdoordash.com/blog/homepage-recommendation-with-exploitation-and-exploration/",
+    "families": [
+      "dnn"
+    ],
+    "idea": "DoorDash represents single stores and carousels in the same hierarchy, using a shared network to predict conversion for either type of candidate.",
+    "limit": "Clipping a long carousel can hide a useful item, while padding shorter ones can reveal their type.",
+    "check": "Compare the shared ranker with separate models calibrated on the same holdout. Check calibration by entity type and carousel length.",
+    "publisher": "DoorDash Engineering",
+    "section": "Building a universal ranker to empower exploitation"
+  },
+  "narm": {
+    "kind": "paper",
+    "title": "Neural Attentive Session-based Recommendation",
+    "url": "https://arxiv.org/abs/1711.04725",
+    "families": [
+      "gr"
+    ],
+    "idea": "NARM combines an encoding of session order with an attention summary of intent, then scores items by a bilinear match.",
+    "limit": "A single summary of intent can blur distinct goals within a session.",
+    "check": "Keep the scoring layer fixed and replace attention with a uniform average. Compare rankings on sessions with and without a recent category switch.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "network-debugging": {
+    "kind": "blog",
+    "title": "A Recipe for Training Neural Networks",
+    "url": "https://karpathy.github.io/2019/04/25/recipe/",
+    "families": [
+      "dnn",
+      "gr",
+      "sets",
+      "slm",
+      "tabular"
+    ],
+    "idea": "Check the training pipeline with a simple baseline and a tiny-batch overfit test before adding capacity. Verify that changing an input actually changes the intended prediction.",
+    "limit": "A tiny-batch fit checks optimization and connectivity, not generalization or model selection.",
+    "check": "Use a disposable development example to test the data path, target alignment and gradients before a budgeted comparison.",
+    "publisher": "Andrej Karpathy",
+    "section": "Set up the end-to-end training/evaluation skeleton"
+  },
+  "node-ensemble": {
+    "kind": "paper",
+    "title": "Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data",
+    "url": "https://arxiv.org/abs/1909.06312",
+    "families": [
+      "tabular"
+    ],
+    "idea": "NODE arranges differentiable ensembles of oblivious decision trees in layers so later splits can use features learned by earlier layers.",
+    "limit": "A stack of threshold decisions may approximate smooth trends poorly between sparsely observed values.",
+    "check": "Compare one layer with a deeper ensemble at a fixed total tree count and inspect predictions along a continuous feature sweep.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "order-embeddings": {
+    "kind": "paper",
+    "title": "Order-Embeddings of Images and Language",
+    "url": "https://arxiv.org/abs/1511.06361",
+    "families": [
+      "dnn"
+    ],
+    "idea": "Order embeddings penalize only coordinate differences that violate a directed partial order, using the squared norm of their positive parts.",
+    "limit": "All pairs that satisfy every constraint have zero penalty, leaving their relative quality unresolved.",
+    "check": "Compare one-sided and symmetric squared distances on matched pairs that differ only in the direction of a single deviation.",
+    "publisher": "arXiv",
+    "section": "Section 2.2, Penalizing Order Violations, equation (2)"
+  },
+  "pcmc-net": {
+    "kind": "paper",
+    "title": "PCMC-Net: Feature-based Pairwise Choice Markov Chains",
+    "url": "https://arxiv.org/abs/1909.11553",
+    "families": [
+      "dnn"
+    ],
+    "idea": "PCMC-Net predicts directed transition rates from pairs of alternatives and chooser features. The stationary distribution of the resulting chain gives choice probabilities.",
+    "limit": "A stationary distribution requires a numerical solve for each slate and can be sensitive to weak links between groups.",
+    "check": "Compare the stationary probabilities with normalized incoming rate sums. Track latency and rank reversals on nearly disconnected groups.",
+    "publisher": "arXiv",
+    "section": "Abstract and Section 3.1, Architecture"
+  },
+  "personalized-reranking": {
+    "kind": "paper",
+    "title": "Personalized Re-ranking for Recommendation",
+    "url": "https://arxiv.org/abs/1904.06813",
+    "families": [
+      "dnn"
+    ],
+    "idea": "A Transformer reranks an existing candidate list using interactions among item features and a pretrained user representation.",
+    "limit": "A user embedding may carry little information for people absent from pretraining.",
+    "check": "Hold the candidate list fixed and replace user embeddings with a shared vector. Compare the change for familiar and unseen users.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "pinnerformer": {
+    "kind": "paper",
+    "title": "PinnerFormer: Sequence Modeling for User Representation at Pinterest",
+    "url": "https://arxiv.org/abs/2205.04507",
+    "families": [
+      "gr"
+    ],
+    "idea": "PinnerFormer trains a sequence representation against multiple future actions to capture interests that persist beyond the next interaction.",
+    "limit": "Later actions may reflect a different goal, and training requires observations beyond the immediate target.",
+    "check": "Where future observations exist, hold the evaluation horizon fixed and compare next-action supervision with a longer target window.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "playlist-towers": {
+    "kind": "blog",
+    "title": "Scaling deep retrieval with TensorFlow Recommenders and Vertex AI Matching Engine",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture",
+    "families": [
+      "gr"
+    ],
+    "idea": "Google Cloud’s playlist example encodes playlists and tracks separately, using track features so the candidate tower can represent tracks absent during training.",
+    "limit": "An item ID alone cannot describe a new track, and shared metadata may obscure distinctions between variants.",
+    "check": "Hold out complete items while retaining examples of their attributes. Compare retrieval with and without candidate metadata.",
+    "publisher": "Google Cloud Blog",
+    "section": "Feature engineering"
+  },
+  "pointconv": {
+    "kind": "paper",
+    "title": "PointConv: Deep Convolutional Networks on 3D Point Clouds",
+    "url": "https://arxiv.org/abs/1811.07246",
+    "families": [
+      "sets"
+    ],
+    "idea": "PointConv learns convolution weights from local coordinates and uses kernel density estimates to account for uneven sampling of a point cloud.",
+    "limit": "Density correction can remove useful information when clusters themselves indicate importance.",
+    "check": "Disable only the density correction and compare the two models under both uniform sampling and localized oversampling.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "positive-derivative": {
+    "kind": "paper",
+    "title": "Unconstrained Monotonic Neural Networks",
+    "url": "https://arxiv.org/abs/1908.05164",
+    "families": [
+      "dnn",
+      "tabular"
+    ],
+    "idea": "Parameterize a monotone scalar transformation through a network that outputs its positive derivative.",
+    "limit": "Numerical integration adds cost, and a single monotone direction cannot express an interior optimum.",
+    "check": "Compare a monotone transform of distance to an unconstrained scalar head on both sides of the preferred level.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "probabilistic-metric": {
+    "kind": "paper",
+    "title": "Probabilistic Metric Learning with Adaptive Margin for Top-K Recommendation",
+    "url": "https://arxiv.org/abs/2101.04849",
+    "families": [
+      "dnn"
+    ],
+    "idea": "The recommender represents users and items as Gaussian distributions and measures their proximity with Wasserstein distance.",
+    "limit": "Estimating a separate spread for each embedding can be unreliable when interactions are scarce.",
+    "check": "Tie the covariance across embeddings and compare with learned covariances while fixing the margin rule. Break out results by interaction frequency.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "prototype-distance": {
+    "kind": "paper",
+    "title": "Prototypical Networks for Few-shot Learning",
+    "url": "https://arxiv.org/abs/1703.05175",
+    "families": [
+      "dnn"
+    ],
+    "idea": "Prototypical networks average embedded examples of each class and use distances to those class centers to classify a query.",
+    "limit": "A single center for an unlabeled slate may lie between distinct groups and represent neither well.",
+    "check": "Compare distances to a shared center and to the nearest of two fitted centers on single-cluster and mixed slates.",
+    "publisher": "arXiv",
+    "section": "Section 2.2, Model, equations (1) and (2)"
+  },
+  "ranking-gam": {
+    "kind": "blog",
+    "title": "Advances in TF-Ranking",
+    "url": "https://research.google/blog/advances-in-tf-ranking/",
+    "families": [
+      "dnn"
+    ],
+    "idea": "A neural ranking additive model gives each item feature its own scoring function. Query context determines the importance of those scores.",
+    "limit": "A weighted sum of individual feature scores can miss interactions between two item attributes.",
+    "check": "Compare context-dependent and constant weights using the same feature functions. Plot each contribution as the query changes.",
+    "publisher": "Google Research",
+    "section": "Interpretable Learning-to-Rank"
+  },
+  "rax-ranking": {
+    "kind": "blog",
+    "title": "Rax: Composable Learning-to-Rank Using JAX",
+    "url": "https://research.google/blog/rax-composable-learning-to-rank-using-jax/",
+    "families": [
+      "dnn"
+    ],
+    "idea": "Rax converts a ranking metric into a differentiable approximation and can add Gumbel noise to scores to sample nearby rankings.",
+    "limit": "The surrogate may favor a different ordering from the exact metric, especially around the cutoff.",
+    "check": "Train the same architecture with smooth and noise-perturbed losses and compare the exact held-out ranking metric.",
+    "publisher": "Google Research",
+    "section": "Approximate Metric Optimization"
+  },
+  "repeatnet": {
+    "kind": "paper",
+    "title": "RepeatNet: A Repeat Aware Neural Recommendation Machine for Session-based Recommendation",
+    "url": "https://arxiv.org/abs/1812.02646",
+    "families": [
+      "gr"
+    ],
+    "idea": "RepeatNet learns when to recommend an item from the session history and when to explore the rest of the catalog.",
+    "limit": "A fixed preference for repeats can misallocate probability when the purpose of a session changes.",
+    "check": "Replace the learned repeat probability with a global rate and compare log loss on repeat and novel targets separately.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "retrieval-towers": {
+    "kind": "blog",
+    "title": "Introducing TensorFlow Recommenders",
+    "url": "https://blog.tensorflow.org/2020/09/introducing-tensorflow-recommenders.html",
+    "families": [
+      "dnn",
+      "gr"
+    ],
+    "idea": "Separate user and candidate encoders produce representations for retrieval. An in-batch objective contrasts paired embeddings against other candidates.",
+    "limit": "A tower computed independently of the slate cannot see competition among the current alternatives.",
+    "check": "Compare a two-tower score with a context-aware reranker using identical candidates.",
+    "publisher": "TensorFlow Blog",
+    "section": "Two-tower model and retrieval task"
+  },
+  "rumnet": {
+    "kind": "paper",
+    "title": "Representing Random Utility Choice Models with Neural Networks",
+    "url": "https://arxiv.org/abs/2207.12877",
+    "families": [
+      "dnn"
+    ],
+    "idea": "RUMnets approximate random utility choice by averaging over sampled sources of preference variation in a neural model.",
+    "limit": "Extra samples increase cost and can have little effect when preferences vary weakly.",
+    "check": "Vary the sample count at fixed network width and measure stability of predicted choice probabilities across independent draws.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "semantic-id-beam": {
+    "kind": "blog",
+    "title": "How Generative Recommenders Are Redefining RecSys at Scale",
+    "url": "https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/",
+    "families": [
+      "gr"
+    ],
+    "idea": "NVIDIA’s semantic ID decoder shares cached history across beams while tracking generated tokens and ancestry separately for each candidate path.",
+    "limit": "Cache sharing saves little work for tiny histories, and a narrow beam can discard high-probability complete codes.",
+    "check": "On a small catalog, compare beam results with exhaustive joint scoring of valid codes. Check output equivalence with and without cache sharing.",
+    "publisher": "NVIDIA Technical Blog",
+    "section": "Semantic ID-GR"
+  },
+  "session-multimodal": {
+    "kind": "paper",
+    "title": "Transformers with multi-modal features and post-fusion context for e-commerce session-based recommendation",
+    "url": "https://arxiv.org/abs/2107.05124",
+    "families": [
+      "gr"
+    ],
+    "idea": "The session model combines tabular events with text and image vectors and ensembles Transformers trained to predict or reconstruct sequence elements.",
+    "limit": "Content embeddings may be unavailable, and reconstruction can use context absent at prediction time.",
+    "check": "With a fixed causal encoder, compare item IDs alone with IDs plus aligned event attributes. Shuffle attributes within sessions to test whether alignment matters.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "setrank": {
+    "kind": "paper",
+    "title": "SetRank: Learning a Permutation-Invariant Ranking Model for Information Retrieval",
+    "url": "https://arxiv.org/abs/1912.05891",
+    "families": [
+      "dnn"
+    ],
+    "idea": "SetRank uses self-attention across candidates so each representation includes competitors and moves with its candidate when the input is reordered.",
+    "limit": "Encoding arbitrary row numbers as positions can break this symmetry.",
+    "check": "Shuffle rows in evaluation mode, undo the permutation on the logits and report the largest absolute discrepancy.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "soft-medoid": {
+    "kind": "paper",
+    "title": "Reliable Graph Neural Networks via Robust Aggregation",
+    "url": "https://arxiv.org/abs/2010.15651",
+    "families": [
+      "sets"
+    ],
+    "idea": "Soft Medoid gives observations near the center of a graph neighborhood more influence through a differentiable version of medoid pooling.",
+    "limit": "Downweighting isolated points can suppress a real peak when the target depends on extremes.",
+    "check": "Compare the mean and Soft Medoid as one observation moves progressively farther from a fixed cluster.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "sr-gnn": {
+    "kind": "paper",
+    "title": "Session-based Recommendation with Graph Neural Networks",
+    "url": "https://arxiv.org/abs/1811.00855",
+    "families": [
+      "gr"
+    ],
+    "idea": "SR-GNN encodes observed item transitions in a session graph and uses attention to combine current interest with a broader session preference.",
+    "limit": "Collapsing repeated visits into one node can obscure which visit preceded a particular transition.",
+    "check": "Reverse the transition edges while preserving node features and the final item. Compare ranks on sessions that revisit an item.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "stochastic-gates": {
+    "kind": "paper",
+    "title": "Feature Selection using Stochastic Gates",
+    "url": "https://arxiv.org/abs/1810.04247",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Stochastic gates use a continuous approximation to binary feature selection so a model can learn a sparse subset while fitting its prediction loss.",
+    "limit": "A single global subset can discard a feature that matters only in a rare operating regime.",
+    "check": "Vary the sparsity penalty and track both the retained features and prediction error separately for each regime.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "tabm": {
+    "kind": "paper",
+    "title": "TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling",
+    "url": "https://arxiv.org/abs/2410.24210",
+    "families": [
+      "tabular"
+    ],
+    "idea": "TabM trains several predictors together in a multilayer perceptron that shares most weights and yields multiple predictions per row.",
+    "limit": "Highly correlated errors across the predictors can limit the benefit of averaging.",
+    "check": "Compare the averaged output with individual predictions and measure pairwise residual correlations on held-out rows.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "tastenet": {
+    "kind": "paper",
+    "title": "A Neural-embedded Choice Model: TasteNet-MNL Modeling Taste Heterogeneity with Flexibility and Interpretability",
+    "url": "https://arxiv.org/abs/2002.00922",
+    "families": [
+      "dnn"
+    ],
+    "idea": "TasteNet turns chooser features into personal coefficients for an explicit utility function in a multinomial logit model.",
+    "limit": "A fixed sign constraint on a coefficient rules out users who prefer opposite directions on that attribute.",
+    "check": "Compare shared and query-dependent coefficients. Perturb one attribute at a time and inspect which users reverse the direction of preference.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "temperature": {
+    "kind": "paper",
+    "title": "On Calibration of Modern Neural Networks",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "families": [
+      "slm",
+      "dnn",
+      "gr"
+    ],
+    "idea": "A single temperature rescales logits to adjust confidence after training. Architecture depth, width and normalization can affect calibration.",
+    "limit": "Positive global scaling preserves item order and cannot directly improve rank metrics.",
+    "check": "Compare calibration and ranking separately, using a calibration split disjoint from the evaluation examples.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "traffic-graphs": {
+    "kind": "blog",
+    "title": "Traffic prediction with advanced Graph Neural Networks",
+    "url": "https://deepmind.google/blog/traffic-prediction-with-advanced-graph-neural-networks/",
+    "families": [
+      "sets"
+    ],
+    "idea": "DeepMind represents road segments as nodes and connects segments along roads and across intersections so a shared model can process routes of different lengths.",
+    "limit": "Proximity in space alone may connect observations that have no physical influence on one another.",
+    "check": "Compare edges from known connectivity with equally sparse edges based only on distance, keeping node features fixed.",
+    "publisher": "Google DeepMind",
+    "section": "On the road to novel machine learning architectures for traffic prediction"
+  },
+  "transrec": {
+    "kind": "paper",
+    "title": "Translation-based Recommendation",
+    "url": "https://arxiv.org/abs/1707.02410",
+    "families": [
+      "gr"
+    ],
+    "idea": "TransRec uses a user-specific translation of the previous item in an embedding space to locate likely successors.",
+    "limit": "Anonymous sessions do not supply the stable user identity needed to learn a personal translation.",
+    "check": "Compare a shared translation with one inferred from the session prefix, holding the last item and candidate embeddings fixed.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "tree-retrieval": {
+    "kind": "paper",
+    "title": "Learning Tree-based Deep Model for Recommender Systems",
+    "url": "https://arxiv.org/abs/1801.02294",
+    "families": [
+      "gr"
+    ],
+    "idea": "The tree-based retrieval model scores user interest in progressively finer groups of items as it descends a learned hierarchy.",
+    "limit": "Pruning a broad group early can exclude its strongest individual candidate.",
+    "check": "Compare full leaf scoring with a limited number of retained branches and count how often the best leaf is lost at each level.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  },
+  "twitter-split-networks": {
+    "kind": "blog",
+    "title": "Ranking Tweets with TensorFlow",
+    "url": "https://blog.tensorflow.org/2019/03/ranking-tweets-with-tensorflow.html",
+    "families": [
+      "dnn"
+    ],
+    "idea": "Twitter compresses user, user–author and tweet features in separate subnetworks before combining them for relevance prediction.",
+    "limit": "Early compression may discard details needed to compare a user with a particular item.",
+    "check": "Compare split and fully connected networks with matched parameter counts. Measure ranking quality as the width of the separate representations changes.",
+    "publisher": "The TensorFlow Blog",
+    "section": "Split Networks"
+  },
+  "underspecification": {
+    "kind": "paper",
+    "title": "Underspecification Presents Challenges for Credibility in Modern Machine Learning",
+    "url": "https://arxiv.org/abs/2011.03395",
+    "families": [
+      "dnn",
+      "gr",
+      "sets",
+      "slm",
+      "tabular"
+    ],
+    "idea": "Models with similar in-domain validation scores may use different predictive cues. Stress tests can distinguish solutions that the validation mean leaves unresolved.",
+    "limit": "Performance on an arbitrary stress test need not predict deployment quality.",
+    "check": "Predefine plausible changes to nuisance attributes and compare the stability of similarly accurate architectures under those changes.",
+    "publisher": "arXiv",
+    "section": "Abstract"
+  }
+}

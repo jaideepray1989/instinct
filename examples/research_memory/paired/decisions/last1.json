@@ -1,0 +1,158 @@
+{
+  "P01-328ad0": [
+    ["21312","Gate decayed exposure by susceptibility to distinguish fatigue from improved recall."],
+    ["21211","Keep wide decay crosses and test sharper ReLU thresholds for fatigue."]
+  ],
+  "P02-385e9c": [
+    ["31211","Cross wrapped scheduling errors with flexibility to learn different penalties for delays."],
+    ["31311","Keep the wide wrapped gate and test ReLU for abrupt scheduling cutoffs."]
+  ],
+  "P02-b7442b": [
+    ["31212","Smooth the winning wrapped crosses to capture gradual changes in scheduling tolerance."],
+    ["31311","Use wide gates to let flexible customers discount wrapped appointment mismatches."]
+  ],
+  "P03-5c1cd8": [
+    ["31322","Gate route geometry so alignment matters most for drivers near pickup."],
+    ["32211","Deepen the successful geometry crosses to separate proximity and route alignment thresholds."]
+  ],
+  "P03-bf1c8f": [
+    ["32322","Narrow the successful geometry gate to regularize interactions between distance and delay."],
+    ["31211","Deep geometry crosses could model distinct pickup distance thresholds along the route."]
+  ],
+  "P04-4c2353": [
+    ["33122","Keep eight bottleneck units and smooth the penalty for marginal skill deficits."],
+    ["23122","Smooth individual skill gaps may preserve asymmetric responses to different exercise requirements."]
+  ],
+  "P04-6b88a6": [
+    ["23122","Use eight smooth units on individual gaps to retain skill-specific difficulty effects."],
+    ["33222","Cross bottleneck severity with novelty to model willingness to attempt challenging exercises."]
+  ],
+  "P04-f5734f": [
+    ["33122","Smooth the smallest bottleneck model to soften penalties near skill thresholds."],
+    ["23122","Eight smooth units can exploit explicit skill gaps where raw scores struggled."]
+  ],
+  "P05-28d80c": [
+    ["31211","Cross shrinkage estimates with shopper aversion while retaining the successful deep ReLU network."],
+    ["31212","Smooth shrinkage crosses may capture diminishing review uncertainty without sharp count thresholds."]
+  ],
+  "P05-5f1836": [
+    ["31312","Apply the successful deep gate to shrinkage features for uncertainty-sensitive shoppers."],
+    ["31211","Cross shrinkage with aversion and use ReLU to distinguish sparsely reviewed shops."]
+  ],
+  "P05-840665": [
+    ["31212","Retain wide smooth crosses while shrinking noisy ratings for rarely reviewed shops."],
+    ["31311","Gate shrinkage features by aversion to model shoppers with different reliability thresholds."]
+  ],
+  "P06-b92ecc": [
+    ["1311","Keep additive purchase attention and allow accessory groups distinct compatibility slot preferences."],
+    ["1331","Factorized slots may share compatibility standards while accommodating accessory-specific exceptions under attention."]
+  ],
+  "P07-5b68eb": [
+    ["2321","Gate channel membership before attention to suppress installments from the competing serial."],
+    ["4331","Combine channel crosses with factorized slots to model serial-specific rereading patterns."]
+  ],
+  "P07-a0a75e": [
+    ["1321","Simpler additive events may stabilize channel attention while retaining shared installment progression."],
+    ["4331","Keep wide channel crosses and factorize slots to distinguish series-specific rereading rates."]
+  ],
+  "P08-ad3f70": [
+    ["2321","Gate signed reactions before attention so repeated disliked products contribute less."],
+    ["1331","Factorized slots may distinguish product preferences across groups while preserving additive feedback attention."]
+  ],
+  "P09-bd06ca": [
+    ["1423","Use signed viewer evidence to suppress absent household members while retaining compact shared slots."],
+    ["2423","Gate uncertain viewer signals before signed pooling to separate household genre preferences."]
+  ],
+  "P09-c05b17": [
+    ["1323","Simplify event encoding while preserving compact shared slots and viewer-sensitive attention."],
+    ["2423","Signed pooling may suppress other viewers while retaining the narrow gated decoder."]
+  ],
+  "P10-3d6981": [
+    ["4331","Factorize item slots to share replacement patterns while retaining age and interval crosses."],
+    ["4311","Local slots may distinguish service-specific timing conventions after attention selects overdue requests."]
+  ],
+  "P11-a85177": [
+    ["43212","Narrow stacked distance attention to stabilize detection of the most dangerous vehicle pair."],
+    ["43221","Bound stacked distance features with tanh to limit extreme speed effects on attention."]
+  ],
+  "P12-e39b35": [
+    ["43221","Bound soft supply features with tanh so attention can isolate marginal bids."],
+    ["42221","Pool moments of bounded supply features to distinguish steep and dispersed auction curves."]
+  ],
+  "P13-19b754": [
+    ["21111","Average single-layer contrast features uniformly because every digit contributes equally to the fraction."],
+    ["22111","Contrast moments may distinguish mixed digit bags with similar average stroke patterns."]
+  ],
+  "P13-3d12c8": [
+    ["21121","Retain uniform contrast averaging and bound each scan’s influence with tanh."],
+    ["22111","Add contrast moments to capture digit mixtures with similar mean stroke intensity."]
+  ],
+  "P14-1de728": [
+    ["13212","Narrow the local query model to emphasize phrase cues over incidental noun forms."],
+    ["23212","Intermediate dilated width may capture longer role cues without memorizing distractor inflections."]
+  ],
+  "P14-401085": [
+    ["23212","Add a residual head to the intermediate dilated query for conflicting noun endings."],
+    ["13212","Narrow local convolutions should retain phrase introducers while reducing sensitivity to distractors."]
+  ],
+  "P14-64b74a": [
+    ["13212","Keep intermediate query width while concentrating convolutions on adjacent grammatical role markers."],
+    ["23111","A wide dilated query with linear readout may reduce overconfidence on noisy inflections."]
+  ],
+  "P15-8fbfb8": [
+    ["41121","Learn positions in the wide linear GRU to emphasize transitions near style switches."],
+    ["41211","A narrower positionless GRU may retain style evidence while regularizing successor probabilities."]
+  ],
+  "P15-de6337": [
+    ["41111","Simplify the wide positionless GRU head to regularize style-dependent word probabilities."],
+    ["41211","Narrow recurrent states may compress recent transitions into a stable style estimate."]
+  ],
+  "P16-220f81": [
+    ["13311","A narrow convolutional query may select speaker-response pairs with fewer parameters than residual pooling."],
+    ["21311","Simplify the narrow dilated head while retaining mean evidence across earlier speaker turns."]
+  ],
+  "P16-ac1eef": [
+    ["11312","A small residual head could improve decoding of pooled local speaker preferences."],
+    ["21311","Retain dilated mean pooling but simplify the head to compress speaker preference prediction."]
+  ],
+  "P17-618e0d": [
+    ["21122","Add positions to wide dilated filters to distinguish recent and distant syntax cues."],
+    ["11112","A residual head may sharpen local operator predictions after common adjacent token sequences."]
+  ],
+  "P17-6689d3": [
+    ["21122","Wide positional filters may distinguish nesting distance while preserving the recent operator context."],
+    ["41112","A wide recurrent state could track unmatched delimiters before residual operator classification."]
+  ],
+  "P18-5640c1": [
+    ["23122","Query dilated features to emphasize informative statement boundaries over unrelated earlier tokens."],
+    ["13122","Query local token patterns around learned positions to recover recent statement starts."]
+  ],
+  "P18-d40070": [
+    ["13122","Replace uniform pooling with a query over local patterns near logical line boundaries."],
+    ["23122","Query wider dilated context to identify earlier statements predictive of the next opening."]
+  ],
+  "P18-d96a39": [
+    ["23112","Remove absolute positions to generalize dilated boundary queries across variable statement lengths."],
+    ["13122","Keep positional queries but concentrate convolutions on local statement openings and line breaks."]
+  ],
+  "P19-f1c9d9": [
+    ["12123","Narrow tanh gates may suppress clipped wine readings while preserving raw measurement scale."],
+    ["22113","Retain signed logarithms and narrow gates while avoiding excessive saturation of wine measurements."]
+  ],
+  "P20-106658": [
+    ["33223","Narrow harmonic bilinear interactions to regularize congestion effects around the clock boundary."],
+    ["32222","Use intermediate tanh gates to modulate periodic demand smoothly with market congestion."]
+  ],
+  "P20-5945c5": [
+    ["33223","Further narrow harmonic tanh products to stabilize congestion effects across times of day."],
+    ["32222","Gate harmonics at intermediate width to capture market-dependent changes in periodic quote acceptance."]
+  ],
+  "P21-192526": [
+    ["31123","Bound precision-weighted readings with tanh to stabilize the smallest dense vendor model."],
+    ["31213","A small linear skip can preserve precision-weighted trends while dense units learn corrections."]
+  ],
+  "P21-8dfe34": [
+    ["31123","Keep the compact precision view and bound extreme vendor readings with tanh."],
+    ["31213","Add a linear shortcut to stabilize direct contributions from precision-weighted vendor measurements."]
+  ]
+}

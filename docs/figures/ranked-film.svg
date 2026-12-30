@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="385" viewBox="0 0 860 385"
+     font-family="Liberation Sans, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">A FiLM adaptation for normalized load</title>
+  <desc id="desc">The standalone model summarizes four utilization readings and four capacity readings separately by root mean square. Capacity sets a positive gain on utilization. A learned floor stabilizes division. A learned linear weight maps the scaled signal to demand. The residual variant adds this correction to the incumbent architecture.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#2c6574"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="858" height="383" rx="16" fill="#f3f8f7" stroke="#bed3d4"/>
+  <text x="26" y="36" fill="#102f3a" font-size="22" font-weight="700">A capacity signal controls the gain on utilization</text>
+  <g fill="none" stroke="#2c6574" stroke-width="2.6" marker-end="url(#arrow)">
+    <path d="M180 106H218"/>
+    <path d="M180 210H218"/>
+    <path d="M348 106H544"/>
+    <path d="M348 210H391"/>
+    <path d="M572 170V134"/>
+    <path d="M602 106H660"/>
+  </g>
+  <g fill="#fff" stroke="#aac6ca" stroke-width="1.5">
+    <rect x="26" y="70" width="154" height="72" rx="9"/>
+    <rect x="26" y="174" width="154" height="72" rx="9"/>
+    <rect x="222" y="70" width="126" height="72" rx="9" fill="#dcf4ee" stroke="#58a991"/>
+    <rect x="222" y="174" width="126" height="72" rx="9" fill="#dcf4ee" stroke="#58a991"/>
+    <rect x="395" y="170" width="269" height="80" rx="9" fill="#ffebd7" stroke="#d59862"/>
+    <circle cx="574" cy="106" r="26" fill="#102f3a" stroke="#102f3a"/>
+    <rect x="664" y="70" width="170" height="72" rx="9" fill="#102f3a" stroke="#102f3a"/>
+  </g>
+  <g text-anchor="middle" fill="#102f3a" font-size="19" font-weight="700">
+    <text x="103" y="100">Utilization</text>
+    <text x="103" y="204">Capacity</text>
+    <text x="285" y="100">RMS</text>
+    <text x="285" y="204">RMS</text>
+    <text x="529" y="200">Gain = (1 + f) / (c + f)</text>
+    <text x="574" y="116" fill="#fff" font-size="32">×</text>
+    <text x="749" y="100" fill="#fff">Demand</text>
+  </g>
+  <g text-anchor="middle" fill="#385967" font-size="17">
+    <text x="103" y="125">Inputs 1–4</text>
+    <text x="103" y="229">Inputs 5–8</text>
+    <text x="285" y="126">u</text>
+    <text x="285" y="229">c</text>
+    <text x="529" y="229">f is a learned positive floor</text>
+    <text x="749" y="125" fill="#c9f5ec">8 × w × u × gain</text>
+  </g>
+  <path d="M26 275H834" stroke="#bed3d4" stroke-width="1.5"/>
+  <g font-size="18" fill="#102f3a">
+    <text x="26" y="312" font-weight="700">Direct</text>
+    <text x="26" y="350" font-weight="700">Residual</text>
+    <text x="140" y="312">Use this prediction alone. Learn the floor f and readout weight w.</text>
+    <text x="140" y="350">Add the correction to the incumbent model. Train both parts together.</text>
+  </g>
+</svg>

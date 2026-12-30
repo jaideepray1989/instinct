@@ -1,0 +1,52 @@
+{
+ "task": "interactions.tabular.assay-modulation",
+ "protocol": "1200577ad2a80e66b6996440b8936ec7ec5b65e897d37ec9a281fb2bc5624ce7",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "layer_norm": "off",
+     "assay_gate": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.0680641159415245,
+    "parameters": 411,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.07447430491447449,
+      "parameters": 411,
+      "buffers": 0,
+      "loss": [
+       1.005912,
+       0.106089,
+       0.018872
+      ],
+      "cpu_seconds": 0.04847
+     },
+     {
+      "seed": 331,
+      "score": 0.061653926968574524,
+      "parameters": 411,
+      "buffers": 0,
+      "loss": [
+       1.114077,
+       0.151853,
+       0.032736
+      ],
+      "cpu_seconds": 0.048
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

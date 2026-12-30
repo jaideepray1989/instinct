@@ -1,0 +1,52 @@
+{
+ "task": "interactions.sets.cloud-origin",
+ "protocol": "da30624c34d5ce3aeb65ce527c9e3e6c498f9c5d5840914587e37c76ae2fe826",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "center": "off",
+     "radius": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.46774420142173767,
+    "parameters": 162,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.48308470845222473,
+      "parameters": 162,
+      "buffers": 0,
+      "loss": [
+       0.704005,
+       0.651686,
+       0.473615
+      ],
+      "cpu_seconds": 0.07671
+     },
+     {
+      "seed": 331,
+      "score": 0.4524036943912506,
+      "parameters": 162,
+      "buffers": 0,
+      "loss": [
+       0.694172,
+       0.625891,
+       0.534091
+      ],
+      "cpu_seconds": 0.08634
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

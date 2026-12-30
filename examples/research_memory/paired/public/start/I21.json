@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.key-alignment",
+ "protocol": "2ada48e65a01a8e95653ed7dd8235529c6e925a2c5561739bd347298555780a9",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "match_query": "off",
+     "next_value": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 1.901180624961853,
+    "parameters": 1448,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.911800742149353,
+      "parameters": 1448,
+      "buffers": 0,
+      "loss": [
+       2.085933,
+       1.947527,
+       1.97413
+      ],
+      "cpu_seconds": 0.09083
+     },
+     {
+      "seed": 331,
+      "score": 1.890560507774353,
+      "parameters": 1448,
+      "buffers": 0,
+      "loss": [
+       2.090262,
+       1.978218,
+       1.782228
+      ],
+      "cpu_seconds": 0.0912
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

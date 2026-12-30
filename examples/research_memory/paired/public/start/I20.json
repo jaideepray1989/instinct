@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.indent-layout",
+ "protocol": "b6f8a6f902e4362fb60940b7c0dedc7c7a1b62c00e40df1b8090385be0e811d5",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "position": "off",
+     "max_pool": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.9517839848995209,
+    "parameters": 7043,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.9866533279418945,
+      "parameters": 7043,
+      "buffers": 0,
+      "loss": [
+       1.09929,
+       1.139381,
+       1.035996
+      ],
+      "cpu_seconds": 0.17501
+     },
+     {
+      "seed": 331,
+      "score": 0.9169146418571472,
+      "parameters": 7043,
+      "buffers": 0,
+      "loss": [
+       1.110321,
+       1.038747,
+       1.032529
+      ],
+      "cpu_seconds": 0.172
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

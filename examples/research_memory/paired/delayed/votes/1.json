@@ -1,0 +1,154 @@
+{
+  "P01": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Keep the winning decay crosses and test abrupt fatigue thresholds with ReLU."
+  ],
+  "P02": [
+    [
+      2,
+      1
+    ],
+    "Wrapped gates scored well at both widths. ReLU allows sharp booking cutoffs."
+  ],
+  "P03": [
+    [
+      1,
+      2
+    ],
+    "Shallow geometry crosses ranked consistently across activations. Widening can separate route effects."
+  ],
+  "P04": [
+    [
+      1
+    ],
+    "Smooth gaps retain skill-specific penalties, though bottleneck features already use fewer parameters."
+  ],
+  "P05": [
+    [
+      1,
+      2
+    ],
+    "Log counts performed consistently. Gating lets aversion modulate their reliability directly."
+  ],
+  "P06": [
+    [
+      2,
+      3,
+      1
+    ],
+    "Keep the strongest additive attention and permit small group-specific compatibility corrections."
+  ],
+  "P07": [
+    [
+      1
+    ],
+    "Wide crosses tracked channels well. Factorization allows serial-specific rereading preferences."
+  ],
+  "P08": [
+    [
+      1,
+      2
+    ],
+    "Additive attention beat crosses twice. Factorization allows group-specific feedback effects."
+  ],
+  "P09": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Gating could stabilize signed pooling while retaining the compact shared decoder."
+  ],
+  "P10": [
+    [
+      1,
+      2
+    ],
+    "Preserve the decisive timing crosses while testing independent service-specific slot predictions."
+  ],
+  "P11": [
+    [
+      1
+    ],
+    "Bounded stacked features may reduce variability when attention selects extreme pair risks."
+  ],
+  "P12": [
+    [
+      2,
+      1
+    ],
+    "Explicit cumulative supply may let shallow attention identify the marginal bid directly."
+  ],
+  "P13": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Single-layer contrast won. Moments retain equal scan weights while exposing mixture variability."
+  ],
+  "P14": [
+    [
+      1,
+      3,
+      2
+    ],
+    "Widen the best position-free dilated query to distinguish role markers from distractors."
+  ],
+  "P15": [
+    [
+      3,
+      2,
+      1
+    ],
+    "The linear GRU improved both seeds. Narrowing may regularize stationary transition estimates."
+  ],
+  "P16": [
+    [
+      1,
+      2
+    ],
+    "Positions can distinguish the announced speaker while keeping the linear model smaller."
+  ],
+  "P17": [
+    [
+      2,
+      1
+    ],
+    "Dilation consistently improved syntax prediction. Narrowing can regularize learned position effects."
+  ],
+  "P18": [
+    [
+      1,
+      2
+    ],
+    "Position-aware averaging remained competitive. Linear decoding could reduce residual-head variability."
+  ],
+  "P19": [
+    [
+      3,
+      1,
+      2
+    ],
+    "Keep narrow signed-log gates and avoid compounding compression with tanh saturation."
+  ],
+  "P20": [
+    [
+      3,
+      1,
+      2
+    ],
+    "Gating matched wide products overall. Intermediate tanh gates can smooth congestion effects."
+  ],
+  "P21": [
+    [
+      1,
+      2
+    ],
+    "A small shortcut may stabilize precision-weighted trends with minimal extra parameters."
+  ]
+}

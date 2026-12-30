@@ -1,0 +1,52 @@
+{
+ "task": "interactions.gr.query-paths",
+ "protocol": "fdebf434e0317f0e37e18f6c7cb9b5a0917790e3d6d81d1932bade2823bdc0c3",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "category_match": "off",
+     "query_skip": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.5812240326202063,
+    "parameters": 2184,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5728273958177531,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.480773,
+       3.068657,
+       2.478457
+      ],
+      "cpu_seconds": 0.1265
+     },
+     {
+      "seed": 331,
+      "score": 0.5896206694226596,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.596327,
+       3.112954,
+       2.265752
+      ],
+      "cpu_seconds": 0.15159
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

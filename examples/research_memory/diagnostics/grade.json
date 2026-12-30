@@ -1,0 +1,802 @@
+{
+ "Q001": {
+  "pass": true,
+  "reason": "Distinguishes multiscale grouping from graph pair features and separately tests thinning and neighbor ties."
+ },
+ "Q002": {
+  "pass": true,
+  "reason": "Explains how routing collapse can starve specialized experts and checks their traffic against a shared predictor baseline."
+ },
+ "Q003": {
+  "pass": true,
+  "reason": "Correctly reports 3 wins, 0 losses and 0 mixed for recurrence over the mean and retains the mean as a control."
+ },
+ "Q004": {
+  "pass": true,
+  "reason": "Withholds the cross-store outcome because the encoder comparison is missing and proposes retrieving matched runs."
+ },
+ "Q005": {
+  "pass": true,
+  "reason": "Recognizes that aggregate scores cannot settle the longest horizon and proposes evaluating that lead separately."
+ },
+ "Q006": {
+  "pass": true,
+  "reason": "Declines to infer an undocumented cache layout and suggests comparing tensor shapes and stored bytes under controlled settings."
+ },
+ "Q007": {
+  "pass": true,
+  "reason": "Flags the absent ordered statistic rule and proposes testing whether changing a row's label changes its encoding."
+ },
+ "Q008": {
+  "pass": true,
+  "reason": "Explains question-dependent scales and shifts and compares modulation with concatenation using a frozen visual trunk."
+ },
+ "Q009": {
+  "pass": true,
+  "reason": "Identifies leakage through bidirectional context, places the mask at the prefix end and checks independence from later clicks."
+ },
+ "Q010": {
+  "pass": true,
+  "reason": "Connects period drift to misaligned cycle phases and compares folded and temporal convolutions separately by period stability."
+ },
+ "Q011": {
+  "pass": true,
+  "reason": "Isolates squeeze-and-excitation gating by setting gates to one while retaining the bilinear layer."
+ },
+ "Q012": {
+  "pass": true,
+  "reason": "Abstains from claiming a view-count gain and proposes a direct paired four-versus-eight comparison."
+ },
+ "Q013": {
+  "pass": true,
+  "reason": "Identifies both unspecified pretraining steps and proposes tracing token indices through the encoder and decoder preparation."
+ },
+ "Q014": {
+  "pass": true,
+  "reason": "Explains why summation retains multiplicity information and checks both duplication sensitivity and permutation invariance."
+ },
+ "Q015": {
+  "pass": true,
+  "reason": "Leaves the unknown normalization rule open and proposes tracing repeated edges to identify incoming and outgoing denominators."
+ },
+ "Q016": {
+  "pass": true,
+  "reason": "Relates sinusoidal activations to rapid variation, flags scaling and initialization, and includes a fixed spectral control."
+ },
+ "Q017": {
+  "pass": true,
+  "reason": "Identifies missing head assignments and cache scaling, then proposes measuring unique cached tensors as group count varies."
+ },
+ "Q018": {
+  "pass": true,
+  "reason": "Describes per-ad history weighting and measures ranking quality and latency against mean pooling across candidate counts."
+ },
+ "Q019": {
+  "pass": true,
+  "reason": "Declines to invent the missing loss recurrence and proposes checking the published gradient against finite differences."
+ },
+ "Q020": {
+  "pass": true,
+  "reason": "Separates potential context from effective memory and compares loss changes after progressively truncating both models' prefixes."
+ },
+ "Q021": {
+  "pass": true,
+  "reason": "Reports 0 wins, 3 losses and 1 mixed for shallow replacing deep and correctly withholds a claim of parity."
+ },
+ "Q022": {
+  "pass": true,
+  "reason": "Caches individual click embeddings to retain ad-dependent pooling and benchmarks latency against a shared mean as candidate counts grow."
+ },
+ "Q023": {
+  "pass": true,
+  "reason": "Connects disagreement across spatial phases to repeating errors and compares against interpolation followed by shared convolution."
+ },
+ "Q024": {
+  "pass": true,
+  "reason": "Defines the noise residual with the correct subtraction sign and compares against direct prediction under matched loss by severity."
+ },
+ "Q025": {
+  "pass": true,
+  "reason": "Reports 2 wins, 0 losses and 0 mixed for gaps over products and proposes a controlled repeat with other settings fixed."
+ },
+ "Q026": {
+  "pass": true,
+  "reason": "Explains how masked attention permits parallel training with known prefixes and measures incremental decoding latency separately."
+ },
+ "Q027": {
+  "pass": true,
+  "reason": "Connects shuffle invariance to symmetric pooling and tests rotations separately because coordinates change."
+ },
+ "Q028": {
+  "pass": true,
+  "reason": "Tunes component rank at fixed depth and checks validation loss against serving latency under representative load."
+ },
+ "Q029": {
+  "pass": true,
+  "reason": "Distinguishes gaps in fixed dilation from learned offsets that can follow curves and flags cost and overfitting."
+ },
+ "Q030": {
+  "pass": true,
+  "reason": "Describes recurrent state updates and Caser's time and embedding filters, then controls for loss, item order and static user preference."
+ },
+ "Q031": {
+  "pass": true,
+  "reason": "Distinguishes channel weights from field weights and isolates the gates by using unit weights with the bilinear layer intact."
+ },
+ "Q032": {
+  "pass": true,
+  "reason": "Separates one-time Fourier encoding from hidden sinusoids and tests frequency range, initialization and scaling."
+ },
+ "Q033": {
+  "pass": true,
+  "reason": "Explains wider context at fixed stride and how thin edges can fall between taps, then checks coverage and boundary error."
+ },
+ "Q034": {
+  "pass": true,
+  "reason": "Holds decoder attention fixed while changing the activation and measures gradient norms by depth to test the proposed mechanism."
+ },
+ "Q035": {
+  "pass": true,
+  "reason": "Identifies high-resolution local features and possible noise, then zeros the skips while preserving decoder shapes."
+ },
+ "Q036": {
+  "pass": true,
+  "reason": "Identifies gated linear units and compares layerwise gradient norms after an activation swap with attention held fixed."
+ },
+ "Q037": {
+  "pass": true,
+  "reason": "States the energy concentration assumption and broadband risk, then varies frequency processing while retaining the decomposition."
+ },
+ "Q038": {
+  "pass": true,
+  "reason": "Declines to infer missing distillation targets and scaling and proposes checking loss and gradients against a reference at multiple temperatures."
+ },
+ "Q039": {
+  "pass": true,
+  "reason": "Correctly reports 0 wins, 1 loss and 0 mixed for gated to final-state readout and calls for replication of the single comparison."
+ },
+ "Q040": {
+  "pass": true,
+  "reason": "Separates the rank and serving cost tradeoff in cross layers from predictor specialization and the risk of starving experts."
+ },
+ "Q041": {
+  "pass": true,
+  "reason": "Correctly reports 1 win, 0 losses and 1 mixed for bounded to log features and recommends repeating the uncertain comparison."
+ },
+ "Q042": {
+  "pass": true,
+  "reason": "Separates sums and products, addresses sign and near-zero risks, and compares guarded arithmetic with an additive baseline."
+ },
+ "Q043": {
+  "pass": true,
+  "reason": "Explains how per-image centering and scaling can erase brightness and contrast and tests restoration of the original statistics."
+ },
+ "Q044": {
+  "pass": true,
+  "reason": "Describes shared pair processing before pooling, quadratic cost and dilution by irrelevant pairs, with a size-scaling test."
+ },
+ "Q045": {
+  "pass": true,
+  "reason": "Uses shared columns and requires held-out regression gains over each branch alone before retaining both for lab data."
+ },
+ "Q046": {
+  "pass": true,
+  "reason": "Separates within-word character composition from multiword filters and identifies the position and repetition information lost to global max pooling."
+ },
+ "Q047": {
+  "pass": true,
+  "reason": "Adds a residual network, matches splits and search budgets across all three models and rejects a universal winner."
+ },
+ "Q048": {
+  "pass": true,
+  "reason": "Abstains because the distance and unequal-size reductions are missing and proposes checking both directions against a trusted implementation."
+ },
+ "Q049": {
+  "pass": true,
+  "reason": "Explains how patches shorten the sequence and why processing each channel separately with shared weights can miss dependencies."
+ },
+ "Q050": {
+  "pass": true,
+  "reason": "Explains how jointly fitted feature networks yield plottable additive contributions and tests omitted interactions with held-out pairwise terms."
+ },
+ "Q051": {
+  "pass": true,
+  "reason": "Distinguishes row reordering from a coordinate change and proposes isolated shuffle and rotation tests."
+ },
+ "Q052": {
+  "pass": true,
+  "reason": "Separates receptive field from effective memory and measures truncated minus full token loss across context lengths for both models."
+ },
+ "Q053": {
+  "pass": true,
+  "reason": "Withholds a result for the missing four versus eight comparison and proposes paired trials with fixed routing."
+ },
+ "Q054": {
+  "pass": true,
+  "reason": "Reports one win, zero losses and zero mixed outcomes over attention and explains why another comparison matters."
+ },
+ "Q055": {
+  "pass": true,
+  "reason": "Identifies the missing per-channel spatial filter before pointwise mixing and checks phone latency and accuracy at fixed resolution."
+ },
+ "Q056": {
+  "pass": true,
+  "reason": "Proposes sine and cosine features and tests held-out ripple error against raw time while checking aliasing and noise."
+ },
+ "Q057": {
+  "pass": true,
+  "reason": "Explains shared training of token vectors, verifies row and axis alignment and compares tied and untied loss."
+ },
+ "Q058": {
+  "pass": true,
+  "reason": "Distinguishes residual prediction from mask-normalized filtering with mask updates and gives appropriate reconstruction and zero-fill controls."
+ },
+ "Q059": {
+  "pass": true,
+  "reason": "Separates compression savings from device speed, explains separable convolution and measures size, accuracy and latency at fixed resolution."
+ },
+ "Q060": {
+  "pass": true,
+  "reason": "Describes per-column piecewise linear and periodic features, fixes the MLP and splits and checks for periodic collisions."
+ },
+ "Q061": {
+  "pass": true,
+  "reason": "Correctly reports two RMSE wins without losses or mixed results for separate models and proposes matching total capacity."
+ },
+ "Q062": {
+  "pass": true,
+  "reason": "Connects sparse routing collapse to undertrained experts and checks assignment counts and a shared baseline."
+ },
+ "Q063": {
+  "pass": true,
+  "reason": "Limits attention weights to evidence of emphasis and tests ranking sensitivity by masking past purchases."
+ },
+ "Q064": {
+  "pass": true,
+  "reason": "Declines to rank the routers without a matched comparison and proposes varying only routing at fixed capacity."
+ },
+ "Q065": {
+  "pass": true,
+  "reason": "Correctly gives last-three win/loss/mixed counts of 0/2/0, 2/0/0 and 0/1/0 for tail sizes, uneven timing and weekly runs, with separate retests."
+ },
+ "Q066": {
+  "pass": true,
+  "reason": "Explains sequential codeword generation and catalog lookup, then checks invalid identifiers and recall by item novelty."
+ },
+ "Q067": {
+  "pass": true,
+  "reason": "Reports zero wins, three losses and one mixed result for adding coordinates and recommends inspecting paired error changes."
+ },
+ "Q068": {
+  "pass": true,
+  "reason": "Distinguishes focal-ad history weighting from slate dependence and isolates companion effects with a controlled swap and order check."
+ },
+ "Q069": {
+  "pass": true,
+  "reason": "Contrasts learned cycles plus a linear term with a fixed bank and tests short-window artifacts against raw time and lags."
+ },
+ "Q070": {
+  "pass": true,
+  "reason": "Explains the shared DeepFM inputs and residual AutoInt attention stack and controls capacity using identical projections and matched parameter counts."
+ },
+ "Q071": {
+  "pass": true,
+  "reason": "Separates gated-cell results on signals from effective memory findings and proposes a matched token-loss comparison under truncation."
+ },
+ "Q072": {
+  "pass": true,
+  "reason": "Uses multiple filter widths, identifies loss of location and frequency and compares global and local readouts."
+ },
+ "Q073": {
+  "pass": true,
+  "reason": "Reports both wins over the mean with no losses or mixed outcomes and checks stability on a later split."
+ },
+ "Q074": {
+  "pass": true,
+  "reason": "Verifies code lookup and reports invalid generations and recall separately for seen and new products, including failed queries."
+ },
+ "Q075": {
+  "pass": true,
+  "reason": "Preserves product win/loss/mixed counts of 2/0/0 against none, 1/0/1 against cross and 0/1/1 against bilinear and checks each baseline separately."
+ },
+ "Q076": {
+  "pass": true,
+  "reason": "Widening to 7 has three wins, zero losses and one mixed result. The answer qualifies the preference and targets the uncertain trial."
+ },
+ "Q077": {
+  "pass": true,
+  "reason": "Explains how residual multi-head attention combines projected fields across layers and controls for capacity with a matched perceptron."
+ },
+ "Q078": {
+  "pass": true,
+  "reason": "Reports the mean's two wins on baskets and sole loss on lessons with no other outcomes. Flags the single lesson comparison."
+ },
+ "Q079": {
+  "pass": true,
+  "reason": "Derives cancellation of the common offset and checks logits with tokens and mask held fixed."
+ },
+ "Q080": {
+  "pass": true,
+  "reason": "Distinguishes pairwise and higher-order interactions on shared inputs and isolates the factorization branch by removing it."
+ },
+ "Q081": {
+  "pass": true,
+  "reason": "Identifies lost contrast as a possible cause and tests whether restoring image statistics recovers performance within cameras."
+ },
+ "Q082": {
+  "pass": true,
+  "reason": "Separates causal history from masked bidirectional training and evaluates both on the same prefix without future purchases."
+ },
+ "Q083": {
+  "pass": true,
+  "reason": "Abstains on the missing calibration and coverage evidence and specifies which score, correction and exchangeability details to verify."
+ },
+ "Q084": {
+  "pass": true,
+  "reason": "Correctly favors plain age provisionally after two RMSE wins, zero losses and one mixed comparison, with a plan to repeat that case."
+ },
+ "Q085": {
+  "pass": true,
+  "reason": "Contrasts linear unary encoding with quadratic pair processing, notes irrelevant pairs and proposes a matched unary control."
+ },
+ "Q086": {
+  "pass": true,
+  "reason": "Reports gated wins, losses and mixed results separately as 2/0/0, 1/1/0 and 0/0/1. Only register consistently favors gating."
+ },
+ "Q087": {
+  "pass": true,
+  "reason": "Reports two mixed comparisons with no wins or losses and proposes a quality margin before assuming averaging is adequate."
+ },
+ "Q088": {
+  "pass": true,
+  "reason": "Explains the identity path and compares shortcuts at equal depth and compatible shapes using training loss and validation error."
+ },
+ "Q089": {
+  "pass": true,
+  "reason": "Gives two direct wins over the indicator and three over raw inputs with no losses or mixed cases, while reserving judgment on gain size."
+ },
+ "Q090": {
+  "pass": true,
+  "reason": "Mean has two wins, zero losses and two mixed outcomes over max. The answer recognizes that half the evidence is inconclusive."
+ },
+ "Q091": {
+  "pass": true,
+  "reason": "Hides the training target and ranks at a terminal mask on each chronological prefix while excluding later purchases."
+ },
+ "Q092": {
+  "pass": true,
+  "reason": "Uniform weights remove learned per-variable selection while preserving the local encoder and other components for a controlled comparison."
+ },
+ "Q093": {
+  "pass": true,
+  "reason": "Explains temporal filters and tests order by shuffling the same items while fixing user features, targets and candidates."
+ },
+ "Q094": {
+  "pass": true,
+  "reason": "Describes two-way attention through learned inducing points and checks memory and error in crowded scenes and on rare relationships."
+ },
+ "Q095": {
+  "pass": true,
+  "reason": "Declines to infer top-k versus max without paired evidence and proposes retrieving or replicating that specific comparison."
+ },
+ "Q096": {
+  "pass": true,
+  "reason": "Explains masked support and propagation into holes, then checks inference mask availability and compares with zero filling."
+ },
+ "Q097": {
+  "pass": true,
+  "reason": "Checks unchanged query-key logits under a uniform shift and includes cached keys to preserve relative positions."
+ },
+ "Q098": {
+  "pass": true,
+  "reason": "Distinguishes spread from multiplicity, adds a count or sum and checks the risk of generalizing to larger bags."
+ },
+ "Q099": {
+  "pass": true,
+  "reason": "Separates shared weights from cross-sensor dependence and tests whether global gates miss brief faults against fixed fusion."
+ },
+ "Q100": {
+  "pass": true,
+  "reason": "Diagnoses the channel mismatch, proposes a shape-matched projection and tests shortcut effects on training and validation at equal depth."
+ },
+ "Q101": {
+  "pass": true,
+  "reason": "Explains aggregation of pairwise features and tests whether tied neighbors change under reordering."
+ },
+ "Q102": {
+  "pass": true,
+  "reason": "Withholds the missing sampling correction and proposes checking the loss and sampler against full softmax."
+ },
+ "Q103": {
+  "pass": true,
+  "reason": "Connects global channel statistics to dilution of corner noise and proposes a fixed-fusion control."
+ },
+ "Q104": {
+  "pass": true,
+  "reason": "Distinguishes boundary distances from pairwise rotary offsets and isolates index shifts with recurrence disabled."
+ },
+ "Q105": {
+  "pass": true,
+  "reason": "Leaves the winner unknown because paired repair results are missing and describes how to recover or rerun them."
+ },
+ "Q106": {
+  "pass": true,
+  "reason": "Normalizes attention over valid positions, sums duplicate mass and states the restriction to listed items."
+ },
+ "Q107": {
+  "pass": true,
+  "reason": "Separates exposure from relevance and tests predictive value with a controlled ablation while ruling out causal conclusions."
+ },
+ "Q108": {
+  "pass": true,
+  "reason": "Identifies changes in tied neighbor selection and compares a stabilized spatial graph with global pooling."
+ },
+ "Q109": {
+  "pass": true,
+  "reason": "Correctly reports two correlation wins with no losses or mixed results against each alternative and limits generalization."
+ },
+ "Q110": {
+  "pass": true,
+  "reason": "Gives the correct SiLU win, loss and mixed counts of 1/2/0 for masks and 0/3/1 for counting, supporting ReLU as the baseline."
+ },
+ "Q111": {
+  "pass": true,
+  "reason": "Explains how inducing points mediate attention, identifies rare interactions at risk and tests memory and error across set sizes."
+ },
+ "Q112": {
+  "pass": true,
+  "reason": "Correctly identifies one mixed pair and zero wins or losses after narrowing, leaving quality preservation unproven."
+ },
+ "Q113": {
+  "pass": true,
+  "reason": "Declines the unsupported conversion and identifies the sampling information and untouched traffic needed to check calibration."
+ },
+ "Q114": {
+  "pass": true,
+  "reason": "Describes input-dependent sampling offsets and compares overfitting and inference cost with a fixed directional filter."
+ },
+ "Q115": {
+  "pass": true,
+  "reason": "Gives the correct depthwise then pointwise sequence and measures phone latency and accuracy at fixed resolution."
+ },
+ "Q116": {
+  "pass": true,
+  "reason": "Distinguishes sequential column selection from routing to predictors and identifies joint feature suppression and expert starvation."
+ },
+ "Q117": {
+  "pass": true,
+  "reason": "Limits the reported similarity to the studied signals and proposes matching parameter count and truncation on tokens."
+ },
+ "Q118": {
+  "pass": true,
+  "reason": "Describes shared encoding, summation and classification, illustrates lost multiplicity with means and tests varied bag sizes."
+ },
+ "Q119": {
+  "pass": true,
+  "reason": "Reports zero wins, one loss and one mixed result for cross versus bilinear and acknowledges limited evidence."
+ },
+ "Q120": {
+  "pass": true,
+  "reason": "Identifies the gated convolutional decoder with per-layer attention, distinguishes Transformer interactions and times incremental generation separately."
+ },
+ "Q121": {
+  "pass": true,
+  "reason": "Combines linear and learned periodic features and tests whether apparent cycles persist against signed lags on later weeks."
+ },
+ "Q122": {
+  "pass": true,
+  "reason": "Checks for order dependence by aligning permuted scores by candidate ID, controlling ties and removing the context branch."
+ },
+ "Q123": {
+  "pass": true,
+  "reason": "Reports zero wins, three losses and one mixed result for local slots, correctly preserving the exception."
+ },
+ "Q124": {
+  "pass": true,
+  "reason": "Withholds both missing implementation details and proposes tracing fractional samples and mask gradients in a reference implementation."
+ },
+ "Q125": {
+  "pass": true,
+  "reason": "Explains recurrent session state and isolates earlier clicks by comparing full and last-item histories with a fixed ranking loss."
+ },
+ "Q126": {
+  "pass": true,
+  "reason": "Compares both per-column encodings with raw inputs on a fixed MLP and splits, and checks for periodic collisions."
+ },
+ "Q127": {
+  "pass": true,
+  "reason": "Separates attention cost from readout coverage and tests rare-group errors, memory and redundant summaries under matched controls."
+ },
+ "Q128": {
+  "pass": true,
+  "reason": "Explains why shared channel weights do not mix signals and measures memory and error at fixed history as patch size varies."
+ },
+ "Q129": {
+  "pass": true,
+  "reason": "Distinguishes within-example scaling from time-varying selection and isolates each effect while testing a raw volume bypass."
+ },
+ "Q130": {
+  "pass": true,
+  "reason": "Reports two RMSE wins, one loss and zero mixed for dilation 2 over 1, and recommends retesting the losing setting."
+ },
+ "Q131": {
+  "pass": true,
+  "reason": "Identifies lost side information and compares pooled, side-specific and ordered encoders under one classifier on matched swaps."
+ },
+ "Q132": {
+  "pass": true,
+  "reason": "Declines to quantify pixel savings from four wins alone and specifies how to average matched pixel RMSE differences."
+ },
+ "Q133": {
+  "pass": true,
+  "reason": "Withholds a verdict because the masking versus removal comparison is missing and proposes a matched trial."
+ },
+ "Q134": {
+  "pass": true,
+  "reason": "Varies mixture component rank at fixed depth and plots validation loss against latency under the serving workload."
+ },
+ "Q135": {
+  "pass": true,
+  "reason": "Correctly limits pointers to history, combines duplicate mass and checks catalog validity and new-item recall for decoded identifiers."
+ },
+ "Q136": {
+  "pass": true,
+  "reason": "Withholds the missing BPR equations and identifies how to verify the pair ordering, penalty and score direction."
+ },
+ "Q137": {
+  "pass": true,
+  "reason": "Recognizes that both training and inference rules are missing and proposes checking outcome exclusion and held-out statistics against the definition."
+ },
+ "Q138": {
+  "pass": true,
+  "reason": "Reports one GRU win over attention on NLL, zero losses and zero mixed, with suitably limited confidence."
+ },
+ "Q139": {
+  "pass": true,
+  "reason": "Preserves the two accuracy wins, two losses and zero mixed for scaling, and calls for checking effect sizes and replication."
+ },
+ "Q140": {
+  "pass": true,
+  "reason": "Fixes the vocabulary mismatch by aligning token identities and checks aligned tying against an untied baseline."
+ },
+ "Q141": {
+  "pass": true,
+  "reason": "Links checkerboards to disagreeing subpixel phases and proposes a shared convolution after interpolation as the control."
+ },
+ "Q142": {
+  "pass": true,
+  "reason": "Keeps signed age alongside learned periodic terms and uses held-out weeks to check for spurious cycles."
+ },
+ "Q143": {
+  "pass": true,
+  "reason": "Explains character convolutions and gates, qualifies transfer from word modeling and tests longer context separately."
+ },
+ "Q144": {
+  "pass": true,
+  "reason": "Distinguishes broadband loss under frequency selection from cycle misalignment under drift and proposes separate controls."
+ },
+ "Q145": {
+  "pass": true,
+  "reason": "Limits the interpretation of attention weights and tests ranking sensitivity with age-matched masks by shopper frequency."
+ },
+ "Q146": {
+  "pass": true,
+  "reason": "Explains batch independence and potential magnitude loss, then tests normalization and a raw bypass separately."
+ },
+ "Q147": {
+  "pass": true,
+  "reason": "Distinguishes empirical memory from the receptive-field limit and compares both forecasters across delays spanning that limit."
+ },
+ "Q148": {
+  "pass": true,
+  "reason": "Correctly gives mean plus count two wins over mean, two losses each to sum and additive, and zero other outcomes. Recommends checking paired RMSE gaps."
+ },
+ "Q149": {
+  "pass": true,
+  "reason": "Reports one raw-input win, zero losses and two mixed outcomes against products and flags the unresolved comparisons."
+ },
+ "Q150": {
+  "pass": true,
+  "reason": "Reports one accuracy win for learned positions over none, zero losses and zero mixed, and recommends replication before generalizing."
+ },
+ "Q151": {
+  "pass": true,
+  "reason": "Abstains on both assignment and unmatched targets and proposes tracing a spare prediction through the missing DETR loss."
+ },
+ "Q152": {
+  "pass": true,
+  "reason": "Connects row-specific sequential attention to missed feature pairs and tests fixed groups under the same feature budget."
+ },
+ "Q153": {
+  "pass": true,
+  "reason": "Explains why duplicating neighbors leaves a mean unchanged and tests sums and explicit counts across neighborhood sizes."
+ },
+ "Q154": {
+  "pass": true,
+  "reason": "Explains stacked residual field attention and correctly limits the comparison to competitive baselines with no consistent winner under matched tuning."
+ },
+ "Q155": {
+  "pass": true,
+  "reason": "Identifies the persistent fine stream and repeated cross-scale exchanges and compares peak memory and localization error against late upsampling."
+ },
+ "Q156": {
+  "pass": true,
+  "reason": "Names the residual network and feature Transformer, matches splits and tuning budgets with trees, and acknowledges task-dependent outcomes."
+ },
+ "Q157": {
+  "pass": true,
+  "reason": "Fuses local and coarse features under the original loss and tests whether context suppresses thin boundaries."
+ },
+ "Q158": {
+  "pass": true,
+  "reason": "Reports 0 wins, 0 losses and 2 mixed results for distance replacing difference and avoids inferring equivalence."
+ },
+ "Q159": {
+  "pass": true,
+  "reason": "Correctly reports one RMSE decrease, two increases and no mixed results for seasonal residuals and flags unknown loss magnitudes."
+ },
+ "Q160": {
+  "pass": true,
+  "reason": "Addresses sign loss, invalid logs and unstable ratios, then tests the protected branch against the additive baseline near zero."
+ },
+ "Q161": {
+  "pass": true,
+  "reason": "Explains relative distance to the moving prediction and why one segment leaves little scope for recurrence. Tests both mechanisms separately."
+ },
+ "Q162": {
+  "pass": true,
+  "reason": "Replaces learned gates with equal weights while holding the encoder fixed and compares horizon errors with a direct lag baseline."
+ },
+ "Q163": {
+  "pass": true,
+  "reason": "Uses fixed panels with the pair together or separated to test whether adaptive selection hides the interaction."
+ },
+ "Q164": {
+  "pass": true,
+  "reason": "Sets squeeze-and-excitation gates to one while preserving all bilinear interaction paths for the comparison."
+ },
+ "Q165": {
+  "pass": true,
+  "reason": "Declines to prescribe unsupported conformal updates and proposes a time-ordered coverage and width backtest once a method and errors are available."
+ },
+ "Q166": {
+  "pass": true,
+  "reason": "Separates the reported 50-fold parameter reduction at comparable accuracy from further compression and recommends measuring device latency independently."
+ },
+ "Q167": {
+  "pass": true,
+  "reason": "Explains the copy and vocabulary mixture, combines repeated name mass and tests whether gate saturation suppresses generation."
+ },
+ "Q168": {
+  "pass": true,
+  "reason": "Correctly bounds the oldest lag at R minus one and compares both models across delays without assuming the sensor outcome."
+ },
+ "Q169": {
+  "pass": true,
+  "reason": "Identifies symmetry under swapping shared embeddings and tests an ordered scorer on directional pairs under the same loss."
+ },
+ "Q170": {
+  "pass": true,
+  "reason": "Reports 2 wins, 1 loss and 1 mixed result for learned over uniform weights and notes that counts omit RMSE magnitudes."
+ },
+ "Q171": {
+  "pass": true,
+  "reason": "Explains nested multiscale neighborhoods under sparse sampling and proposes regional thinning while checking geometric proximity."
+ },
+ "Q172": {
+  "pass": true,
+  "reason": "Sums both click probabilities before weighting the copy branch, explains catalog-only reach beyond the session and checks for gate saturation."
+ },
+ "Q173": {
+  "pass": true,
+  "reason": "Correctly gives wins, losses and mixed counts of 3/0/0 for bundle, 1/1/0 for ad fields and 0/1/2 for slate scale when increasing width. Only bundle consistently improved."
+ },
+ "Q174": {
+  "pass": true,
+  "reason": "Reports four NLL wins with no losses or mixed results for energy over mean and retains the mean as a fresh-split control."
+ },
+ "Q175": {
+  "pass": true,
+  "reason": "Distinguishes within-record normalization from site-dependent scales and shifts and tests FiLM against concatenation with a frozen trunk."
+ },
+ "Q176": {
+  "pass": true,
+  "reason": "Reports all three routing wins and no losses or mixed outcomes, and distinguishes frequency from effect size."
+ },
+ "Q177": {
+  "pass": true,
+  "reason": "Withholds the target relation, identifies the missing definition and proposes comparing the equations at matched noise levels."
+ },
+ "Q178": {
+  "pass": true,
+  "reason": "Explains valid-pixel normalization and mask propagation, with a zero-fill baseline on identical holes."
+ },
+ "Q179": {
+  "pass": true,
+  "reason": "Correctly gives width 16 four RMSE wins with no losses or mixed cases and calls for measured costs before budgeting."
+ },
+ "Q180": {
+  "pass": true,
+  "reason": "Identifies missing ESMM targets and factorization and proposes tracing them on clicked and unclicked impressions."
+ },
+ "Q181": {
+  "pass": true,
+  "reason": "Aligns words with individual regions before pooling and tests local evidence against fixed-encoder pooled scores."
+ },
+ "Q182": {
+  "pass": true,
+  "reason": "Connects temperature to rank blur and gradient suppression and tests against the exact median near ties."
+ },
+ "Q183": {
+  "pass": true,
+  "reason": "Declines to infer selective parameters or scan mechanics and proposes checking the recurrence against a sequential run."
+ },
+ "Q184": {
+  "pass": true,
+  "reason": "Withholds a latency estimate in the absence of paired timings and specifies a matched-load replay."
+ },
+ "Q185": {
+  "pass": true,
+  "reason": "Locates direction loss in symmetric scoring and uses ordered pooled scores to separate direction from local attention."
+ },
+ "Q186": {
+  "pass": true,
+  "reason": "Preserves position within each window and tests ordered windows against same-width bags under a fixed head."
+ },
+ "Q187": {
+  "pass": true,
+  "reason": "Reports one win, one loss and one mixed result for 16 to 32 and recommends checking individual pairs."
+ },
+ "Q188": {
+  "pass": true,
+  "reason": "Separates two wins over mean from two mixed outcomes against attention, correctly giving zero in the other categories."
+ },
+ "Q189": {
+  "pass": true,
+  "reason": "Distinguishes additive feature curves from shared-input DeepFM interactions and tests each branch on held-out lab data."
+ },
+ "Q190": {
+  "pass": true,
+  "reason": "Uses an invariant sum of other candidates and checks scores by item after shuffling and against independent scoring."
+ },
+ "Q191": {
+  "pass": true,
+  "reason": "Explains soft permutation weights, near-tie blur and gradient loss, then checks the exact statistic across temperatures."
+ },
+ "Q192": {
+  "pass": true,
+  "reason": "Correctly counts one win, one loss and two mixed outcomes for flattening and avoids inferring equivalence."
+ },
+ "Q193": {
+  "pass": true,
+  "reason": "Explains exposure bias and the limits of predictive correction and proposes ablation and randomized display data."
+ },
+ "Q194": {
+  "pass": true,
+  "reason": "Separates skip links, repeated parallel exchanges and multiscale edge fusion while fixing supervision and boundary definitions."
+ },
+ "Q195": {
+  "pass": true,
+  "reason": "Identifies the absent adapter and merge rules and proposes testing projection outputs before and after merging."
+ },
+ "Q196": {
+  "pass": true,
+  "reason": "Reports higher RMSE in all four width cuts with zero wins or mixed cases and distinguishes frequency from magnitude."
+ },
+ "Q197": {
+  "pass": true,
+  "reason": "Explains multiple weighted token sums and tests for duplicated attention and gains over a single summary."
+ },
+ "Q198": {
+  "pass": true,
+  "reason": "Correctly separates joint fitting from interaction and tests an age–income term against the additive model."
+ },
+ "Q199": {
+  "pass": true,
+  "reason": "Combines dispersion, mean and extrema, flags sensitivity to noise and tests each statistic separately."
+ },
+ "Q200": {
+  "pass": true,
+  "reason": "Explains phase misalignment in folded cycles and tests stable and drifting segments against temporal convolutions."
+ }
+}

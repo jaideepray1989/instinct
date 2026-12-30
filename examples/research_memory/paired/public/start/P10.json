@@ -1,0 +1,196 @@
+{
+ "task": "plateau.gr.refill",
+ "protocol": "4eacc5da2a9bcf0c3a00afeb5fa3b5d2fe6ecb33bd86424e6a95e9a613019948",
+ "plateau": "862f73c037b8d4af0e0d739f9f24e12c5d7cc21a4bda3e0707137c653e870459",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "candidate": {
+    "config": {
+     "events": "add",
+     "summary": "average",
+     "slots": "local",
+     "width": "24"
+    }
+   },
+   "validation": {
+    "score": 0.15781314514207023,
+    "parameters": 2256,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.15919656924320902,
+      "parameters": 2256,
+      "buffers": 0,
+      "loss": [
+       4.344558,
+       4.021689,
+       3.991477
+      ],
+      "cpu_seconds": 0.166
+     },
+     {
+      "seed": 331,
+      "score": 0.15642972104093142,
+      "parameters": 2256,
+      "buffers": 0,
+      "loss": [
+       4.34255,
+       3.956373,
+       3.950644
+      ],
+      "cpu_seconds": 0.13178
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0,
+   "trial": 1,
+   "hypothesis": "Measure the unchanged starter."
+  },
+  {
+   "candidate": {
+    "config": {
+     "events": "add",
+     "summary": "attention",
+     "slots": "shared",
+     "width": "24"
+    }
+   },
+   "validation": {
+    "score": 0.18080788940515277,
+    "parameters": 1257,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.17511197823085736,
+      "parameters": 1257,
+      "buffers": 0,
+      "loss": [
+       4.528007,
+       4.027065,
+       3.888958
+      ],
+      "cpu_seconds": 0.25257
+     },
+     {
+      "seed": 331,
+      "score": 0.18650380057944818,
+      "parameters": 1257,
+      "buffers": 0,
+      "loss": [
+       4.317758,
+       3.949053,
+       3.940468
+      ],
+      "cpu_seconds": 0.27265
+     }
+    ]
+   },
+   "quality_gain": 0.02299474426308254,
+   "size_saving": 0.44281914893617025,
+   "eligible": true,
+   "gain": 0.02299474426308254,
+   "trial": 2,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  },
+  {
+   "candidate": {
+    "config": {
+     "events": "cross",
+     "summary": "average",
+     "slots": "factorized",
+     "width": "16"
+    }
+   },
+   "validation": {
+    "score": 0.17342150044245275,
+    "parameters": 1184,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.16884585071291602,
+      "parameters": 1184,
+      "buffers": 0,
+      "loss": [
+       4.29545,
+       4.02199,
+       3.926685
+      ],
+      "cpu_seconds": 0.17478
+     },
+     {
+      "seed": 331,
+      "score": 0.17799715017198944,
+      "parameters": 1184,
+      "buffers": 0,
+      "loss": [
+       4.419425,
+       4.057273,
+       3.983027
+      ],
+      "cpu_seconds": 0.23774
+     }
+    ]
+   },
+   "quality_gain": 0.015608355300382515,
+   "size_saving": 0.475177304964539,
+   "eligible": true,
+   "gain": 0.015608355300382515,
+   "trial": 3,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  },
+  {
+   "candidate": {
+    "config": {
+     "events": "gated",
+     "summary": "attention",
+     "slots": "local",
+     "width": "16"
+    }
+   },
+   "validation": {
+    "score": 0.16494340918844208,
+    "parameters": 1769,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.17297513237277592,
+      "parameters": 1769,
+      "buffers": 0,
+      "loss": [
+       4.304888,
+       4.007973,
+       3.953989
+      ],
+      "cpu_seconds": 0.19386
+     },
+     {
+      "seed": 331,
+      "score": 0.1569116860041082,
+      "parameters": 1769,
+      "buffers": 0,
+      "loss": [
+       4.284776,
+       4.017472,
+       3.961998
+      ],
+      "cpu_seconds": 0.18803
+     }
+    ]
+   },
+   "quality_gain": 0.007130264046371848,
+   "size_saving": 0.21586879432624118,
+   "eligible": true,
+   "gain": 0.007130264046371848,
+   "trial": 4,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  }
+ ]
+}

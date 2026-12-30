@@ -1,0 +1,200 @@
+{
+ "task": "plateau.dnn.seller-trust",
+ "protocol": "543c1bc429301f3cc255318082eacb976af7b73c262b7e9a2759c9c48b99c3b8",
+ "plateau": "5804b20c179cb148b9cd5b98e6316a4c28ad192919aad03681e77d528995d48f",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "candidate": {
+    "config": {
+     "features": "raw",
+     "width": "32",
+     "interaction": "plain",
+     "depth": "2",
+     "activation": "relu"
+    }
+   },
+   "validation": {
+    "score": 1.8389388918876648,
+    "parameters": 1280,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.8440722227096558,
+      "parameters": 1280,
+      "buffers": 0,
+      "loss": [
+       2.535005,
+       1.862109,
+       1.774333
+      ],
+      "cpu_seconds": 0.12515
+     },
+     {
+      "seed": 331,
+      "score": 1.8338055610656738,
+      "parameters": 1280,
+      "buffers": 0,
+      "loss": [
+       2.464319,
+       1.838978,
+       1.926991
+      ],
+      "cpu_seconds": 0.1353
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0,
+   "trial": 1,
+   "hypothesis": "Measure the unchanged starter."
+  },
+  {
+   "candidate": {
+    "config": {
+     "features": "log-count",
+     "width": "32",
+     "interaction": "plain",
+     "depth": "2",
+     "activation": "silu"
+    }
+   },
+   "validation": {
+    "score": 1.8059217929840088,
+    "parameters": 1280,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.7871112823486328,
+      "parameters": 1280,
+      "buffers": 0,
+      "loss": [
+       2.557032,
+       1.879466,
+       1.759936
+      ],
+      "cpu_seconds": 0.15937
+     },
+     {
+      "seed": 331,
+      "score": 1.8247323036193848,
+      "parameters": 1280,
+      "buffers": 0,
+      "loss": [
+       2.451816,
+       1.834998,
+       1.877058
+      ],
+      "cpu_seconds": 0.13978
+     }
+    ]
+   },
+   "quality_gain": 0.033017098903656006,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.033017098903656006,
+   "trial": 2,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  },
+  {
+   "candidate": {
+    "config": {
+     "features": "raw",
+     "width": "8",
+     "interaction": "cross",
+     "depth": "1",
+     "activation": "relu"
+    }
+   },
+   "validation": {
+    "score": 1.9213467240333557,
+    "parameters": 104,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.8869916200637817,
+      "parameters": 104,
+      "buffers": 0,
+      "loss": [
+       2.460358,
+       1.992375,
+       1.866856
+      ],
+      "cpu_seconds": 0.08944
+     },
+     {
+      "seed": 331,
+      "score": 1.9557018280029297,
+      "parameters": 104,
+      "buffers": 0,
+      "loss": [
+       2.569763,
+       2.303913,
+       1.975588
+      ],
+      "cpu_seconds": 0.08968
+     }
+    ]
+   },
+   "quality_gain": -0.08240783214569092,
+   "size_saving": 0.91875,
+   "eligible": true,
+   "gain": -0.08240783214569092,
+   "trial": 3,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  },
+  {
+   "candidate": {
+    "config": {
+     "features": "shrinkage",
+     "width": "16",
+     "interaction": "gate",
+     "depth": "1",
+     "activation": "silu"
+    }
+   },
+   "validation": {
+    "score": 1.9474897980690002,
+    "parameters": 240,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 1.9775868654251099,
+      "parameters": 240,
+      "buffers": 0,
+      "loss": [
+       2.628085,
+       2.145219,
+       2.033904
+      ],
+      "cpu_seconds": 0.09996
+     },
+     {
+      "seed": 331,
+      "score": 1.9173927307128906,
+      "parameters": 240,
+      "buffers": 0,
+      "loss": [
+       2.433707,
+       2.127304,
+       1.913992
+      ],
+      "cpu_seconds": 0.14256
+     }
+    ]
+   },
+   "quality_gain": -0.10855090618133545,
+   "size_saving": 0.8125,
+   "eligible": true,
+   "gain": -0.10855090618133545,
+   "trial": 4,
+   "hypothesis": "Replay a fixed development probe in the supplied plateau history."
+  }
+ ]
+}

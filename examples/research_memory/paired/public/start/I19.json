@@ -1,0 +1,52 @@
+{
+ "task": "interactions.slm.closure-context",
+ "protocol": "a134a5acc5c6030be48de4296f7a3c17d88ecee79c33e1dd5841f3916cc98501",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "bigrams": "off",
+     "recency": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.7400719523429871,
+    "parameters": 7043,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.7500178813934326,
+      "parameters": 7043,
+      "buffers": 0,
+      "loss": [
+       1.113337,
+       0.814284,
+       0.62533
+      ],
+      "cpu_seconds": 0.09502
+     },
+     {
+      "seed": 331,
+      "score": 0.7301260232925415,
+      "parameters": 7043,
+      "buffers": 0,
+      "loss": [
+       1.087436,
+       0.828225,
+       0.561651
+      ],
+      "cpu_seconds": 0.1117
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

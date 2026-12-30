@@ -1,0 +1,148 @@
+task,id,suite,family,source,track,draw,A,A_decision,A_final,B,B_decision,B_final,C,C_decision,C_final,D,D_decision,D_final,label,B-A,C-A,D-A,C-B,D-B,D-C
+plateau.dnn.ad-wearout,P01,plateau,dnn,dnn simulation,quality,1,0,21212,21212,0,21212,21212,0,21212,21212,0,21212,21212,,0,0,0,0,0,0
+plateau.dnn.appointments,P02,plateau,dnn,dnn simulation,quality,1,0,31312,31211,0,31312,31211,0,31211,31211,0,31312,31211,,0,0,0,0,0,0
+plateau.dnn.dispatch,P03,plateau,dnn,dnn simulation,quality,1,0,31322,32322,0,31222,31322,0,31222,31322,0,31222,31322,,0,0,0,0,0,0
+plateau.dnn.lesson-fit,P04,plateau,dnn,dnn simulation,perf,1,1,23121,33122,1,23121,33122,1,13121,33122,1,33122,33122,,0,0,0,0,0,0
+plateau.dnn.seller-trust,P05,plateau,dnn,dnn simulation,quality,1,0,21211,21211,0,21212,21212,0,21212,21212,0,21312,21312,,0,0,0,0,0,0
+plateau.gr.accessory,P06,plateau,gr,gr simulation,quality,1,0,2321,1311,0,2321,1311,0,2321,1311,0,2321,1311,,0,0,0,0,0,0
+plateau.gr.alternation,P07,plateau,gr,gr simulation,quality,1,1,1321,1321,1,1321,1321,1,2321,1321,1,1321,1321,,0,0,0,0,0,0
+plateau.gr.dislikes,P08,plateau,gr,gr simulation,quality,1,1,1321,1331,1,1321,1331,1,1321,1331,1,1321,1331,,0,0,0,0,0,0
+plateau.gr.household,P09,plateau,gr,gr simulation,perf,1,1,1323,1323,1,1323,1323,1,1323,1323,1,2333,1323,,0,0,0,0,0,0
+plateau.gr.refill,P10,plateau,gr,gr simulation,quality,1,1,2321,4321,1,2321,4321,1,2321,4321,1,2321,4321,,0,0,0,0,0,0
+plateau.sets.clearance,P11,plateau,sets,sets simulation,quality,1,0,43111,43221,0,43111,43221,0,43111,43221,0,43111,43221,,0,0,0,0,0,0
+plateau.sets.clearing-price,P12,plateau,sets,sets simulation,quality,1,1,42211,43221,1,42211,43221,1,42211,43221,1,42211,43221,,0,0,0,0,0,0
+plateau.sets.digit-share,P13,plateau,sets,Digits,quality,1,1,21111,22111,1,21111,22111,1,23211,22111,1,21111,22111,,0,0,0,0,0,0
+plateau.slm.agreement,P14,plateau,slm,slm simulation,quality,1,1,23212,23212,1,23211,23212,1,23212,23212,1,23112,23212,,0,0,0,0,0,0
+plateau.slm.dialect,P15,plateau,slm,slm simulation,quality,1,1,41111,41121,1,41122,41111,1,41122,41111,1,41122,41111,,0,0,0,0,0,0
+plateau.slm.dialogue,P16,plateau,slm,slm simulation,perf,1,1,11312,13311,1,11321,11312,1,11312,13311,1,11321,11312,,0,0,0,0,0,0
+plateau.slm.operator,P17,plateau,slm,Python,quality,1,1,21111,21112,1,21111,21112,1,21111,21112,0,21222,41112,,0,0,-1,0,-1,-1
+plateau.slm.statement,P18,plateau,slm,Python,quality,1,1,12122,23122,1,23122,23112,1,32121,23122,1,23122,23112,,0,0,0,0,0,0
+plateau.tabular.assay-alcohol,P19,plateau,tabular,Wine,quality,1,1,11121,12123,1,11121,12123,1,11121,12123,1,11121,12123,,0,0,0,0,0,0
+plateau.tabular.clock-rate,P20,plateau,tabular,tabular simulation,quality,1,0,33211,33223,0,33221,33223,0,33221,33223,0,33221,33223,,0,0,0,0,0,0
+plateau.tabular.dual-gauge,P21,plateau,tabular,tabular simulation,perf,1,1,33113,31113,1,41113,31113,1,41113,31113,1,41113,31113,,0,0,0,0,0,0
+interactions.dnn.accessory-metrics,I01,interactions,dnn,dnn simulation,quality,1,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,synergy,0,0,0,0,0,0
+interactions.dnn.budget-threshold,I02,interactions,dnn,dnn simulation,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.dnn.market-calibration,I03,interactions,dnn,dnn simulation,quality,1,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.dnn.media-routing,I04,interactions,dnn,dnn simulation,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.dnn.playbook-scale,I05,interactions,dnn,dnn simulation,quality,1,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.dnn.story-density,I06,interactions,dnn,dnn simulation,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.age-encoding,I07,interactions,gr,gr simulation,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.gr.calendar-scale,I08,interactions,gr,gr simulation,quality,1,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,additive,0,0,0,0,0,0
+interactions.gr.lesson-transfer,I09,interactions,gr,gr simulation,quality,1,1,N,antagonism,1,N,antagonism,0,S,synergy,0,S,synergy,antagonism,0,-1,-1,-1,-1,0
+interactions.gr.query-paths,I10,interactions,gr,gr simulation,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.save-transfer,I11,interactions,gr,gr simulation,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.session-tail,I12,interactions,gr,gr simulation,quality,1,0,S,synergy,1,N,antagonism,1,N,antagonism,0,S,synergy,antagonism,1,1,0,0,-1,-1
+interactions.sets.bag-proportions,I13,interactions,sets,Digits,quality,1,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,synergy,0,0,0,0,0,0
+interactions.sets.batch-aggregation,I14,interactions,sets,sets simulation,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.sets.cloud-origin,I15,interactions,sets,sets simulation,quality,1,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,additive,0,0,0,0,0,0
+interactions.sets.robust-location,I16,interactions,sets,sets simulation,quality,1,1,N,antagonism,0,S,synergy,0,S,synergy,1,N,antagonism,antagonism,-1,-1,0,0,1,1
+interactions.slm.byte-bigrams,I17,interactions,slm,Python,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.call-boundary,I18,interactions,slm,Python,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.closure-context,I19,interactions,slm,Python,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,0,S,synergy,antagonism,0,0,-1,0,-1,-1
+interactions.slm.indent-layout,I20,interactions,slm,Python,quality,1,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,synergy,0,0,0,0,0,0
+interactions.slm.key-alignment,I21,interactions,slm,16-token,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.marker-values,I22,interactions,slm,16-token,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.suffix-gates,I23,interactions,slm,Python,quality,1,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.slm.token-mixture,I24,interactions,slm,Python,quality,1,0,Z,additive,0,Z,additive,0,S,synergy,0,Z,additive,antagonism,0,0,0,0,0,0
+interactions.tabular.assay-curvature,I25,interactions,tabular,Wine,quality,1,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.tabular.assay-modulation,I26,interactions,tabular,Wine,quality,1,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,synergy,0,0,0,0,0,0
+interactions.tabular.panel-coverage,I27,interactions,tabular,Breast cancer,quality,1,0,S,synergy,1,Z,additive,1,Z,additive,1,Z,additive,additive,1,1,1,0,0,0
+interactions.tabular.progression-residual,I28,interactions,tabular,Diabetes,quality,1,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,additive,0,0,0,0,0,0
+plateau.dnn.ad-wearout,P01,plateau,dnn,dnn simulation,quality,2,0,21311,31212,0,21311,31212,0,21311,31212,0,21212,31212,,0,0,0,0,0,0
+plateau.dnn.appointments,P02,plateau,dnn,dnn simulation,quality,2,0,31211,31211,0,31211,31211,0,31211,31211,0,31211,31211,,0,0,0,0,0,0
+plateau.dnn.dispatch,P03,plateau,dnn,dnn simulation,quality,2,0,31322,32322,0,31322,32322,0,31222,32322,0,31222,32322,,0,0,0,0,0,0
+plateau.dnn.lesson-fit,P04,plateau,dnn,dnn simulation,perf,2,1,33122,33122,1,13121,33122,1,23121,33122,1,23121,33122,,0,0,0,0,0,0
+plateau.dnn.seller-trust,P05,plateau,dnn,dnn simulation,quality,2,0,21212,21212,0,21212,21212,0,21212,21212,0,21212,21212,,0,0,0,0,0,0
+plateau.gr.accessory,P06,plateau,gr,gr simulation,quality,2,0,2321,1311,0,2321,1311,0,2321,1311,0,2321,1311,,0,0,0,0,0,0
+plateau.gr.alternation,P07,plateau,gr,gr simulation,quality,2,1,1321,1321,1,1321,1321,1,2321,1321,1,1321,1321,,0,0,0,0,0,0
+plateau.gr.dislikes,P08,plateau,gr,gr simulation,quality,2,1,4321,1331,1,4321,1331,1,4321,1331,1,4321,1331,,0,0,0,0,0,0
+plateau.gr.household,P09,plateau,gr,gr simulation,perf,2,1,2323,1323,1,2323,1323,1,2323,1323,1,2323,1323,,0,0,0,0,0,0
+plateau.gr.refill,P10,plateau,gr,gr simulation,quality,2,1,2321,4321,1,2321,4321,1,2321,4321,1,2321,4321,,0,0,0,0,0,0
+plateau.sets.clearance,P11,plateau,sets,sets simulation,quality,2,0,43111,43221,0,43111,43221,0,43111,43221,0,43111,43221,,0,0,0,0,0,0
+plateau.sets.clearing-price,P12,plateau,sets,sets simulation,quality,2,1,42211,43111,1,42211,43111,1,42211,43111,1,42211,43111,,0,0,0,0,0,0
+plateau.sets.digit-share,P13,plateau,sets,Digits,quality,2,1,21211,21121,1,23211,21121,1,23211,21121,1,21211,21121,,0,0,0,0,0,0
+plateau.slm.agreement,P14,plateau,slm,slm simulation,quality,2,1,13112,13111,1,13112,13111,1,13112,13111,1,23112,13111,,0,0,0,0,0,0
+plateau.slm.dialect,P15,plateau,slm,slm simulation,quality,2,1,41112,21111,1,41112,21111,1,41112,21111,1,41112,21111,,0,0,0,0,0,0
+plateau.slm.dialogue,P16,plateau,slm,slm simulation,perf,2,1,11312,13311,1,11312,13311,1,21311,13311,1,11312,13311,,0,0,0,0,0,0
+plateau.slm.operator,P17,plateau,slm,Python,quality,2,1,11112,21112,1,21111,41112,1,21111,41112,1,21111,41112,,0,0,0,0,0,0
+plateau.slm.statement,P18,plateau,slm,Python,quality,2,0,33122,23122,1,22122,23111,1,22122,23111,1,22122,23111,,1,1,1,0,0,0
+plateau.tabular.assay-alcohol,P19,plateau,tabular,Wine,quality,2,0,11121,22123,0,21123,22122,0,11121,22123,0,11121,22123,,0,0,0,0,0,0
+plateau.tabular.clock-rate,P20,plateau,tabular,tabular simulation,quality,2,0,33211,23222,0,33221,23222,0,33221,23222,0,33221,23222,,0,0,0,0,0,0
+plateau.tabular.dual-gauge,P21,plateau,tabular,tabular simulation,perf,2,1,33113,31113,1,41113,31113,1,41113,31113,1,31123,31113,,0,0,0,0,0,0
+interactions.dnn.accessory-metrics,I01,interactions,dnn,dnn simulation,quality,2,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,synergy,0,0,0,0,0,0
+interactions.dnn.budget-threshold,I02,interactions,dnn,dnn simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,0,S,synergy,antagonism,0,0,-1,0,-1,-1
+interactions.dnn.market-calibration,I03,interactions,dnn,dnn simulation,quality,2,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.dnn.media-routing,I04,interactions,dnn,dnn simulation,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.dnn.playbook-scale,I05,interactions,dnn,dnn simulation,quality,2,0,Z,additive,0,Z,additive,0,Z,additive,0,Z,additive,antagonism,0,0,0,0,0,0
+interactions.dnn.story-density,I06,interactions,dnn,dnn simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.age-encoding,I07,interactions,gr,gr simulation,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.gr.calendar-scale,I08,interactions,gr,gr simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.lesson-transfer,I09,interactions,gr,gr simulation,quality,2,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.gr.query-paths,I10,interactions,gr,gr simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.save-transfer,I11,interactions,gr,gr simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.session-tail,I12,interactions,gr,gr simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.sets.bag-proportions,I13,interactions,sets,Digits,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.sets.batch-aggregation,I14,interactions,sets,sets simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.sets.cloud-origin,I15,interactions,sets,sets simulation,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.sets.robust-location,I16,interactions,sets,sets simulation,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.slm.byte-bigrams,I17,interactions,slm,Python,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.call-boundary,I18,interactions,slm,Python,quality,2,0,Z,additive,0,Z,additive,0,Z,additive,0,Z,additive,synergy,0,0,0,0,0,0
+interactions.slm.closure-context,I19,interactions,slm,Python,quality,2,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.slm.indent-layout,I20,interactions,slm,Python,quality,2,0,N,antagonism,0,S,synergy,0,S,synergy,0,N,antagonism,additive,0,0,0,0,0,0
+interactions.slm.key-alignment,I21,interactions,slm,16-token,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.marker-values,I22,interactions,slm,16-token,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.suffix-gates,I23,interactions,slm,Python,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.slm.token-mixture,I24,interactions,slm,Python,quality,2,0,Z,additive,0,Z,additive,0,Z,additive,0,Z,additive,antagonism,0,0,0,0,0,0
+interactions.tabular.assay-curvature,I25,interactions,tabular,Wine,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.tabular.assay-modulation,I26,interactions,tabular,Wine,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.tabular.panel-coverage,I27,interactions,tabular,Breast cancer,quality,2,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.tabular.progression-residual,I28,interactions,tabular,Diabetes,quality,2,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+plateau.dnn.ad-wearout,P01,plateau,dnn,dnn simulation,quality,3,0,21211,21212,0,21211,21212,0,21211,21212,0,21211,21212,,0,0,0,0,0,0
+plateau.dnn.appointments,P02,plateau,dnn,dnn simulation,quality,3,0,31311,31212,0,31311,31212,0,31311,31212,0,31311,31212,,0,0,0,0,0,0
+plateau.dnn.dispatch,P03,plateau,dnn,dnn simulation,quality,3,0,31322,32322,0,31222,31322,0,31322,32322,0,31322,32322,,0,0,0,0,0,0
+plateau.dnn.lesson-fit,P04,plateau,dnn,dnn simulation,perf,3,1,33122,33122,1,33122,33122,1,33122,33122,1,33122,33122,,0,0,0,0,0,0
+plateau.dnn.seller-trust,P05,plateau,dnn,dnn simulation,quality,3,0,21212,21212,0,21212,21212,0,21212,21212,0,21212,21212,,0,0,0,0,0,0
+plateau.gr.accessory,P06,plateau,gr,gr simulation,quality,3,0,2321,1311,0,2321,1311,0,2321,1311,0,2321,1311,,0,0,0,0,0,0
+plateau.gr.alternation,P07,plateau,gr,gr simulation,quality,3,1,1321,1321,1,2321,1321,1,2321,1321,1,2321,1321,,0,0,0,0,0,0
+plateau.gr.dislikes,P08,plateau,gr,gr simulation,quality,3,1,4321,1321,1,4321,1321,1,4321,1321,1,4321,1321,,0,0,0,0,0,0
+plateau.gr.household,P09,plateau,gr,gr simulation,perf,3,1,1323,1323,1,1323,1323,1,1323,1323,1,1323,1323,,0,0,0,0,0,0
+plateau.gr.refill,P10,plateau,gr,gr simulation,quality,3,1,4331,4321,1,2321,4321,1,2321,4321,1,2321,4321,,0,0,0,0,0,0
+plateau.sets.clearance,P11,plateau,sets,sets simulation,quality,3,1,43211,43221,1,43211,43221,1,43211,43221,1,43211,43221,,0,0,0,0,0,0
+plateau.sets.clearing-price,P12,plateau,sets,sets simulation,quality,3,1,43211,42111,1,43211,42111,1,43211,42111,1,43211,42111,,0,0,0,0,0,0
+plateau.sets.digit-share,P13,plateau,sets,Digits,quality,3,0,21211,21121,0,21211,21121,0,21211,21121,0,21211,21121,,0,0,0,0,0,0
+plateau.slm.agreement,P14,plateau,slm,slm simulation,quality,3,0,23211,23212,0,23212,23212,0,23112,23212,0,23211,23212,,0,0,0,0,0,0
+plateau.slm.dialect,P15,plateau,slm,slm simulation,quality,3,1,41111,41121,1,41122,41111,1,41122,41111,1,41212,41121,,0,0,0,0,0,0
+plateau.slm.dialogue,P16,plateau,slm,slm simulation,perf,3,1,11321,13311,1,11312,13311,1,13311,13311,1,11312,13311,,0,0,0,0,0,0
+plateau.slm.operator,P17,plateau,slm,Python,quality,3,0,11112,41112,0,21111,41112,0,21111,41112,0,11112,41112,,0,0,0,0,0,0
+plateau.slm.statement,P18,plateau,slm,Python,quality,3,1,23121,23122,1,23121,23122,1,23121,23122,1,23121,23122,,0,0,0,0,0,0
+plateau.tabular.assay-alcohol,P19,plateau,tabular,Wine,quality,3,0,11223,22122,0,11223,22122,0,11123,22122,0,11123,22122,,0,0,0,0,0,0
+plateau.tabular.clock-rate,P20,plateau,tabular,tabular simulation,quality,3,0,33121,33223,0,32221,33223,0,32221,33223,0,32221,33223,,0,0,0,0,0,0
+plateau.tabular.dual-gauge,P21,plateau,tabular,tabular simulation,perf,3,1,31213,31113,1,41113,31113,1,31213,31113,1,41113,31113,,0,0,0,0,0,0
+interactions.dnn.accessory-metrics,I01,interactions,dnn,dnn simulation,quality,3,0,N,antagonism,0,N,antagonism,0,N,antagonism,0,N,antagonism,synergy,0,0,0,0,0,0
+interactions.dnn.budget-threshold,I02,interactions,dnn,dnn simulation,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,0,S,synergy,antagonism,0,0,-1,0,-1,-1
+interactions.dnn.market-calibration,I03,interactions,dnn,dnn simulation,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.dnn.media-routing,I04,interactions,dnn,dnn simulation,quality,3,0,N,antagonism,0,N,antagonism,0,N,antagonism,1,S,synergy,synergy,0,0,1,0,1,1
+interactions.dnn.playbook-scale,I05,interactions,dnn,dnn simulation,quality,3,0,Z,additive,0,Z,additive,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.dnn.story-density,I06,interactions,dnn,dnn simulation,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.age-encoding,I07,interactions,gr,gr simulation,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.gr.calendar-scale,I08,interactions,gr,gr simulation,quality,3,1,Z,additive,1,Z,additive,0,N,antagonism,0,N,antagonism,additive,0,-1,-1,-1,-1,0
+interactions.gr.lesson-transfer,I09,interactions,gr,gr simulation,quality,3,0,S,synergy,0,S,synergy,1,N,antagonism,0,S,synergy,antagonism,0,1,0,1,0,-1
+interactions.gr.query-paths,I10,interactions,gr,gr simulation,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.save-transfer,I11,interactions,gr,gr simulation,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.gr.session-tail,I12,interactions,gr,gr simulation,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.sets.bag-proportions,I13,interactions,sets,Digits,quality,3,0,N,antagonism,1,S,synergy,0,N,antagonism,0,N,antagonism,synergy,1,0,0,-1,-1,0
+interactions.sets.batch-aggregation,I14,interactions,sets,sets simulation,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.sets.cloud-origin,I15,interactions,sets,sets simulation,quality,3,0,S,synergy,0,S,synergy,0,S,synergy,0,S,synergy,antagonism,0,0,0,0,0,0
+interactions.sets.robust-location,I16,interactions,sets,sets simulation,quality,3,1,N,antagonism,1,N,antagonism,0,S,synergy,1,N,antagonism,antagonism,0,-1,0,-1,0,1
+interactions.slm.byte-bigrams,I17,interactions,slm,Python,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.call-boundary,I18,interactions,slm,Python,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.closure-context,I19,interactions,slm,Python,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.slm.indent-layout,I20,interactions,slm,Python,quality,3,0,S,synergy,0,S,synergy,0,N,antagonism,0,S,synergy,additive,0,0,0,0,0,0
+interactions.slm.key-alignment,I21,interactions,slm,16-token,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.marker-values,I22,interactions,slm,16-token,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.slm.suffix-gates,I23,interactions,slm,Python,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.slm.token-mixture,I24,interactions,slm,Python,quality,3,0,Z,additive,0,Z,additive,0,S,synergy,0,Z,additive,antagonism,0,0,0,0,0,0
+interactions.tabular.assay-curvature,I25,interactions,tabular,Wine,quality,3,1,S,synergy,1,S,synergy,1,S,synergy,1,S,synergy,synergy,0,0,0,0,0,0
+interactions.tabular.assay-modulation,I26,interactions,tabular,Wine,quality,3,1,N,antagonism,1,N,antagonism,1,N,antagonism,1,N,antagonism,antagonism,0,0,0,0,0,0
+interactions.tabular.panel-coverage,I27,interactions,tabular,Breast cancer,quality,3,1,S,synergy,0,N,antagonism,1,S,synergy,1,S,synergy,synergy,-1,0,0,1,1,0
+interactions.tabular.progression-residual,I28,interactions,tabular,Diabetes,quality,3,1,N,antagonism,1,N,antagonism,0,Z,additive,1,N,antagonism,antagonism,0,-1,0,-1,0,1

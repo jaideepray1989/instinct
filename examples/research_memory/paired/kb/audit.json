@@ -1,0 +1,36 @@
+{
+  "all_reviewed_tasks": 155,
+  "development": 15,
+  "donor_commitments": {
+    "search.dnn.ad-fields": "13d29a15f203bd375a8dd0443e57756a3252a3950876c84ee23d55608360df57",
+    "search.dnn.bundle": "67f1bc02ec4aceba9e8bb268fae95a5975c42a3370b924b3c1ac369aac00b773",
+    "search.dnn.support-search": "ee74dd6c570cb52276a364e4bb50cd4a587f0a7bdb32189efb2e3774affddfa3",
+    "search.gr.basket-compression": "7f2a94b3710cdc21624f8844edfdbb7ca17c2363abb19ddc3ad9445f146a74af",
+    "search.gr.lessons": "831ff0dce25c38598cc2496ece39588eaecd5b0ac289d9117055f120b547df0f",
+    "search.gr.session-turn": "50099800fda1442764673027c3224012c8b6d7e6800275cdaef5ed636f91ec3a",
+    "search.sets.batch-defect": "09c792a45fdd89bc9ae7494a3d95c863610aaff78b5ef032d87f681856133b9f",
+    "search.slm.alerts": "dc615ac28a9bf17d534e781825944c17d2b3b8a29acd07ffe00c8b0c1ff0212b",
+    "search.slm.nesting": "8d67f52e572499da8a1304f0deab18508be0d355b94071a9a250c14c3e0b8368",
+    "search.tabular.tariff": "04f5aa08b8c5f8dc16ae19f146bc96dd55652d1a629ae5bc880d0f087c850068"
+  },
+  "extension": 120,
+  "overlapping_target_ids": [],
+  "snapshots": {
+    "combined": {
+      "comparisons": 92,
+      "paper_notes": 49,
+      "snapshot": "2322d2b03b9e25464739607fc8e03cc304b368158b171129819c41bd89cb3a8b"
+    },
+    "papers": {
+      "comparisons": 0,
+      "paper_notes": 49,
+      "snapshot": "1a19ab973f6c8fefecde6f1ddef6d3f21712d7a392622a29464ca0122bf00332"
+    }
+  },
+  "source_files": {
+    "benchmark/autoresearch/results/search.jsonl": "1beb0d89ce32f408dd52e9fd3c2c8b555eecde22802f6405ae312b57b040fb8b",
+    "examples/research_memory/data/cards.json": "b14e9c29bfc481e91fbb67c8800cc928feae0c335d5a6164cca07c99eaf1ca02",
+    "examples/research_memory/data/comparisons.json": "6be0e189ddbcca156625b2879a12c646df1a594c3ea8049531b6ff4146ef2fe4",
+    "examples/researchers/paired.csv": "77d5278151bd03629088fe548360530c11e21856dc42981f99265be5b1b3854b"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "P01": [
+    [
+      2,
+      1
+    ],
+    "Keep the winning smooth frequency features and gate repetition by susceptibility."
+  ],
+  "P02": [
+    [
+      1
+    ],
+    "Both gate widths ranked well. ReLU can capture sharp scheduling tolerances."
+  ],
+  "P03": [
+    [
+      2,
+      3,
+      1
+    ],
+    "Shallow geometry crosses were consistent across seeds. Widening preserves that structure."
+  ],
+  "P04": [
+    [
+      1,
+      2
+    ],
+    "Plain ReLU isolates skill shortfalls with fewer parameters than bottleneck crosses."
+  ],
+  "P05": [
+    [
+      1,
+      2
+    ],
+    "Gate logged review counts by aversion while retaining the strongest smooth backbone."
+  ],
+  "P06": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Additive attention led both seeds. Factorization preserves shared standards alongside group exceptions."
+  ],
+  "P07": [
+    [
+      1,
+      2
+    ],
+    "Retain wide additive attention and share progression rules across serials with different reread rates."
+  ],
+  "P08": [
+    [
+      1,
+      2
+    ],
+    "Additive attention beat feedback crosses consistently. Factorization lets slots vary by group."
+  ],
+  "P09": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Averaging saves attention parameters while crossed events retain viewer-specific genre evidence."
+  ],
+  "P10": [
+    [
+      1,
+      2
+    ],
+    "Preserve the consistently successful timing crosses while varying conditional slot decoding."
+  ],
+  "P11": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Stacking improved both seeds. Narrower distance attention could reduce remaining seed sensitivity."
+  ],
+  "P12": [
+    [
+      1
+    ],
+    "Bounded activations could isolate threshold bids while preserving successful stacked supply attention."
+  ],
+  "P13": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Narrowing preserves equal weighting and single-layer contrast features that outperformed deeper encoding."
+  ],
+  "P14": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Retain position-free dilated queries and test residual corrections for noisy noun cues."
+  ],
+  "P15": [
+    [
+      1,
+      2
+    ],
+    "Extend successful local convolution to earlier style transitions while retaining last-word decoding."
+  ],
+  "P16": [
+    [
+      2,
+      1
+    ],
+    "A narrow query can select relevant exchanges while undercutting the residual decoder."
+  ],
+  "P17": [
+    [
+      1
+    ],
+    "Keep successful wide dilation and simplify the head to stabilize cross-file probabilities."
+  ],
+  "P18": [
+    [
+      2,
+      1,
+      3
+    ],
+    "Dilated queries improved both seeds. Residual decoding retains positions for boundary interpretation."
+  ],
+  "P19": [
+    [
+      3,
+      2,
+      1
+    ],
+    "Keep stable compressed gates and add a direct path for broad assay trends."
+  ],
+  "P20": [
+    [
+      2,
+      3,
+      1
+    ],
+    "Harmonic bilinear models favored tanh. More units could separate overlapping congestion cycles."
+  ],
+  "P21": [
+    [
+      2,
+      3,
+      1
+    ],
+    "Tanh could stabilize precision pooling across seeds without increasing the smallest model's size."
+  ]
+}

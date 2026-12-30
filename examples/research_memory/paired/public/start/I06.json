@@ -1,0 +1,52 @@
+{
+ "task": "interactions.dnn.story-density",
+ "protocol": "e9226ea14806e4c4e9ed2e17765bdf2d3f9271d8f426a2b73824a724d4e18c98",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "density": "off",
+     "context_max": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.6187491648208794,
+    "parameters": 145,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.6193516978401015,
+      "parameters": 145,
+      "buffers": 0,
+      "loss": [
+       2.774097,
+       2.10266,
+       1.842629
+      ],
+      "cpu_seconds": 0.06472
+     },
+     {
+      "seed": 331,
+      "score": 0.6181466318016572,
+      "parameters": 145,
+      "buffers": 0,
+      "loss": [
+       2.724446,
+       1.895603,
+       2.019595
+      ],
+      "cpu_seconds": 0.06401
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

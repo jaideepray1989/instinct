@@ -1,0 +1,13 @@
+__pycache__/
+cache/
+private/
+mapping/
+predictions/
+first/
+locks/
+logs/
+packets/
+results/
+choices.json
+preedit.json
+*.partial

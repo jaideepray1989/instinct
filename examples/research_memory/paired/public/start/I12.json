@@ -1,0 +1,52 @@
+{
+ "task": "interactions.gr.session-tail",
+ "protocol": "c1fa338127589ed1057db039a83cdd19b7b2dc1b978c7a500e33c04f44dada91",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "last_window": "off",
+     "event_gate": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.17169863709191133,
+    "parameters": 2184,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.16599608506201943,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.501129,
+       3.900543,
+       3.623856
+      ],
+      "cpu_seconds": 0.13952
+     },
+     {
+      "seed": 331,
+      "score": 0.17740118912180322,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.426733,
+       3.969423,
+       3.511192
+      ],
+      "cpu_seconds": 0.11583
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+suite,stage,n,edits,endpoint,quality,efficiency,original_kb_overlap,original_comparisons,ada_successes,bo_successes,hybrid_successes
+plateau,thread_burst,21,4,plateau.confirmed,17,4,0,0,9,9,8
+transfer,generation,35,7,assessment.confirmed,28,7,31,310,32,33,32
+interactions,mechanism_prediction,28,3,interactions.correct,28,0,0,0,18,11,18
+diagnosis,diagnosis_guardrail,36,7,diagnosis.solved,36,0,0,0,36,36,36
+discovery,previous_cohort,35,6,assessment.points,35,0,0,0,15,12,14
+search,development_only,15,7,excluded,10,5,7,76,,,

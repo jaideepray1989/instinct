@@ -1,0 +1,52 @@
+{
+ "task": "interactions.tabular.progression-residual",
+ "protocol": "079414c8dbf583b46f500f6d23e87faaa04d5bf39b57706b8cdb8173461460f0",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "tanh": "off",
+     "linear_skip": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.7784895598888397,
+    "parameters": 289,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.7805701494216919,
+      "parameters": 289,
+      "buffers": 0,
+      "loss": [
+       1.023839,
+       0.619961,
+       0.414693
+      ],
+      "cpu_seconds": 0.05305
+     },
+     {
+      "seed": 331,
+      "score": 0.7764089703559875,
+      "parameters": 289,
+      "buffers": 0,
+      "loss": [
+       0.971833,
+       0.52259,
+       0.477637
+      ],
+      "cpu_seconds": 0.06
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

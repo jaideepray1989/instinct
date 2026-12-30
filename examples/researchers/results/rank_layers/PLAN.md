@@ -1,0 +1,18 @@
+# Do different ranking layers produce stronger sixth experiments?
+
+This is a public development audit on 14 familiar synthetic tasks. The [closed replication](../replication/README.md) already measured the default expanded ranker (X) and matched Astra Max (N) on these three draws. No new private evaluation, significance testing, changes to prior scores or claims of independent replication. The current question is whether changing the implementation helps and whether the difference survives selection.
+
+## Intervention
+
+L keeps the original plan-aware recall and reflection from X. Before adaptation the agent supplies one fixed paper-backed layer per family as part of its local implementation. These are engineering choices from the reviewed library. They were not additional retrieval hits. The same primary paper must survive reflection. Each task gets one proposed block and at most two attachments as in X.
+
+- DNN uses a SoftSort assignment to encode each item coordinate relative to other items in its slate. Start the calibration strength at zero. Preserve the original query and the existing reviewed operator.
+- GR gives the uniform discovery component only items outside the structural support of the pointer. Keep the pointer features, Gaussian competition, odds and pooling from X. For a dual pointer the support is the product of reachable categories and variants. This extends RepeatNet's mask to combinations.
+
+Retain all tasks, draws, training data, two validation seeds, default training budgets, independent drafts and original N and X decisions. Use fresh, separate GPT-6.3 Astra Max contexts per stage and draw to adapt L, screen the actual implementations and vote on anonymous sixth options. Batching across tasks is allowed. Reveal only the four public results, fixed fifth draft, alternatives and training observations to the final reviewer. Keep edit five fixed. Do not fit new options until all L reviews have been recorded. Never change a vote using a measured result. Preserve failures and abstentions.
+
+## Measurements
+
+1. Check the two previous menus, sources, votes and five common edits. Bind new votes to the reviewed packets. On each of the 42 histories fork a separate public path for each eligible sixth program, including the shared backup. Share identical fits for the same task, program and protocol. Record the official validation winner including the incumbent for every path. Count all attempts. Each path contains exactly six edits. These extra diagnostic forks are not available to a live policy.
+2. Primary descriptive measure is the retained validation NDCG@10 on each workflow's actual vote. Also compare all three workflows with the same attachment (direct or residual) to separate candidate quality from voting. Use the original independent backup if the option is unavailable. Report both the raw sixth score and the retained score for each attachment. For invalid fits record a missing raw score and retain the previous eligible leader. In addition report mean and maximum retained score over each eligible menu. The maximum is a hindsight ceiling. Measure the difference between this ceiling and the vote.
+3. Average paired differences over three draws per task, then weight all 14 tasks equally. Report families, wins, ties and losses (absolute tolerance 1e−12), leave-one-task-out ranges, replacement and validation selection counts. Report all data. Only recommend further evaluation if L exceeds N and X in both families on actual votes, remains positive against both on every task omission, and also improves on X averaged equally over direct and residual attachment scores after validation selection. Public checks cannot establish a significant gain over Max. Keep defaults fixed.

@@ -1,0 +1,1391 @@
+{
+ "Q001": {
+  "use": [
+   "pointnext",
+   "edge"
+  ],
+  "answer": "PointNet++ combines local features from nested neighborhoods at several scales, which may help when density varies. EdgeConv builds each point’s features from its pairwise relations to graph neighbors. Ties can change which neighbors supply those relations. Both need a meaningful distance metric.",
+  "check": "Compare both models and a global pooling baseline on the same scans. First thin regions unevenly versus uniformly at equal total point count. Separately hold density fixed and vary tie breaking on scans with many equal distances. Track accuracy, neighbor changes and prediction stability."
+ },
+ "Q002": {
+  "use": [
+   "experts"
+  ],
+  "answer": "Check for routing collapse. A learned router sends different inputs to different predictors so they can specialize. If most traffic goes to a few predictors, the others may see too few examples to learn. Low traffic alone does not establish useful specialization.",
+  "check": "Track per-expert assignments and training counts over time and by ad segment. Compare a small routed mixture with a single shared predictor on the same split and training budget. Look for held-out loss improvements overall and within segments before expanding."
+ },
+ "Q003": {
+  "use": [
+   "H019"
+  ],
+  "answer": "Replacing mean history pooling with a recurrent encoder on the lesson sequence task yielded 3 wins, 0 losses and 0 mixed results on NDCG@10. Start the rerun with the recurrent encoder and retain the mean baseline.",
+  "check": "These were paired configurations, not independent replications. Rerun both encoders on matched splits and seeds with the rest of the model fixed, then inspect paired NDCG@10 differences."
+ },
+ "Q004": {
+  "use": [],
+  "answer": "No cross-store validation results for replacing attention with a recurrent history encoder are available. The direction and size of the change are unknown.",
+  "check": "Retrieve the paired cross-store runs, match all settings except the encoder and count wins, losses and mixed results for recurrent versus attention on the recorded metric."
+ },
+ "Q005": {
+  "use": [],
+  "answer": "There are no horizon-specific comparisons of seasonal residual and direct outputs for demand cycles. An overall score would not settle the longest horizon.",
+  "check": "Recover both models’ forecasts for the same validation origins and score only the longest lead time against the same targets with the same error metric."
+ },
+ "Q006": {
+  "use": [],
+  "answer": "The evidence gives no grouped-query attention cache layout or decoding measurements, so it cannot explain why the cache size changes.",
+  "check": "Inspect the decoder’s key and value tensor shapes and stored bytes per layer at the same sequence length, batch size and precision under standard and grouped-query attention."
+ },
+ "Q007": {
+  "use": [],
+  "answer": "The CatBoost rule for constructing ordered target statistics is missing, so I cannot establish how it excludes a row’s own label.",
+  "check": "Retrieve the algorithm’s definition and trace a repeated category in a fixed order. Change only one row’s label and check whether its own encoded value changes with all other settings fixed."
+ },
+ "Q008": {
+  "use": [
+   "film"
+  ],
+  "answer": "FiLM maps the question vector to learned scales and shifts for the visual features. At each spatial location, scale each channel and add its shift. This directly changes the existing map, whereas concatenation appends question features for later layers to combine.",
+  "check": "Freeze the same visual trunk and compare FiLM and concatenation at the same layer on matched splits and training budgets. Monitor scales for noise amplification and test whether changing the question produces distinct modulation."
+ },
+ "Q009": {
+  "use": [
+   "bert4rec"
+  ],
+  "answer": "Masking the noon purchase hides the answer itself, but BERT4Rec can use surrounding events in both directions. Afternoon clicks leak future information into a prediction that must be made at noon. Keep only interactions observed before the purchase, append one terminal mask and use the noon purchase solely as the target.",
+  "check": "Rebuild each evaluation case at its prediction cutoff. Verify that no later event enters the prefix and that changing or deleting afternoon clicks leaves the noon input and ranking unchanged."
+ },
+ "Q010": {
+  "use": [
+   "timesnet"
+  ],
+  "answer": "TimesNet folds a series at estimated periods so a 2D convolution can follow structure within a cycle and across cycles. During acceleration the period may drift, putting different phases in the same column of successive rows. That misalignment could explain the failure.",
+  "check": "Split held-out segments by stable versus drifting period. Compare the folded model with a temporal convolution on the same windows and horizons in each split. A relative drop concentrated in drifting segments would support the alignment hypothesis."
+ },
+ "Q011": {
+  "use": [
+   "fibinet"
+  ],
+  "answer": "FiBiNET’s squeeze-and-excitation gates rescale field embeddings, while its bilinear layer models interactions between fields. The joint gain cannot establish how much the gates contributed.",
+  "check": "Run the same bilinear model with every gate fixed to one, keeping data and training settings matched. Compare it with the full model to estimate the incremental effect of gating given bilinear interactions. Compare it with the original baseline to see what remains without learned gates."
+ },
+ "Q012": {
+  "use": [],
+  "answer": "No head-to-head result for eight versus four views on rotated stamps is available. I cannot tell whether eight views improved recognition.",
+  "check": "Retrieve or rerun both settings on identical held-out stamps with the same model, rotations and scoring protocol, varying only the view count. Compare paired recognition scores."
+ },
+ "Q013": {
+  "use": [],
+  "answer": "The masked autoencoder pretraining procedure is missing, so the encoder input and point where missing patch tokens enter the decoder are unspecified.",
+  "check": "Trace one masked image through the reference implementation. Record patch indices and token counts at encoder input, encoder output and each decoder preparation step to locate the insertion."
+ },
+ "Q014": {
+  "use": [
+   "deepsets"
+  ],
+  "answer": "Replace mean pooling with sum pooling and keep the shared element encoder and final scoring function. Duplicating every entry leaves its mean unchanged but doubles its sum. The score can then learn a dependence on multiplicity while remaining invariant to input order.",
+  "check": "Shuffle each bag and verify unchanged scores. Compare sum and mean models on original and doubled bags across sizes. Summing preserves a signal about counts but does not guarantee the scorer will use it."
+ },
+ "Q015": {
+  "use": [],
+  "answer": "No SR-GNN adjacency construction or normalization rule is provided. The weights for repeated incoming and outgoing transitions cannot be determined from this evidence.",
+  "check": "Retrieve the reference preprocessing code and trace a session with repeated edges and multiple predecessors and successors. Inspect both normalized adjacency matrices immediately before the gated update and identify each denominator."
+ },
+ "Q016": {
+  "use": [
+   "periodic"
+  ],
+  "answer": "A sine activation lets hidden units oscillate as the input varies, giving the network a way to represent rapid changes in a continuous signal. High frequencies make scaling and weight initialization especially important.",
+  "check": "Compare a sinusoidal hidden layer with a fixed spectral projection on the same samples. Sweep scale and initialization and check reconstruction error on rapidly varying regions across seeds."
+ },
+ "Q017": {
+  "use": [],
+  "answer": "The evidence does not specify the query-to-key/value head mapping or cache scaling law for grouped-query attention.",
+  "check": "Inspect the reference head assignment and log unique cached key and value tensor shapes and bytes while varying group count at fixed query count, head dimension, depth, sequence length, batch size and precision."
+ },
+ "Q018": {
+  "use": [
+   "din"
+  ],
+  "answer": "DIN’s local activation unit scores past behaviors against each candidate ad and pools the history with those weights. A shoe ad could emphasize shoe visits and a camera ad could emphasize camera visits. Computing a separate summary for each ad can increase request latency.",
+  "check": "Compare candidate-conditioned pooling with a shared mean on the same requests. Hold histories fixed, vary candidate count through the hundreds and measure ranking quality and tail latency at each size."
+ },
+ "Q019": {
+  "use": [],
+  "answer": "No soft-DTW loss definition or alignment recurrence is provided, so I cannot establish what makes this loss differentiable.",
+  "check": "Retrieve the paper’s recurrence and gradient calculation. On two short traces compare its gradient with finite differences, including a case with nearly tied alignments."
+ },
+ "Q020": {
+  "use": [
+   "tcn"
+  ],
+  "answer": "The receptive field tells you which tokens could influence a prediction. The cited study found longer effective memory for its convolutional model than for the recurrent baselines it tested. Whether your models show the same pattern requires measurement.",
+  "check": "Score identical held-out target tokens with full context and with progressively shorter prefixes retaining the most recent tokens. Reset recurrent state at each cutoff. Compare each model’s loss increase against full context by distance. A rise when only distant tokens are removed suggests those tokens helped."
+ },
+ "Q021": {
+  "use": [
+   "H032"
+  ],
+  "answer": "Replacing the deep projection with a shallow one in the batch defect detector produced 0 wins, 3 losses and 1 mixed result on accuracy across four paired configurations. The mixed case does not establish parity.",
+  "check": "Treat these as paired comparisons, not independent replications. Rerun matched deep and shallow models and measure the accuracy loss against a prespecified tolerance alongside the resource savings."
+ },
+ "Q022": {
+  "use": [
+   "din"
+  ],
+  "answer": "A single pooled vector discards the individual clicks DIN’s local activation unit needs to weight against each ad. Cache candidate-independent click embeddings per shopper, then compute the weights and pool those embeddings separately for each candidate.",
+  "check": "Replay identical requests with cached mean pooling and candidate-conditioned pooling. Vary candidate count at fixed history length and report the difference in median and tail latency per request alongside ranking quality."
+ },
+ "Q023": {
+  "use": [
+   "phase"
+  ],
+  "answer": "A subpixel upsampler predicts separate values for the different offsets within each high-resolution block from a coarse grid. If these spatial phases have different biases, the same error pattern repeats across blocks and can appear as a checkerboard.",
+  "check": "Keep the trunk, training images, loss and scale fixed. Swap the upsampler for interpolation followed by a shared convolution. Compare errors grouped by pixel offset within each block and check whether the repeating pattern weakens."
+ },
+ "Q024": {
+  "use": [
+   "residual"
+  ],
+  "answer": "Train the denoiser to predict the residual noise, defined as noisy image minus clean image. Subtract the predicted noise from the noisy input to reconstruct the image. Under severe corruption, carrying the input forward may hurt reconstruction.",
+  "check": "Compare residual prediction and direct clean-image prediction with matched architectures, training data and the same loss on reconstructed images. Report held-out error by corruption severity, especially on the heaviest corruption."
+ },
+ "Q025": {
+  "use": [
+   "-H007"
+  ],
+  "answer": "In the bundle network, replacing products with gaps yielded 2 wins, 0 losses and 0 mixed results on NDCG@10. The two paired configurations support trying gaps first, but they are not independent replications or a guarantee of improvement.",
+  "check": "Rerun products and gaps on matched splits and seeds with the rest of the network fixed. Check the size and consistency of the paired NDCG@10 differences."
+ },
+ "Q026": {
+  "use": [
+   "attention"
+  ],
+  "answer": "During translation training the target prefix for every position is known. A causal mask lets each position attend only to its allowed context while all positions are computed together, without waiting for recurrent updates. During generation, the next input depends on the token just produced. Training parallelism therefore gives no per-token latency estimate.",
+  "check": "Compare masked attention and recurrence at equal width and sequence length. Measure training throughput and single-stream decoding latency per token separately."
+ },
+ "Q027": {
+  "use": [
+   "pointnet"
+  ],
+  "answer": "PointNet aggregates coordinate-derived point features symmetrically. A shuffle preserves the collection being pooled. A rotation changes the coordinates themselves, so the features and the predicted class can change even with order-invariant pooling.",
+  "check": "For each cloud, compare class scores after shuffling points and separately after rigid rotations with point order fixed."
+ },
+ "Q028": {
+  "use": [
+   "dcn"
+  ],
+  "answer": "Tune the rank of the low-rank components in each DCN V2 cross layer. Mixing these components gives the layer flexibility in modeling explicit feature interactions while rank controls the cost and capacity of each component.",
+  "check": "At fixed depth and mixture size, sweep rank and measure validation loss and tail latency under representative request loads. Choose the lowest-loss setting that meets the budget on this service."
+ },
+ "Q029": {
+  "use": [
+   "dilated",
+   "geometry"
+  ],
+  "answer": "The fixed gaps indicate dilation. Spacing out the taps increases context but can leave holes along a boundary. A deformable convolution learns input-dependent offsets for individual taps at each location, so samples can move along a curve. Learning that flexibility adds cost and may overfit a small dataset.",
+  "check": "Keep stride and training data fixed. Compare several dilation rates with learned offsets, inspect sampling locations on curved edges, and measure held-out boundary errors and latency."
+ },
+ "Q030": {
+  "use": [
+   "gru4rec",
+   "caser"
+  ],
+  "answer": "The recurrent ranker updates a state click by click over the session and also adapts its loss for ranking. Caser stacks recent item vectors along a time axis and convolves across time and embedding dimensions to detect local patterns. Changing the loss at the same time obscures the contribution of history.",
+  "check": "Use the same loss, targets, user features and candidate sets for both encoders. Compare intact histories with last-item-only inputs, then shuffle earlier clicks while preserving the last item and item set. Include a user-only baseline for static preference and change the loss separately with the encoder fixed."
+ },
+ "Q031": {
+  "use": [
+   "channel",
+   "fibinet"
+  ],
+  "answer": "In vision, global feature-map statistics drive input-dependent weights on channels. FiBiNET instead gates the importance of feature fields for each example. Its bilinear layer separately models how pairs of fields interact. A gain from adding both does not identify the contribution of the gates.",
+  "check": "Retrain with learned gates versus unit weights while preserving the same bilinear layer, data and optimization. Repeat both settings without bilinear interactions to see whether the gating effect depends on them."
+ },
+ "Q032": {
+  "use": [
+   "fourier",
+   "periodic"
+  ],
+  "answer": "The code uses a Fourier feature map. It exposes selected frequencies once before the ordinary MLP. A periodic network applies sinusoids to learned hidden preactivations, which makes high-frequency training sensitive to scaling and initialization. An overly broad input frequency bank can alias the signal or fit noise.",
+  "check": "Use the same coordinate samples, model budget and held-out grid. Sweep the input frequency range for the ordinary MLP and vary scale and initialization for the sinusoidal hidden layers. Compare error and stability across runs."
+ },
+ "Q033": {
+  "use": [
+   "dilated"
+  ],
+  "answer": "A dilated convolution spreads the taps of a kernel farther apart while keeping output stride fixed. Each output sees a wider area, but the filter samples only selected positions in that area. A narrow edge may fall between taps.",
+  "check": "At fixed stride and kernel size, vary dilation and compare sampled coverage with boundary errors, especially on thin structures."
+ },
+ "Q034": {
+  "use": [
+   "convseq"
+  ],
+  "answer": "Gated linear units modulate a linear signal, providing a path for gradients through stacked convolutions when the gate passes that signal. The simultaneous addition of attention at every decoder layer gives another possible explanation for better training.",
+  "check": "Retain the same attention at every layer and change only the convolutional activation. Track gradient norms by depth at matched training steps. A better loss with unchanged gradient attenuation would not establish the proposed mechanism."
+ },
+ "Q035": {
+  "use": [
+   "skip"
+  ],
+  "answer": "The skips bring higher-resolution local features from the encoder into the corresponding decoder stages. These features can restore boundary and fine spatial information alongside the broader context, but they may also carry noise.",
+  "check": "Train the same decoder with intact skips and with skip tensors zeroed at matching shapes. Compare boundary quality and small-structure recall on the same clean and corrupted validation images."
+ },
+ "Q036": {
+  "use": [
+   "convseq"
+  ],
+  "answer": "The convolutional stack uses gated linear units to help gradients propagate through a gated linear path. Each decoder layer also has its own attention module, which can affect translation quality independently.",
+  "check": "Keep all attention modules and the training schedule fixed. Swap only the convolutional activation and compare how gradient norms change from the output back to the earliest layers."
+ },
+ "Q037": {
+  "use": [
+   "fedformer"
+  ],
+  "answer": "FEDformer separates the trend and seasonal components. Its frequency processing is plausible when a few frequencies capture most of the useful signal energy after decomposition. A broadband demand signal may lose predictive detail if only selected frequencies are kept.",
+  "check": "Inspect the energy concentration of the seasonal component. Compare forecasts with frequency processing enabled and disabled using the same decomposition, history, horizons and held-out periods."
+ },
+ "Q038": {
+  "use": [],
+  "answer": "The evidence contains no distillation objective specifying the teacher and student logit transformations, KL direction or temperature-dependent gradient scaling. I cannot infer those choices from this packet.",
+  "check": "Obtain the intended loss equation and reference implementation. Compare the loss and student-logit gradients on fixed teacher and student logits at several temperatures, keeping the token mask and reduction fixed."
+ },
+ "Q039": {
+  "use": [
+   "H038"
+  ],
+  "answer": "No. Switching from the gated readout to the final state on the marked sequence task produced 0 wins, 1 loss and 0 mixed results on validation NLL.",
+  "check": "This is one paired comparison. Repeat with matched training settings and new seeds to assess whether the loss persists."
+ },
+ "Q040": {
+  "use": [
+   "dcn",
+   "experts"
+  ],
+  "answer": "DCN V2 mixes low-rank transformations within a cross layer to balance the expressiveness of explicit feature interactions against computation. Too little rank may hurt ranking, and higher ranks may exceed the serving budget. Sparse routing instead assigns requests to specialized predictors. If routing collapses, a few predictors receive most observations and others train poorly.",
+  "check": "Sweep cross-layer rank at fixed depth and measure validation loss and serving latency under realistic load. Separately compare routed predictors with one shared predictor and inspect per-expert traffic and training counts."
+ },
+ "Q041": {
+  "use": [
+   "H001"
+  ],
+  "answer": "Replacing bounded features with log transforms on the ad fields task gave 1 win, 0 losses and 1 mixed result on validation NLL. The benefit was inconsistent despite the absence of outright losses.",
+  "check": "Inspect where the mixed result changed direction, then repeat the paired comparison across matched seeds. The configurations within a pair do not count as independent replications."
+ },
+ "Q042": {
+  "use": [
+   "arithmetic"
+  ],
+  "answer": "Separate arithmetic paths model additive combinations and multiplicative relationships. A product path using log magnitudes needs separate sign information and care around zero. A ratio with a tiny denominator can amplify measurement noise severely, and division by zero is undefined.",
+  "check": "Compare an additive baseline with a sign-preserving product or a ratio guarded near zero. Check finite outputs and held-out errors separately for both signs, zero and small denominator magnitudes."
+ },
+ "Q043": {
+  "use": [
+   "instance"
+  ],
+  "answer": "Instance normalization centers and rescales features using each image’s own statistics. Images that differed mainly in overall brightness or contrast can therefore look similar to later layers, removing useful differences along with unwanted style variation.",
+  "check": "Vary brightness and contrast on the same content. Compare stylized outputs with and without a path that restores the original feature statistics."
+ },
+ "Q044": {
+  "use": [
+   "relations"
+  ],
+  "answer": "A relation network applies the same learned function to pairs of objects, pools the resulting relation features and predicts from that summary. Evaluating every pair takes quadratic time in the number of objects. Unrelated pairs can also overwhelm the useful relations in the pooled signal.",
+  "check": "Measure latency and error as bag size grows. Compare matched pairs with shuffled pairings and a shared single-object encoder under the same pooling and prediction setup."
+ },
+ "Q045": {
+  "use": [
+   "table-deepfm"
+  ],
+  "answer": "Give both branches the same continuous columns. The factorization machine can model pairwise interactions while the deep network learns more complex combinations. Complementarity in click prediction is a hypothesis for these lab measurements.",
+  "check": "Using identical preprocessing, splits and tuning budgets, compare the combined model with each branch alone. Retain both if the combined model consistently reduces held-out regression error against both single branches."
+ },
+ "Q046": {
+  "use": [
+   "char",
+   "ngram"
+  ],
+  "answer": "A character-aware encoder convolves over characters within a word and uses gated transforms to compose spelling cues before sequence modeling. A sentence CNN slides filters of different widths across words to detect phrases of different lengths. Global max pooling keeps the strongest match per filter, discarding where it occurred and how often it repeated.",
+  "check": "Compare narrow and wide filters with local versus global pooling. Test matched messages that vary spelling, phrase location or repetition one at a time, and ablate sentence context while keeping the character path."
+ },
+ "Q047": {
+  "use": [
+   "ft"
+  ],
+  "answer": "Unequal tuning confounds model choice with search effort. Add a tabular residual network alongside the feature Transformer and boosted trees. The study found these families competitive under comparable protocols, with no consistent winner across tasks.",
+  "check": "Use identical data splits, metrics, tuning budgets and validation selection rules for all three. Evaluate on untouched test sets across representative business tables and report results by task."
+ },
+ "Q048": {
+  "use": [],
+  "answer": "No attached evidence defines the bidirectional Chamfer loss for unequal set sizes, including the distance convention and normalization for each direction. The intended implementation is unspecified.",
+  "check": "Obtain the loss definition or a trusted reference implementation. Compare each directional contribution on a hand-checked pair of unequal-size point clouds and repeat with the inputs swapped."
+ },
+ "Q049": {
+  "use": [
+   "patchtst"
+  ],
+  "answer": "PatchTST groups consecutive samples into patches so attention compares fewer tokens per history. It runs the same Transformer separately on each channel. Sharing weights lets the channels use the same model but gives temperature no direct attention to pressure, so cross-channel dependencies can be missed.",
+  "check": "At fixed history length, vary patch length and record token count, peak memory and forecast error. Compare with a channel-mixing variant to test whether the missing dependencies matter."
+ },
+ "Q050": {
+  "use": [
+   "nam"
+  ],
+  "answer": "A neural additive model jointly trains a separate network for each input and combines their outputs linearly. Plotting each weighted output against its input shows its contribution to the score. Each curve can be nonlinear, but the effect of one feature cannot depend on another in this additive score.",
+  "check": "Plot each contribution over the observed feature range. Add selected pairwise terms and compare held-out error on the same split to test the cost of omitting interactions."
+ },
+ "Q051": {
+  "use": [
+   "pointnet"
+  ],
+  "answer": "PointNet aggregates XYZ point features in a way that gives the same shape representation for any ordering of the same points. Turning the object changes the coordinates themselves. The failure indicates rotation sensitivity and is consistent with permutation invariance.",
+  "check": "Compare classifier scores for repeated row shuffles at fixed orientation, then for rigid rotations of the same points at fixed row order."
+ },
+ "Q052": {
+  "use": [
+   "tcn"
+  ],
+  "answer": "The receptive field tells you which tokens can influence a prediction. Whether distant tokens actually help is an empirical question. The study found longer effective memory for its convolutional model than for the recurrent baselines it tested. Your models may differ.",
+  "check": "For the same held-out targets, keep only the last k tokens and subtract each model's full-context token loss from its truncated loss. Sweep k. A persistent positive loss penalty at larger k for the convolutional model would support useful memory at longer distances."
+ },
+ "Q053": {
+  "use": [],
+  "answer": "No four-expert versus eight-expert routing language model results are available here. The direction and size of any change are unknown.",
+  "check": "Retrieve the paired validation logs or rerun both expert counts with the same data, gating rule, expert width and training schedule. Compare held-out token loss and expert usage."
+ },
+ "Q054": {
+  "use": [
+   "H022"
+  ],
+  "answer": "Support was limited. Replacing attention with the last three events in the session-turn experiment gave 1 win, 0 losses and 0 mixed results on validation NDCG@10.",
+  "check": "One paired configuration gives no estimate of consistency across runs. Repeat the comparison with matched seeds and check longer sessions where the cap discards more events."
+ },
+ "Q055": {
+  "use": [
+   "mobile"
+  ],
+  "answer": "You omitted the depthwise spatial filter. A MobileNet block first filters each channel across neighboring pixels, then uses a 1×1 pointwise convolution to mix channels at each location. The pointwise operation alone cannot gather spatial detail from neighbors.",
+  "check": "Compare dense, pointwise-only and depthwise-plus-pointwise versions at fixed resolution and training conditions. Measure held-out accuracy and inference latency on the target phone, whose implementation of each operation affects speed."
+ },
+ "Q056": {
+  "use": [
+   "fourier"
+  ],
+  "answer": "Map each time t to sine and cosine pairs at a small set of frequencies spanning the slow variation and plausible ripples. These Fourier features give the MLP direct access to fast oscillations.",
+  "check": "Compare raw time and the frequency bank with the same linear readout first, then with the unchanged MLP. Check held-out ripple error as you widen the bank, since high frequencies may alias or fit noise."
+ },
+ "Q057": {
+  "use": [
+   "tie"
+  ],
+  "answer": "Tie embeddings when the same tokens occupy corresponding input and output vocabulary rows and the feature dimensions and axes agree. Reusing each token's input vector to score it as an output lets both roles train the same parameters. Matching shapes alone cannot ensure semantic alignment.",
+  "check": "Verify the token-to-row mapping, then compare tied and untied output factors on the aligned vocabulary under identical training conditions and measure held-out token loss."
+ },
+ "Q058": {
+  "use": [
+   "residual",
+   "partial"
+  ],
+  "answer": "For diffuse noise, residual denoising changes the prediction target. Estimate the noise and subtract it from the observed image. For known holes, partial convolution changes the operation itself. Each filter uses only valid pixels, normalizes for their availability and updates the validity mask as reconstruction proceeds.",
+  "check": "For noise, compare residual prediction with direct reconstruction under identical loss, including severe noise where retaining the input may hurt. For dropouts, compare partial convolutions with zero filling on identical holes and score the missing pixels. The mask must be available at inference."
+ },
+ "Q059": {
+  "use": [
+   "squeeze",
+   "mobile"
+  ],
+  "answer": "No. SqueezeNet matched a larger reference's classification accuracy with fewer parameters and reduced storage further with compression. MobileNet splits spatial filtering by channel from pointwise channel mixing. Download size reflects stored weights, while speed depends on how the phone executes those operations. Neither result ranks your models by latency.",
+  "check": "At fixed resolution, compare a narrower network with a depthwise-separable one on the same task. Record parameter counts before compression, actual download bytes after packaging, deployed accuracy and latency on the same phone and runtime."
+ },
+ "Q060": {
+  "use": [
+   "numemb"
+  ],
+  "answer": "Encode each numerical column separately before mixing columns. Try piecewise linear features that track progress across value intervals, or periodic activations that represent each value through cycles. The study found both approaches could help tabular networks including MLPs, with no guarantee for your data.",
+  "check": "Compare raw, piecewise linear and periodic inputs with the same downstream MLP and splits. Check whether distant values with different targets become hard to distinguish under the periodic encoding."
+ },
+ "Q061": {
+  "use": [
+   "-H205"
+  ],
+  "answer": "Switching from soft routing to separate models for material grades gave 2 wins, 0 losses and 0 mixed results on validation RMSE. Separate models had lower error in both paired comparisons.",
+  "check": "These are paired configurations, with no reported effect sizes. Recheck the RMSE differences on the same splits at matched total capacity before committing to separate models."
+ },
+ "Q062": {
+  "use": [
+   "experts"
+  ],
+  "answer": "A sparse gate selects only some predictors for each input so they can specialize. If routing collapses onto a few experts, the others receive too few examples to learn. Adding experts could leave still more predictors undertrained.",
+  "check": "Track assignments and sample counts per expert throughout training. Compare a small gated mixture with one shared predictor on the same validation set before increasing the expert count."
+ },
+ "Q063": {
+  "use": [
+   "sasrec"
+  ],
+  "answer": "No. SASRec uses self-attention to weight past actions for each prediction. A large weight shows that an action was emphasized at that step, but it cannot establish that the purchase caused the recommendation.",
+  "check": "Mask the purchase while keeping other actions and candidates fixed, then measure the change in ranking. Compare with masking other older actions and report sparse and dense histories separately. This measures model sensitivity."
+ },
+ "Q064": {
+  "use": [],
+  "answer": "The evidence contains no capacity-matched hard versus soft routing results for material grades. Neither router can be ranked from this information.",
+  "check": "Find the trial configurations and paired validation scores. If unavailable, hold capacity, experts, data splits and training budget fixed, vary only hard versus soft routing and compare errors on the same examples."
+ },
+ "Q065": {
+  "use": [
+   "-H114",
+   "-H120",
+   "-H125"
+  ],
+  "answer": "Replacing full-history averaging with the last three events improved validation NDCG@10 only in the uneven-timing comparisons. Tail sizes had 0 wins, 2 losses and 0 mixed results. Uneven timing had 2 wins, 0 losses and 0 mixed results. Weekly had 0 wins, 1 loss and 0 mixed results.",
+  "check": "Keep the paired configurations separate by setting. Repeat with other model choices fixed and inspect NDCG@10 differences for histories longer than three, where truncation removes events."
+ },
+ "Q066": {
+  "use": [
+   "tiger"
+  ],
+  "answer": "TIGER assigns each catalog item a sequence of semantic codewords. Given the action history, a Transformer generates the next item's identifier one codeword at a time, conditioning on earlier generated codewords. The complete sequence must resolve through the catalog mapping. A sequence with no entry yields no product.",
+  "check": "Round-trip known item codes through the lookup, then log unmatched generated sequences. Measure the invalid identifier rate and retrieval recall separately for targets new to the model and targets seen in training."
+ },
+ "Q067": {
+  "use": [
+   "H234"
+  ],
+  "answer": "The beacon results favor keeping the coordinate channels out. Adding x and y channels versus no coordinates gave 0 wins, 3 losses and 1 mixed result on validation RMSE. Error increased in the three losses.",
+  "check": "Inspect the paired RMSE differences behind the mixed result and repeat with the same splits and image processing. Counts alone cannot show the magnitude of the damage."
+ },
+ "Q068": {
+  "use": [
+   "din",
+   "slate"
+  ],
+  "answer": "They model different dependencies. DIN uses the focal ad to weight a user's past behaviors through a local activation unit. A slate model judges that ad in relation to other candidates on the page. Replacing the first mechanism would remove ad-specific history weighting.",
+  "check": "Hold the user history, focal ad, position and list length fixed. Swap one neighboring ad and compare the focal ad's raw score before ranking. DIN's history weights should stay fixed, while a slate branch could change the score. Also permute neighbors to detect incidental order effects."
+ },
+ "Q069": {
+  "use": [
+   "time",
+   "fourier"
+  ],
+  "answer": "Time2Vec combines a linear time term with cycles whose frequencies can adapt to the data. A fixed Fourier bank exposes selected oscillations of the actual timestamp, leaving a linear head to learn their weights. Short recordings can suggest spurious learned cycles, while an overly broad fixed bank can alias or fit noise.",
+  "check": "Use the observed timestamps and hold out later time windows. Compare signed relative lags, raw time, learned cycles plus the linear term and a small fixed bank with comparable heads. Vary the window and frequency range to check whether any gains persist."
+ },
+ "Q070": {
+  "use": [
+   "deepfm",
+   "autoint"
+  ],
+  "answer": "DeepFM sends the same raw fields to parallel branches. A factorization machine captures pairwise interactions and an MLP learns more complex combinations, with both trained jointly. AutoInt projects numerical and categorical fields into a common space, then repeatedly combines fields through residual multi-head attention to build higher-order interactions. The evidence gives no winner for your clicks.",
+  "check": "Remove the factorization branch while keeping preprocessing and the MLP fixed. Separately compare AutoInt with a parameter-matched MLP using identical field projections, splits and training budget. If the advantage disappears, increased capacity remains a plausible explanation."
+ },
+ "Q071": {
+  "use": [
+   "gru",
+   "tcn"
+  ],
+  "answer": "The recurrent study compared GRU, LSTM and tanh units and found similar performance for the two gated cells on speech and music. The convolutional study found that its model used information over longer distances than the recurrent baselines it evaluated. Cell performance and effective memory are different outcomes. Neither establishes the best token predictor.",
+  "check": "Train the recurrent cells and convolutional model on identical tokens with matched parameter counts and sequence truncation. Compare held-out token loss, then remove prefixes at increasing distances from the same targets and measure each model's loss increase relative to full context."
+ },
+ "Q072": {
+  "use": [
+   "ngram"
+  ],
+  "answer": "Run parallel filters with narrow windows for short cues and wider windows spanning the longer phrases. Global max pooling keeps each filter's strongest response across the sentence, discarding where the cue occurred and how often it appeared.",
+  "check": "Compare narrow-only, wide-only and mixed-width banks with a fixed filter budget. Test global versus local readouts on examples where moving or repeating a cue changes the label."
+ },
+ "Q073": {
+  "use": [
+   "-H119"
+  ],
+  "answer": "I would try elapsed-time encoding for uneven event spacing. Replacing mean pooling with elapsed-time history encoding gave 2 wins, 0 losses and 0 mixed results on validation NDCG@10.",
+  "check": "The two paired configurations do not establish the size or stability of the gain. Repeat on a later time split with other settings fixed and inspect the NDCG@10 differences by event spacing."
+ },
+ "Q074": {
+  "use": [
+   "tiger"
+  ],
+  "answer": "TIGER's Transformer predicts a semantic identifier one codeword at a time. Retrieval requires the complete sequence to map to a catalog item. First verify that both new and previously seen targets have codes that resolve back to the right products. Then log generated sequences with no catalog match to distinguish mapping gaps from invalid generations.",
+  "check": "Split evaluation queries by whether the target product appeared in training. For each group report the fraction of decoded identifiers that fail lookup and recall at the same cutoff, retaining failed queries in the denominator. Seen-item recall alone leaves new-product failures invisible."
+ },
+ "Q075": {
+  "use": [
+   "H198",
+   "H197",
+   "H195"
+  ],
+  "answer": "On load-coupling validation accuracy, products versus no interaction terms had 2 wins, 0 losses and 0 mixed results. Versus the cross layer, products had 1 win, 0 losses and 1 mixed result. Versus bilinear interactions, products had 0 wins, 1 loss and 1 mixed result. The clearest support was against omitting interactions.",
+  "check": "Inspect paired accuracy differences for each baseline separately, especially the mixed cross and bilinear comparisons. These counts give no effect sizes and should not be pooled as independent replications."
+ },
+ "Q076": {
+  "use": [
+   "H220"
+  ],
+  "answer": "I would try kernel width 7 first. Widening from 3 to 7 gave 3 accuracy wins, 0 losses and 1 mixed result on pulse direction. Three of four paired comparisons were clear, all favoring 7.",
+  "check": "Repeat the mixed configuration across paired seeds with the same data split and training budget. The counts alone give no effect size."
+ },
+ "Q077": {
+  "use": [
+   "autoint"
+  ],
+  "answer": "AutoInt projects numeric and categorical fields into a common embedding space. Each attention head mixes information across fields. Later layers can combine earlier mixtures into higher-order interactions, while residual paths retain simpler features. Depth also adds capacity, so a gain with depth alone cannot identify the cause.",
+  "check": "Compare stacked attention with a parameter-matched perceptron using identical field projections, splits and training budgets. Track the difference across depths."
+ },
+ "Q078": {
+  "use": [
+   "H014",
+   "H017"
+  ],
+  "answer": "No. Replacing the last event with the history mean gave basket compression 2 NDCG@10 wins, 0 losses and 0 mixed results. Lessons had 0 wins, 1 loss and 0 mixed results, favoring the last event.",
+  "check": "Lessons has only one paired comparison. Repeat both choices on matched splits and seeds within each task before sharing a default."
+ },
+ "Q079": {
+  "use": [
+   "rope"
+  ],
+  "answer": "No, up to numerical precision. RoPE rotates queries and keys by position. In their dot product the rotations combine as R(i)ᵀR(j) = R(j − i). Adding 500 to both positions leaves that difference unchanged.",
+  "check": "Freeze the inputs, weights and mask. Compare unmasked pre-softmax attention logits head by head at offsets 0 and 500. The individual rotated vectors can change."
+ },
+ "Q080": {
+  "use": [
+   "deepfm"
+  ],
+  "answer": "DeepFM gives both branches the same impression features. The factorization machine models low-order effects, including pairwise feature interactions, while the deep network can learn higher-order combinations. Joint training alone cannot tell how much the first branch contributes.",
+  "check": "Retrain without the factorization branch, keeping preprocessing, deep architecture, data splits and optimization settings fixed. Compare held-out click prediction loss across matched seeds."
+ },
+ "Q081": {
+  "use": [
+   "instance"
+  ],
+  "answer": "Per-image normalization can suppress camera style and discard brightness and contrast at the same time. The decline on contrast-defined classes is consistent with losing a useful cue, but does not establish the cause.",
+  "check": "Compare normalized inputs alone with a matched model that also receives the original per-image means and standard deviations. Restore the standard deviations separately and measure recovery on contrast-defined classes within each camera. Shuffled statistics provide a control."
+ },
+ "Q082": {
+  "use": [
+   "sasrec",
+   "bert4rec"
+  ],
+  "answer": "SASRec uses causal self-attention to select relevant earlier actions for each prediction. BERT4Rec hides a training purchase and predicts it from visible interactions on both sides. At an online cutoff, both models have access only to the observed prefix.",
+  "check": "For each cutoff, append a terminal mask to the prefix for BERT4Rec. Exclude the target and every later event from both inputs, then rank the actual next purchase against the same candidates for each model."
+ },
+ "Q083": {
+  "use": [],
+  "answer": "No attached evidence describes the conformalized quantile regression calibration procedure or the exchangeability assumption needed for its coverage claim.",
+  "check": "Retrieve the original method and coverage theorem. Verify how calibration scores are computed, which order statistic corrects the endpoints and which observations must be exchangeable under the intended forecast split."
+ },
+ "Q084": {
+  "use": [
+   "-H208"
+  ],
+  "answer": "I would keep plain age provisionally. Switching from log age to plain age on the irregular series gave 2 RMSE wins (lower error), 0 losses and 1 mixed result.",
+  "check": "Repeat the mixed case with matched training seeds and forecast cutoffs. Inspect the paired RMSE differences before assuming a useful improvement."
+ },
+ "Q085": {
+  "use": [
+   "deepsets",
+   "relations"
+  ],
+  "answer": "Deep Sets encodes each object independently with shared weights, sums the embeddings and predicts from that order-invariant summary. Its encoder work is linear in object count. A relation module evaluates a shared function on object pairs before pooling, so it can inspect both objects together before information is compressed. All pairs cost quadratic work, and irrelevant pairs can swamp the signal. Neither mechanism establishes a win on these scenes.",
+  "check": "Compare against a shared unary encoder with matched capacity, detections, pooling and prediction head. Verify pair alignment and shuffle detection order to test invariance. Measure error and cost by scene size."
+ },
+ "Q086": {
+  "use": [
+   "-H175",
+   "-H179",
+   "-H191"
+  ],
+  "answer": "No. Replacing the final state with a gated readout gave register 2 NLL wins, 0 losses and 0 mixed results. Relative position had 1 accuracy win, 1 loss and 0 mixed results. Switch language had 0 accuracy wins, 0 losses and 1 mixed result. Only register consistently favored gating.",
+  "check": "Keep the tasks separate. Repeat the split and mixed comparisons with paired seeds and inspect each configuration’s metric change before adopting one readout across tasks."
+ },
+ "Q087": {
+  "use": [
+   "H013"
+  ],
+  "answer": "Switching basket history from attention to the mean gave 0 NDCG@10 wins, 0 losses and 2 mixed results. Neither paired comparison clearly favored either method. Those results do not establish that averaging preserves quality.",
+  "check": "Set an acceptable NDCG@10 drop in advance. Compare the paired differences against that margin across matched seeds and measure the inference savings."
+ },
+ "Q088": {
+  "use": [
+   "resnet"
+  ],
+  "answer": "ResNet adds the block input to a learned correction, giving the block an identity path when shapes match. This eased optimization in the study. To isolate that effect, compare equally deep classifiers computing F(x) and x + F(x) in otherwise identical blocks.",
+  "check": "Keep dimension changes, initial branch weights, batches and optimizer schedules matched. Compare training loss trajectories at equal update counts alongside validation error. A validation gain alone cannot establish easier optimization."
+ },
+ "Q089": {
+  "use": [
+   "H078",
+   "-H080"
+  ],
+  "answer": "Yes. On price-band NDCG@10, replacing the over-budget indicator with price gap gave 2 wins, 0 losses and 0 mixed results. Replacing raw inputs with price gap gave 3 wins, 0 losses and 0 mixed results.",
+  "check": "These are direct paired comparisons. Check the NDCG@10 deltas for each baseline separately, since the counts give neither gain sizes nor five independent replications."
+ },
+ "Q090": {
+  "use": [
+   "H250"
+  ],
+  "answer": "Mean pooling is a reasonable first test. Replacing max with mean for particle counting produced 2 RMSE wins, 0 losses and 2 mixed results. Only half the paired comparisons clearly lowered error.",
+  "check": "Recheck the mixed configurations on matched seeds and compare RMSE by particle count. The historical counts do not show how large the gains were."
+ },
+ "Q091": {
+  "use": [
+   "bert4rec"
+  ],
+  "answer": "Yes. BERT4Rec masks the target purchase before encoding the training sequence. It uses surrounding purchases on both sides to predict the hidden item, whose identity serves as the training label.",
+  "check": "Choose a chronological cutoff, keep only the observed purchases, and append one mask at the end. Rank candidates at that mask and score the true next purchase. Repeat at successive cutoffs, excluding all later purchases from each input."
+ },
+ "Q092": {
+  "use": [
+   "gate"
+  ],
+  "answer": "Temporal Fusion Transformer gates can vary the contribution of individual variables over time. Replace the learned per-variable gates with fixed uniform weights while retaining the same variable transformations, local encoder and forecast head.",
+  "check": "Compare held-out error by forecast horizon with identical inputs, cutoffs and training budgets. For short series, include a direct lag-statistics baseline to check whether the more complex encoder is worthwhile."
+ },
+ "Q093": {
+  "use": [
+   "caser"
+  ],
+  "answer": "Yes. Caser arranges recent item embeddings along time and latent dimensions. A convolution spanning consecutive rows can respond differently when the same items change order. Ranking quality alone could also reflect the user’s general preferences.",
+  "check": "Shuffle recent items within each history, preserving the item multiset, user features, target and candidates. Compare rankings with the original order over repeated shuffles. A drop supports use of order, while stable quality weakens that explanation."
+ },
+ "Q094": {
+  "use": [
+   "transformer-set"
+  ],
+  "answer": "Use Set Transformer inducing points. Let m learned points attend to n detections, then let detections attend back to those summaries. With m much smaller than n, the attention maps scale as O(nm) instead of O(n²). Rare object relationships may disappear in the summaries.",
+  "check": "Sweep the number of inducing points and compare peak memory and validation error against full attention where it fits. Break out crowded scenes and rare relationships so average error cannot hide failures."
+ },
+ "Q095": {
+  "use": [],
+  "answer": "No paired duplicate-detector results are attached, so the direction and size of the difference between top-k averaging and max pooling are unknown.",
+  "check": "Retrieve the paired validation logs or rerun both pooling choices on identical sets with the same model, split and seeds. Record k, the evaluation metric and paired wins, losses and mixed results."
+ },
+ "Q096": {
+  "use": [
+   "partial"
+  ],
+  "answer": "A zero alone is ambiguous. Partial convolution uses a separate validity mask, so a real black pixel counts as observed while a hole contributes nothing. It rescales the convolution for the valid support. A window with any valid input produces a valid output, while an entirely missing window stays invalid. Passing the updated mask onward lets valid support spread into holes.",
+  "check": "Compare with zero filling on identical holes, including regions next to real black pixels. Verify that the mask is available at inference and fully masked windows remain invalid until valid support reaches them."
+ },
+ "Q097": {
+  "use": [
+   "rope"
+  ],
+  "answer": "Compare each head’s pre-softmax query–key attention logits. RoPE rotates both vectors, so their dot product depends on the relative position. A common offset of 500 cancels even though each rotated vector can change.",
+  "check": "Run the same tokens and mask at offsets 0 and 500, rebuilding cached keys at each offset. Check unmasked logits within numerical tolerance, especially across the cache boundary. A shift applied to only new queries would change relative positions."
+ },
+ "Q098": {
+  "use": [
+   "pool",
+   "expressive"
+  ],
+  "answer": "Min, max and dispersion can expose spread hidden by a mean. Repeating every element equally preserves the mean, extrema and normalized dispersion, so these features still miss exact repetitions. Add an explicit bag count or a sum of element embeddings to retain multiplicity.",
+  "check": "Ablate the summaries and count separately in the same readout. Test equal-mean bags, repeated bags and held-out larger sizes. Count dependence may hurt when deployment bags are longer, and noisy outliers can distort extrema."
+ },
+ "Q099": {
+  "use": [
+   "patchtst",
+   "channel"
+  ],
+  "answer": "PatchTST processes time patches separately for each sensor. Sharing Transformer weights does not let one sensor condition its representation on another sensor’s readings. Gates computed jointly from global channel summaries could downweight a noisy sensor based on the other signals. A brief fault may barely change a global summary, and one weight for the whole window cannot localize it.",
+  "check": "Compare fixed fusion and input-dependent gates with the same patch encoder. Inject short noise bursts and sustained corruption separately, then measure forecast error during affected and clean windows."
+ },
+ "Q100": {
+  "use": [
+   "resnet"
+  ],
+  "answer": "The identity path has fewer channels than the learned correction, so elementwise addition fails. Map the shortcut to the output channel count with a projection, matching any spatial downsampling too. Use identity shortcuts where shapes agree. Learning a correction to the shortcut eased optimization in ResNet’s study.",
+  "check": "Keep depth, dimension-changing blocks and training schedule fixed. Toggle shortcuts in shape-compatible blocks and compare training loss at equal update counts alongside validation error. Lower training loss would support an optimization benefit."
+ },
+ "Q101": {
+  "use": [
+   "edge"
+  ],
+  "answer": "EdgeConv forms an edge feature for each point–neighbor pair, then aggregates those local relations into the point's representation. If several neighbors tie at the cutoff, a different subset may contribute different edge features even though the distances are unchanged.",
+  "check": "Reorder the same scan, map neighbors back to point IDs and compare graph edges and predictions. Repeat with deterministic tie-breaking and compare the coordinate-based graph with global pooling."
+ },
+ "Q102": {
+  "use": [],
+  "answer": "The evidence lacks the sampled-softmax correction rule for popularity-weighted negatives. I can't establish the logit adjustment from the sampling description alone.",
+  "check": "Check the training loss documentation and sampler implementation for how they handle sampling probabilities, repeated draws and the target item. Verify the documented correction against full softmax on a small catalog."
+ },
+ "Q103": {
+  "use": [
+   "channel"
+  ],
+  "answer": "Possibly, if the corner changes the global statistics enough. Squeeze-and-excitation summarizes each feature map across space and uses the summaries to set input-dependent channel weights. A small noisy patch can be diluted, and a channel weight applies across the whole frame.",
+  "check": "Inject noise into one corner of otherwise identical frames. Vary patch size and measure changes in channel weights and prediction error against a fixed channel-fusion baseline."
+ },
+ "Q104": {
+  "use": [
+   "relative",
+   "rope"
+  ],
+  "answer": "With boundary-relative positions, each token is indexed by its distance from the prediction point. Shifting both together preserves that distance. RoFormer rotates queries and keys by their individual positions, so their dot product reflects the offset between each pair. The first choice explicitly anchors distances to the boundary, while the second encodes pairwise offsets inside attention.",
+  "check": "Disable segment recurrence. Hold tokens, mask and weights fixed within each model, shift every index including the boundary equally, and compare attention logits and predictions. Include an absolute-position baseline. This tests shifts in one short window, leaving any benefit of recurrence open."
+ },
+ "Q105": {
+  "use": [],
+  "answer": "There are no paired sequence repair results here for rotary versus learned positions. The winner is unknown.",
+  "check": "Retrieve the run configurations and validation scores, pairing runs by split, seed and model settings. If missing, rerun both position schemes with only that choice changed."
+ },
+ "Q106": {
+  "use": [
+   "pointer"
+  ],
+  "answer": "Use attention to score each candidate position and normalize over the valid positions in that list. For product-level ranking, sum the probabilities of all occurrences of the same product. If a specific occurrence is required, keep the position scores. A pure pointer can only return listed entries.",
+  "check": "Compare with a fixed-vocabulary head across list lengths. Include a duplicate whose combined probability beats a competing product even though neither occurrence alone does."
+ },
+ "Q107": {
+  "use": [
+   "exposure"
+  ],
+  "answer": "Few impressions give a document few opportunities for clicks, so zero clicks are weak evidence of irrelevance. A separate exposure predictor could help distinguish visibility from relevance in the ranker's predictions. An improvement would show predictive value under the evaluation conditions. It would neither establish a causal effect on relevance nor identify exposure propensities.",
+  "check": "Train matched rankers with and without the exposure branch using the same data, loss for ranking and training budget. Compare held-out relevance judgments by impression count, especially for rarely shown documents. Click-only evaluation can retain exposure bias."
+ },
+ "Q108": {
+  "use": [
+   "edge"
+  ],
+  "answer": "EdgeConv aggregates relations between a point and its selected neighbors. On a voxel grid, tied distances at the neighborhood cutoff can lead to different selected points across runs. Their directions or features can differ, changing the local representation.",
+  "check": "Log neighbor IDs and predictions for repeated runs and shuffled copies of identical inputs. Fix tie-breaking, build the graph from relevant spatial coordinates, then compare validation accuracy and variability against global pooling with matched training settings."
+ },
+ "Q109": {
+  "use": [
+   "H216",
+   "H214"
+  ],
+  "answer": "Yes. Replacing convolution with correlation improved lead–lag accuracy in both paired comparisons (2 wins, 0 losses, 0 mixed). Replacing contrast with correlation also yielded 2 wins, 0 losses and 0 mixed in two pairs.",
+  "check": "These are paired configurations, not independent replications. Check the size of each accuracy difference and repeat matched comparisons on fresh splits before generalizing."
+ },
+ "Q110": {
+  "use": [
+   "H237",
+   "H248"
+  ],
+  "answer": "The RMSE results argue against standardizing on SiLU. Switching from ReLU to SiLU for disk masks produced 1 win, 2 losses and 0 mixed outcomes in three pairs. Particle counting had 0 wins, 3 losses and 1 mixed outcome in four pairs. A win means lower RMSE.",
+  "check": "Keep ReLU as the baseline. Inspect paired RMSE differences separately for each task and repeat with matched seeds. The counts alone give no effect sizes or independent replications."
+ },
+ "Q111": {
+  "use": [
+   "transformer-set"
+  ],
+  "answer": "Set Transformer interposes a small set of learned inducing points. They attend to the input elements to build summaries, then the elements attend to those summaries. With n elements and m inducing points, the attention scores scale with n times m instead of n squared. Too few summaries can hide rare interactions.",
+  "check": "Sweep set size and inducing-point count against full attention, tracking peak memory and validation error, including a slice where rare element pairs determine the answer."
+ },
+ "Q112": {
+  "use": [
+   "-H170"
+  ],
+  "answer": "The width reduction from 24 to 16 gave 0 wins, 0 losses and 1 mixed outcome for induction accuracy. That single mixed pair cannot establish that width 16 preserves quality.",
+  "check": "Set an acceptable accuracy drop in advance. Compare widths on identical splits and matched seeds, then check whether the uncertainty in the paired accuracy change rules out a larger drop."
+ },
+ "Q113": {
+  "use": [],
+  "answer": "The evidence gives neither a prior-correction rule nor the original and sampled click rates or class retention probabilities. I can't determine the probability conversion from this record.",
+  "check": "Recover pre- and post-sampling counts and the sampling code. Check whether retention varied within classes, obtain the correction for that sampling scheme and verify calibration on an untouched traffic sample."
+ },
+ "Q114": {
+  "use": [
+   "geometry"
+  ],
+  "answer": "Yes. A deformable convolution learns offsets from the input that move individual sampling locations off the regular grid, potentially following a curve as its direction changes. A fixed directional kernel uses the same sampling pattern everywhere. The added flexibility can increase cost and overfit a small dataset.",
+  "check": "Swap only the sampling layer in matched training runs. Compare training and held-out error, particularly on curved objects, and measure inference time against the fixed directional filter."
+ },
+ "Q115": {
+  "use": [
+   "mobile"
+  ],
+  "answer": "MobileNet first applies a depthwise spatial filter separately to each input channel. A pointwise 1×1 convolution then combines channels at each location. How efficiently the phone executes both operations determines the actual latency.",
+  "check": "Replace dense convolutions with separable ones at fixed input resolution. Measure end-to-end latency on the target phone with the same runtime and batch size, and compare validation accuracy."
+ },
+ "Q116": {
+  "use": [
+   "select",
+   "experts"
+  ],
+  "answer": "TabNet uses successive attention steps to choose columns for each example. A selector may suppress a column useful only in combination with another. A mixture of experts instead routes each example to specialized predictors. If most examples go to a few experts, the others get too little training data.",
+  "check": "Compare learned column selection with fixed feature panels and a small routed mixture with one shared predictor. Track joint feature selection, traffic per expert and validation error by customer subgroup."
+ },
+ "Q117": {
+  "use": [
+   "gru"
+  ],
+  "answer": "The study compared GRU, LSTM and tanh recurrent units and found similar GRU and LSTM performance on its speech and music tasks. That makes both gated cells reasonable candidates. It gives no winner or guarantee of parity for a small token predictor.",
+  "check": "Compare GRU and LSTM on the same token data at matched parameter counts, identical sequence truncation and equal training budgets. Use held-out token loss to choose."
+ },
+ "Q118": {
+  "use": [
+   "deepsets"
+  ],
+  "answer": "Apply the same encoder to every event, sum the resulting vectors, then feed the sum to a classifier. The sum is invariant to order and includes every occurrence. Averaging alone loses absolute multiplicity. One copy of an event and ten identical copies have the same mean.",
+  "check": "Shuffle each bag to verify predictions stay fixed. Compare sum and mean pooling across bag sizes, including examples where duplicating every event changes the correct label."
+ },
+ "Q119": {
+  "use": [
+   "H193"
+  ],
+  "answer": "The cross layer did not earn a clear preference. Switching from bilinear to cross on load coupling gave 0 accuracy wins, 1 loss and 1 mixed result in two paired comparisons. Only one pair clearly favored either layer, and it favored bilinear.",
+  "check": "Inspect the paired accuracy differences and repeat the swap with matched splits and seeds. Two configurations give limited evidence about the size and consistency of the disadvantage."
+ },
+ "Q120": {
+  "use": [
+   "convseq",
+   "attention"
+  ],
+  "answer": "Describe this as a convolutional sequence-to-sequence decoder. Gated linear units help gradients propagate through stacked convolutions, and each decoder layer has its own attention module. A standard Transformer uses attention itself for sequence interactions. Parallel computation across known training positions cannot guarantee faster generation when each new token depends on earlier outputs.",
+  "check": "Measure training throughput and incremental latency per generated token separately. Compare the decoders on the same hardware with matched width, batch size, sequence lengths and caching conditions. To isolate gating, swap only the convolutional activation and track gradient norms by layer."
+ },
+ "Q121": {
+  "use": [
+   "time"
+  ],
+  "answer": "Time2Vec maps a time value to a vector with a linear component that tracks elapsed time and learned periodic components that can respond to recurring intervals. Actual time gaps can distinguish irregularly spaced visits. A pattern fitted to only a few weeks may be accidental.",
+  "check": "Compare with signed relative lags under the same recommender and a chronological split. Test again on later weeks to see whether any benefit persists across additional cycles."
+ },
+ "Q122": {
+  "use": [
+   "slate"
+  ],
+  "answer": "A context branch lets each score depend on the other candidates. Reversing the list preserves the candidate set, so a change in an item's score after accounting for the permutation suggests the scorer is using order. Rank changes alone may also reflect tie-breaking.",
+  "check": "Freeze the model and candidate features. Reverse and randomly permute each list, realign scores by candidate ID and compare scores and top-ten rankings with deterministic tie-breaking. Repeat with the context branch removed to isolate its contribution."
+ },
+ "Q123": {
+  "use": [
+   "-H102"
+  ],
+  "answer": "Usually. Changing shared slots to local slots in the intent strength model gave 0 wins, 3 losses and 1 mixed outcome on NDCG@10 across four paired configurations. The mixed case was the only exception to a clear loss, with no clear win for local slots.",
+  "check": "Inspect the mixed pair's score differences and repeat that configuration with matched seeds before claiming local slots always hurt. The four pairs are not independent replications."
+ },
+ "Q124": {
+  "use": [],
+  "answer": "The supplied evidence lacks the original Mask R-CNN description of fractional RoIAlign sampling and the mask-loss channel selection rule. Neither implementation detail can be verified here.",
+  "check": "Retrieve the original paper's RoIAlign and mask-loss sections. Check a reference implementation with a fractional box and a known region label, tracing the sampled values and which output channels receive mask gradients."
+ },
+ "Q125": {
+  "use": [
+   "gru4rec"
+  ],
+  "answer": "GRU4Rec updates a recurrent state after each click, so earlier clicks can influence the state used to rank the next item even when two sessions end with the same click. It also adapts the objective to item ranking. Changing both the model and the loss prevents attributing any improvement to session history alone.",
+  "check": "Train the same recurrent ranker on full prefixes and on only the last item, keeping the ranking loss, targets, sampling and split fixed. Repeat both input conditions with the old loss to check for an interaction."
+ },
+ "Q126": {
+  "use": [
+   "numemb"
+  ],
+  "answer": "Encode each column separately before the MLP mixes columns. Try a piecewise linear vector that tracks progress through value intervals and a vector of periodic activations at different frequencies. Both helped some tabular models in the paper. Gains on this customer table are uncertain.",
+  "check": "Compare each encoding with raw scalars using the same splits, downstream MLP and training budget. Fit encodings on training data only. Check whether distant values receive similar periodic encodings."
+ },
+ "Q127": {
+  "use": [
+   "transformer-set",
+   "multiview"
+  ],
+  "answer": "Set Transformer routes interactions through a smaller set of inducing points to reduce attention cost. Multiple learned weighted sums instead let the final readout retain different groups while leaving all-pairs attention intact. The latter idea comes from sentences, so minority coverage on sets is a hypothesis.",
+  "check": "Hold pooling fixed and compare full attention with several inducing point counts across set sizes. Track memory, overall error and rare-group error. Then fix the encoder and compare one versus several summaries at similar capacity. Look for identical weights or summaries and no minority-group gain."
+ },
+ "Q128": {
+  "use": [
+   "patchtst"
+  ],
+  "answer": "Patching groups consecutive readings within a channel. Fewer tokens mean smaller temporal attention maps. PatchTST applies the same Transformer separately to each channel, so sharing weights never lets pressure attend to temperature.",
+  "check": "Sweep patch length with a consistent overlap rule. Fix history in readings, forecast horizon, splits, batch size and network. Record token count, peak memory and forecast error to see whether coarser patches cost accuracy."
+ },
+ "Q129": {
+  "use": [
+   "norm",
+   "gate"
+  ],
+  "answer": "No. Layer normalization rescales activations within each example to stabilize training and can suppress absolute volume. Learned gates vary how much each signal contributes over time. Feed raw total volume around the normalized path.",
+  "check": "Keep the local encoder and splits fixed. Cross gates on or off with residual-path normalization on or off, keeping the volume bypass. Then remove just the bypass and compare errors across volume ranges."
+ },
+ "Q130": {
+  "use": [
+   "H238"
+  ],
+  "answer": "Increasing disk-mask dilation from 1 to 2 lowered validation RMSE in 2 paired comparisons and raised it in 1, with 0 mixed. The loss rules out a consistently safe default.",
+  "check": "Repeat both dilations under the losing configuration with matched splits and seeds. These configuration pairs are not independent replications."
+ },
+ "Q131": {
+  "use": [
+   "order"
+  ],
+  "answer": "A pooled bag can give identical features to examples with the same words swapped across the gap. An ordered region encoder can retain each token’s position. Mark the gap or encode each side separately to avoid treating its two neighbors as an ordinary adjacent pair.",
+  "check": "Hold the context windows, classifier head and splits fixed. Compare a pooled bag, separate left and right bags, and ordered regions on matched side swaps. A gain from separate bags would implicate loss of side information."
+ },
+ "Q132": {
+  "use": [
+   "H236"
+  ],
+  "answer": "The mean pixel saving cannot be recovered. Moving from 1×1 to 3×3 lowered beacon validation RMSE in 4 paired comparisons, with 0 losses and 0 mixed. The counts give no error magnitudes.",
+  "check": "Retrieve the two RMSE values in pixel units for each matched configuration, or recompute them from saved predictions and labels. Average the four differences, each computed as 1×1 RMSE minus 3×3 RMSE."
+ },
+ "Q133": {
+  "use": [],
+  "answer": "There are no paired promotion-model results for random training-time masking versus dropping the promo features. Whether masking won is unknown.",
+  "check": "Retrieve the paired validation logs or rerun both conditions with the same data splits, model, seeds and metric. Record the masking probability and whether promo features are available at scoring time."
+ },
+ "Q134": {
+  "use": [
+   "dcn"
+  ],
+  "answer": "Sweep the rank of the low-rank components in the DCN-V2 cross layers. A mixture of these components can retain explicit feature interactions while controlling computation at the same depth.",
+  "check": "Hold depth, component count, tuning budget and serving workload fixed. Plot validation loss against measured serving latency, label points by rank and mark the latency limit. Check whether any feasible rank preserves the loss improvement."
+ },
+ "Q135": {
+  "use": [
+   "pointer",
+   "tiger"
+  ],
+  "answer": "A pointer assigns probabilities to basket-history positions, so it can only return products that occur there. A generative retriever decodes a semantic identifier one codeword at a time. It can propose products absent from the history if the completed code maps to a catalog item.",
+  "check": "Mask invalid positions and add probabilities for repeated occurrences before ranking products. Check decoded sequences against the catalog map and report invalid IDs. Compare recall on repeats and new-to-history products separately, where a pure pointer has zero recall on the latter."
+ },
+ "Q136": {
+  "use": [],
+  "answer": "The supplied material lacks the BPR preference probability and regularized objective. I cannot verify the score order, sign or penalty convention for the observed and sampled unobserved products.",
+  "check": "Retrieve the original BPR equations and match their triplet ordering and regularization convention to the implementation. Test a single pair to ensure raising the observed product’s score increases its preference probability."
+ },
+ "Q137": {
+  "use": [],
+  "answer": "No CatBoost training or inference statistic is documented here. The ordering, outcome exclusion, smoothing and inference data source need verification.",
+  "check": "Get the ordered target-statistic definition for the exact CatBoost settings. With fixed order and prior, use repeated hospital IDs and change one row’s outcome. Check that its own training statistic stays fixed and compare a held-out row against the documented inference calculation."
+ },
+ "Q138": {
+  "use": [
+   "H044"
+  ],
+  "answer": "Replacing attention with a GRU as the motif language model’s mixer lowered validation NLL in 1 paired comparison, with 0 losses and 0 mixed. That single result is encouraging but cannot establish reliability.",
+  "check": "Repeat the mixer swap at comparable capacity on the same data splits across matched seeds and report paired NLL differences."
+ },
+ "Q139": {
+  "use": [
+   "-H219"
+  ],
+  "answer": "No. Replacing raw values with per-channel scaling on lead and lag increased validation accuracy in 2 paired comparisons and decreased it in 2, with 0 mixed. There was no consistent advantage.",
+  "check": "Inspect the size of the paired accuracy changes and repeat both winning and losing configurations across matched seeds. The split in counts alone says nothing about the mean gain."
+ },
+ "Q140": {
+  "use": [
+   "tie"
+  ],
+  "answer": "Equal shapes hide a token mismatch. Tying lets input and output training update the same vector for each token. Use one token-to-index map for both sides or permute the shared rows into output order before scoring. Keep targets and decoding consistent with the logits.",
+  "check": "Verify for every token, including special tokens, that its output score uses its own input vector. Compare aligned tied and untied models on the same splits and training budget, tracking validation loss and parameter count."
+ },
+ "Q141": {
+  "use": [
+   "phase"
+  ],
+  "answer": "Suspect the subpixel output filters. They predict separate offsets within each fine-grid block. If those phases disagree even on a flat input, rearrangement repeats the differences as a checkerboard.",
+  "check": "Replace the phase-specific head with interpolation followed by a shared convolution. Keep the backbone, scale and data fixed. Compare phase-wise mean errors on flat patches alongside overall reconstruction error."
+ },
+ "Q142": {
+  "use": [
+   "time"
+  ],
+  "answer": "Keep a linear signed-age term and append learned periodic components as in Time2Vec. They could capture a weekly rhythm, but a few observed cycles can also support a spurious fit.",
+  "check": "Compare signed lags alone against lags plus periodic terms with the same model and forecast horizon. Use rolling chronological splits that hold out later weeks. Check whether gains persist across held-out weeks."
+ },
+ "Q143": {
+  "use": [
+   "char"
+  ],
+  "answer": "Local character convolutions detect spelling patterns within a word. Gated transforms combine those features into a word representation before the sentence model processes it. A similar byte front end is a hypothesis because the paper targets word-level language modeling.",
+  "check": "Keep the local byte convolution and gates and ablate longer context. Also compare with a plain byte input under the same classifier and splits to isolate the front end’s contribution."
+ },
+ "Q144": {
+  "use": [
+   "fedformer",
+   "timesnet"
+  ],
+  "answer": "FEDformer separates trend and seasonality and works with frequency components. Concentrated winter peaks may suit it, while retaining only selected frequencies can lose broadband detail. TimesNet estimates periods and folds the series into grids for convolutions within and across cycles. Drifting summer schedules can misalign corresponding grid positions.",
+  "check": "Score stable and drifting intervals separately at the same horizons. Toggle frequency processing with trend decomposition fixed and inspect errors on broadband segments. Compare folded grids with temporal convolutions, checking for larger errors near schedule shifts or weak cycles."
+ },
+ "Q145": {
+  "use": [
+   "sasrec"
+  ],
+  "answer": "No. SASRec uses self-attention to weight earlier actions for each prediction. A large weight alone cannot tell you how much the ranking depends on that purchase.",
+  "check": "Rescore the same histories and candidates after masking highly weighted old events. Compare rank changes with masking the same number of age-matched lower-weight events. Report effects separately for occasional and frequent shoppers. This tests model sensitivity. It cannot establish what caused a shopper’s choice."
+ },
+ "Q146": {
+  "use": [
+   "norm"
+  ],
+  "answer": "No. Layer normalization computes statistics across activations within each example and can stabilize training even with small batches. It can obscure a row’s overall magnitude when that magnitude predicts the target.",
+  "check": "Toggle normalization on the same residual path with a raw bypass. Then remove the bypass and check whether errors grow for rows with unusually high or low magnitudes."
+ },
+ "Q147": {
+  "use": [
+   "tcn-time"
+  ],
+  "answer": "Sweep the control-to-target delay. The paper found longer effective memory for temporal convolutions than standard recurrent models on its tasks. Your advantage could end sooner. A causal convolution can only use ticks inside its receptive field, even if the input history is longer.",
+  "check": "At fixed history long enough for all delays, plot matched forecast errors for both models below, near and beyond the convolution’s receptive field. Increase the field and repeat to see whether the point where the advantage disappears moves."
+ },
+ "Q148": {
+  "use": [
+   "H145",
+   "-H147",
+   "H143"
+  ],
+  "answer": "On freight validation RMSE, mean plus count had 2 wins and 0 losses against plain mean, 0 wins and 2 losses against sum, and 0 wins and 2 losses against the additive model. Each comparison had 0 mixed outcomes. A win means lower RMSE.",
+  "check": "Compare the paired RMSE gaps under matched splits before choosing. These comparisons share an aggregation method and should not be pooled as independent replications."
+ },
+ "Q149": {
+  "use": [
+   "H056"
+  ],
+  "answer": "Replacing product features with raw inputs on complements yielded 1 validation NDCG@10 win, 0 losses and 2 mixed outcomes. The mixed comparisons leave the effect of removing products uncertain.",
+  "check": "Inspect the individual NDCG@10 differences behind both mixed cases and repeat those feature swaps under matched seeds before retiring the engineered features."
+ },
+ "Q150": {
+  "use": [
+   "-H156"
+  ],
+  "answer": "Adding learned positions to the binding model with no positions improved validation accuracy in 1 paired comparison, with 0 losses and 0 mixed. That is evidence of a gain in one setting only.",
+  "check": "Repeat learned versus absent positions with the same architecture, splits and matched seeds to check whether the accuracy gain persists."
+ },
+ "Q151": {
+  "use": [],
+  "answer": "No attached evidence describes DETR’s matching cost, assignment constraints or training targets for unmatched predictions. I cannot establish either part from this packet.",
+  "check": "Retrieve the matching and loss definitions from the DETR paper and trace a training example with three predictions and two labeled boxes, including the loss on the spare prediction."
+ },
+ "Q152": {
+  "use": [
+   "select"
+  ],
+  "answer": "Yes. TabNet uses sequential attention to choose columns at each decision step for the current row. A field with little value on its own can be suppressed before the model sees its interaction with another field.",
+  "check": "Compare learned selection with fixed groups of columns that keep interacting pairs together. Hold the feature budget fixed and evaluate rows where the pair changes the label."
+ },
+ "Q153": {
+  "use": [
+   "expressive"
+  ],
+  "answer": "The aggregator determines whether different neighbor multisets produce distinct representations. Duplicating every neighbor doubles both the sum and the count, so a mean is unchanged. A maximum also ignores repeats. A sum can retain multiplicity, though a zero sum still hides duplication.",
+  "check": "Freeze the neighbor embeddings and compare the aggregate before and after duplication for a mean, a sum and a mean with an explicit count. Test larger neighborhoods separately because count-sensitive models can shift with graph size."
+ },
+ "Q154": {
+  "use": [
+   "autoint",
+   "ft"
+  ],
+  "answer": "AutoInt projects numerical and categorical fields into a common space. Each attention head mixes fields, and later layers combine earlier mixtures into higher-order interactions. Residual connections retain simpler features. The broader comparison found a residual network, a feature Transformer and boosted trees competitive under shared protocols. No family won consistently, so the ad-ranking example does not justify a universal default.",
+  "check": "Benchmark all three on identical splits with equal tuning budgets. To isolate attention from added capacity, compare AutoInt with a parameter-matched perceptron using the same field projections."
+ },
+ "Q155": {
+  "use": [
+   "hrnet"
+  ],
+  "answer": "HRNet keeps a fine-resolution feature stream active throughout the network. Parallel coarser streams repeatedly exchange information with it, so fine positions remain available as context grows. Keeping the fine maps live can raise training memory.",
+  "check": "At the same input size, batch size and precision, measure peak training memory and keypoint localization error against a model that upsamples late."
+ },
+ "Q156": {
+  "use": [
+   "ft"
+  ],
+  "answer": "Include a residual neural network and a tabular Transformer that attends across features. Both were competitive alongside boosted trees under shared training and tuning protocols. The winner varied across tasks.",
+  "check": "Use identical data splits, the same selection metric and equal tuning budgets for all three. Compare held-out scores by dataset before choosing a baseline."
+ },
+ "Q157": {
+  "use": [
+   "contour"
+  ],
+  "answer": "Use the multiscale idea from Holistically-Nested Edge Detection. Align coarser contextual features with local edge responses and fuse them before the final edge prediction. Train that output with the existing benchmark loss and boundary labels.",
+  "check": "Compare local features alone with the fused features on the same split and objective. Check whether context suppresses false edges at the cost of missing thin boundaries. Avoid adding auxiliary losses."
+ },
+ "Q158": {
+  "use": [
+   "H136"
+  ],
+  "answer": "No. Switching the duplicate-detection relation from difference to distance gave 0 accuracy wins, 0 losses and 2 mixed comparisons. Neither comparison clearly favored distance.",
+  "check": "Inspect the paired accuracy differences within both mixed comparisons and repeat with matched seeds. Mixed outcomes do not establish equivalence."
+ },
+ "Q159": {
+  "use": [
+   "H050"
+  ],
+  "answer": "Changing demand-cycle forecasts from direct prediction to a seasonal residual lowered RMSE in 1 paired comparison and raised it in 2, with 0 mixed. The residual lost more often than it won. The counts alone do not show the size of the losses.",
+  "check": "Repeat both outputs on the same rolling forecast origins and report paired RMSE changes by season, including the largest deterioration."
+ },
+ "Q160": {
+  "use": [
+   "arithmetic"
+  ],
+  "answer": "A separate multiplicative path can model products and ratios alongside sums. Taking logs directly fails for negative discounts and zero. Logging magnitudes alone discards signs, and a tiny denominator can produce an extreme ratio. Track signs separately, handle zeros explicitly and define a safe denominator threshold.",
+  "check": "Compare the additive model with and without the protected branch on identical splits. Sweep both signs, exact zeros and denominators approaching zero from either side. Check for nonfinite outputs, sign errors and bias from the threshold."
+ },
+ "Q161": {
+  "use": [
+   "relative"
+  ],
+  "answer": "Transformer-XL uses relative offsets so attention can tell how far a past token lies from the current prediction as the window moves. Segment recurrence makes prior context available across segments. With one short segment per example, there is little for recurrence to add.",
+  "check": "Shift the same token pattern within the window at a fixed distance from the prediction and compare relative and absolute positions. Then toggle recurrence on single-segment and split examples separately."
+ },
+ "Q162": {
+  "use": [
+   "gate"
+  ],
+  "answer": "Per-variable gates can concentrate weight on particular sensors at each time step. Sharp weights alone cannot show whether the gates improve predictions beyond what the local encoder already learns.",
+  "check": "Replace learned gates with fixed equal weights while retaining the encoder, forecast head, training budget and splits. Compare held-out errors at each horizon. Include direct lag statistics as a simple baseline for these short windows."
+ },
+ "Q163": {
+  "use": [
+   "select"
+  ],
+  "answer": "Use fixed panels of columns, placing the two interacting fields in the same panel. TabNet’s row-specific attention can discard a weak individual field before the model can use the pair together. Fixed panels guarantee joint access.",
+  "check": "Match the number of steps, columns per step and downstream model. Compare held-out performance of learned selection, fixed panels with the pair together and fixed panels with it separated, especially on pair-dependent cases."
+ },
+ "Q164": {
+  "use": [
+   "fibinet"
+  ],
+  "answer": "Yes. FiBiNET’s squeeze-and-excitation gates reweight fields, while a separate bilinear layer models field interactions. Set every gate to one so that the original field vectors reach the same bilinear layer unchanged.",
+  "check": "Compare learned gates with unit gates using the same embeddings, bilinear architecture, split and click-prediction loss. Keep all interaction paths in both versions."
+ },
+ "Q165": {
+  "use": [],
+  "answer": "No attached record gives a conformal calibration rule for drifting residuals or evidence about its coverage. I cannot recommend an update rule from this packet.",
+  "check": "Obtain a documented time-series conformal method and timestamped out-of-sample forecast errors. Backtest the proposed updates using only errors available at each origin and measure coverage and width by horizon before and after drift."
+ },
+ "Q166": {
+  "use": [
+   "squeeze"
+  ],
+  "answer": "SqueezeNet’s architecture used 50 times fewer parameters while matching AlexNet-level accuracy on the reported classification task. Reducing channel width can cut weights while preserving spatial resolution. Compression then reduced storage further. The reported file under 0.5 MB includes that second step.",
+  "check": "Compare uncompressed parameter counts, file sizes at equal precision and accuracy first. Then measure the same model before and after compression. Time inference on your device because fewer weights alone do not establish latency or accuracy on your data."
+ },
+ "Q167": {
+  "use": [
+   "copy"
+  ],
+  "answer": "A pointer-generator learns a gate between copying source positions and generating from a vocabulary. Sum the copy probabilities of all positions bearing the rare name, then mix that mass with its vocabulary probability. A word absent from the article can come only from the vocabulary branch. A gate stuck on copying could explain the lack of new words.",
+  "check": "Log the gate on targets absent from the article but present in the vocabulary. Disable each branch separately and check whether generation alone recovers those words and copying alone recovers repeated names."
+ },
+ "Q168": {
+  "use": [
+   "tcn-time"
+  ],
+  "answer": "A causal convolution can use only the history covered by its receptive field. If that field spans R samples including the current one, the oldest reachable lag is R minus one. The cited study found longer effective memory for temporal convolutions than standard recurrent models on its tasks. The sensor result remains open.",
+  "check": "Compute the field from the kernel widths and dilations. Train matched convolutional and recurrent predictors on identical pulse sequences with varying delays. Plot error by lag, including lags just inside and beyond the field, and compare with pulse-removed controls."
+ },
+ "Q169": {
+  "use": [
+   "metric"
+  ],
+  "answer": "With a shared embedding and a symmetric distance, swapping A and B gives exactly the same score. This can capture similarity but cannot distinguish a likely A-to-B purchase from an unlikely B-to-A purchase.",
+  "check": "Keep the benchmark loss and splits fixed. Compare distance, signed products and a scorer over ordered concatenated embeddings on pairs with different observed rates in each direction. Check reversed scores explicitly because a plain elementwise product is symmetric too."
+ },
+ "Q170": {
+  "use": [
+   "-H134"
+  ],
+  "answer": "Switching from uniform to learned weights on contaminated sets produced 2 RMSE wins, 1 loss and 1 mixed comparison. That gives some support for learning weights, with a clear failure and an unresolved comparison.",
+  "check": "Compare paired RMSE changes at matched contamination levels and seeds. The counts do not show whether the two improvements outweigh the loss in magnitude."
+ },
+ "Q171": {
+  "use": [
+   "pointnext"
+  ],
+  "answer": "PointNet++ groups nearby points into local neighborhoods, then groups those neighborhoods hierarchically. Combining features at several scales lets a broader region supply context where the far side has too few samples for a small neighborhood. The distance metric must still reflect meaningful geometric proximity.",
+  "check": "Thin the far side progressively on the same scans and compare multiscale grouping with global pooling. Report near- and far-side errors separately and check whether broad neighborhoods join distinct surfaces."
+ },
+ "Q172": {
+  "use": [
+   "pointer",
+   "copy"
+  ],
+  "answer": "Use a pointer-generator. A plain pointer assigns attention to session positions, so it cannot recommend an absent item. For a repeated product, add the attention at both clicks. Multiply this sum by the copy weight and add the product’s catalog probability times the generation weight. Only the catalog branch can score an unseen session item, provided it is in the catalog.",
+  "check": "A gate saturated toward copying can still hide new items. Compare the mixture with each branch alone on repeated and out-of-session targets separately. Verify that the two clicks contribute to one product score."
+ },
+ "Q173": {
+  "use": [
+   "H010",
+   "H004",
+   "H093"
+  ],
+  "answer": "No. Moving width from 16 to 32 gave bundle 3 wins, 0 losses and 0 mixed on NDCG@10. Ad fields had 1 win, 1 loss and 0 mixed on NLL. Slate scale had 0 wins, 1 loss and 2 mixed on NDCG@10. Only bundle consistently favored 32.",
+  "check": "Recheck both widths on matched seeds and splits per task. Look for higher NDCG@10 and lower NLL, and inspect the paired differences before imposing a shared width."
+ },
+ "Q174": {
+  "use": [
+   "-H244"
+  ],
+  "answer": "Energy is the better-supported starting choice for fabric images. Replacing the mean with energy lowered NLL in all 4 paired comparisons, with 0 losses and 0 mixed. The counts do not give an effect size or guarantee a gain on new images.",
+  "check": "Compare energy with the mean on a fresh fabric split, keeping the classifier and training settings fixed. Report the paired NLL differences."
+ },
+ "Q175": {
+  "use": [
+   "norm",
+   "film"
+  ],
+  "answer": "No. Layer normalization standardizes activations within each record without batch statistics and can stabilize training, though magnitude information may be lost. FiLM uses the site embedding to predict feature-wise scales and shifts. The key difference is whether the transformation explicitly depends on site. Both can be used together.",
+  "check": "Freeze the trunk and hold normalization and any raw bypass constant. Compare a head without site information, site concatenation and FiLM using the same splits. Check errors by site and inspect scales for noise amplification or collapse to constants."
+ },
+ "Q176": {
+  "use": [
+   "-H062"
+  ],
+  "answer": "Yes. Replacing the two-score representation with routing improved creative transfer NDCG@10 in all three paired comparisons, with 3 wins, 0 losses and 0 mixed results.",
+  "check": "These are paired configurations, not independent replications. Inspect the NDCG@10 differences before judging the size of the gain."
+ },
+ "Q177": {
+  "use": [],
+  "answer": "No attached source defines the velocity target or how it differs from added noise at a given timestep.",
+  "check": "Retrieve the denoiser’s target equations and compare both targets on the same clean sample, noise draw and timestep at two noise levels."
+ },
+ "Q178": {
+  "use": [
+   "partial"
+  ],
+  "answer": "Use partial convolutions. Mask out missing inputs, keep genuine black pixels valid and renormalize each convolution by its valid support. Mark outputs with some valid support as usable in the next layer. Leave unsupported locations masked so reconstruction can advance inward.",
+  "check": "Compare with ordinary convolutions on zero-filled inputs using identical images, hole masks, architecture and loss. Measure error inside the same held-out holes."
+ },
+ "Q179": {
+  "use": [
+   "-H148"
+  ],
+  "answer": "Width 16 lowered freight RMSE relative to width 8 in all four paired configurations, with 4 wins, 0 losses and 0 mixed results. The direction favors 16, but the counts give no savings in RMSE per unit of cost.",
+  "check": "Compare absolute RMSE reductions with measured memory and runtime increases before budgeting. The pairs are not independent replications."
+ },
+ "Q180": {
+  "use": [],
+  "answer": "The evidence lacks ESMM’s definitions of the two impression-level targets and their relationship to conditional conversion.",
+  "check": "Get the ESMM model equations and label construction, then trace both targets and the conditional estimate on a small impression log that includes unclicked impressions."
+ },
+ "Q181": {
+  "use": [
+   "align"
+  ],
+  "answer": "Keep regions and words separate. For each word, attend over regions to build a word-specific visual vector and compare it with the word. Aggregate those local match scores into the image–caption score. The reverse direction can also compare each region with attended words.",
+  "check": "Hold encoders and loss fixed and compare with scoring two pooled vectors. Include captions with one mismatched detail to check whether a single head hides negative evidence."
+ },
+ "Q182": {
+  "use": [
+   "sort"
+  ],
+  "answer": "Vary NeuralSort’s temperature. Use continuous rank assignments to weight values at the middle rank. Higher temperatures spread weight across nearby ranks, especially around ties. Lower temperatures sharpen the median estimate but may leave too little gradient to train.",
+  "check": "Sweep temperature on identical samples, including near ties. Compare the soft estimate with the exact sample median and track gradient norms and held-out error."
+ },
+ "Q183": {
+  "use": [],
+  "answer": "No supplied record identifies Mamba’s observation-dependent update parameters or explains the training scan.",
+  "check": "Retrieve the selective state-space recurrence and scan algorithm. Mark the terms computed from each observation and verify the scan against sequential updates on one short series."
+ },
+ "Q184": {
+  "use": [],
+  "answer": "No paired serving-latency measurements are provided for local versus shared query-history slots. The reduction is unknown.",
+  "check": "Replay the same query trace at matched load on the same hardware. Report local minus shared latency at the same percentile, in milliseconds and as a percentage of local latency."
+ },
+ "Q185": {
+  "use": [
+   "metric",
+   "align"
+  ],
+  "answer": "A symmetric distance gives the same score when the two vectors are swapped, losing direction at the scoring step. Query-to-offer cross-attention lets each term select relevant fields and score local matches before pooling. The two roles are distinct, but a gain here is unproven.",
+  "check": "Fix the encoders, split and loss. Compare pooled distance, an ordered concatenation of pooled vectors and local cross-attention. Include offers that differ in one crucial field to test whether alignment adds value beyond direction alone."
+ },
+ "Q186": {
+  "use": [
+   "order"
+  ],
+  "answer": "Replace the local bag with an ordered window encoder. Concatenate word vectors in position order and apply a shared window filter with position-specific weights. The two sentences then give the filter different inputs.",
+  "check": "Compare ordered windows with bags of the same width under the same pooling and classification head. Check held-out pairs where swapping the subject and object changes the label."
+ },
+ "Q187": {
+  "use": [
+   "H075"
+  ],
+  "answer": "No. Increasing novelty width from 16 to 32 produced 1 win, 1 loss and 1 mixed result on NDCG@10 across three paired configurations.",
+  "check": "Inspect the per-pair NDCG@10 changes and repeat both widths with matched seeds. These configurations do not establish a consistent gain."
+ },
+ "Q188": {
+  "use": [
+   "-H030",
+   "H026"
+  ],
+  "answer": "For batch-defect accuracy, log-mean-exp versus mean had 2 wins, 0 losses and 0 mixed results. Versus attention it had 0 wins, 0 losses and 2 mixed results. Only the comparison with mean consistently favored log-mean-exp.",
+  "check": "Keep the two paired comparisons per baseline separate. Inspect the underlying accuracy differences against attention before treating mixed results as ties or claiming an advantage."
+ },
+ "Q189": {
+  "use": [
+   "nam",
+   "table-deepfm"
+  ],
+  "answer": "A neural additive model jointly fits one nonlinear curve per feature and sums their weighted outputs. Each feature’s effect on the score is independent of the others. DeepFM shares inputs between a factorization machine for pairwise interactions and a deep branch for more complex dependencies. Its benefit on dense lab measurements is uncertain.",
+  "check": "Use the same lab split and loss for the additive model, an additive model with pairwise terms, full DeepFM and each DeepFM branch alone. Compare held-out error and compute cost to see which interactions justify the complexity."
+ },
+ "Q190": {
+  "use": [
+   "slate",
+   "deepsets"
+  ],
+  "answer": "Use the slate-ranking idea of conditioning each score on the other candidates. To remove arrival order, encode every item with a shared network, sum the encodings of the other items and feed that context with the item’s own encoding to a shared scorer. The sum is invariant, so shuffling only reorders the scores.",
+  "check": "Shuffle each shortlist and compare scores by item ID. Compare against the pointwise model on identical slates, and test sum versus mean across slate sizes since a mean can lose count information."
+ },
+ "Q191": {
+  "use": [
+   "sort"
+  ],
+  "answer": "NeuralSort approximates the discrete sort permutation with continuous weights assigning scores to ranks. A weighted sum at the desired rank gives a differentiable order statistic. High temperature blurs rank assignments near ties, while very low temperature can suppress gradients.",
+  "check": "Sweep temperature on the same batches and compare with the exact sorted statistic. Track approximation error and gradient norms separately for near ties and well-separated scores."
+ },
+ "Q192": {
+  "use": [
+   "H246"
+  ],
+  "answer": "Switching the marker-order readout from columns to flattening yielded 1 accuracy win, 1 loss and 2 mixed results across four paired configurations. Neither readout dominated.",
+  "check": "Check the accuracy differences within each pair. The mixed outcomes do not establish equivalence, and the pairs are not independent replications."
+ },
+ "Q193": {
+  "use": [
+   "exposure"
+  ],
+  "answer": "No. Products shown more often have more opportunities to receive clicks. A separate exposure branch may improve prediction, but predictive fit alone cannot identify display propensities or establish a causal relevance effect.",
+  "check": "Ablate the exposure branch with the same split and loss to test prediction. For causal interpretation, seek randomized display data with known assignment probabilities and check the scores under comparable exposure."
+ },
+ "Q194": {
+  "use": [
+   "skip",
+   "hrnet",
+   "contour"
+  ],
+  "answer": "A U-Net skip brings fine encoder detail into a decoder that supplies context. HRNet keeps a fine stream active throughout and repeatedly exchanges features with parallel coarser streams. Multiscale edge fusion combines local contour cues and broader context from multiple depths to predict boundaries. It need not keep a fine stream active.",
+  "check": "Fix vessel labels, split, loss and boundary definition, with no auxiliary targets. Remove skips with the decoder fixed, compare parallel streams with late upsampling, and compare multiscale edge fusion with one scale. Measure boundary localization error and peak memory for each."
+ },
+ "Q195": {
+  "use": [],
+  "answer": "The supplied evidence does not specify the LoRA adapter parameterization, scaling or rule for merging into a frozen projection.",
+  "check": "Obtain the implementation’s merge routine and adapter configuration. Check identical inputs in evaluation mode before and after merging, comparing each affected projection within numerical tolerance."
+ },
+ "Q196": {
+  "use": [
+   "-H206"
+  ],
+  "answer": "Cutting material-grade width from 24 to 10 raised RMSE in 4 of 4 paired configurations, a quality penalty every time. Width 10 had 0 wins, 4 losses and 0 mixed results.",
+  "check": "The counts give frequency only. Inspect absolute RMSE increases against the acceptable quality threshold before deciding whether the smaller model is viable."
+ },
+ "Q197": {
+  "use": [
+   "multiview"
+  ],
+  "answer": "Learn several attention weight distributions over the same token representations. Each distribution produces its own weighted sum, so different summaries can emphasize different parts of the sentence. They may also converge to the same summary.",
+  "check": "Inspect overlap between attention weights and compare held-out performance against a single weighted sum at similar parameter count."
+ },
+ "Q198": {
+  "use": [
+   "nam"
+  ],
+  "answer": "No. Joint training fits the curves together, but the age network receives only age. Changing income shifts its own contribution and leaves the age contribution unchanged. The additive score cannot express an age effect that varies by income.",
+  "check": "Sweep age at two fixed income levels and compare score differences. The curves should be parallel. Add an age–income term and measure any held-out error reduction on the same split."
+ },
+ "Q199": {
+  "use": [
+   "pool"
+  ],
+  "answer": "Concatenate the neighborhood mean, a dispersion statistic such as standard deviation, and extrema into one learned readout. Dispersion separates equal-mean neighborhoods with different spreads. A few noisy neighbors can distort extrema and inflate spread.",
+  "check": "Remove each statistic in turn in the same readout. Compare clean and noise-perturbed neighborhoods at matched sizes, then vary size to check whether performance depends on cardinality."
+ },
+ "Q200": {
+  "use": [
+   "timesnet"
+  ],
+  "answer": "TimesNet folds the series into a grid using an estimated period so convolutions can compare points within a cycle and across cycles. As the period drifts, corresponding phases shift across columns. A filter looking down a column can then compare different phases, weakening the cross-cycle signal.",
+  "check": "Compare period-based grids with temporal convolutions on stable and drifting segments under the same forecast horizon and loss. Check whether the grid’s relative error increases with drift."
+ }
+}

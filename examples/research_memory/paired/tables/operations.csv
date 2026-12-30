@@ -1,0 +1,9 @@
+suite,arm,n,changed,alternative,filtered,reserves,abstained,invalid,empty_recall,no_evidence_used,donor_used,successful_replacement,logical_validation_cpu,logical_refit_cpu
+plateau,A,63,0,0,0,0,0,0,,,0,0,163.01,202.85
+plateau,B,63,24,24,0,0,0,0,,,0,0,164.95,209.48
+plateau,C,63,27,27,0,0,0,0,0,0,0,1,165.61,209.24
+plateau,D,63,26,26,0,0,0,0,0,0,59,1,167.06,209.93
+interactions,A,84,0,0,0,0,0,0,,,0,0,77.81,133.09
+interactions,B,84,6,6,0,0,0,0,,,0,3,77.81,133.09
+interactions,C,84,13,13,0,0,0,0,0,1,0,3,77.81,133.09
+interactions,D,84,8,8,0,0,0,0,1,1,46,2,77.81,133.09

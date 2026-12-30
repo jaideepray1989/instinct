@@ -1,0 +1,122 @@
+{
+  "task": "discovery.tabular.normalized-load",
+  "drafts": [
+    {
+      "idea": "magnitude-ratios",
+      "hypothesis": "Learned reciprocal capacity features should improve predictions at small loads with the magnitude-ratios design. Reject if mean validation RMSE is at least 0.066034.",
+      "source": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.log_floor = nn.Parameter(torch.zeros(4))\n        self.balance = nn.Parameter(torch.zeros(2))\n        self.scale = nn.Parameter(torch.zeros(1))\n\n    def forward(self, x):\n        panels = x.reshape(-1, 4, 4)\n        size = panels.abs().mean(2)\n        capacity = size[:, :2] + 0.5 * self.log_floor[:2].exp()\n        ratios = size[:, :2] / capacity.flip(1)\n        weights = (self.balance * 6 + x.new_tensor([1.5, -1.5])).softmax(0)\n        return (ratios * weights).sum(1, keepdim=True) * self.scale.exp()\n\n\ndef build(task):\n    return Model()\n"
+    },
+    {
+      "idea": "power-mixtures",
+      "hypothesis": "Learned reciprocal capacity features should improve predictions at small loads with the power-mixtures design. Reject if mean validation RMSE is at least 0.066034.",
+      "source": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.log_floor = nn.Parameter(torch.zeros(4))\n        self.exponent = nn.Parameter(torch.zeros(4))\n        self.weights = nn.Parameter(torch.zeros(4))\n        self.capacity = nn.Parameter(torch.zeros(4))\n        \n        self.out = nn.Sequential(nn.Linear(2, 24, bias=False), nn.Linear(24, 1, bias=False))\n        nn.init.zeros_(self.out[-1].weight)\n\n    def forward(self, x):\n        panels = x.reshape(-1, 4, 4)\n        size = panels.abs().mean(2)\n        power = 1 + 0.25 * self.exponent.tanh()\n        size = (panels.abs().clamp_min(1e-5) ** power[:, None]).mean(2) ** power.reciprocal()\n        demand = (size * (5 * self.weights).softmax(0)).sum(1, keepdim=True)\n        available = (size * (5 * self.capacity).softmax(0)).sum(1, keepdim=True)\n        z = torch.cat((size[:, :1], demand), 1) / (0.5 * self.log_floor[:2].exp() + torch.cat((size[:, 1:2], available), 1))\n        return self.out(z)\n\n\ndef build(task):\n    return Model()\n"
+    },
+    {
+      "idea": "magnitude-residual",
+      "hypothesis": "Learned reciprocal capacity features should improve predictions at small loads with the magnitude-residual design. Reject if mean validation RMSE is at least 0.066034.",
+      "source": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.log_floor = nn.Parameter(torch.zeros(4))\n        \n        self.out = nn.Linear(4, 1, bias=False)\n        self.correct = nn.Sequential(nn.Linear(4, 12), nn.SiLU(), nn.Linear(12, 1))\n        nn.init.zeros_(self.out.weight)\n        nn.init.zeros_(self.correct[-1].weight)\n        nn.init.zeros_(self.correct[-1].bias)\n\n    def forward(self, x):\n        panels = x.reshape(-1, 4, 4)\n        size = panels.abs().mean(2)\n        capacity = size + 0.5 * self.log_floor.exp()\n        z = (size[:, :2, None] / capacity[:, None, :2]).flatten(1)\n        return self.out(z * 7) + 0.1 * self.correct(z)\n\n\ndef build(task):\n    return Model()\n"
+    },
+    {
+      "idea": "power-residual",
+      "hypothesis": "Learned reciprocal capacity features should improve predictions at small loads with the power-residual design. Reject if mean validation RMSE is at least 0.066034.",
+      "source": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.log_floor = nn.Parameter(torch.zeros(4))\n        self.exponent = nn.Parameter(torch.zeros(4))\n        \n        self.out = nn.Linear(4, 1, bias=False)\n        self.correct = nn.Sequential(nn.Linear(4, 12), nn.SiLU(), nn.Linear(12, 1))\n        nn.init.zeros_(self.out.weight)\n        nn.init.zeros_(self.correct[-1].weight)\n        nn.init.zeros_(self.correct[-1].bias)\n\n    def forward(self, x):\n        panels = x.reshape(-1, 4, 4)\n        size = panels.abs().mean(2)\n        power = 1 + 0.25 * self.exponent.tanh()\n        size = (panels.abs().clamp_min(1e-5) ** power[:, None]).mean(2) ** power.reciprocal()\n        capacity = size + 0.5 * self.log_floor.exp()\n        z = (size[:, :2, None] / capacity[:, None, :2]).flatten(1)\n        return self.out(z * 7) + 0.1 * self.correct(z)\n\n\ndef build(task):\n    return Model()\n"
+    },
+    {
+      "idea": "power-ratios",
+      "hypothesis": "Learned reciprocal capacity features should improve predictions at small loads with the power-ratios design. Reject if mean validation RMSE is at least 0.066034.",
+      "source": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.log_floor = nn.Parameter(torch.zeros(4))\n        self.exponent = nn.Parameter(torch.zeros(4))\n        self.balance = nn.Parameter(torch.zeros(2))\n        self.scale = nn.Parameter(torch.zeros(1))\n\n    def forward(self, x):\n        panels = x.reshape(-1, 4, 4)\n        size = panels.abs().mean(2)\n        power = 1 + 0.25 * self.exponent.tanh()\n        size = (panels.abs().clamp_min(1e-5) ** power[:, None]).mean(2) ** power.reciprocal()\n        capacity = size[:, :2] + 0.5 * self.log_floor[:2].exp()\n        ratios = size[:, :2] / capacity.flip(1)\n        weights = (self.balance * 6 + x.new_tensor([1.5, -1.5])).softmax(0)\n        return (ratios * weights).sum(1, keepdim=True) * self.scale.exp()\n\n\ndef build(task):\n    return Model()\n"
+    },
+    {
+      "idea": "magnitude-mixtures",
+      "hypothesis": "Learned reciprocal capacity features should improve predictions at small loads with the magnitude-mixtures design. Reject if mean validation RMSE is at least 0.066034.",
+      "source": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.log_floor = nn.Parameter(torch.zeros(4))\n        self.weights = nn.Parameter(torch.zeros(4))\n        self.capacity = nn.Parameter(torch.zeros(4))\n        \n        self.out = nn.Sequential(nn.Linear(2, 24, bias=False), nn.Linear(24, 1, bias=False))\n        nn.init.zeros_(self.out[-1].weight)\n\n    def forward(self, x):\n        panels = x.reshape(-1, 4, 4)\n        size = panels.abs().mean(2)\n        demand = (size * (5 * self.weights).softmax(0)).sum(1, keepdim=True)\n        available = (size * (5 * self.capacity).softmax(0)).sum(1, keepdim=True)\n        z = torch.cat((size[:, :1], demand), 1) / (0.5 * self.log_floor[:2].exp() + torch.cat((size[:, 1:2], available), 1))\n        return self.out(z)\n\n\ndef build(task):\n    return Model()\n"
+    }
+  ],
+  "reader": {
+    "recall": {
+      "request": "bf4a16fc2ffcc5865bafbc1da61b8dd528df02551d589646bb193427f35acae7",
+      "response": {
+        "q": [
+          "film"
+        ]
+      }
+    },
+    "reflect": {
+      "request": "2b91086f928140529b80159b54ee7673015e59fc0731cfe15a176c4d28dba812",
+      "response": {
+        "q": {
+          "use": [
+            "film"
+          ],
+          "answer": "The lead models ratios of magnitudes and the backup mixes powers to represent reciprocal capacity. Both assume an inverse response helps at low load. FiLM could instead use candidate capacity features to scale and shift utilization features, allowing a load-dependent contribution without prescribing division. It does not identify the panel roles automatically, and unbounded scales could amplify small-capacity noise.",
+          "check": "Use the same panel-role selector and feature encoder. Compare each reciprocal design with concatenated capacity and bounded FiLM under the same 80-step budget. Report RMSE by load and capacity separately. Check whether scales vary with capacity or collapse to constants."
+        }
+      }
+    }
+  },
+  "adapt": {
+    "film": {
+      "block": "rms_capacity_film",
+      "target": "fixed_lead",
+      "intent": "strengthen",
+      "change": "Replace bidirectional mean-absolute ratios with a one-way RMS conditioner. Use the draft's positive floor initialization, hold the affine shift at zero and estimate a single output scale.",
+      "gap": "The mean absolute reading discards concentration within a panel. The backup starts near that same statistic and spreads its capacity weights over panels with little apparent signal.",
+      "prediction": "The RMS-conditioned response should improve RMSE especially when utilization is concentrated on one sensor. Holding the gain constant should increase error at low and high capacity.",
+      "failure": "A signed dependence or nonzero response at zero utilization would require a richer conditioner or a shift. A small learned floor could magnify measurement noise.",
+      "evidence": "Training correlations with panel-one and panel-two RMS are 0.794 and −0.522, versus 0.758 and −0.506 for mean absolute readings. Among 481 rows with panel-one mean absolute reading from 0.8 to 1.0, the RMS to mean-absolute ratio still correlates 0.405 with the response."
+    }
+  },
+  "filter": {
+    "film.direct": {
+      "task_fit": true,
+      "plan_fit": true,
+      "mechanism_fit": true,
+      "reason": "The magnitude-ratios lead gains a directional demand model. Capacity RMS sets an inverse gain on utilization RMS with a learned positive floor and zero shift."
+    },
+    "film.residual": {
+      "task_fit": true,
+      "plan_fit": true,
+      "mechanism_fit": true,
+      "reason": "The magnitude-ratios idea supplies a one-way correction to demand. A floored reciprocal of capacity RMS modulates utilization RMS, retaining sensitivity to concentrated readings."
+    }
+  },
+  "context": {
+    "problem": "Each input has 16 continuous measurements grouped into four consecutive panels of four. Return a (batch, 1) prediction. Predict demand when one panel measures utilization and a second measures available capacity.",
+    "leader": 2,
+    "programs": [
+      "b3f9975b7cbc2d4ff47b57bc7e6f74e81da29e2ee6cfaa1dc24c3d7b40756a39",
+      "b712a00a8da84cf3b8689ba9664a6476929eaffb334d0207334f6269b3442f1b",
+      "4ad128b663fdd694210d9a6c38af3394c124992a0dc00c1e63a0f60c6d4e36a2",
+      "5be97e1c3ef2e845eb716ba0133f0c0eb3daeaedb13ab831a510eefa102bb51c",
+      "2291381707c210247834637b3da5915191f4289e8f0a5a5522a5f7ee2220dd8c"
+    ],
+    "outcomes": [
+      "regression",
+      "regression",
+      "regression",
+      "regression"
+    ],
+    "fixed_lead": "9b966600ded24c3ec53b7b7b00d9e5e01b50c14fe44600a969254b2e3a7088d4",
+    "training_observations": [
+      "Training correlations with panel-one and panel-two RMS are 0.794 and −0.522, versus 0.758 and −0.506 for mean absolute readings. Among 481 rows with panel-one mean absolute reading from 0.8 to 1.0, the RMS to mean-absolute ratio still correlates 0.405 with the response."
+    ],
+    "candidates": {
+      "C1": "7217117aa680af84b5c50689a8e858dcc7b5e31c5895baf26dd1b6913d485657",
+      "C2": "ecd770eef6b18a96af3015c3c46d54dd5e66dd724ff5a9b1eb708a900f857729",
+      "C3": "f7e38718f06d61f90826e904ab1863a1c58b57312091800e2940a0d22f8968e8"
+    }
+  },
+  "review": {
+    "order": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "clear": true,
+    "reasons": {
+      "C1": "The two RMS measurements have the strongest opposite associations. A positive denominator floor stabilizes the ratio, and the fifth model’s powers stop short of RMS.",
+      "C2": "Includes the RMS ratio, but the parent also fits signed levels, magnitudes and unrelated panels without evidence of remaining signal.",
+      "C3": "Both ratios use absolute means, losing the RMS variation that remains predictive within a narrow absolute-mean band."
+    }
+  }
+}

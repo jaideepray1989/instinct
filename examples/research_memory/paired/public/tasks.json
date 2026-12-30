@@ -1,0 +1,2555 @@
+{
+ "P01": {
+  "family": "dnn",
+  "task": "Predict a binary ad click from prior impressions in tens, days since the last view in weeks, audience affinity, creative quality and a susceptibility score. Repetition may improve recall or cause fatigue. Keep a single neural model across the population.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "features",
+    [
+     "raw",
+     "decay",
+     "frequency"
+    ]
+   ],
+   [
+    "width",
+    [
+     "32",
+     "16",
+     "8"
+    ]
+   ],
+   [
+    "interaction",
+    [
+     "plain",
+     "cross",
+     "gate"
+    ]
+   ],
+   [
+    "depth",
+    [
+     "2",
+     "1"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "relu",
+     "silu"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.463716,
+    0.459207,
+    1314,
+    true
+   ],
+   [
+    "23211",
+    0.457095,
+    0.461874,
+    202,
+    true
+   ],
+   [
+    "12221",
+    0.465537,
+    0.46104,
+    226,
+    true
+   ],
+   [
+    "13211",
+    0.47695,
+    0.470117,
+    186,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P02": {
+  "family": "dnn",
+  "task": "Each appointment lists the customer's preferred hour, offered hour (both as fractions of a day), scheduling flexibility, provider rating and fee. Scheduling errors affect customers differently. Predict which appointment the customer books. Score all twelve candidates with one shared neural network.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "features",
+    [
+     "raw",
+     "phase",
+     "wrapped"
+    ]
+   ],
+   [
+    "width",
+    [
+     "32",
+     "16",
+     "8"
+    ]
+   ],
+   [
+    "interaction",
+    [
+     "plain",
+     "cross",
+     "gate"
+    ]
+   ],
+   [
+    "depth",
+    [
+     "2",
+     "1"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "relu",
+     "silu"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.707459,
+    0.705023,
+    1280,
+    true
+   ],
+   [
+    "32311",
+    0.7133,
+    0.709039,
+    480,
+    true
+   ],
+   [
+    "12211",
+    0.679886,
+    0.698405,
+    480,
+    true
+   ],
+   [
+    "23221",
+    0.692691,
+    0.698833,
+    136,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P03": {
+  "family": "dnn",
+  "task": "A pickup, destination and driver each have two map coordinates, followed by driver rating and queue delay. Dispatchers prefer nearby drivers, especially along the route. Rank the chosen driver using only this snapshot. Score all twelve candidates with one shared neural network.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "features",
+    [
+     "raw",
+     "relative",
+     "geometry"
+    ]
+   ],
+   [
+    "width",
+    [
+     "32",
+     "16",
+     "8"
+    ]
+   ],
+   [
+    "interaction",
+    [
+     "plain",
+     "cross",
+     "gate"
+    ]
+   ],
+   [
+    "depth",
+    [
+     "2",
+     "1"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "relu",
+     "silu"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.69784,
+    0.705373,
+    1376,
+    true
+   ],
+   [
+    "32222",
+    0.736269,
+    0.736999,
+    208,
+    true
+   ],
+   [
+    "32221",
+    0.737378,
+    0.735087,
+    208,
+    true
+   ],
+   [
+    "22211",
+    0.71163,
+    0.705188,
+    512,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P04": {
+  "family": "dnn",
+  "task": "Each exercise lists three student skill estimates followed by three required skill levels, then a novelty score and a time burden. Predict which exercise a student attempts. A single weak skill can discourage a choice. Score all twelve candidates with one shared neural network.",
+  "metric": "ndcg@10",
+  "track": "perf",
+  "steps": 96,
+  "axes": [
+   [
+    "features",
+    [
+     "raw",
+     "gaps",
+     "bottleneck"
+    ]
+   ],
+   [
+    "width",
+    [
+     "32",
+     "16",
+     "8"
+    ]
+   ],
+   [
+    "interaction",
+    [
+     "plain",
+     "cross",
+     "gate"
+    ]
+   ],
+   [
+    "depth",
+    [
+     "2",
+     "1"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "relu",
+     "silu"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.609952,
+    0.600299,
+    1376,
+    true
+   ],
+   [
+    "23221",
+    0.62159,
+    0.616938,
+    152,
+    true
+   ],
+   [
+    "32321",
+    0.615336,
+    0.622549,
+    240,
+    true
+   ],
+   [
+    "11322",
+    0.61977,
+    0.614443,
+    608,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P05": {
+  "family": "dnn",
+  "task": "Each shop exposes a positive-review fraction, review count in hundreds, shipping time and item quality. The fifth input is a shopper's aversion to uncertainty. Estimate which shop the shopper selects. Use no shop identities. Score all twelve candidates with one shared neural network.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "features",
+    [
+     "raw",
+     "log-count",
+     "shrinkage"
+    ]
+   ],
+   [
+    "width",
+    [
+     "32",
+     "16",
+     "8"
+    ]
+   ],
+   [
+    "interaction",
+    [
+     "plain",
+     "cross",
+     "gate"
+    ]
+   ],
+   [
+    "depth",
+    [
+     "2",
+     "1"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "relu",
+     "silu"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    1.844072,
+    1.833806,
+    1280,
+    true
+   ],
+   [
+    "21112",
+    1.787111,
+    1.824732,
+    1280,
+    true
+   ],
+   [
+    "13221",
+    1.886992,
+    1.955702,
+    104,
+    true
+   ],
+   [
+    "32322",
+    1.977587,
+    1.917393,
+    240,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P06": {
+  "family": "gr",
+  "task": "An order for a device often leads to a compatible accessory. A context score indicates how likely each event was a purchase. Recent browsing may be unrelated. A slot describes a compatibility standard shared across groups. Each of twelve events carries group, slot, context signal and age, oldest first. Predict a group and then a conditional slot. Rank all 64 items.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "events",
+    [
+     "add",
+     "gated",
+     "pair",
+     "cross"
+    ]
+   ],
+   [
+    "summary",
+    [
+     "average",
+     "recent",
+     "attention",
+     "signed"
+    ]
+   ],
+   [
+    "slots",
+    [
+     "local",
+     "shared",
+     "factorized"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "1111",
+    0.599452,
+    0.618036,
+    2256,
+    true
+   ],
+   [
+    "1321",
+    0.939305,
+    0.939932,
+    1257,
+    true
+   ],
+   [
+    "4311",
+    0.93743,
+    0.935955,
+    2641,
+    true
+   ],
+   [
+    "2211",
+    0.52357,
+    0.532855,
+    2256,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P07": {
+  "family": "gr",
+  "task": "A reader follows two serials on alternating channels. The signal records channel membership relative to the requested channel. The reader advances within a series but sometimes rereads. Use channel and order to predict the next installment. Each of twelve events carries group, slot, context signal and age, oldest first. Predict a group and then a conditional slot. Rank all 64 items.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "events",
+    [
+     "add",
+     "gated",
+     "pair",
+     "cross"
+    ]
+   ],
+   [
+    "summary",
+    [
+     "average",
+     "recent",
+     "attention",
+     "signed"
+    ]
+   ],
+   [
+    "slots",
+    [
+     "local",
+     "shared",
+     "factorized"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "1111",
+    0.38089,
+    0.377795,
+    2256,
+    true
+   ],
+   [
+    "4322",
+    0.761344,
+    0.783208,
+    913,
+    true
+   ],
+   [
+    "2122",
+    0.577516,
+    0.633539,
+    640,
+    true
+   ],
+   [
+    "1123",
+    0.365293,
+    0.354931,
+    430,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P08": {
+  "family": "gr",
+  "task": "Signed feedback accompanies each item. The most frequently displayed products can attract negative reactions. Predict the next product a customer will choose. Each of twelve events carries group, slot, context signal and age, oldest first. Predict a group and then a conditional slot. Rank all 64 items.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "events",
+    [
+     "add",
+     "gated",
+     "pair",
+     "cross"
+    ]
+   ],
+   [
+    "summary",
+    [
+     "average",
+     "recent",
+     "attention",
+     "signed"
+    ]
+   ],
+   [
+    "slots",
+    [
+     "local",
+     "shared",
+     "factorized"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "1111",
+    0.558252,
+    0.587876,
+    2256,
+    true
+   ],
+   [
+    "1322",
+    0.893686,
+    0.893484,
+    881,
+    true
+   ],
+   [
+    "4132",
+    0.847237,
+    0.838372,
+    1184,
+    true
+   ],
+   [
+    "2433",
+    0.726481,
+    0.613333,
+    919,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P09": {
+  "family": "gr",
+  "task": "A household shares a screen. The signal is an estimate of whether the current viewer was present at each historical event. Genres and subgenres both matter. Choose a compact conditional decoder without losing ranking quality. Each of twelve events carries group, slot, context signal and age, oldest first. Predict a group and then a conditional slot. Rank all 64 items.",
+  "metric": "ndcg@10",
+  "track": "perf",
+  "steps": 96,
+  "axes": [
+   [
+    "events",
+    [
+     "add",
+     "gated",
+     "pair",
+     "cross"
+    ]
+   ],
+   [
+    "summary",
+    [
+     "average",
+     "recent",
+     "attention",
+     "signed"
+    ]
+   ],
+   [
+    "slots",
+    [
+     "local",
+     "shared",
+     "factorized"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "1111",
+    0.669562,
+    0.683745,
+    2256,
+    true
+   ],
+   [
+    "2313",
+    0.865901,
+    0.870937,
+    1151,
+    true
+   ],
+   [
+    "2233",
+    0.538223,
+    0.540161,
+    750,
+    false
+   ],
+   [
+    "3231",
+    0.531817,
+    0.527776,
+    3224,
+    false
+   ]
+  ],
+  "leader": 2
+ },
+ "P10": {
+  "family": "gr",
+  "task": "The context signal is an estimated service interval. Age and interval use the same time unit. Predict the item due for replacement among competing service requests. Each of twelve events carries group, slot, context signal and age, oldest first. Predict a group and then a conditional slot. Rank all 64 items.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "events",
+    [
+     "add",
+     "gated",
+     "pair",
+     "cross"
+    ]
+   ],
+   [
+    "summary",
+    [
+     "average",
+     "recent",
+     "attention",
+     "signed"
+    ]
+   ],
+   [
+    "slots",
+    [
+     "local",
+     "shared",
+     "factorized"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "1111",
+    0.159197,
+    0.15643,
+    2256,
+    true
+   ],
+   [
+    "1321",
+    0.175112,
+    0.186504,
+    1257,
+    true
+   ],
+   [
+    "4132",
+    0.168846,
+    0.177997,
+    1184,
+    true
+   ],
+   [
+    "2312",
+    0.172975,
+    0.156912,
+    1769,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P11": {
+  "family": "sets",
+  "task": "Each snapshot has eight unordered vehicles with planar coordinates, physical radius and speed. Estimate the worst safety margin after allowing for motion. Preserve permutation invariance. There are no vehicle IDs or pairwise labels.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "view",
+    [
+     "vehicle",
+     "center",
+     "pair-axis",
+     "pair-distance"
+    ]
+   ],
+   [
+    "pool",
+    [
+     "mean",
+     "moments",
+     "attention"
+    ]
+   ],
+   [
+    "encoder",
+    [
+     "single",
+     "stacked"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "silu",
+     "tanh"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "8"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.227686,
+    0.217294,
+    745,
+    true
+   ],
+   [
+    "33111",
+    0.188681,
+    0.200205,
+    873,
+    true
+   ],
+   [
+    "31113",
+    0.22924,
+    0.231408,
+    193,
+    true
+   ],
+   [
+    "21212",
+    0.217443,
+    0.217426,
+    641,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P12": {
+  "family": "sets",
+  "task": "Each of twelve bids supplies a price, quantity and the auction's common target fraction of total offered quantity. Predict the marginal price when the target is filled from the cheapest end. Bid order has no meaning.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "view",
+    [
+     "bids",
+     "relative",
+     "rank",
+     "soft-supply"
+    ]
+   ],
+   [
+    "pool",
+    [
+     "mean",
+     "moments",
+     "attention"
+    ]
+   ],
+   [
+    "encoder",
+    [
+     "single",
+     "stacked"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "silu",
+     "tanh"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "8"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.353725,
+    0.350694,
+    721,
+    true
+   ],
+   [
+    "22211",
+    0.333132,
+    0.334958,
+    1897,
+    true
+   ],
+   [
+    "13222",
+    0.391757,
+    0.348816,
+    641,
+    true
+   ],
+   [
+    "33221",
+    0.369676,
+    0.336635,
+    1369,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P13": {
+  "family": "sets",
+  "task": "Eight unordered 8 by 8 scans form one document. Predict the fraction showing a digit from five through nine. Each row contains one flattened scan. Only the bag fraction is supervised. Keep the prediction invariant to scan order.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "view",
+    [
+     "pixels",
+     "contrast",
+     "edges",
+     "profiles"
+    ]
+   ],
+   [
+    "pool",
+    [
+     "mean",
+     "moments",
+     "attention"
+    ]
+   ],
+   [
+    "encoder",
+    [
+     "single",
+     "stacked"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "silu",
+     "tanh"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "8"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.156366,
+    0.138914,
+    2185,
+    true
+   ],
+   [
+    "23111",
+    0.106049,
+    0.122291,
+    2209,
+    true
+   ],
+   [
+    "43121",
+    0.167769,
+    0.167763,
+    1057,
+    true
+   ],
+   [
+    "42111",
+    0.168561,
+    0.170678,
+    1609,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P14": {
+  "family": "slm",
+  "task": "Predict a four-way verb ending. The governing noun and intervening nouns each carry inflectional information. A phrase introducer indicates grammatical role. Surface forms sometimes disagree with the intended ending. Use exactly the supplied 16-symbol prefix and one learned decoder.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 80,
+  "axes": [
+   [
+    "mixer",
+    [
+     "conv3",
+     "dilated",
+     "attention",
+     "gru"
+    ]
+   ],
+   [
+    "readout",
+    [
+     "last",
+     "mean",
+     "query"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ],
+   [
+    "position",
+    [
+     "none",
+     "learned"
+    ]
+   ],
+   [
+    "head",
+    [
+     "linear",
+     "residual"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    1.396179,
+    1.404908,
+    2236,
+    true
+   ],
+   [
+    "23312",
+    0.301961,
+    0.291062,
+    1154,
+    true
+   ],
+   [
+    "23122",
+    0.297456,
+    0.306829,
+    6172,
+    true
+   ],
+   [
+    "41322",
+    0.889514,
+    1.366482,
+    1244,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P15": {
+  "family": "slm",
+  "task": "A bilingual stream switches between two styles. Within a style, each word has a preferred successor. Estimate the next-word distribution over eight words. Both styles use exactly the same vocabulary. Use exactly the supplied 16-symbol prefix and one learned decoder.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 80,
+  "axes": [
+   [
+    "mixer",
+    [
+     "attention",
+     "conv3",
+     "dilated",
+     "gru"
+    ]
+   ],
+   [
+    "readout",
+    [
+     "last",
+     "mean",
+     "query"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ],
+   [
+    "position",
+    [
+     "none",
+     "learned"
+    ]
+   ],
+   [
+    "head",
+    [
+     "linear",
+     "residual"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    1.089442,
+    1.099532,
+    2384,
+    true
+   ],
+   [
+    "41222",
+    0.871715,
+    0.853084,
+    2824,
+    true
+   ],
+   [
+    "42321",
+    2.036721,
+    2.066069,
+    1068,
+    true
+   ],
+   [
+    "33312",
+    1.099213,
+    1.147345,
+    1198,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P16": {
+  "family": "slm",
+  "task": "Four speakers take turns sending one of four response types. Each speaker has a persistent but imperfect preference. A final speaker token announces whose response comes next. Predict the next response type. Use exactly the supplied 16-symbol prefix and one learned decoder.",
+  "metric": "nll",
+  "track": "perf",
+  "steps": 80,
+  "axes": [
+   [
+    "mixer",
+    [
+     "conv3",
+     "dilated",
+     "attention",
+     "gru"
+    ]
+   ],
+   [
+    "readout",
+    [
+     "mean",
+     "last",
+     "query"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ],
+   [
+    "position",
+    [
+     "none",
+     "learned"
+    ]
+   ],
+   [
+    "head",
+    [
+     "linear",
+     "residual"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.73546,
+    0.747009,
+    2236,
+    true
+   ],
+   [
+    "21312",
+    0.748764,
+    0.771702,
+    1044,
+    true
+   ],
+   [
+    "22212",
+    1.058085,
+    1.0698,
+    2436,
+    false
+   ],
+   [
+    "11221",
+    0.733737,
+    0.749837,
+    1364,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P17": {
+  "family": "slm",
+  "task": "A completion system is told an operator comes next. Predict one of six families from normalized Python tokens. Identifiers and literals have lost their spelling. Classes are opening, closing, punctuation, assignment, comparison and other. Use exactly the supplied 16-symbol prefix and one learned decoder.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 80,
+  "axes": [
+   [
+    "mixer",
+    [
+     "conv3",
+     "dilated",
+     "attention",
+     "gru"
+    ]
+   ],
+   [
+    "readout",
+    [
+     "last",
+     "mean",
+     "query"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ],
+   [
+    "position",
+    [
+     "none",
+     "learned"
+    ]
+   ],
+   [
+    "head",
+    [
+     "linear",
+     "residual"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    1.162451,
+    1.176741,
+    2286,
+    true
+   ],
+   [
+    "21212",
+    1.142075,
+    1.107822,
+    2470,
+    true
+   ],
+   [
+    "41211",
+    1.187097,
+    1.17785,
+    1990,
+    true
+   ],
+   [
+    "32322",
+    1.428815,
+    1.389744,
+    936,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P18": {
+  "family": "slm",
+  "task": "After a completed Python statement, predict how the next one begins. Classes are definition or import, control flow, exit or yield, identifier and other. The prefix retains earlier logical line boundaries and erases identifier spelling. Use exactly the supplied 16-symbol prefix and one learned decoder.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 80,
+  "axes": [
+   [
+    "mixer",
+    [
+     "conv3",
+     "dilated",
+     "attention",
+     "gru"
+    ]
+   ],
+   [
+    "readout",
+    [
+     "last",
+     "mean",
+     "query"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "10"
+    ]
+   ],
+   [
+    "position",
+    [
+     "none",
+     "learned"
+    ]
+   ],
+   [
+    "head",
+    [
+     "linear",
+     "residual"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    1.29429,
+    1.303054,
+    2261,
+    true
+   ],
+   [
+    "22121",
+    1.171468,
+    1.151051,
+    4397,
+    true
+   ],
+   [
+    "32122",
+    1.156644,
+    1.17773,
+    3893,
+    true
+   ],
+   [
+    "42321",
+    1.31442,
+    1.30645,
+    1035,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P19": {
+  "family": "tabular",
+  "task": "Predict standardized alcohol content from the twelve remaining standardized wine measurements in their original order. Cultivar labels are unavailable to the network. Instruments may clip an unusually high or low reading.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "view",
+    [
+     "raw",
+     "signed-log",
+     "quadratic",
+     "hinges"
+    ]
+   ],
+   [
+    "block",
+    [
+     "dense",
+     "gated",
+     "bilinear"
+    ]
+   ],
+   [
+    "skip",
+    [
+     "none",
+     "linear"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "silu",
+     "tanh"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "8"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.616455,
+    0.610308,
+    337,
+    true
+   ],
+   [
+    "22123",
+    0.614274,
+    0.612254,
+    217,
+    true
+   ],
+   [
+    "43122",
+    0.70569,
+    0.754292,
+    1201,
+    true
+   ],
+   [
+    "12223",
+    0.625883,
+    0.603707,
+    229,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P20": {
+  "family": "tabular",
+  "task": "A row contains fractional time of day, fractional day of week and four standardized market indicators. Predict whether a customer accepts a quote. Demand varies smoothly across the clock boundary, and timing interacts with congestion.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 96,
+  "axes": [
+   [
+    "view",
+    [
+     "linear",
+     "cycle",
+     "harmonics",
+     "periodic-bins"
+    ]
+   ],
+   [
+    "block",
+    [
+     "dense",
+     "gated",
+     "bilinear"
+    ]
+   ],
+   [
+    "skip",
+    [
+     "none",
+     "linear"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "silu",
+     "tanh"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "8"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.653964,
+    0.649126,
+    218,
+    true
+   ],
+   [
+    "33222",
+    0.492314,
+    0.472467,
+    474,
+    true
+   ],
+   [
+    "41223",
+    0.538479,
+    0.515256,
+    226,
+    true
+   ],
+   [
+    "42221",
+    0.51236,
+    0.486706,
+    1098,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "P21": {
+  "family": "tabular",
+  "task": "Two vendors report the same six quantities. A row stores six readings from each, followed by two positive uncertainty estimates in vendor order. Predict a continuous quality score without access to reference measurements or a third vendor.",
+  "metric": "rmse",
+  "track": "perf",
+  "steps": 96,
+  "axes": [
+   [
+    "view",
+    [
+     "stack",
+     "consensus",
+     "precision",
+     "sort-confidence"
+    ]
+   ],
+   [
+    "block",
+    [
+     "dense",
+     "gated",
+     "bilinear"
+    ]
+   ],
+   [
+    "skip",
+    [
+     "none",
+     "linear"
+    ]
+   ],
+   [
+    "activation",
+    [
+     "silu",
+     "tanh"
+    ]
+   ],
+   [
+    "width",
+    [
+     "24",
+     "16",
+     "8"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11111",
+    0.661867,
+    0.663704,
+    385,
+    true
+   ],
+   [
+    "11212",
+    0.675312,
+    0.676813,
+    271,
+    true
+   ],
+   [
+    "13211",
+    0.610683,
+    0.620734,
+    759,
+    true
+   ],
+   [
+    "43112",
+    0.432735,
+    0.448117,
+    497,
+    true
+   ]
+  ],
+  "leader": 2
+ },
+ "I01": {
+  "family": "dnn",
+  "task": "A shopper has selected a device. Both devices and accessories have six compatibility coordinates. Choose how to represent the relationship between each pair. Score the same sixteen candidates with a shared neural network. Add learned projections of pairwise coordinate products and absolute coordinate differences to the same hidden layer of a shared scorer.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "products",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "distance",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.648752,
+    0.602542,
+    337,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I02": {
+  "family": "dnn",
+  "task": "Travelers choose among hotel offers. Each option has a price and a quality estimate. The shopper’s usual nightly spend accompanies every offer. Price sensitivity can differ above and below that amount. Score the same sixteen candidates with a shared neural network. Represent price in budget units and test an extra projection for positive excess over budget. The excess uses the same units as the price input.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "budget_ratio",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "price_hinge",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.575773,
+    0.575142,
+    121,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I03": {
+  "family": "dnn",
+  "task": "Two upstream recommenders score each product. Their offsets and scales vary with the request, and their outputs have different predictive strength. Choose a compact slate scorer. Score the same sixteen candidates with a shared neural network. Center each channel on its slate mean and independently divide it by its within-slate population standard deviation. Keep the same nonlinear head.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "center",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "scale",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.683912,
+    0.680675,
+    97,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I04": {
+  "family": "dnn",
+  "task": "A viewer profile, image and caption each supply four coordinates. An ingestion flag marks which source passed review. Choose a way to combine the two modalities. Score the same sixteen candidates with a shared neural network. Zero the unreliable embedding and add a projection of coordinate products between the viewer and each modality. Routing applies before computing products.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "route",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "similarity",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.524621,
+    0.497142,
+    361,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I05": {
+  "family": "dnn",
+  "task": "A new technical question has fourteen candidate playbooks and one relevant result. Each candidate has three simulated overlap scores and two semantic similarity scores. Choose a small network that assigns probabilities over the entire candidate list. Normalize each input channel by its root mean square across the fourteen candidates. Separately remove the SiLU activation from the shared scorer.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "rms_norm",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "linear",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    1.595711,
+    1.622311,
+    169,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I06": {
+  "family": "dnn",
+  "task": "Each story has a three-dimensional topic vector and a personal relevance estimate. The slate may include several stories covering one event. Readers value distinct coverage. Score the same sixteen candidates with a shared neural network. Add a soft count of neighboring topics using a Gaussian kernel. Test subtracting the slate maximum of each hidden feature before applying SiLU.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "density",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "context_max",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.619352,
+    0.618147,
+    145,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I07": {
+  "family": "gr",
+  "task": "The last twelve visits may span days or months. The current shopping need is temporary. Each event includes its age in days. Choose a small decoder that retains ranking quality. Predict one group token and one conditional slot from twelve events. Keep the 64-item catalog and use full-catalog scoring. Reduce each event's pooling logit by 0.4 per day of age. Also test adding a learned linear projection of log(1 + age) to each event.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "age_decay",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "clock_embedding",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.527779,
+    0.537406,
+    2184,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I08": {
+  "family": "gr",
+  "task": "Each household follows a weekly routine. A request includes its weekday and the weekday of every past order. Compare ways of aggregating purchases across days. Predict one group token and one conditional slot from twelve events. Keep the 64-item catalog and use full-catalog scoring. Increase the pooling logit of each weekday match by three. Independently rescale the pooled history to Euclidean norm five.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "weekday_match",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "unit_norm",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.137618,
+    0.142734,
+    2184,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I09": {
+  "family": "gr",
+  "task": "Learners move through numbered lessons in one subject. They also review previous material. Compare sequence summaries for predicting the next subject and lesson number. Predict one group token and one conditional slot from twelve events. Keep the 64-item catalog and use full-catalog scoring. Add the last event to the history mean. Test an additional slot predictor whose logits are shared across all eight subject-specific heads.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "last_skip",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "shared_slots",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.48902,
+    0.498948,
+    2184,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I10": {
+  "family": "gr",
+  "task": "A search specifies a category. The shopper tends to buy a different brand within each category. Use the request and their past purchases to predict the next category and brand. Predict one group token and one conditional slot from twelve events. Keep the 64-item catalog and use full-catalog scoring. Increase the pooling logit of same-category purchases by three. Test a separate path that adds the query embedding to the pooled history.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "category_match",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "query_skip",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.572827,
+    0.589621,
+    2184,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I11": {
+  "family": "gr",
+  "task": "A user browses widely but saves a smaller set of posts. Each event includes its action type. Choose how that information should enter the prediction of the next saved post. Predict one group token and one conditional slot from twelve events. Keep the 64-item catalog and use full-catalog scoring. Increase the pooling logit of a save by two. Add a common vector of slot logits to every group-specific slot prediction.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "save_gate",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "shared_slots",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.824561,
+    0.81237,
+    2184,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I12": {
+  "family": "gr",
+  "task": "A listener changes playlists mid-session. Some songs are exploratory plays. Decide how much earlier listening to retain when predicting the next genre and artist. Predict one group token and one conditional slot from twelve events. Keep the 64-item catalog and use full-catalog scoring. Test limiting the history average to the last four plays and replacing equal weights with softmax scores learned from event embeddings.",
+  "metric": "ndcg@10",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "last_window",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "event_gate",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.165996,
+    0.177401,
+    2184,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I13": {
+  "family": "sets",
+  "task": "Eight unordered 8 by 8 scans form one document. Predict the fraction showing a digit from five through nine. Each row contains one flattened scan. Only the bag fraction is supervised. Keep the prediction invariant to scan order. Standardize each flattened scan. Independently replace a linear readout of the bag mean with an average of per-scan sigmoid predictions.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "contrast",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "instance_sigmoid",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.157642,
+    0.180582,
+    2113,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I14": {
+  "family": "sets",
+  "task": "Classify unordered batches of twelve parts from four readings each. Only the pass or fail label for the whole batch is available. Apply a learned sigmoid gate to each part's hidden vector and compare channelwise maximum with mean pooling over the batch.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "gate",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "max_pool",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.362133,
+    0.390147,
+    226,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I15": {
+  "family": "sets",
+  "task": "Distinguish round from elongated objects using 24 unordered planar detections. The object center and camera orientation are unavailable. Subtract the cloud centroid and add a learned projection of the point radius. Radius is measured in whichever coordinate frame the encoder receives.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "center",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "radius",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.483085,
+    0.452404,
+    162,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I16": {
+  "family": "sets",
+  "task": "Predict a two-dimensional location from seventeen unordered sensor readings. Faulty sensors are present and their identities are unknown. Predict offsets from the coordinatewise median and test a smooth bound of two on encoder inputs. Apply the bound after subtracting any reference location.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "median_skip",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "clip",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.173758,
+    0.167755,
+    162,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I17": {
+  "family": "slm",
+  "task": "Predict the next Python source byte from the last 24 bytes, including comments and whitespace. Values above 127 share class 128. Start with mean-pooled byte embeddings. Add a learned projection of adjacent embeddings and a direct last-byte path to the pooled vector.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "bigrams",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "last_skip",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    3.210709,
+    3.191106,
+    8153,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I18": {
+  "family": "slm",
+  "task": "At the end of a non-keyword identifier, predict whether the next significant token is an opening parenthesis. Use up to 24 bytes of this line through the name, left padded with zeros. The sample balances the two classes. Exclude zero padding from the pooled mean and add a three-byte residual convolution before pooling. The convolution still sees the line boundary.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "ignore_pad",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "local_conv",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.640774,
+    0.609537,
+    7010,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I19": {
+  "family": "slm",
+  "task": "Given up to 24 bytes on this line before a closing delimiter, left padded with zeros, predict round, square or curly. Contexts end before the symbol. Each type contributes equally to the sample. Add a residual projection of consecutive bytes and replace uniform pooling with softmax weights increasing by 0.25 log units per position.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "bigrams",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "recency",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.750018,
+    0.730126,
+    7043,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I20": {
+  "family": "slm",
+  "task": "Read the last 24 bytes of one nonempty line. Predict whether indentation decreases, holds or increases on the next nonempty line. All three classes have equal weight in the supplied sample. Multiply embeddings by learned position-specific gains. Independently switch the readout from the mean to the maximum of each channel.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "position",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "max_pool",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.986653,
+    0.916915,
+    7043,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I21": {
+  "family": "slm",
+  "task": "A stream contains distinct keys, each followed by one random value. The last token repeats a key. Predict its associated value with no external lookup table. Score earlier keys by scaled dot product with the final token. Independently shift values left one position so each key can supply its successor.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "match_query",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "next_value",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    1.911801,
+    1.890561,
+    1448,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I22": {
+  "family": "slm",
+  "task": "A single marker appears at a varying position among distractors. Recover the symbol immediately after it. The final symbol never carries the answer by construction. Learn a scalar pooling score for each token. Separately shift the value stream one position toward the start, filling the last value with zeros.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "salience",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "next_value",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    1.914156,
+    1.892984,
+    1280,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I23": {
+  "family": "slm",
+  "task": "Predict the next lowercase letter within an identifier after observing at least three characters. Encode only its prefix, truncated on the left to 24 bytes and padded on the left with zeros. Test a learned sigmoid gate for each symbol and an elementwise product of the prefix mean with the final embedding added to the mean.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "symbol_gate",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "end_product",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    2.84667,
+    2.847519,
+    7802,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I24": {
+  "family": "slm",
+  "task": "Given 24 observed token categories, predict the next category among name, keyword, literal, opening delimiter, closing delimiter and other operator. Preserve the coarse vocabulary and ignore comments. Replace uniform pooling with learned scalar content scores, a linear bias of 0.25 per position toward the end of the prefix, or their sum before softmax.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "salience",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "recency",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    1.509372,
+    1.506384,
+    1142,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I25": {
+  "family": "tabular",
+  "task": "Predict standardized alcohol content from the twelve remaining standardized wine measurements in their original order. Cultivar labels are unavailable to the network. Instruments may clip an unusually high or low reading. Compress each reading with a signed log(1 + magnitude) and test adding a projection of the resulting squared measurements to the hidden layer.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "signed_log",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "squares",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.570966,
+    0.647571,
+    337,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I26": {
+  "family": "tabular",
+  "task": "Assign one of three cultivar labels to each wine sample using all thirteen standardized chemical measurements. Apply layer normalization to the hidden preactivations and modulate each with a sigmoid gate computed directly from the thirteen measurements.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "layer_norm",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "assay_gate",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.074474,
+    0.061654,
+    411,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I27": {
+  "family": "tabular",
+  "task": "Classify a specimen from thirty standardized measurements arranged in three blocks of ten. A second channel marks the available readings. Divide each block by its observed fraction, floored at one quarter. Separately add a learned hidden projection of the missingness indicators.",
+  "metric": "nll",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "block_scale",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "missing_embed",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.076337,
+    0.072364,
+    794,
+    true
+   ]
+  ],
+  "leader": 1
+ },
+ "I28": {
+  "family": "tabular",
+  "task": "Predict standardized one-year progression from ten baseline measurements. No additional patient measurements are available. Replace ReLU with a hyperbolic tangent and add a linear predictor from the original measurements to the network output.",
+  "metric": "rmse",
+  "track": "quality",
+  "steps": 64,
+  "axes": [
+   [
+    "tanh",
+    [
+     "off",
+     "on"
+    ]
+   ],
+   [
+    "linear_skip",
+    [
+     "off",
+     "on"
+    ]
+   ]
+  ],
+  "history": [
+   [
+    "11",
+    0.78057,
+    0.776409,
+    289,
+    true
+   ]
+  ],
+  "leader": 1
+ }
+}

@@ -1,0 +1,79 @@
+id,kind,title,url,R_recalled,R_retained
+arithmetic-units,paper,Neural Arithmetic Units,https://arxiv.org/abs/2001.05016,2,0
+attention-mil,paper,Attention-based Deep Multiple Instance Learning,https://arxiv.org/abs/1802.04712,3,1
+byt5,paper,ByT5: Towards a token-free future with pre-trained byte-to-byte models,https://arxiv.org/abs/2105.13626,1,0
+byte-bpe,blog,How to train a new language model from scratch using Transformers and Tokenizers,https://huggingface.co/blog/how-to-train,0,0
+canine,paper,CANINE: Pre-training an Efficient Tokenization-Free Encoder for Language Representation,https://arxiv.org/abs/2103.06874,0,0
+char-convnet,paper,Character-level Convolutional Networks for Text Classification,https://arxiv.org/abs/1509.01626,1,0
+character-rnn,blog,The Unreasonable Effectiveness of Recurrent Neural Networks,https://karpathy.github.io/2015/05/21/rnn-effectiveness/,3,0
+choice-residual,paper,Theory-based residual neural networks: A synergy of discrete choice models and deep neural networks,https://arxiv.org/abs/2010.11644,0,0
+code2seq,paper,code2seq: Generating Sequences from Structured Representations of Code,https://arxiv.org/abs/1808.01400,0,0
+context-dependent-choice,paper,Discovering Context Effects from Raw Choice Data,https://arxiv.org/abs/1902.03266,2,2
+controlled-lattice,blog,"TensorFlow Lattice: Flexible, controlled and interpretable ML",https://blog.tensorflow.org/2020/02/tensorflow-lattice-flexible-controlled-and-interpretable-ML.html,6,0
+controller-search,paper,Neural Architecture Search with Reinforcement Learning,https://arxiv.org/abs/1611.01578,0,0
+copynet,paper,Incorporating Copying Mechanism in Sequence-to-Sequence Learning,https://arxiv.org/abs/1603.06393,0,0
+covisit,blog,Build Efficient Recommender Systems with Co-Visitation Matrices and NVIDIA cuDF,https://developer.nvidia.com/blog/build-efficient-recommender-systems-with-co-visitation-matrices-and-rapids-cudf/,2,0
+cyclical-basis,blog,Three Approaches to Encoding Time Information as Features for ML Models,https://developer.nvidia.com/blog/three-approaches-to-encoding-time-information-as-features-for-ml-models/,3,0
+deep-retrieval,paper,Deep Retrieval: Learning A Retrievable Structure for Large-Scale Recommendations,https://arxiv.org/abs/2007.07203,0,0
+deeper-gcn,paper,DeeperGCN: All You Need to Train Deeper GCNs,https://arxiv.org/abs/2006.07739,3,2
+dien,paper,Deep Interest Evolution Network for Click-Through Rate Prediction,https://arxiv.org/abs/1809.03672,0,0
+diverse-metric,paper,Improved Diversity-Promoting Collaborative Metric Learning for Recommendation,https://arxiv.org/abs/2409.01012,0,0
+doordash-substitutions,blog,Evolving DoorDash’s Substitution Recommendations Algorithm,https://careersatdoordash.com/blog/evolving-doordashs-substitution-recommendations-algorithm/,0,0
+dsi,paper,Transformer Memory as a Differentiable Search Index,https://arxiv.org/abs/2202.06991,0,0
+dual-propensity,paper,Unbiased Learning to Rank with Unbiased Propensity Estimation,https://arxiv.org/abs/1804.05938,3,2
+egnn,paper,E(n) Equivariant Graph Neural Networks,https://arxiv.org/abs/2102.09844,1,0
+fill-middle,paper,Efficient Training of Language Models to Fill in the Middle,https://arxiv.org/abs/2207.14255,6,0
+fossil,paper,Fusing Similarity Models with Markov Chains for Sparse Sequential Recommendation,https://arxiv.org/abs/1609.09152,0,0
+fspool,paper,FSPool: Learning Set Representations with Featurewise Sort Pooling,https://arxiv.org/abs/1906.02795,9,0
+gami-net,paper,GAMI-Net: An Explainable Neural Network based on Generalized Additive Models with Structured Interactions,https://arxiv.org/abs/2003.07132,2,0
+gated-conv-lm,paper,Language Modeling with Gated Convolutional Networks,https://arxiv.org/abs/1612.08083,1,0
+gated-state,blog,Understanding LSTM Networks,https://colah.github.io/posts/2015-08-Understanding-LSTMs/,2,0
+graph-message-passing,blog,Graph neural networks in TensorFlow,https://research.google/blog/graph-neural-networks-in-tensorflow/,0,0
+groupwise-scoring,paper,Learning Groupwise Multivariate Scoring Functions Using Deep Neural Networks,https://arxiv.org/abs/1811.04415,0,0
+hgn,paper,Hierarchical Gating Networks for Sequential Recommendation,https://arxiv.org/abs/1906.09217,1,0
+hstu,paper,Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations,https://arxiv.org/abs/2402.17152,2,0
+hypernetworks,paper,HyperNetworks,https://arxiv.org/abs/1609.09106,0,0
+implicit-mnar,paper,Unbiased Recommender Learning from Missing-Not-At-Random Implicit Feedback,https://arxiv.org/abs/1909.03601,0,0
+instance-selection,paper,Learning to Explain: An Information-Theoretic Perspective on Model Interpretation,https://arxiv.org/abs/1802.07814,0,0
+janossy,paper,Janossy Pooling: Learning Deep Permutation-Invariant Functions for Variable-Size Inputs,https://arxiv.org/abs/1811.01900,0,0
+lag-embeddings,blog,How to Build a Winning Deep Learning Powered Recommender System-Part 3,https://developer.nvidia.com/blog/how-to-build-a-winning-deep-learning-powered-recommender-system-part-3/,2,0
+lattice-calibration,blog,TensorFlow Lattice: Flexibility Empowered by Prior Knowledge,https://research.google/blog/tensorflow-lattice-flexibility-empowered-by-prior-knowledge/,0,0
+lattice-monotone,paper,Deep Lattice Networks and Partial Monotonic Functions,https://arxiv.org/abs/1709.06680,0,0
+linear-context-logit,paper,Learning Interpretable Feature Context Effects in Discrete Choice,https://arxiv.org/abs/2009.03417,0,0
+listwise-context,paper,Learning a Deep Listwise Context Model for Ranking Refinement,https://arxiv.org/abs/1804.05936,0,0
+low-rank-adapters,paper,LoRA: Low-Rank Adaptation of Large Language Models,https://arxiv.org/abs/2106.09685,0,0
+megabyte,paper,MEGABYTE: Predicting Million-byte Sequences with Multiscale Transformers,https://arxiv.org/abs/2305.07185,0,0
+merlin-sessions,blog,Transformers4Rec: Building Session-Based Recommendations with an NVIDIA Merlin Library,https://developer.nvidia.com/blog/transformers4rec-building-session-based-recommendations-with-an-nvidia-merlin-library/,0,0
+mind-routing,paper,Multi-Interest Network with Dynamic Routing for Recommendation at Tmall,https://arxiv.org/abs/1904.08030,0,0
+mixed-entity-ranking,blog,Homepage Recommendation with Exploitation and Exploration,https://careersatdoordash.com/blog/homepage-recommendation-with-exploitation-and-exploration/,0,0
+narm,paper,Neural Attentive Session-based Recommendation,https://arxiv.org/abs/1711.04725,3,0
+network-debugging,blog,A Recipe for Training Neural Networks,https://karpathy.github.io/2019/04/25/recipe/,0,0
+node-ensemble,paper,Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data,https://arxiv.org/abs/1909.06312,0,0
+order-embeddings,paper,Order-Embeddings of Images and Language,https://arxiv.org/abs/1511.06361,3,3
+pcmc-net,paper,PCMC-Net: Feature-based Pairwise Choice Markov Chains,https://arxiv.org/abs/1909.11553,0,0
+personalized-reranking,paper,Personalized Re-ranking for Recommendation,https://arxiv.org/abs/1904.06813,0,0
+pinnerformer,paper,PinnerFormer: Sequence Modeling for User Representation at Pinterest,https://arxiv.org/abs/2205.04507,0,0
+playlist-towers,blog,Scaling deep retrieval with TensorFlow Recommenders and Vertex AI Matching Engine,https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture,0,0
+pointconv,paper,PointConv: Deep Convolutional Networks on 3D Point Clouds,https://arxiv.org/abs/1811.07246,2,0
+positive-derivative,paper,Unconstrained Monotonic Neural Networks,https://arxiv.org/abs/1908.05164,1,0
+probabilistic-metric,paper,Probabilistic Metric Learning with Adaptive Margin for Top-K Recommendation,https://arxiv.org/abs/2101.04849,0,0
+prototype-distance,paper,Prototypical Networks for Few-shot Learning,https://arxiv.org/abs/1703.05175,1,1
+ranking-gam,blog,Advances in TF-Ranking,https://research.google/blog/advances-in-tf-ranking/,1,0
+rax-ranking,blog,Rax: Composable Learning-to-Rank Using JAX,https://research.google/blog/rax-composable-learning-to-rank-using-jax/,0,0
+repeatnet,paper,RepeatNet: A Repeat Aware Neural Recommendation Machine for Session-based Recommendation,https://arxiv.org/abs/1812.02646,4,0
+retrieval-towers,blog,Introducing TensorFlow Recommenders,https://blog.tensorflow.org/2020/09/introducing-tensorflow-recommenders.html,0,0
+rumnet,paper,Representing Random Utility Choice Models with Neural Networks,https://arxiv.org/abs/2207.12877,0,0
+semantic-id-beam,blog,How Generative Recommenders Are Redefining RecSys at Scale,https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/,0,0
+session-multimodal,paper,Transformers with multi-modal features and post-fusion context for e-commerce session-based recommendation,https://arxiv.org/abs/2107.05124,0,0
+setrank,paper,SetRank: Learning a Permutation-Invariant Ranking Model for Information Retrieval,https://arxiv.org/abs/1912.05891,4,1
+soft-medoid,paper,Reliable Graph Neural Networks via Robust Aggregation,https://arxiv.org/abs/2010.15651,5,2
+sr-gnn,paper,Session-based Recommendation with Graph Neural Networks,https://arxiv.org/abs/1811.00855,1,0
+stochastic-gates,paper,Feature Selection using Stochastic Gates,https://arxiv.org/abs/1810.04247,2,1
+tabm,paper,TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling,https://arxiv.org/abs/2410.24210,0,0
+tastenet,paper,A Neural-embedded Choice Model: TasteNet-MNL Modeling Taste Heterogeneity with Flexibility and Interpretability,https://arxiv.org/abs/2002.00922,4,1
+temperature,paper,On Calibration of Modern Neural Networks,https://arxiv.org/abs/1706.04599,0,0
+traffic-graphs,blog,Traffic prediction with advanced Graph Neural Networks,https://deepmind.google/blog/traffic-prediction-with-advanced-graph-neural-networks/,0,0
+transrec,paper,Translation-based Recommendation,https://arxiv.org/abs/1707.02410,0,0
+tree-retrieval,paper,Learning Tree-based Deep Model for Recommender Systems,https://arxiv.org/abs/1801.02294,0,0
+twitter-split-networks,blog,Ranking Tweets with TensorFlow,https://blog.tensorflow.org/2019/03/ranking-tweets-with-tensorflow.html,0,0
+underspecification,paper,Underspecification Presents Challenges for Credibility in Modern Machine Learning,https://arxiv.org/abs/2011.03395,0,0

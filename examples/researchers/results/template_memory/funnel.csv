@@ -1,0 +1,10 @@
+group,arm,runs,eligible_searches,eligible_programs,replaced,validation_winners,transferred_winners,confirmed_winners,all_confirmed
+all,N,42,42,84,26,9,7,0,6
+all,M,42,40,80,37,14,11,3,5
+all,R,42,40,78,36,14,11,2,5
+dnn,N,21,21,42,16,7,6,0,1
+dnn,M,21,19,38,17,6,3,0,1
+dnn,R,21,19,38,18,7,4,0,1
+gr,N,21,21,42,10,2,1,0,5
+gr,M,21,21,42,20,8,8,3,4
+gr,R,21,21,40,18,7,7,2,4

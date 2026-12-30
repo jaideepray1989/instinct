@@ -1,0 +1,540 @@
+{
+  "align": {
+    "check": "Contrast local alignments with a single pooled embedding.",
+    "families": [
+      "dnn",
+      "gr",
+      "sets"
+    ],
+    "idea": "Compare elements across two representations with cross-attention before summarizing.",
+    "limit": "A single alignment head can erase independent negative evidence.",
+    "title": "Stacked Cross Attention for Image-Text Matching",
+    "url": "https://arxiv.org/abs/1803.08024"
+  },
+  "arithmetic": {
+    "check": "Test a stable product or ratio feature beside an additive model.",
+    "families": [
+      "tabular",
+      "sets",
+      "temporal",
+      "dnn"
+    ],
+    "idea": "Separate additive and multiplicative arithmetic paths can improve numerical inductive bias.",
+    "limit": "Logs and reciprocal features are fragile near zero. Preserve signs.",
+    "title": "Neural Arithmetic Logic Units",
+    "url": "https://arxiv.org/abs/1808.00508"
+  },
+  "attention": {
+    "check": "Compare masked attention with recurrence at matched width and measure decoding latency separately.",
+    "families": [
+      "slm"
+    ],
+    "idea": "The Transformer uses attention for sequence interactions and allows parallel computation across positions during translation training.",
+    "limit": "Translation training speed does not establish latency for incremental language generation.",
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762v7"
+  },
+  "autoint": {
+    "check": "Compare field attention with a parameter-matched perceptron using identical input projections.",
+    "families": [
+      "dnn"
+    ],
+    "idea": "AutoInt projects both field types into a shared space and stacks residual multi-head attention layers to model feature combinations of different orders.",
+    "limit": "Additional attention layers also increase model capacity.",
+    "title": "AutoInt: Automatic Feature Interaction Learning via Self-Attentive Neural Networks",
+    "url": "https://arxiv.org/abs/1810.11921v2"
+  },
+  "bert4rec": {
+    "check": "Evaluate a terminal mask on each observed prefix and exclude all later events.",
+    "families": [
+      "gr"
+    ],
+    "idea": "BERT4Rec hides target items and predicts them from surrounding interactions, preventing direct access to the answers during bidirectional training.",
+    "limit": "Future interactions are unavailable at next-item inference.",
+    "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+    "url": "https://arxiv.org/abs/1904.06690v2"
+  },
+  "caser": {
+    "check": "Shuffle recent items within each history while keeping user features and candidate sets fixed.",
+    "families": [
+      "gr"
+    ],
+    "idea": "Caser arranges recent item embeddings across time and latent dimensions so convolutional filters can learn local sequential patterns.",
+    "limit": "General user preferences may explain some of the observed ranking quality.",
+    "title": "Personalized Top-N Sequential Recommendation via Convolutional Sequence Embedding",
+    "url": "https://arxiv.org/abs/1809.07426v1"
+  },
+  "char": {
+    "check": "Keep a local character path and ablate the longer sequence context.",
+    "families": [
+      "slm"
+    ],
+    "idea": "Character convolutions and gated transforms can compose orthographic patterns before sequence modeling.",
+    "limit": "The original word-level objective differs from byte classification.",
+    "title": "Character-Aware Neural Language Models",
+    "url": "https://arxiv.org/abs/1508.06615"
+  },
+  "convseq": {
+    "check": "Swap only the convolutional activation and track gradient norms by layer.",
+    "families": [
+      "slm"
+    ],
+    "idea": "The authors use gated linear units to help gradients propagate through stacked convolutions and give each decoder layer its own attention module.",
+    "limit": "Decoder attention also contributes to the translation architecture.",
+    "title": "Convolutional Sequence to Sequence Learning",
+    "url": "https://arxiv.org/abs/1705.03122v3"
+  },
+  "copy": {
+    "check": "Ablate the copy branch and the generation branch separately.",
+    "families": [
+      "gr",
+      "slm"
+    ],
+    "idea": "A learned mixture can copy an observed token or generate a new one.",
+    "limit": "Repeated entries must share mass and a saturated gate can suppress unseen combinations.",
+    "title": "Get To The Point: Summarization with Pointer-Generator Networks",
+    "url": "https://arxiv.org/abs/1704.04368"
+  },
+  "dcn": {
+    "check": "Vary cross-layer rank at fixed depth and record validation loss alongside serving latency.",
+    "families": [
+      "dnn"
+    ],
+    "idea": "DCN-V2 expands the expressiveness of explicit feature crosses and explores mixtures of low-rank components to control computation.",
+    "limit": "The reported tradeoff depends on the serving workload and tuning budget.",
+    "title": "DCN V2: Improved Deep & Cross Network and Practical Lessons for Web-scale Learning to Rank Systems",
+    "url": "https://arxiv.org/abs/2008.13535v2"
+  },
+  "deepfm": {
+    "check": "Remove the factorization branch while keeping feature preprocessing and the deep branch fixed.",
+    "families": [
+      "dnn"
+    ],
+    "idea": "DeepFM feeds the same raw features to a factorization machine and a deep network to model different interaction orders jointly.",
+    "limit": "Joint training makes the individual contribution of each branch uncertain.",
+    "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction",
+    "url": "https://arxiv.org/abs/1703.04247v1"
+  },
+  "deepsets": {
+    "check": "Shuffle inputs to verify invariance, then compare sum and mean pooling across set sizes.",
+    "families": [
+      "sets",
+      "dnn"
+    ],
+    "idea": "Deep Sets describes a permutation-invariant architecture that applies a shared encoder to each element, sums the representations, and maps the sum to a prediction.",
+    "limit": "Mean pooling can discard cardinality when repeated elements matter.",
+    "title": "Deep Sets",
+    "url": "https://arxiv.org/abs/1703.06114v3"
+  },
+  "din": {
+    "check": "Compare candidate-conditioned pooling with mean pooling and measure latency across candidate set sizes.",
+    "families": [
+      "dnn"
+    ],
+    "idea": "The Deep Interest Network uses a local activation unit to weight past behaviors according to the ad under consideration.",
+    "limit": "Candidate-dependent pooling may require extra computation for each ad.",
+    "title": "Deep Interest Network for Click-Through Rate Prediction",
+    "url": "https://arxiv.org/abs/1706.06978v4"
+  },
+  "edge": {
+    "check": "Contrast global pooling with a local graph computed from relevant coordinates.",
+    "families": [
+      "sets",
+      "dnn"
+    ],
+    "idea": "EdgeConv builds point representations from local pairwise relations.",
+    "limit": "Neighborhoods can be unstable where many distances tie.",
+    "title": "Dynamic Graph CNN for Learning on Point Clouds",
+    "url": "https://arxiv.org/abs/1801.07829"
+  },
+  "experts": {
+    "check": "Test whether a small conditional mixture beats one shared expert.",
+    "families": [
+      "tabular",
+      "dnn",
+      "gr"
+    ],
+    "idea": "Route different inputs to specialized predictors.",
+    "limit": "Routing may collapse and leave experts without enough observations.",
+    "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+    "url": "https://arxiv.org/abs/1701.06538"
+  },
+  "exposure": {
+    "check": "Test a separate exposure branch and remove it in a controlled comparison.",
+    "families": [
+      "gr",
+      "dnn"
+    ],
+    "idea": "Biased feedback can confound exposure with relevance.",
+    "limit": "A predictive correction alone cannot establish causality or identify propensities.",
+    "title": "Unbiased Learning-to-Rank with Biased Feedback",
+    "url": "https://arxiv.org/abs/1608.04468"
+  },
+  "expressive": {
+    "check": "Compare sum, normalized summaries and explicit counts on different cardinalities.",
+    "families": [
+      "sets",
+      "dnn"
+    ],
+    "idea": "Aggregation controls which multisets can be distinguished.",
+    "limit": "Preserving counts can introduce shifts when deployment bags are longer.",
+    "title": "How Powerful are Graph Neural Networks?",
+    "url": "https://arxiv.org/abs/1810.00826"
+  },
+  "fibinet": {
+    "check": "Replace learned gates with unit weights while preserving the same bilinear layer.",
+    "families": [
+      "dnn"
+    ],
+    "idea": "FiBiNET uses squeeze-and-excitation gates to learn feature importance and bilinear functions to model interactions between fields.",
+    "limit": "Gating and bilinear interactions can independently affect click prediction.",
+    "title": "FiBiNET: Combining Feature Importance and Bilinear feature Interaction for Click-Through Rate Prediction",
+    "url": "https://arxiv.org/abs/1905.09433v1"
+  },
+  "film": {
+    "check": "Hold the feature trunk fixed and compare modulation with concatenation.",
+    "families": [
+      "tabular",
+      "dnn",
+      "vision",
+      "gr",
+      "temporal"
+    ],
+    "idea": "Use a context vector to modulate a representation with learned scales and shifts.",
+    "limit": "Unbounded scales can amplify noise or collapse to a constant.",
+    "title": "FiLM: Visual Reasoning with a General Conditioning Layer",
+    "url": "https://arxiv.org/abs/1709.07871"
+  },
+  "fourier": {
+    "check": "Compare raw coordinates with a small frequency bank followed by a linear head.",
+    "families": [
+      "tabular",
+      "temporal"
+    ],
+    "idea": "A Fourier mapping can expose high-frequency structure to an MLP.",
+    "limit": "A broad frequency range may fit noise or alias the signal.",
+    "title": "Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains",
+    "url": "https://arxiv.org/abs/2006.10739"
+  },
+  "ft": {
+    "check": "Compare a residual network, a feature Transformer, and boosted trees with identical splits and tuning budgets.",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Under shared tuning and training protocols, the authors identified a residual network and a tabular Transformer as competitive baselines alongside boosted trees.",
+    "limit": "The study found no model family that consistently won across tasks.",
+    "title": "Revisiting Deep Learning Models for Tabular Data",
+    "url": "https://arxiv.org/abs/2106.11959v5"
+  },
+  "gate": {
+    "check": "Ablate per-variable gates while preserving a local encoder.",
+    "families": [
+      "temporal",
+      "tabular",
+      "gr"
+    ],
+    "idea": "Gated variable selection can isolate important inputs over time.",
+    "limit": "A short series may favor direct lag statistics over a complex encoder.",
+    "title": "Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting",
+    "url": "https://arxiv.org/abs/1912.09363"
+  },
+  "gru": {
+    "check": "Compare recurrent cells at matched parameter counts with identical sequence truncation.",
+    "families": [
+      "slm"
+    ],
+    "idea": "The study compares GRU, LSTM and tanh units and reports similar GRU and LSTM performance on its signal modeling tasks.",
+    "limit": "The experiments cover music and speech, leaving transfer to token prediction open.",
+    "title": "Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling",
+    "url": "https://arxiv.org/abs/1412.3555v1"
+  },
+  "gru4rec": {
+    "check": "Hold the ranking loss fixed and compare full sessions with last-item inputs.",
+    "families": [
+      "gr"
+    ],
+    "idea": "The authors model the entire session recurrently and adapt the training objective to item ranking.",
+    "limit": "Changing the loss alongside the encoder complicates attribution.",
+    "title": "Session-based Recommendations with Recurrent Neural Networks",
+    "url": "https://arxiv.org/abs/1511.06939v4"
+  },
+  "metric": {
+    "check": "Compare learned distances, signed products and a concatenated score under the same objective.",
+    "families": [
+      "sets",
+      "dnn",
+      "gr",
+      "tabular"
+    ],
+    "idea": "An embedding can represent similarity by distance.",
+    "limit": "A symmetric distance loses direction. Keep the benchmark loss fixed.",
+    "title": "FaceNet: A Unified Embedding for Face Recognition and Clustering",
+    "url": "https://arxiv.org/abs/1503.03832"
+  },
+  "multiview": {
+    "check": "Replace multiple summaries with a single weighted sum at similar capacity.",
+    "families": [
+      "gr",
+      "slm",
+      "sets",
+      "temporal",
+      "dnn"
+    ],
+    "idea": "Multiple attention summaries can represent different parts of a sequence.",
+    "limit": "Different heads can learn identical summaries.",
+    "title": "A Structured Self-attentive Sentence Embedding",
+    "url": "https://arxiv.org/abs/1703.03130"
+  },
+  "nam": {
+    "check": "Plot learned response curves and test whether adding pairwise terms reduces held-out error.",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Neural Additive Models jointly train a separate network for each feature and combine their outputs linearly, making individual response curves inspectable.",
+    "limit": "An additive score cannot directly express interactions between features.",
+    "title": "Neural Additive Models: Interpretable Machine Learning with Neural Nets",
+    "url": "https://arxiv.org/abs/2004.13912v2"
+  },
+  "ngram": {
+    "check": "Compare narrow and wide filters with local and global readouts.",
+    "families": [
+      "slm",
+      "temporal"
+    ],
+    "idea": "A bank of convolution widths can detect motifs at multiple scales.",
+    "limit": "Global max loses position and frequency.",
+    "title": "Convolutional Neural Networks for Sentence Classification",
+    "url": "https://arxiv.org/abs/1408.5882"
+  },
+  "norm": {
+    "check": "Check a residual path with and without normalization and preserve a raw bypass.",
+    "families": [
+      "slm",
+      "tabular",
+      "temporal",
+      "gr"
+    ],
+    "idea": "Normalize activations within an example to stabilize training without batch statistics.",
+    "limit": "Magnitude may itself be predictive.",
+    "title": "Layer Normalization",
+    "url": "https://arxiv.org/abs/1607.06450"
+  },
+  "numemb": {
+    "check": "Compare raw, piecewise linear, and periodic inputs with the same downstream network and splits.",
+    "families": [
+      "tabular"
+    ],
+    "idea": "The authors found that piecewise linear encodings or periodic activations applied before mixing columns could improve several tabular architectures, including simple multilayer perceptrons.",
+    "limit": "Periodic encodings can map distant values to similar representations.",
+    "title": "On Embeddings for Numerical Features in Tabular Deep Learning",
+    "url": "https://arxiv.org/abs/2203.05556v4"
+  },
+  "order": {
+    "check": "Compare ordered regions and local bags under the same head.",
+    "families": [
+      "slm",
+      "gr"
+    ],
+    "idea": "Region encoders can preserve within-window order for classification.",
+    "limit": "Adjacent inputs can straddle two distinct sides of a missing token.",
+    "title": "Effective Use of Word Order for Text Categorization with Convolutional Neural Networks",
+    "url": "https://arxiv.org/abs/1412.1058"
+  },
+  "periodic": {
+    "check": "Compare a sinusoidal hidden layer with a fixed spectral projection.",
+    "families": [
+      "tabular",
+      "temporal"
+    ],
+    "idea": "Periodic activations represent rapidly varying continuous signals.",
+    "limit": "High frequencies require careful scaling and initialization.",
+    "title": "Implicit Neural Representations with Periodic Activation Functions",
+    "url": "https://arxiv.org/abs/2006.09661"
+  },
+  "pointer": {
+    "check": "Compare a pointer readout with a vocabulary head and combine duplicate item mass.",
+    "families": [
+      "gr",
+      "dnn"
+    ],
+    "idea": "Predict a distribution over positions in the input using attention.",
+    "limit": "A pure pointer cannot select an unseen output.",
+    "title": "Pointer Networks",
+    "url": "https://arxiv.org/abs/1506.03134"
+  },
+  "pointnet": {
+    "check": "Check classification stability under separate point shuffles and rigid rotations.",
+    "families": [
+      "sets"
+    ],
+    "idea": "PointNet consumes point coordinates directly and uses permutation-invariant aggregation to represent shapes for recognition and segmentation.",
+    "limit": "Invariance to point order alone does not guarantee invariance to rotation.",
+    "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+    "url": "https://arxiv.org/abs/1612.00593v2"
+  },
+  "pointnext": {
+    "check": "Compare multiscale and global pooling after thinning points unevenly across regions.",
+    "families": [
+      "sets"
+    ],
+    "idea": "PointNet++ groups nearby points into nested neighborhoods and combines features across scales to capture local geometry under uneven sampling.",
+    "limit": "Neighborhoods are useful only when the distance metric reflects meaningful proximity.",
+    "title": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space",
+    "url": "https://arxiv.org/abs/1706.02413v1"
+  },
+  "pool": {
+    "check": "Ablate dispersion, mean and extrema in a shared readout.",
+    "families": [
+      "sets",
+      "dnn",
+      "temporal",
+      "tabular"
+    ],
+    "idea": "Complementary aggregators can distinguish distributions hidden by a single statistic.",
+    "limit": "Some aggregates vary with cardinality and noisy extremes.",
+    "title": "Principal Neighbourhood Aggregation for Graph Nets",
+    "url": "https://arxiv.org/abs/2004.05718"
+  },
+  "relations": {
+    "check": "Compare matched pairs with a shared unary encoder and check pair alignment.",
+    "families": [
+      "sets",
+      "dnn",
+      "tabular",
+      "gr",
+      "temporal"
+    ],
+    "idea": "Apply a shared function to pairs of objects before pooling the relations.",
+    "limit": "All pairs cost quadratic time and unrelated pairs can dominate the readout.",
+    "title": "A simple neural network module for relational reasoning",
+    "url": "https://arxiv.org/abs/1706.01427"
+  },
+  "relative": {
+    "check": "Contrast relative distances to the prediction boundary with absolute positions.",
+    "families": [
+      "slm",
+      "gr",
+      "temporal"
+    ],
+    "idea": "Relative position can preserve distance relationships when context shifts.",
+    "limit": "Segment recurrence adds little when only one short context is available.",
+    "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+    "url": "https://arxiv.org/abs/1901.02860"
+  },
+  "rope": {
+    "check": "Shift all position indices equally and compare attention logits with identical token inputs.",
+    "families": [
+      "slm"
+    ],
+    "idea": "RoFormer encodes absolute positions as rotations so that attention scores can depend explicitly on relative positions.",
+    "limit": "The long-text classification experiments do not guarantee extrapolation in autoregressive generation.",
+    "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+    "url": "https://arxiv.org/abs/2104.09864v5"
+  },
+  "sasrec": {
+    "check": "Mask older interactions and measure ranking changes separately for sparse and dense histories.",
+    "families": [
+      "gr"
+    ],
+    "idea": "SASRec uses self-attention to select relevant actions from a potentially long history at each prediction step.",
+    "limit": "Attention weights alone cannot establish which actions caused a prediction.",
+    "title": "Self-Attentive Sequential Recommendation",
+    "url": "https://arxiv.org/abs/1808.09781v1"
+  },
+  "select": {
+    "check": "Compare a learned selector with a fixed partition into panels.",
+    "families": [
+      "tabular"
+    ],
+    "idea": "Sequential attention can choose different feature subsets on different examples.",
+    "limit": "A selector can suppress features needed only in combination.",
+    "title": "TabNet: Attentive Interpretable Tabular Learning",
+    "url": "https://arxiv.org/abs/1908.07442"
+  },
+  "slate": {
+    "check": "Compare pointwise scores with a context branch that summarizes other candidates.",
+    "families": [
+      "dnn",
+      "gr"
+    ],
+    "idea": "Items can be judged conditionally on the rest of the slate.",
+    "limit": "The slate can contain incidental ordering. Check permutation behavior.",
+    "title": "Seq2Slate: Re-ranking and Slate Optimization with RNNs",
+    "url": "https://arxiv.org/abs/1810.02019"
+  },
+  "sort": {
+    "check": "Test a smooth rank statistic against raw order statistics, varying temperature.",
+    "families": [
+      "sets",
+      "dnn",
+      "tabular",
+      "temporal"
+    ],
+    "idea": "NeuralSort relaxes sorting into continuous comparisons.",
+    "limit": "Soft rankings blur ties and sharp temperatures may suppress gradients.",
+    "title": "Stochastic Optimization of Sorting Networks via Continuous Relaxations",
+    "url": "https://arxiv.org/abs/1903.08850"
+  },
+  "table-deepfm": {
+    "check": "Remove each branch in turn and compare held-out error with the combined model.",
+    "families": [
+      "tabular"
+    ],
+    "idea": "DeepFM feeds shared inputs to a factorization machine and a deep network so both branches can learn complementary interactions for click prediction.",
+    "limit": "Click prediction results may not transfer to dense continuous features.",
+    "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction",
+    "url": "https://arxiv.org/abs/1703.04247v1"
+  },
+  "tcn": {
+    "check": "Truncate prefixes at increasing distances and compare loss changes across models.",
+    "families": [
+      "slm"
+    ],
+    "idea": "The authors report longer effective memory for their convolutional model than for the recurrent baselines they evaluated.",
+    "limit": "A large receptive field alone does not demonstrate use of distant tokens.",
+    "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+    "url": "https://arxiv.org/abs/1803.01271v2"
+  },
+  "tie": {
+    "check": "Compare tied and untied output factors when the vocabulary overlaps.",
+    "families": [
+      "gr",
+      "slm"
+    ],
+    "idea": "Input and output embeddings can share statistical strength.",
+    "limit": "The axes of the two spaces must actually agree.",
+    "title": "Using the Output Embedding to Improve Language Models",
+    "url": "https://arxiv.org/abs/1608.05859"
+  },
+  "tiger": {
+    "check": "Measure invalid identifiers and retrieval recall separately for new and previously observed items.",
+    "families": [
+      "gr"
+    ],
+    "idea": "The authors represent items as sequences of semantic codewords and train a Transformer to decode the next item’s identifier autoregressively.",
+    "limit": "The approach requires a mapping between codeword sequences and catalog items.",
+    "title": "Recommender Systems with Generative Retrieval",
+    "url": "https://arxiv.org/abs/2305.05065v3"
+  },
+  "time": {
+    "check": "Test whether learned time features help beyond signed relative lags.",
+    "families": [
+      "temporal",
+      "gr"
+    ],
+    "idea": "Combine linear time terms with learned periodic components.",
+    "limit": "Periodicity may be spurious on a short observation window.",
+    "title": "Time2Vec: Learning a Vector Representation of Time",
+    "url": "https://arxiv.org/abs/1907.05321"
+  },
+  "transformer-set": {
+    "check": "Compare induced and full attention across set sizes, recording memory use and validation error.",
+    "families": [
+      "sets"
+    ],
+    "idea": "Set Transformer uses attention to model interactions among elements and introduces inducing points to reduce the cost of attention on large sets.",
+    "limit": "A small set of inducing points may obscure rare interactions.",
+    "title": "Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks",
+    "url": "https://arxiv.org/abs/1810.00825v3"
+  }
+}

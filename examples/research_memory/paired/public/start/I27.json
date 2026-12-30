@@ -1,0 +1,52 @@
+{
+ "task": "interactions.tabular.panel-coverage",
+ "protocol": "c5c50fc6b1401cf5a40d99550bf2f619fbb37368c538d32f566e13e2b4450170",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "block_scale": "off",
+     "missing_embed": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.07435062155127525,
+    "parameters": 794,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.07633718848228455,
+      "parameters": 794,
+      "buffers": 0,
+      "loss": [
+       0.663247,
+       0.076617,
+       0.024612
+      ],
+      "cpu_seconds": 0.04316
+     },
+     {
+      "seed": 331,
+      "score": 0.07236405462026596,
+      "parameters": 794,
+      "buffers": 0,
+      "loss": [
+       0.672427,
+       0.110352,
+       0.052371
+      ],
+      "cpu_seconds": 0.05542
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

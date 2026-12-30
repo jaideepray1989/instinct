@@ -1,0 +1,52 @@
+{
+ "task": "interactions.dnn.accessory-metrics",
+ "protocol": "1fbf076d7006e30ada6e554530a559f405c79ccdf79b63ff4bbd53ca3a834db2",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "products": "off",
+     "distance": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.6256472124038543,
+    "parameters": 337,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.6487523127151011,
+      "parameters": 337,
+      "buffers": 0,
+      "loss": [
+       2.808222,
+       2.631693,
+       2.292693
+      ],
+      "cpu_seconds": 0.09516
+     },
+     {
+      "seed": 331,
+      "score": 0.6025421120926076,
+      "parameters": 337,
+      "buffers": 0,
+      "loss": [
+       2.786205,
+       2.531452,
+       2.227265
+      ],
+      "cpu_seconds": 0.18576
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

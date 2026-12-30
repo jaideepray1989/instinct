@@ -1,0 +1,52 @@
+{
+ "task": "interactions.dnn.budget-threshold",
+ "protocol": "0c0f2805257c94d456609f206f5a3c9112f116407cc38e07b01815af481feabe",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "budget_ratio": "off",
+     "price_hinge": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.5754574668290432,
+    "parameters": 121,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5757732070621013,
+      "parameters": 121,
+      "buffers": 0,
+      "loss": [
+       2.787382,
+       2.162968,
+       1.896454
+      ],
+      "cpu_seconds": 0.13602
+     },
+     {
+      "seed": 331,
+      "score": 0.5751417265959851,
+      "parameters": 121,
+      "buffers": 0,
+      "loss": [
+       2.887018,
+       2.155519,
+       2.275247
+      ],
+      "cpu_seconds": 0.17885
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

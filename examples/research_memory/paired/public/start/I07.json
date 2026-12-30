@@ -1,0 +1,52 @@
+{
+ "task": "interactions.gr.age-encoding",
+ "protocol": "9ee9d534bdd45ec72bb526cd8ec88b3e84a9a1165f29764b6de3a311d69e9604",
+ "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+ "trials": [
+  {
+   "trial": 1,
+   "candidate": {
+    "config": {
+     "age_decay": "off",
+     "clock_embedding": "off"
+    }
+   },
+   "hypothesis": "Measure the unchanged starter.",
+   "validation": {
+    "score": 0.532592521470389,
+    "parameters": 2184,
+    "buffers": 0,
+    "fits": [
+     {
+      "seed": 209,
+      "score": 0.5277789781706624,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.39355,
+       3.451932,
+       2.866765
+      ],
+      "cpu_seconds": 0.11597
+     },
+     {
+      "seed": 331,
+      "score": 0.5374060647701155,
+      "parameters": 2184,
+      "buffers": 0,
+      "loss": [
+       4.323805,
+       3.299661,
+       2.800122
+      ],
+      "cpu_seconds": 0.12366
+     }
+    ]
+   },
+   "quality_gain": 0.0,
+   "size_saving": 0.0,
+   "eligible": true,
+   "gain": 0.0
+  }
+ ]
+}

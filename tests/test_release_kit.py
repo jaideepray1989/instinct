@@ -36,6 +36,14 @@ class ReleaseKit(unittest.TestCase):
             "benchmark/proposals/archive/release-archives/import.zip",
             "benchmark/autoresearch/results/pack/manifest.json",
             "benchmark/autoresearch/results/private.jsonl",
+            "examples/research_memory/diagnostics/new-run.json",
+            "examples/research_memory/data/unreviewed.json",
+            "examples/research_memory/paired/private/pack.json",
+            "examples/research_memory/paired/decisions/new-draw.json",
+            "examples/research_memory/results-local/traces.json",
+            "examples/researchers/results/decisions.json",
+            "examples/researchers/results/expanded_ranked/raw.json",
+            "examples/researchers/results/ranked_memory/raw.json",
             "results/unified/drafts.csv",
             "benchmark/native/results/users.csv",
         }
@@ -43,6 +51,40 @@ class ReleaseKit(unittest.TestCase):
         self.assertFalse(names & forbidden)
         self.assertIn("benchmark/proposals/oss/data/measurements.jsonl", names)
         self.assertIn("examples/architecture_example.py", names)
+        self.assertIn("core/memory/research.py", names)
+        self.assertIn("examples/research_memory/data/cards.json", names)
+        self.assertIn("examples/research_memory/diagnostics/design.sha256", names)
+        self.assertIn("examples/researchers/agent.py", names)
+        self.assertIn("examples/researchers/burst.py", names)
+        self.assertIn("examples/researchers/grounding.py", names)
+        self.assertIn("examples/researchers/planning.py", names)
+        self.assertIn("examples/researchers/selection.py", names)
+        self.assertIn("docs/ranked-memory.md", names)
+        self.assertIn("examples/researchers/ranked_demo.py", names)
+        for path in (
+            "core/memory/expanded.py",
+            "core/memory/mechanisms.py",
+            "examples/research_memory/data/literature.json",
+            "examples/research_memory/data/mechanisms.json",
+            "examples/researchers/expanded_demo.py",
+            "examples/researchers/expanded_ranked.py",
+            "examples/researchers/results/expanded_ranked/demo.json",
+            "examples/researchers/results/replication/verify.py",
+        ):
+            self.assertIn(path, names)
+        for filename in (
+            "options.csv",
+            "normalized-load.json",
+            "drafts.json",
+            "programs.py",
+            "summarize.py",
+        ):
+            self.assertIn(
+                f"examples/researchers/results/ranked_memory/{filename}", names
+            )
+        for module in ("__init__", "dnn", "gr", "sets", "slm", "tabular"):
+            self.assertIn(f"examples/researchers/specialists/{module}.py", names)
+            self.assertIn(f"examples/researchers/ranked_blocks/{module}.py", names)
         self.assertEqual(
             sum(
                 n.startswith("benchmark/autoresearch/")

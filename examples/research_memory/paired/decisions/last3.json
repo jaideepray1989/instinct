@@ -1,0 +1,138 @@
+{
+ "P01-b04d9f": [
+  ["21212", "Smooth decay crosses may capture gradual fatigue without sharp recency thresholds."],
+  ["31311", "Frequency gates let susceptibility modulate whether repeated impressions encourage clicks."]
+ ],
+ "P02-92deb3": [
+  ["31312", "Smooth gates let flexibility soften penalties for wrapped scheduling errors."],
+  ["31222", "One wide layer may suffice once wrapped crosses expose hour mismatches."]
+ ],
+ "P03-8454a4": [
+  ["31322", "Gates can vary the proximity penalty with alignment along the route."],
+  ["32122", "Direct geometry may already encode alignment, making extra crosses redundant."]
+ ],
+ "P03-e7d782": [
+  ["32322", "Narrower gates may retain route alignment effects while reducing sensitivity to noise."],
+  ["32122", "A shallow plain network can rank drivers directly from geometric distances."]
+ ],
+ "P04-8cf7e5": [
+  ["23121", "Eight ReLU units can isolate individual skill deficits using explicit gaps."],
+  ["23122", "Smooth gap penalties may preserve exercise rankings near skill thresholds cheaply."]
+ ],
+ "P05-2c30a9": [
+  ["31212", "Crossing shrinkage features with uncertainty aversion may improve calibration for sparse reviews."],
+  ["21312", "Wide gates can adjust how strongly review volume influences skeptical shoppers."]
+ ],
+ "P06-ddbcab": [
+  ["1311", "Additive attention can isolate purchases while local slots learn accessory exceptions."],
+  ["1331", "Factorized slots may transfer compatibility across groups while preserving group differences."]
+ ],
+ "P07-94dc69": [
+  ["2321", "Channel gating before attention may suppress intervening installments from the other serial."],
+  ["1331", "Factorized slots let series differ in rereading while sharing advancement patterns."]
+ ],
+ "P07-bf590e": [
+  ["1321", "Attention may isolate the latest matching channel directly from additive events."],
+  ["4331", "Factorized decoding preserves crossed channel evidence while allowing series-specific rereading rates."]
+ ],
+ "P08-11ac7d": [
+  ["2321", "Gating can suppress disliked products before attention ranks positive reactions."],
+  ["1421", "Signed pooling can subtract repeated negative exposures while sharing slot evidence."]
+ ],
+ "P09-31cc84": [
+  ["2123", "Gated averaging may isolate the current viewer without attention parameters."],
+  ["4123", "Crossing presence with event features may preserve genre evidence under cheap averaging."]
+ ],
+ "P10-02426c": [
+  ["4322", "Narrower attention may regularize the comparison between age and service interval."],
+  ["4311", "Local slots can distinguish group-specific replacement patterns after attention identifies due items."]
+ ],
+ "P10-b794d8": [
+  ["4331", "Factorized slots may retain common timing signals while adapting replacement rankings across groups."],
+  ["4322", "A narrower crossed model may focus attention on age versus interval."]
+ ],
+ "P11-177de0": [
+  ["43221", "Bounded pair encodings may stabilize attention on the smallest safety margin."],
+  ["43212", "Narrower stacked encoders may learn distance corrections more consistently across seeds."]
+ ],
+ "P12-86d42e": [
+  ["42211", "Stacked encoders can sharpen the supply threshold before pooling bid moments."],
+  ["42121", "Tanh may approximate a soft cutoff around the auction target fraction."]
+ ],
+ "P13-0d3eb4": [
+  ["21121", "Bounded contrast features may produce cleaner digit votes before equal averaging."],
+  ["21112", "Narrower contrast encoders may generalize better from weak document supervision."]
+ ],
+ "P14-6b3348": [
+  ["23212", "A residual head may calibrate noisy noun agreement after dilated query selection."],
+  ["13112", "Local convolutions can bind noun inflections to adjacent grammatical role markers."]
+ ],
+ "P14-e54897": [
+  ["23112", "Wider dilated features may disentangle competing noun inflections before query selection."],
+  ["13212", "Local role cues may suffice if the residual head calibrates surface disagreements."]
+ ],
+ "P14-fed01d": [
+  ["23212", "Moderate width may reduce overfitting to intervening nouns while retaining query selection."],
+  ["13112", "A wide local encoder may recognize phrase introducers without mixing distant distractors."]
+ ],
+ "P15-ab4d24": [
+  ["41111", "A linear decoder may improve calibration when the GRU already tracks style."],
+  ["31112", "Dilated convolutions can infer current style from recent word transitions after switches."]
+ ],
+ "P15-b41e0f": [
+  ["41111", "Simplifying the head preserves recurrent capacity for tracking changes in word transitions."],
+  ["41121", "Position cues may emphasize recent style switches while linear decoding limits overfitting."]
+ ],
+ "P15-d4fd8a": [
+  ["41121", "Learned positions may help the recurrent model discount transitions before style switches."],
+  ["31112", "A dilated final representation can identify successor patterns from several adjacent transitions."]
+ ],
+ "P16-0cb48b": [
+  ["13311", "A small query readout may isolate responses matching the announced speaker."],
+  ["11312", "A compact residual head may separate speaker preferences from averaged local exchanges."]
+ ],
+ "P16-69da32": [
+  ["13321", "Position cues may distinguish speaker turns while preserving narrow query selection."],
+  ["13312", "A small residual head may calibrate uncertainty in retrieved speaker preferences."]
+ ],
+ "P16-965972": [
+  ["13311", "Query selection can retrieve speaker-specific turns more cheaply than a residual head."],
+  ["13321", "Learned positions might distinguish the final speaker announcement from earlier exchanges."]
+ ],
+ "P17-6c6a8d": [
+  ["21122", "Position cues may help dilated filters distinguish nested delimiters from nearby assignments."],
+  ["41112", "A wider recurrent state may track unmatched delimiters across the entire prefix."]
+ ],
+ "P17-e337aa": [
+  ["21122", "Position embeddings may clarify which earlier punctuation governs the upcoming operator."],
+  ["41112", "Wider recurrence may retain open expressions while the residual head resolves operator classes."]
+ ],
+ "P18-a1267f": [
+  ["23122", "Residual decoding may combine retrieved line boundaries with nearby control flow cues."],
+  ["33121", "Attention can relate earlier statement starts to the final boundary before query pooling."]
+ ],
+ "P19-cd972d": [
+  ["22122", "Wider gates may separate cultivar effects while signed logs damp clipped readings."],
+  ["12123", "Raw gated measurements preserve concentration differences while tanh limits extreme responses."]
+ ],
+ "P19-e2cffc": [
+  ["12123", "Removing the skip lets gates downweight clipped wine measurements before prediction."],
+  ["22122", "Extra gated units may distinguish cultivar patterns despite compressed measurement ranges."]
+ ],
+ "P20-04e6fe": [
+  ["33223", "Fewer bilinear units may suppress spurious interactions between congestion and higher harmonics."],
+  ["33212", "SiLU may retain congestion sensitivity when harmonic interactions would saturate tanh."]
+ ],
+ "P20-274bc1": [
+  ["33122", "Removing the skip at moderate width may regularize redundant periodic demand effects."],
+  ["33223", "Eight bilinear units may capture the dominant clock and congestion interactions."]
+ ],
+ "P21-90c59c": [
+  ["31123", "Bounded precision features may stabilize uncertain vendor readings without adding parameters."],
+  ["21113", "A small consensus encoder can exploit vendor agreement without a separate skip."]
+ ],
+ "P21-f150c4": [
+  ["31123", "Tanh may stabilize the compact precision model when one vendor reports extreme uncertainty."],
+  ["31213", "A small linear skip can preserve reliable measurements while hidden units correct disagreement."]
+ ]
+}
