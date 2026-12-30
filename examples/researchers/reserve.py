@@ -206,6 +206,7 @@ def prepare(
     record_hashes=None,
     initializers=None,
     rescue=False,
+    catalogue_question=None,
 ):
     """Prepare an opening bank or a single late rescue. Replies supply data only."""
     from .agent import program_key
@@ -253,7 +254,11 @@ def prepare(
     family, shape = state["family"], tuple(state["input"])
     cards = corrections.supported(family, shape)
     try:
-        question = planning.question(state, independent, cards)
+        question = (
+            planning.question(state, independent, cards)
+            if catalogue_question is None
+            else catalogue_question(state, independent)
+        )
         recalled = memory.recall(question)
         reflection = deepcopy(memory.reflect(recalled))
     except (ValueError, TimeoutError) as exc:
@@ -334,6 +339,12 @@ def prepare(
             + " "
             + _DESIGN_END
         )
+    if catalogue_question is not None:
+        instructions += (
+            " Choose at most one mechanism across all retained cards. Link the "
+            "change to both its general paper anchor and the specific mechanism "
+            "record. Distinguish the local adaptation from either publication."
+        )
     if choices:
         packet["initializers"] = {
             name: {key: option.description for key, option in options.items()}
@@ -351,7 +362,7 @@ def prepare(
     if (
         not isinstance(designs, dict)
         or not designs
-        or (rescue and len(designs) > 1)
+        or ((rescue or catalogue_question is not None) and len(designs) > 1)
         or not designs.keys() <= menu.keys()
     ):
         return stop("No verified design")

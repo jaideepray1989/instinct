@@ -21,3 +21,10 @@ PINS = {
     "gh-position-mlp": "ede979a695e70163c06e6d4595bbcb42fbc3b65dcf1d90c8f17eb63166b3c890",
     "gh-right-aligned": "ee2905eaf29cabd44f0d798871a03d81f6f8d4b55448e643d67cf821743712dc",
 }
+
+# Additional operators used only with the implementation catalogue.
+CATALOGUE_PINS = {
+    **PINS,
+    "dx-cross-offdiag": "97616789d00352cf14ec4042d0a830da9b2598c84aa25711c47547113c82c139",
+    "gg-count-weighted-session-multigraph": "21a4779f3e83569edc9f1083664d334b2628a43e97b433736bebbab5e7aa985d",
+}
