@@ -1,0 +1,15 @@
+task,opening,first_four,full_drafts,N_distinct_challengers,N_sixth,M_distinct_challengers,M_sixth,R_distinct_challengers,R_sixth
+discovery.dnn.catalog-center,3,3,3,6,3,2,2,2,1
+discovery.dnn.compatibility,3,3,3,6,3,2,1,2,1
+discovery.dnn.distinctiveness,2,3,3,6,3,2,3,2,2
+discovery.dnn.scarcity,2,3,3,6,3,2,1,2,1
+discovery.dnn.specialist,3,3,3,6,3,2,2,2,3
+discovery.dnn.substitutes,2,2,2,6,3,2,1,2,1
+discovery.dnn.veto,2,2,2,6,3,2,2,2,1
+discovery.gr.comeback,2,2,3,6,3,2,1,2,2
+discovery.gr.coupled-signals,3,3,3,6,3,2,1,2,1
+discovery.gr.follow-through,3,3,3,6,3,2,1,2,1
+discovery.gr.intent-blend,1,2,3,6,3,2,1,2,2
+discovery.gr.organic-click,2,3,3,6,3,2,1,2,2
+discovery.gr.price-fit,3,3,3,6,3,2,1,2,1
+discovery.gr.return-window,2,3,3,6,2,2,2,2,2

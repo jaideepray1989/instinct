@@ -40,3 +40,33 @@ def consult(complete_json):
 A complete family directory is intended for long-context readers. Smaller readers may need a different retrieval setup, which should be tested separately. The index targets DNN and GR architectural mechanisms. The original historical comparison ledger is separate and is not treated as evidence for these entries.
 
 Run `python -m unittest discover -s tests -p test_mechanisms.py` to verify the record schema, family boundaries, snapshot checks and agent handoff.
+
+## Use the existing ranked templates
+
+A [fixed-template comparison](../researchers/results/template_memory/README.md) runs the index with the current DNN and GR registry. The [adapter](../researchers/template_memory.py) asks about the available operator families and both opening plans. It keeps implementation, relevance review and ranking in the researcher. The library exposes only recall and reflection.
+
+For one session, use a trusted public opening state, two drafts and the task's registered block. Pass in independent reader and decision callbacks. The decision callback receives stages named `adapt`, `filter` and `review`. It returns data only. The code below assumes an environment with the benchmark's CPU dependencies.
+
+```python
+from core.memory.mechanisms import MechanismMemory
+from examples.researchers import agent_run, ranked_blocks, reserve, template_memory
+from examples.researchers.mechanism_memory import DATA
+
+
+def prepare_session(task, opening, drafts, reader, decide):
+    (block,) = ranked_blocks.BLOCKS[task.id]
+    return template_memory.prepare(
+        opening,
+        drafts,
+        block=block,
+        memory=MechanismMemory(DATA, reader),
+        decide=decide,
+        check=lambda source: agent_run.probe(task, source),
+    )
+
+
+def choose_last_pair(bank, state_after_four_edits, drafts, decide):
+    return reserve.select(bank, state_after_four_edits, drafts, decide=decide)
+```
+
+The final call returns the two programs and an audit trace. Run it before training either of the last two drafts. The fifth plan is fixed. If no evidence supports the block or all variants fail review, the original sixth program stays in place. The reader cannot add a template, modify its source or select a winner. A reviewer still needs to check whether the cited record supports the actual operation. Only use reviewed blocks, parent programs and research drafts with the execution harness.

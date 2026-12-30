@@ -8,6 +8,8 @@ Instinct’s **`stable_ranked`** policy separates when the agent finds an idea f
 
 [Run the example](#run-it-locally) · [Follow one decision](#predicting-normalized-load) · [Connect a researcher](#connect-your-own-researcher) · [Check the results](#what-the-35-task-study-measured)
 
+The [fixed-template study](../examples/researchers/results/template_memory/README.md) compares both knowledge bases with the same approved DNN and GR implementations. See the [adapter example](../examples/research_memory/mechanisms.md#use-the-existing-ranked-templates) for the two researcher calls.
+
 ## Run it locally
 
 From the repository root, use Python 3.12 on Linux for the recorded example. Review the [draft programs and recorded replies](../examples/researchers/results/ranked_memory/normalized-load.json) and [tabular blocks](../examples/researchers/ranked_blocks/tabular.py) first. The CPU runner executes Python from the checkout.
