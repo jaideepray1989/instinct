@@ -37,6 +37,52 @@ class Correction(nn.Module):
     return ReviewedBlock(card=card, name=name, description=description, source=source)
 
 
+# Both choices use the same DCN cross layer. Only the starting matrix and
+# readout differ. These priors are local hypotheses, not claims from DCN.
+def _cross(description, readout, init):
+    return _block(
+        "dcn",
+        "dx-cross-matrix",
+        description,
+        """
+        h = x + x * self.cross(x)
+        features = (h - x).sum(-1, keepdim=True)
+        """,
+        (readout,),
+        init=init,
+    )
+
+
+CROSS_INITIALIZERS = {
+    "dx-cross-matrix": {
+        "distance": _cross(
+            "Initialize a full cross matrix with opposite signs for paired fields "
+            "so its interaction terms sum to a squared distance. Learn how much "
+            "to penalize mismatches and whether to mix axes.",
+            -0.5,
+            """
+            self.cross = nn.Linear(8, 8)
+            with torch.no_grad():
+                difference = torch.cat((torch.eye(4), -torch.eye(4)), 1)
+                self.cross.weight.copy_(difference.T @ difference)
+                self.cross.bias.zero_()
+            """,
+        ),
+        "alignment": _cross(
+            "Start with a query-item dot product, with no item norm penalty. "
+            "Learn the full cross matrix to mix axes and adjust each match.",
+            1.0,
+            """
+            self.cross = nn.Linear(8, 8)
+            with torch.no_grad():
+                self.cross.weight.copy_(0.5 * torch.eye(8).roll(4, 1))
+                self.cross.bias.zero_()
+            """,
+        ),
+    }
+}
+
+
 BLOCKS = (
     _block(
         "deepsets",
@@ -174,25 +220,7 @@ BLOCKS = (
         nn.init.zeros_(self.adjust[-1].bias)
         """,
     ),
-    _block(
-        "dcn",
-        "dx-cross-matrix",
-        "Initialize a full cross matrix with opposite signs for paired fields "
-        "so its interaction terms sum to a squared distance. Learn how much "
-        "to penalize mismatches and whether to mix axes.",
-        """
-        h = x + x * self.cross(x)
-        features = (h - x).sum(-1, keepdim=True)
-        """,
-        (-0.5,),
-        init="""
-        self.cross = nn.Linear(8, 8)
-        with torch.no_grad():
-            difference = torch.cat((torch.eye(4), -torch.eye(4)), 1)
-            self.cross.weight.copy_(difference.T @ difference)
-            self.cross.bias.zero_()
-        """,
-    ),
+    CROSS_INITIALIZERS["dx-cross-matrix"]["distance"],
     _block(
         "deepsets",
         "ds-edge-rank",

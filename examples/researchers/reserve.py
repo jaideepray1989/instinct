@@ -1,4 +1,4 @@
-"""Prepare candidates at opening and rank later without another recall."""
+"""Prepare reviewed candidates for one session, then rank without further recall."""
 
 from copy import deepcopy
 from dataclasses import dataclass
@@ -9,11 +9,14 @@ from core.memory.records import encode, text
 
 from . import burst, corrections, grounding, planning, variants
 
-_DESIGN_START = """Choose reviewed implementations of the retained mechanisms for this task.
+_DESIGN_COMMON = """Choose reviewed implementations of the retained mechanisms for this task.
 Use only block names listed under branches[card]. Use descriptive observations
 from the public training examples and the two untested opening plans. No extra
 training or scoring. Explain the change as a hypothesis, separate from the cited
-mechanism. Each selected block will be compiled standalone and as"""
+mechanism."""
+_DESIGN_START = (
+    _DESIGN_COMMON + " Each selected block will be compiled standalone and as"
+)
 _DESIGN_END = """Return a mapping of card ID to {block, target, intent, change,
 gap, prediction, failure, evidence}. Each field is text. Omit a card to abstain."""
 
@@ -192,24 +195,51 @@ class GatedPointer(nn.Module):
 
 
 def prepare(
-    state, drafts, *, blocks, memory, decide, check, stable=False, record_hashes=None
+    state,
+    drafts,
+    *,
+    blocks,
+    memory,
+    decide,
+    check,
+    stable=False,
+    record_hashes=None,
+    initializers=None,
+    rescue=False,
 ):
-    """Only the opening may query memory. Decision replies supply data, never code."""
+    """Prepare an opening bank or a single late rescue. Replies supply data only."""
     from .agent import program_key
 
-    if (
-        len(drafts) != 2
-        or state["through"] != 2
-        or state["observations"]
-        or state["leader"]["trial"] != 2
-        or state["tried"]
-        or state["stalls"]
-    ):
+    through = state["through"]
+    leader = state["leader"]["trial"]
+    key = program_key(state["leader"]["source"])
+    if len(drafts) != 2 or state["tried"]:
+        raise ValueError("Expected two plans and no earlier memory choice")
+    if rescue:
+        if (
+            stable
+            or record_hashes is None
+            or state["family"] not in ("dnn", "gr")
+            or through != 6
+            or len(state["observations"]) != 4
+            or len(state["programs"]) != 5
+            or not 2 <= leader <= 6
+            or state["programs"][leader - 2] != key
+        ):
+            raise ValueError(
+                "Expected four completed edits and their validation leader"
+            )
+    elif through != 2 or state["observations"] or leader != 2 or state["stalls"]:
         raise ValueError("Expected an untouched opening pair")
-    trace = {"through": 2, "phase": "opening", "action": "keep", "leader": 2}
+    trace = {
+        "through": through,
+        "phase": "rescue" if rescue else "opening",
+        "action": "keep",
+        "leader": leader,
+    }
     stable = stable and state["family"] in STABLE_FAMILIES
     result = Bank(
-        state["problem"], program_key(state["leader"]["source"]), {}, trace, stable
+        state["problem"], state["programs"][0] if rescue else key, {}, trace, stable
     )
 
     def stop(reason):
@@ -236,6 +266,7 @@ def prepare(
     # A pinned library uses the mechanism ID as the block name. Both the
     # primary paper and that specific record must survive the same reflection.
     bound = {}
+    choices = {}
     catalog = {}
     menu = {}
     for block in blocks:
@@ -262,6 +293,23 @@ def prepare(
             bound[block.name] = record
         catalog[block.card, block.name] = block
         menu.setdefault(block.card, {})[block.name] = block.description
+        if initializers and block.name in initializers:
+            options = initializers[block.name]
+            if (
+                block.name not in bound
+                or not options
+                or any(
+                    not text(key)
+                    or not isinstance(option, ReviewedBlock)
+                    or (option.card, option.name) != (block.card, block.name)
+                    for key, option in options.items()
+                )
+            ):
+                raise ValueError("Initializers must share the same pinned mechanism")
+            choices[block.name] = options
+            menu[block.card][block.name] = (
+                "Choose a local prior from initializers[block]."
+            )
     if record_hashes is not None:
         trace["available_mechanisms"] = sorted(bound)
     if not menu:
@@ -274,25 +322,50 @@ def prepare(
         "mechanisms": {k: grounding.MECHANISMS[k] for k in menu},
         "branches": menu,
     }
+    instructions = STABLE_DESIGN if stable else DESIGN
+    if rescue:
+        instructions = (
+            "The independent challenger has no untried attachment left. Use the "
+            "two new plans, the last pair's results and the current validation "
+            "leader. Choose at most one complementary block. Explain how it avoids "
+            "an observed weakness or fills a specific gap. Abstain if neither is "
+            "supported. A residual starts at the current validation leader. "
+            + _DESIGN_COMMON
+            + " "
+            + _DESIGN_END
+        )
+    if choices:
+        packet["initializers"] = {
+            name: {key: option.description for key, option in options.items()}
+            for name, options in choices.items()
+        }
+        instructions += (
+            "\nOnly for a block listed in initializers, add a required text field "
+            "initializer. Pick one key from initializers[block] and justify that "
+            "starting point in change. The residual always starts at zero."
+        )
     try:
-        designs = planning.adapt(packet, decide, STABLE_DESIGN if stable else DESIGN)
+        designs = planning.adapt(packet, decide, instructions)
     except (ValueError, TimeoutError) as exc:
         return stop(str(exc))
     if (
         not isinstance(designs, dict)
         or not designs
+        or (rescue and len(designs) > 1)
         or not designs.keys() <= menu.keys()
     ):
         return stop("No verified design")
     trace["designs"] = designs
     fields = {"block", "gap", "prediction", "failure", "evidence", *planning.FIELDS}
     seen = {result.incumbent, *(program_key(d["source"]) for d in drafts)}
+    if rescue:
+        seen.update(state["programs"])
     candidates = {}
     rejected = trace["rejected"] = {}
     for card, design in designs.items():
         if (
             not isinstance(design, dict)
-            or set(design) != fields
+            or set(design) - {"initializer"} != fields
             or not all(text(v) for v in design.values())
             or not planning.valid_transfer(design)
             or design["block"] not in menu[card]
@@ -300,10 +373,16 @@ def prepare(
             rejected[card] = "Incomplete or unreviewed transfer"
             continue
         block = catalog[card, design["block"]]
+        if block.name in choices or "initializer" in design:
+            option = choices.get(block.name, {}).get(design.get("initializer"))
+            if option is None:
+                rejected[card] = "Missing or unreviewed initializer"
+                continue
+            block = option
         modes = ("direct", "blend") if stable else ("direct", "residual")
         for mode in modes:
             name = f"{card}.{mode}"
-            plan = dict(design, card=card, mode=mode, head="learned", anchor=2)
+            plan = dict(design, card=card, mode=mode, head="learned", anchor=through)
             partner = (
                 independent[design["target"]]["source"] if mode == "blend" else None
             )
@@ -316,6 +395,10 @@ def prepare(
             proof = grounding.provenance(packet, plan, key)
             if record_hashes is not None:
                 proof["mechanism_record"] = deepcopy(bound[block.name])
+            if "initializer" in design:
+                proof["adaptation"].update(
+                    initializer=design["initializer"], description=block.description
+                )
             if partner:
                 proof["adaptation"].update(
                     partner=design["target"],
@@ -342,7 +425,24 @@ def prepare(
             rejected[name] = str(exc)
             continue
         result.candidates[name] = candidate
+    if rescue:
+        return stop("Reserve eligible candidates for the final backup only")
     return stop("Preserve the opening pair and reserve eligible candidates")
+
+
+def available(bank, state, drafts):
+    """Distinct, verified programs which can compete with the current backup."""
+    from .agent import program_key
+
+    seen = {*state["programs"], *(program_key(d["source"]) for d in drafts)}
+    for name, candidate in bank.candidates.items():
+        source = candidate["source"]
+        key = program_key(source)
+        if key != candidate["grounding"]["adaptation"]["program_key"]:
+            raise ValueError("Candidate changed after verification")
+        if key not in seen:
+            seen.add(key)
+            yield name, candidate
 
 
 def select(
@@ -372,18 +472,11 @@ def select(
     def keep(reason):
         return (lead, backup), dict(trace, reason=reason)
 
-    seen = {*state["programs"], *(program_key(d["source"]) for d in drafts)}
     pool = {"backup": backup["source"]}
     observations = []
-    for name, candidate in bank.candidates.items():
-        source = candidate["source"]
-        key = program_key(source)
-        if key != candidate["grounding"]["adaptation"]["program_key"]:
-            raise ValueError("Candidate changed after verification")
-        if key not in seen:
-            pool[name] = source
-            observations.append(candidate["plan"]["evidence"])
-            seen.add(key)
+    for name, candidate in available(bank, state, drafts):
+        pool[name] = candidate["source"]
+        observations.append(candidate["plan"]["evidence"])
     if len(pool) == 1:
         return keep("No distinct candidate")
     labels = {

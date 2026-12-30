@@ -117,6 +117,7 @@ class RoutingTests(TestCase):
                 for key in options
             }
         self.assertEqual(packet["stage"], "review")
+        self.assertEqual(packet["state"]["tried"], [])
         self.assertNotIn("reflection", packet)
         self.assertNotIn("grounding", packet)
         if packet["state"]["through"] == 4:
@@ -200,6 +201,145 @@ class RoutingTests(TestCase):
             run["trials"][5]["candidate"]["source"], self.sources["deepsets.direct"]
         )
         self.assertIsInstance(example["decisions"][1]["follow_up"]["retired"], bool)
+
+    def test_timed_out_challenger_consumes_slot_without_fake_gains(self):
+        evaluate = study.evaluate
+
+        def fit(task, candidate, seeds, data):
+            if candidate["source"] == self.sources["deepsets.direct"]:
+                raise TimeoutError("Exceeded CPU limit")
+            return evaluate(task, candidate, seeds, data)
+
+        with patch.object(study, "evaluate", side_effect=fit) as calls:
+            example = policy.run(
+                self.task.id,
+                memory=expanded_ranked.memory(self.reader),
+                decide=self.decide,
+                draft=agent_run.ada_pair,
+            )
+        run = example["run"]
+        self.assertEqual(calls.call_count, 6)
+        self.assertEqual(len(run["trials"]), 8)
+        self.assertEqual(run["lock"]["invalid"], 1)
+        self.assertNotEqual(run["lock"]["selected"], 6)
+        study.check_lock(run)
+        middle, last = example["decisions"][1:]
+        self.assertEqual(middle["timeouts"], [6])
+        self.assertEqual(middle["follow_up"]["paired_gains"], [])
+        self.assertTrue(middle["follow_up"]["retired"])
+        self.assertEqual(middle["follow_up"]["reason"], "timeout")
+        self.assertEqual(last["action"], "keep")
+        self.assertEqual(self.events.count("review"), 1)
+
+    def test_other_invalid_edits_still_raise(self):
+        with (
+            patch.object(study, "evaluate", side_effect=ValueError("bad program")),
+            self.assertRaisesRegex(ValueError, "bad program"),
+        ):
+            policy.run(
+                self.task.id,
+                memory=expanded_ranked.memory(self.reader),
+                decide=self.decide,
+                draft=agent_run.ada_pair,
+            )
+
+    def test_rescue_uses_both_new_plans_and_the_actual_leader(self):
+        from examples.researchers.agent import program_key
+
+        def draft(task_id, history):
+            self.final_plans = agent_run.ada_pair(task_id, history)
+            self.events.append("draft")
+            return self.final_plans
+
+        def reader(packet):
+            if "questions" in packet:
+                self.drafts = self.final_plans
+                text = packet["questions"]["q"]
+                self.assertIn('"trial":6', text)
+                self.assertNotIn("independent.direct", text)
+            return self.reader(packet)
+
+        result = policy.run(
+            self.task.id,
+            draft=draft,
+            decide=self.decide,
+            memory=expanded_ranked.memory(reader),
+            independent=lambda *_: {},
+            rescue_only=True,
+        )
+        run = result["run"]
+        self.assertEqual(
+            self.events,
+            ["draft"] * 3 + ["recall", "reflect", "adapt", "filter", "review"],
+        )
+        self.assertEqual(len(run["trials"]), 8)
+        self.assertEqual(
+            run["trials"][6]["candidate"]["source"], self.final_plans[0]["source"]
+        )
+        last = result["decisions"][-1]
+        self.assertEqual(last["action"], "replace")
+        trace = last["rescue"]
+        best = study.best_trial(self.task, run["trials"][:6])
+        self.assertEqual(trace["leader"], best["trial"])
+        proof = trace["grounding"]["deepsets.residual"]
+        self.assertEqual(proof["adaptation"]["parent"], best["trial"])
+        self.assertEqual(proof["anchor"], 6)
+        self.assertTrue(
+            self.sources["deepsets.residual"].startswith(
+                best["candidate"]["source"].rstrip()
+            )
+        )
+        self.assertEqual(
+            last["grounding"]["adaptation"]["program_key"],
+            program_key(run["trials"][7]["candidate"]["source"]),
+        )
+        study.check_lock(run)
+
+    def test_viable_independent_challenger_suppresses_rescue(self):
+        from unittest.mock import Mock
+
+        block = policy.implementations("dnn", (16, 8))[0]
+        author = Mock(
+            return_value={
+                "source": block.source,
+                "target": "fixed_lead",
+                "hypothesis": "Try a learned distance.",
+                "evidence": "Shared query attributes.",
+            }
+        )
+
+        def decide(packet):
+            self.events.append(packet["stage"])
+            if packet["stage"] == "screen":
+                return {
+                    k: [True, "Compare learned distances."] for k in packet["options"]
+                }
+            self.assertEqual(packet["stage"], "review")
+            return {}
+
+        memory = Mock()
+        result = policy.run(
+            self.task.id,
+            draft=agent_run.ada_pair,
+            decide=decide,
+            memory=memory,
+            independent=author,
+            rescue_only=True,
+        )
+        author.assert_called_once()
+        self.assertEqual(self.events, ["screen", "review", "review"])
+        memory.recall.assert_not_called()
+        memory.reflect.assert_not_called()
+        self.assertNotIn("rescue", result["decisions"][2])
+        study.check_lock(result["run"])
+        with self.assertRaisesRegex(ValueError, "trusted independent"):
+            policy.run(
+                self.task.id,
+                draft=agent_run.ada_pair,
+                decide=decide,
+                memory=memory,
+                rescue_only=True,
+            )
 
     def test_every_active_branch(self):
         for key in (self.task.id, "discovery.gr.comeback"):

@@ -5,7 +5,7 @@ from functools import partial
 
 from .. import reserve
 from ..early_blocks import gains
-from . import fallback
+from . import dnn, fallback
 from .pins import PINS
 
 
@@ -66,7 +66,17 @@ def probe(task, source):
     return result
 
 
-def prepare(task, state, drafts, *, memory, decide, independent=None):
+def prepare(
+    task,
+    state,
+    drafts,
+    *,
+    memory,
+    decide,
+    independent=None,
+    cross_initializers=False,
+    rescue=False,
+):
     """Restrict code to both the verified paper and the exact reflected record."""
     if task.family != state["family"] or state["metric"] != "ndcg@10":
         raise ValueError("Mismatched ranking interface")
@@ -78,7 +88,13 @@ def prepare(task, state, drafts, *, memory, decide, independent=None):
         decide=decide,
         check=partial(probe, task),
         record_hashes=PINS,
+        rescue=rescue,
+        initializers=dnn.CROSS_INITIALIZERS
+        if cross_initializers and task.family == "dnn"
+        else None,
     )
+    if rescue:
+        return bank
     return fallback.offer(
         bank, state, drafts, independent, decide, partial(probe, task)
     )
@@ -86,8 +102,12 @@ def prepare(task, state, drafts, *, memory, decide, independent=None):
 
 def retire(bank, record, leader, challenger):
     """Skip the other attachment on seed disagreement against the prior leader."""
-    paired = gains(leader, challenger)
-    if min(paired) <= 0:
+    # A timeout consumes the slot. There is no paired measurement to
+    # justify a second attachment, and it is not a measured regression.
+    timeout = challenger.get("error", "").startswith("TimeoutError:")
+    paired = [] if timeout else gains(leader, challenger)
+    retired = timeout or min(paired) <= 0
+    if retired:
         bank.candidates = {
             key: cand
             for key, cand in bank.candidates.items()
@@ -97,27 +117,48 @@ def retire(bank, record, leader, challenger):
         "record": record,
         "leader": leader["trial"],
         "paired_gains": paired,
-        "retired": min(paired) <= 0,
+        "retired": retired,
+        **({"reason": "timeout"} if timeout else {}),
     }
 
 
-def run(task_id, *, memory, draft, decide, independent=None):
+def run(
+    task_id,
+    *,
+    memory,
+    draft,
+    decide,
+    independent=None,
+    cross_initializers=False,
+    rescue_only=False,
+):
     """Use trusted local draft and independent code. No extra fits or private feedback."""
     from benchmark.autoresearch import challenge, engine, study
 
     from .. import agent_run
 
+    if rescue_only and not callable(independent):
+        raise ValueError("Rescue requires a trusted independent author")
     task = engine.TASKS[task_id]
     if task.suite != "discovery" or task.family not in ("dnn", "gr"):
         raise ValueError("Expected DNN or GR Hard Discovery")
     session = challenge.start(task)
-    names, tried, decisions = ["incumbent"], [], []
+    names, decisions = ["incumbent"], []
     for turn in range(3):
-        state, released = agent_run._state(session, names, tried, diagnostics=turn == 0)
+        # The card list would reveal which proposals came from memory.
+        # Keep it in the trace. Older packets still contain prior idea names.
+        state, released = agent_run._state(session, names, [], diagnostics=turn == 0)
         drafts = tuple(draft(task_id, deepcopy(released)))
         if len(drafts) != 2:
             raise ValueError("Expected a pair of independent drafts")
-        if turn == 0:
+        if turn == 0 and rescue_only:
+            trace = {"through": 2, "phase": "opening", "action": "keep", "leader": 2}
+            bank = reserve.Bank(state["problem"], state["programs"][0], {}, trace)
+            fallback.offer(
+                bank, state, drafts, independent, decide, partial(probe, task)
+            )
+            pair = drafts
+        elif turn == 0:
             bank = prepare(
                 task,
                 state,
@@ -125,12 +166,31 @@ def run(task_id, *, memory, draft, decide, independent=None):
                 memory=memory,
                 decide=decide,
                 independent=independent,
+                cross_initializers=cross_initializers,
             )
             pair, trace = drafts, bank.trace
         else:
+            rescue = None
+            if (
+                turn == 2
+                and rescue_only
+                and not any(reserve.available(bank, state, drafts))
+            ):
+                bank = prepare(
+                    task,
+                    state,
+                    drafts,
+                    memory=memory,
+                    decide=decide,
+                    cross_initializers=cross_initializers,
+                    rescue=True,
+                )
+                rescue = bank.trace
             pair, trace = reserve.select(
                 bank, state, drafts, decide=decide, middle=turn == 1, require_clear=True
             )
+            if rescue is not None:
+                trace["rescue"] = rescue
         leader = study.best_trial(task, session["trials"])
         trace["drafts"] = list(drafts)
         decisions.append(trace)
@@ -139,12 +199,19 @@ def run(task_id, *, memory, draft, decide, independent=None):
                 session, {"source": proposal["source"]}, proposal["hypothesis"]
             )
             if not trial.get("eligible"):
-                raise ValueError(f"Ineligible trial {trial['trial']}")
-            names.append(proposal["idea"])
-        if trace["action"] == "replace":
-            tried.append(trace["card"])
-            if turn == 1:
-                trace["follow_up"] = retire(bank, trace["plan"]["block"], leader, trial)
+                error = trial.get("error", "")
+                if not error.startswith("TimeoutError:"):
+                    raise ValueError(f"Ineligible trial {trial['trial']}: {error}")
+                trace.setdefault("timeouts", []).append(trial["trial"])
+            # Avoid explicit origin labels like "independent.direct" in a
+            # rescue question or vote. Source style can still reveal the author.
+            names.append(
+                proposal["hypothesis"]
+                if rescue_only and "grounding" in proposal
+                else proposal["idea"]
+            )
+        if turn == 1 and trace["action"] == "replace":
+            trace["follow_up"] = retire(bank, trace["plan"]["block"], leader, trial)
     challenge.check(session, require_edit=True)
     study.lock(session)
     study.check_lock(session)
