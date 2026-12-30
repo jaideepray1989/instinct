@@ -384,6 +384,30 @@ Inspect `result["decisions"][2]["review"]`. The `attachment` entry contains the 
 
 See the [public validation replay](../examples/researchers/results/composed_ranked/README.md) for the matched comparison and its limits.
 
+### Learn from public ranking decisions
+
+To calibrate an anonymous sixth-edit vote, use the optional [review wrapper](../examples/researchers/evidence_blocks/calibration.py) with `compose_after_four=True`. This leaves the memory interface and paper checks unchanged. The [ranking audit](../examples/researchers/results/ranking_audit/README.md) found that no change met the stability rule. The option remains experimental.
+
+Use only public histories from separate development work. A history item requires the original review packet, the unmodified reviewer vote and two measured validation differences for **every** candidate in that packet. For each seed, subtract the score of the same validation leader selected by mean after five edits from the candidate's raw sixth-edit score. The agent needs complete histories because treating untested ideas as failures would favor its previous decisions.
+
+```python
+from examples.researchers.evidence_blocks import calibration, catalogue
+
+history = [
+    calibration.example(item["packet"], item["vote"], item["gains"])
+    for item in completed_development_menus
+]
+audit = []
+adjust = calibration.calibrated(decide, history, audit)
+result = catalogue.run(
+    task_id, draft=draft, decide=adjust, memory=memory, compose_after_four=True
+)
+```
+
+Keep each workflow's training examples separate. Group related tasks outside this wrapper before deployment. The automatic guard drops every record with the same normalized problem text, including other draws. It cannot recognize a paraphrase. The new decision uses only the original vote and label-free diagnostics available after four edits. The fifth and sixth scores in a current session must remain unavailable.
+
+The ranker learns relative preferences within each menu and gives each historical problem equal weight. Its training target is halfway between the average gain and the smaller seed gain, bounded between zero and the protocol margin. Compare the fitted order with the original vote. A replacement must lead by at least 0.02 normalized units in the full fit and after removing each other problem in turn. This is a sensitivity check. It does not provide a confidence interval. Inspect `audit` for the original vote, number of eligible training tasks, relative scores and smallest lead.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
