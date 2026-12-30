@@ -1,0 +1,108 @@
+{
+  "task": "discovery.dnn.catalog-center",
+  "drafts": [
+    {
+      "idea": "radial/linear (radius L2)",
+      "hypothesis": "Ranking by distance to the slate center should recover consensus choices.",
+      "source": "import torch\nfrom torch import nn\n\n\nclass Ranker(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.score = nn.Sequential(\n            nn.Linear(2, 64, bias=False), nn.Linear(64, 1, bias=False)\n        )\n\n    def forward(self, x):\n        q, a = x.chunk(2, -1)\n        delta = a - a.mean(1, keepdim=True)\n        radius = delta.square().sum(-1)\n        L2 = (radius + 1e-6).sqrt()\n        z = torch.stack((radius, L2,), -1)\n        z = z - z.mean(1, keepdim=True)\n        logits = self.score(z)\n        return logits.squeeze(-1)\n\n\ndef build(task):\n    return Ranker()\n"
+    },
+    {
+      "idea": "neighborhood/residual (radius medoid density)",
+      "hypothesis": "Local density and medoid distance should favor representatives of clustered alternatives.",
+      "source": "import torch\nfrom torch import nn\n\n\nclass Ranker(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.base = nn.Sequential(nn.Linear(3, 32, bias=False), nn.Linear(32, 1, bias=False))\n        self.residual = nn.Sequential(nn.Linear(3, 48), nn.GELU(), nn.Linear(48, 1))\n\n    def forward(self, x):\n        q, a = x.chunk(2, -1)\n        delta = a - a.mean(1, keepdim=True)\n        radius = delta.square().sum(-1)\n        distances = torch.cdist(a, a)\n        medoid = distances.mean(-1)\n        density = (-distances.square()).exp().mean(-1)\n        z = torch.stack((radius, medoid, density,), -1)\n        z = z - z.mean(1, keepdim=True)\n        logits = self.base(z) + self.residual(z)\n        return logits.squeeze(-1)\n\n\ndef build(task):\n    return Ranker()\n"
+    },
+    {
+      "idea": "neighborhood/linear (radius medoid density)",
+      "hypothesis": "Linear medoid and density weights should preserve neighborhood gains with lower variance.",
+      "source": "import torch\nfrom torch import nn\n\n\nclass Ranker(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.score = nn.Sequential(\n            nn.Linear(3, 64, bias=False), nn.Linear(64, 1, bias=False)\n        )\n\n    def forward(self, x):\n        q, a = x.chunk(2, -1)\n        delta = a - a.mean(1, keepdim=True)\n        radius = delta.square().sum(-1)\n        distances = torch.cdist(a, a)\n        medoid = distances.mean(-1)\n        density = (-distances.square()).exp().mean(-1)\n        z = torch.stack((radius, medoid, density,), -1)\n        z = z - z.mean(1, keepdim=True)\n        logits = self.score(z)\n        return logits.squeeze(-1)\n\n\ndef build(task):\n    return Ranker()\n"
+    },
+    {
+      "idea": "shrinkage/residual (radius origin robust)",
+      "hypothesis": "Shrinking noisy slate centers toward the origin should improve consensus rankings.",
+      "source": "import torch\nfrom torch import nn\n\n\nclass Ranker(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.base = nn.Sequential(nn.Linear(3, 32, bias=False), nn.Linear(32, 1, bias=False))\n        self.residual = nn.Sequential(nn.Linear(3, 48), nn.GELU(), nn.Linear(48, 1))\n\n    def forward(self, x):\n        q, a = x.chunk(2, -1)\n        delta = a - a.mean(1, keepdim=True)\n        radius = delta.square().sum(-1)\n        origin = a.square().sum(-1)\n        median = a.quantile(0.5, dim=1, keepdim=True)\n        robust = (a - median).square().sum(-1)\n        z = torch.stack((radius, origin, robust,), -1)\n        z = z - z.mean(1, keepdim=True)\n        logits = self.base(z) + self.residual(z)\n        return logits.squeeze(-1)\n\n\ndef build(task):\n    return Ranker()\n"
+    },
+    {
+      "idea": "neighborhood/additive (radius medoid density)",
+      "hypothesis": "Separate density and medoid responses should favor central items within crowded neighborhoods.",
+      "source": "import torch\nfrom torch import nn\n\n\nclass Ranker(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.local = nn.Sequential(nn.Linear(1, 32), nn.SiLU(), nn.Linear(32, 8))\n        self.mix = nn.Linear(24, 1)\n\n    def forward(self, x):\n        q, a = x.chunk(2, -1)\n        delta = a - a.mean(1, keepdim=True)\n        radius = delta.square().sum(-1)\n        distances = torch.cdist(a, a)\n        medoid = distances.mean(-1)\n        density = (-distances.square()).exp().mean(-1)\n        z = torch.stack((radius, medoid, density,), -1)\n        z = z - z.mean(1, keepdim=True)\n        logits = self.mix(self.local(z.unsqueeze(-1)).flatten(2))\n        return logits.squeeze(-1)\n\n\ndef build(task):\n    return Ranker()\n"
+    },
+    {
+      "idea": "robust/residual (radius L1 tail medoid)",
+      "hypothesis": "Robust distances should preserve medoid evidence when outliers distort the slate center.",
+      "source": "import torch\nfrom torch import nn\n\n\nclass Ranker(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.base = nn.Sequential(nn.Linear(4, 32, bias=False), nn.Linear(32, 1, bias=False))\n        self.residual = nn.Sequential(nn.Linear(4, 48), nn.GELU(), nn.Linear(48, 1))\n\n    def forward(self, x):\n        q, a = x.chunk(2, -1)\n        delta = a - a.mean(1, keepdim=True)\n        radius = delta.square().sum(-1)\n        L1 = delta.abs().sum(-1)\n        tail = delta.abs().amax(-1)\n        distances = torch.cdist(a, a)\n        medoid = distances.mean(-1)\n        z = torch.stack((radius, L1, tail, medoid,), -1)\n        z = z - z.mean(1, keepdim=True)\n        logits = self.base(z) + self.residual(z)\n        return logits.squeeze(-1)\n\n\ndef build(task):\n    return Ranker()\n"
+    }
+  ],
+  "recall": {
+    "request": "8c933486a90d0b343e4ff877326ddabba3146a814142ff8e6598c48d3b9d6f70",
+    "response": {
+      "q": [
+        "deepsets",
+        "dcn",
+        "ds-prototype-loo",
+        "ds-edge-rank"
+      ]
+    }
+  },
+  "reflect": {
+    "request": "f6b248985a9d96f20b998cf39e616aadc236b835a8cbcf7313afabbd25c40169",
+    "response": {
+      "q": {
+        "use": [
+          "deepsets",
+          "dcn",
+          "ds-prototype-loo"
+        ],
+        "answer": "The lead ranks by central radius and the backup adds medoid distance and local density, all in a fixed geometry. Deep Sets sums shared item encodings into invariant context that each row scorer could use to learn typicality. DCN-V2 could use low-rank mixtures to cross items with that context but cannot infer consensus from isolated rows.",
+        "check": "Compare both plans with learned pooling at equal budget on clustered slates, treating leave-one-out mean distance as a control since it just rescales full-mean distances by 16/15."
+      }
+    }
+  },
+  "adapt": {
+    "request": "2ba2f70a2ed38a471d694a1d0fe574f1577e14d8907674b3f28aa1a5893046c3",
+    "response": {
+      "deepsets": {
+        "block": "adaptive_consensus_center",
+        "target": "fixed_lead",
+        "intent": "challenge",
+        "change": "Pool residual vectors with radial weights around the item mean. Learn a scalar shift of that center before scoring squared distances.",
+        "gap": "Both lead radii share a center that distant items can pull away from the bulk.",
+        "prediction": "Compared with zero shift, the learned shift should favor the denser side of asymmetric slates.",
+        "failure": "A symmetric slate can yield a negligible shift even with two distinct clusters.",
+        "evidence": "In 1,434 of 2,048 slates, removing the four items farthest from the mean moves it over 0.25 in Euclidean distance."
+      }
+    }
+  },
+  "filter": {
+    "request": "83148a0c0596dcfdbf3fe4490d8ce3c115673733cbc9adc809e549a48afc6222",
+    "response": {
+      "deepsets.direct": {
+        "task_fit": true,
+        "plan_fit": true,
+        "mechanism_fit": true,
+        "reason": "The radial lead uses a fixed mean. Pooling radially weighted offsets lets the consensus center shift on asymmetric slates before distance scoring."
+      },
+      "deepsets.residual": {
+        "task_fit": true,
+        "plan_fit": true,
+        "mechanism_fit": true,
+        "reason": "The parent keeps its centrality features. A pooled, learned center shift adds a consensus distance absent from the radial lead."
+      }
+    }
+  },
+  "review": {
+    "request": "8aed9d72837197dc6d99bbc7345e937a87e613883860e18e42fe6127535e4f9a",
+    "response": {
+      "order": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "clear": false,
+      "reasons": {
+        "C1": "Combines a movable center with pairwise distances that preserve neighborhood evidence.",
+        "C2": "Smooth reweighting addresses outliers directly but reduces every slate to one center.",
+        "C3": "Retains medoid distance but replaces density with correlated mean deviations."
+      }
+    }
+  }
+}

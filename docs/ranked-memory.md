@@ -10,6 +10,8 @@ Instinct’s **`stable_ranked`** policy separates when the agent finds an idea f
 
 The [fixed-template study](../examples/researchers/results/template_memory/README.md) compares both knowledge bases with the same approved DNN and GR implementations. See the [adapter example](../examples/research_memory/mechanisms.md#use-the-existing-ranked-templates) for the two researcher calls.
 
+The [expanded-library study](../examples/researchers/results/expanded_ranked/README.md) puts the original evidence, the literature supplement and all 700 mechanisms in one search. [Run it offline](#use-the-expanded-library-on-dnn-and-gr) to inspect the decisions on one task.
+
 ## Run it locally
 
 From the repository root, use Python 3.12 on Linux for the recorded example. Review the [draft programs and recorded replies](../examples/researchers/results/ranked_memory/normalized-load.json) and [tabular blocks](../examples/researchers/ranked_blocks/tabular.py) first. The CPU runner executes Python from the checkout.
@@ -149,6 +151,41 @@ def run_ranked(task_id, reader, decide, draft):
 - Inspect `result["decisions"][0]` for reflection, designs, grounding, filter votes, rejections and probes. Inspect `result["decisions"][2]` for the labels, ranking and final action. Decode the validation winner with `result["run"]["lock"]["selected"] - 2`.
 
 **Operational limits.** The general ranker validates vote structure. A stale vote can still use the right labels for the wrong programs. The demo checks the recorded context and program keys before reusing its vote. For a live integration, bind cached replies to the full request, validate profile outputs and handle transport failures in the callbacks. An unhandled `ConnectionError` can interrupt a session. Run untrusted programs in an isolated environment with no secrets or evaluator access. See [security guidance](../SECURITY.md).
+
+### Use the expanded library on DNN and GR
+
+The [expanded ranker](../examples/researchers/expanded_ranked.py) uses the same six-edit policy. After the local setup above, run the example from a trusted checkout. Review the [draft programs](../examples/researchers/results/expanded_ranked/demo.json) before executing them.
+
+```bash
+python -m examples.researchers.expanded_demo
+```
+
+The example replays recorded Astra Max decisions and fits six public experiments on the CPU. It checks each request against the recorded input digest. If the data, code or numerical environment changes the input, replay stops. To use live callbacks, follow the same contracts as above.
+
+```python
+from examples.researchers.expanded_ranked import run
+
+
+def run_full_library(task_id, reader, decide, draft):
+    return run(
+        task_id,
+        reader=reader,
+        decide=decide,
+        draft=draft,
+        library="combined",
+        alternatives=False,
+    )
+```
+
+| Library | Sources available to the reader |
+| --- | --- |
+| `original` | 66 notes on 64 papers and the historical trial ledger |
+| `literature` | Original sources plus 58 papers and 20 engineering posts |
+| `combined` | All of the above plus 300 DNN and 400 GR mechanism records |
+
+The new wrapper defaults to `combined`. Existing agents keep their original defaults. All sources share a limit of four citations per query. The memory interface still consists of `recall` and `reflect`. An adaptation in the library is a hypothesis. A matching reviewed paper must survive reflection before the agent can offer a block. A larger context may cost more and a relevant mechanism can displace another source.
+
+By default the researcher can use only the original reviewed implementation. Set `alternatives=True` to let adaptation choose one block from the original, calibrated and transfer registries. Ten tasks have distinct alternatives. The four others retain a single implementation. This choice precedes the relevance check. The final ranker still compares at most two challengers against the sixth draft, without seeing private scores.
 
 ### Try the calibrated implementations
 
