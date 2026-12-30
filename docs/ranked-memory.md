@@ -180,6 +180,11 @@ hold the independent drafts fixed and obtain new adaptation, filter and review
 responses for changed programs. The archived votes for the original bank
 apply only to their original requests.
 
+The [three-draw comparison](../examples/researchers/results/calibrated_memory/)
+found no significant improvement over the original bank. Keep the original
+as the starting point. Use the calibrated bank to study which sixth proposals
+change validation selection.
+
 ## What the 35-task study measured
 
 Astra Max supplied the original plans and decisions for seven tasks in each of five families. The stress test held those decisions fixed and used four new evaluations per task. Each evaluation used two held-out panels and three paired refit seeds per panel. Average the four scores per task, then weight all 35 tasks equally. The repeated evaluations share tasks and plans.
