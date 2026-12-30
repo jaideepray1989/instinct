@@ -1,0 +1,43 @@
+task,draw,arm,commitment,reviews,slots,timeouts,edit
+discovery.dnn.held-crew-audition,1,N,3463c1e03d231b3d8f5568b7e945ea46869180ad3d26dc9ddc2d640c24907dc1,2,4 6,,6
+discovery.dnn.held-drift-correction,1,N,562fad16e69ab34f52b011ff34747e9aeda60059dd1b16e53e1f606a4de456cc,2,4 6,,6
+discovery.dnn.held-fare-filter,1,E,c65ceaac30c040e89b9127b5c91102370b624bc0fe66b7071d58bea7e0f86e17,2,,,6
+discovery.dnn.held-fleet-load,1,E,4901ccda40890ddedf08bb4ec633e08036adcefa208f4322c4e05dc4e1a20ada,1,4,,1
+discovery.dnn.held-four-hour-storage,1,E,0d2e9df8ff77d19cc25f4f94dc02480ed528c426998b015d44198acd9e7629e5,1,4,,0
+discovery.dnn.held-proof-match,1,E,b5ebe3ebd4a62822d24c0556cfef65737ad8b476c129969f866a05d902291e66,1,4,,1
+discovery.dnn.held-studio-taste,1,E,e7fc38fe9593415e1b04faa75d8b59caa94d75a1e4295023db5f9dc50b9fd65f,2,,,3
+discovery.gr.held-exchange-desk,1,N,bf70a6e173f1e72695d17e748ac8eb19a557ef851d62ee18a2df01def1bbf74d,1,4,,6
+discovery.gr.held-pantry-cycle,1,E,5e0f7e3c53db10789c5529d5e59ba54aaf3cab95b8bd36d2b36a3fb7cf5e731f,2,,,1
+discovery.gr.held-price-watch,1,N,f0ec879c51c4c560e111bf26f8229a3d48fd9c96677e76fd12e625d4db9ee616,2,4 6,,4
+discovery.gr.held-resume-series,1,N,d33b405cdad32201feddb07001025cf990c7bdf59396775fdf9ae471004833e3,2,4 6,5,3
+discovery.gr.held-size-carryover,1,N,af1659f82c3122fec7e65a77762940c7433c85b57e31a36327e868db3c5a1654,2,4,,4
+discovery.gr.held-supply-pairs,1,N,e70f177d0b4b5ac7cf3748a2954d19ea1486de4907a8ecc0e9fa14809c0e021d,1,4,,1
+discovery.gr.held-trial-conversion,1,N,48866345b7225314f3533d0141179654ad3f11d4e360d9bc4bf9017f3b709336,2,4 6,,4
+discovery.dnn.held-crew-audition,2,E,92ef4dcd6661c915e5d12a6690f23a8f33fae9e88a27f6b79e8c1ef41aca4c1e,1,4,,0
+discovery.dnn.held-drift-correction,2,E,74a1bab93c9e484920186cf2805dc562a27d2e4144924d1bd50a4e7d375c7755,2,6,,2
+discovery.dnn.held-fare-filter,2,N,8c8858e99252476086aece473ca797cc7112d610e35c794465f7610c8293fdb6,2,4 6,,4
+discovery.dnn.held-fleet-load,2,E,3a1f4ea07704e4aa7186a126d05fc547d431e4b9e7bbb08ddb02846155e9bc60,2,,,1
+discovery.dnn.held-four-hour-storage,2,E,5e54e61b812016008d9daa86bac93e2f5560db4551f9ef99da73ec848ea46733,2,,,0
+discovery.dnn.held-proof-match,2,E,630be92dc49e133d36aa422720405f6f6778908db0465e9851d61f1ec39e9d45,1,4,,3
+discovery.dnn.held-studio-taste,2,N,2c4846bf917b7d85255efd64367727fcbad62df38aaabdd9d6eb8bca5a611597,1,4,,3
+discovery.gr.held-exchange-desk,2,E,ece2ea233c72efcde1dd88f3dd180cdb457388203613e6499cdb08a1bf31017c,2,,,6
+discovery.gr.held-pantry-cycle,2,N,8a74218396ec57b89013b5436a4dd879edc3ac6bc62960786f926cc7fd2d5dd6,1,4,,1
+discovery.gr.held-price-watch,2,N,eff3e42b4ba72e9d4a03f039e09cb13f698fc27900064f4a176f12459387edb0,2,4 6,,4
+discovery.gr.held-resume-series,2,E,51045757f47afa05cf8e433475502497505c4be8d8cf643e47adce757866675e,2,,5,4
+discovery.gr.held-size-carryover,2,N,aa6c6bc11e3c9a4bd9269348efa3113da6efc8bbb36db1886b57fffd064f3631,2,6,,5
+discovery.gr.held-supply-pairs,2,N,c80f8d6c3e2798dd20a7aa10d0da8bf0c3cd43ed27a15d981efc9d6a7c9a37ac,1,4,,1
+discovery.gr.held-trial-conversion,2,E,fa4d74e6c19f7ed0bdb75394c5358044689ec370a027cb6aa015948fdfe10678,2,,,2
+discovery.dnn.held-crew-audition,3,N,9ba60faf857896f33557bbcf999a188f80bc9090ce25cb497238a2bd65daef15,2,4 6,,4
+discovery.dnn.held-drift-correction,3,N,7f354d7d80ab8d69855c838c3b843f62ee5cb86cd7d09912d1502c0e7e27d409,2,4 6,,6
+discovery.dnn.held-fare-filter,3,E,8259035caef3be5bc532de4da28a0c0109d1c250966a6c562bf8a9bbeabb6bfe,1,4,,5
+discovery.dnn.held-fleet-load,3,E,fd7b6d2f0d07dc4514c342491d5763136601905cb60df65ee8cf5fe3b6e98fac,2,,,1
+discovery.dnn.held-four-hour-storage,3,E,96f4a183b644ce627b0e3adada4a484d8e17d3577baacd5e68a27e66b163e511,1,4,,0
+discovery.dnn.held-proof-match,3,E,ea6d59282eab5a61d0aca0e4aaf40e92dbb8ef0a64bc5797585600f0b78bfb92,1,4,,3
+discovery.dnn.held-studio-taste,3,N,df79eb184e573021cb80496215f601175a66b38e25b3e3aa2da4da81897cc669,1,4,,5
+discovery.gr.held-exchange-desk,3,N,1d600d4a6b057602f9f734c2963720875e9fe5c4f8be399280a0bf4241969068,2,4 6,,5
+discovery.gr.held-pantry-cycle,3,N,d85e08bc9e1fb4e65d173aa6324495dabc53d3ea4407df8418d132f7c7c1b1d6,2,6,,1
+discovery.gr.held-price-watch,3,N,752a7a850033a7e0a4ce9fe4da2494201511125baf8215f1ff131bc0faac0361,2,4 6,,4
+discovery.gr.held-resume-series,3,N,99f0b11169835665905171883d5d91dab8f97bef9dc1e51d118bb8616eb27b44,1,4,6,5
+discovery.gr.held-size-carryover,3,N,9bc8e4a1ee2573b0000de3b28f17381100cc95ab246fe00c99650ca3536eae35,1,4,,6
+discovery.gr.held-supply-pairs,3,N,f1437dee5ca9057b4c3e47b5b71714ee59d3d550c5b3bfad9581e3b6ebf0933a,1,4,,1
+discovery.gr.held-trial-conversion,3,N,f2160a67df4db413d82e2f51d2012c142ae6c1e8f77ee692dbc2865777bf1aca,2,,,2

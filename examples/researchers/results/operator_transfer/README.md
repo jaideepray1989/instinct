@@ -58,7 +58,7 @@ The practical issue is the loss of a task-specific implementation slot. The same
 
 ### Follow-up implementation check
 
-The [optional independent fallback](../../../../docs/ranked-memory.md#keep-an-independent-challenger-available) was added after scoring. We replayed the 42 opening packets, with the same independent author and review responses from the control arm. In all 24 openings with an empty bank the fallback reproduced the independent fourth-edit review request, including program text, observations, anonymous labels, lead and backup. The other 18 candidate sets were untouched. See [the routing log](fallback-check.csv). No new study scores were calculated. The table above describes the frozen, pre-fallback implementation.
+The [optional independent fallback](../../../../docs/ranked-memory.md#keep-an-independent-challenger-available) was added after scoring. We replayed the 42 opening packets, with the same independent author and review responses from the control arm. In all 24 openings with an empty bank the fallback reproduced the independent fourth-edit review request, including program text, observations, anonymous labels, lead and backup. The other 18 candidate sets were untouched. See [the routing log](fallback-check.csv). A [full trajectory replay and public validation diagnostic](FOLLOWUP.md) followed this initial check. The original study tables and tests remain unchanged.
 
 ## Evaluation and audit
 

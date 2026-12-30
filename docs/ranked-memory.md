@@ -272,7 +272,40 @@ After the transfer study, we added an optional `independent` callback to `eviden
 
 Pass the callable with `independent=author`. The separate `decide` stage named `screen` checks each attachment against both plans before probing. It must return each option ID mapped to `[boolean, reason]`. It cannot supply source. Only reviewed code can run locally. The subsequent blind comparison, retirement rule, budget and validation lock stay unchanged. Independent candidates have an explicit origin and no paper attribution. When the callback is omitted, the original behavior remains available for reproducibility.
 
-The [post-study input check](../examples/researchers/results/operator_transfer/fallback-check.csv) matched the independent fourth-edit review packets in all 24 openings with no memory candidates. The other 18 kept their original candidates. The fallback has no held-out score.
+We [replayed the six experiments](../examples/researchers/results/operator_transfer/FOLLOWUP.md) in each of 42 archived runs. The fallback used the independent path in 24 openings and the unchanged memory path in 18. The replay recovered 3.580 of the original 7.698 point gap to matched Max. This analysis reuses previously measured scores. The new policy has no independent test score.
+
+#### Save memory for the final experiment
+
+Call `evidence_blocks.run` with `rescue_only=True` and a trusted `independent` author. This option gives the independent proposal priority even when the library has relevant code. It addresses the loss of strong, task-specific designs when a generic published operator happens to be available.
+
+```python
+from examples.researchers import evidence_blocks, expanded_ranked
+
+
+def run_rescue(task_id, reader, draft, author, decide):
+    return evidence_blocks.run(
+        task_id,
+        memory=expanded_ranked.memory(reader),
+        draft=draft,
+        independent=author,
+        decide=decide,
+        rescue_only=True,
+        cross_initializers=True,
+    )
+```
+
+1. Screen the independent design at the opening. Run both initial drafts and keep the third experiment. An eligible independent proposal can replace experiment four after a clear review.
+2. If that proposal runs, retire its other attachment when either validation seed fails to improve on the previous leader. A timeout consumes its slot, produces no paired gains and also retires the attachment. The agent stops on other invalid programs.
+3. Obtain two new drafts after edit four. Compare canonical program fingerprints to exclude drafts and previously tested models. If any independent challenger remains, rank it against the backup and skip memory entirely.
+4. Otherwise, query the full library with the **two new plans**, the current leader and the previous pair's validation feedback. Ask for at most one reviewed block after reflection. Adapt it and filter for task, plan and mechanism fit. A residual now wraps the current leader. The fifth edit stays fixed. A replacement for edit six requires a clear preference over the backup. The standard validation rule selects the finalist.
+
+Inspect `decisions[2].get("rescue")` for the evidence and admission trail. A missing key indicates there was no rescue request. A rescue can abstain. The reviewer receives labels and source code, so code style and the history can still reveal origins. The agent uses one independent proposal and up to one additional memory proposal. Six training slots stay fixed. A comparison matching all inference costs would need to account for the extra work on rescue calls.
+
+#### Choose a starting point for a feature cross
+
+The independent `cross_initializers=True` option applies only when reflection retains both DCN and the reviewed `dx-cross-matrix` record. In the `adapt` response, add `"initializer": "distance"` for a nearest-match prior or `"initializer": "alignment"` to favor large projections onto the query. The agent rejects unknown or missing choices for this block. It still compiles only two attachments.
+
+For query **q** and item **x**, the direct score starts at −½‖q − x‖² or q·x. The second option removes the item norm penalty. For example, with q = (1, 0, 0, 0), distance prefers (1, 0, 0, 0) over (2, 0, 0, 0), while alignment prefers the second item. Both learn the full cross matrix. Both residuals start at zero. These starting values are local design choices. The cited paper supports the feature cross. With the option off, the original program and opening schema stay unchanged.
 
 ### Try the calibrated implementations
 
