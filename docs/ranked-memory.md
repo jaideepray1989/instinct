@@ -189,6 +189,30 @@ The new wrapper defaults to `combined`. Existing agents keep their original defa
 
 By default the researcher can use only the original reviewed implementation. Set `alternatives=True` to let adaptation choose one block from the original, calibrated and transfer registries. Ten tasks have distinct alternatives. The four others retain a single implementation. This choice precedes the relevance check. The final ranker still compares at most two challengers against the sixth draft, without seeing private scores.
 
+### Compare ranking layers
+
+The [ranking-layer experiment](../examples/researchers/results/rank_layers/README.md) offers one optional implementation per DNN or GR task. It keeps plan-aware recall, reflection, adaptation, off-topic screening and the anonymous sixth-edit vote. It preserves the default policy and training budget.
+
+```python
+from examples.researchers import rank_layers
+
+# Inspect the trusted module and its references before running a live researcher.
+block = rank_layers.implementation("discovery.dnn.distinctiveness")
+print(block.description)
+print(block.source)
+
+
+def run_with_layer(task_id, reader, decide, draft):
+    return rank_layers.run(task_id, reader=reader, decide=decide, draft=draft)
+```
+
+The layer uses a fixed implementation reference, checked against a digest of the corresponding mechanism record. This reference is separate from the memory response. It cannot authorize an architecture by itself. If reflection drops the reviewed paper for the original block, or the code fails the relevance review, the original backup remains available.
+
+- **DNN** uses [SoftSort](https://arxiv.org/abs/2006.16038) on each of the four item coordinates across all 16 alternatives. Row weights assign a sorted coordinate to nearby original items. A column-normalized average of rank positions supplies a soft percentile in the original item units. One learned scalar controls the adjustment for every coordinate. It starts at zero and leaves the query untouched. An outlier can move closer to the typical range, which can also erase useful information about its magnitude.
+- **GR** adapts [RepeatNet’s discovery mask](https://arxiv.org/abs/1812.02646). It sums copy probabilities over eligible occurrences of an item in log space. Only the remaining items receive uniform discovery probability. When category and variant have separate pointers, all combinations they can generate count as reachable. The probability of an unlikely reachable item can fall below that of an unseen one. The original Gaussian scoring rule, features and learned copy odds remain intact.
+
+The raw-rank interpolation, distribution over unseen items and definition of support are local design choices. Predictions and measurements in the example apply to this implementation.
+
 ### Choose a signal-based implementation
 
 For the 14 DNN and generative retrieval tasks, the [signal block researcher](../examples/researchers/signal_blocks/) keeps the same full library and offers two implementations for each task. The original reviewed block and the new block share the same paper anchor. The agent chooses at most one in adaptation. It compiles just that implementation as a direct model and a residual. A fresh reviewer checks task, plan and mechanism fit. A final blind vote decides whether one of the surviving proposals should replace the sixth draft.
