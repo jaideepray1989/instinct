@@ -538,6 +538,36 @@ The features, components and initial weights are local design choices. Both arms
 
 Read the [controlled comparison and worked examples](../examples/researchers/results/routing/README.md) before using this option. The adaptive gate failed the development criteria. Keep the original policies as defaults.
 
+### Isolate the effect of supplied evidence
+
+Use the [matched-library researcher](../examples/researchers/evidence_blocks/matched.py) to compare plan-aware reflection with an independent author who has the same 24 operator implementations. Each DNN problem gets the same DNN catalogue. Each retrieval problem gets the same GR catalogue. The agent pools the original ranked, calibrated, transfer and signal registries by family and removes duplicate implementations. A task ID never selects a particular operator.
+
+```python
+from examples.researchers import expanded_ranked
+from examples.researchers.evidence_blocks import matched
+
+# Construct fresh callbacks for each task and draw. Replay the same three
+# pairs of trusted drafts in both arms, without exposing future scores.
+judge = matched.shared_review(blind_reviewer)
+runs = {}
+for arm, memory in (("U", None), ("K", expanded_ranked.memory(reader))):
+    runs[arm] = matched.run(
+        task_id,
+        draft=make_draft(),
+        author=make_author(),
+        decide=judge,
+        memory=memory,
+    )
+```
+
+The trusted draft factory supplies the two opening plans, another pair after two results and the final pair after four. Each author receives the same public state and actual operator code. K additionally gets a reflection over the opening plans. Its choices require a retained paper anchor. Verify that both arms had the same eligible choices before interpreting any difference as evidence use. The paper supports a component of a local hypothesis. It does not validate the complete architecture.
+
+Each author returns a block label, a target plan, the change, a contrast and a risk. Only repository implementations can be compiled. The researcher emits two models using the chosen block, one standalone and one residual on the measured leader. A blind screen sees the implementations, the common task and plan information and a description of the local operation. An anonymous reviewer then ranks the survivors against Max's original sixth plan. The fifth remains fixed. Reviewers see no author argument, citations or policy labels. If no candidate qualifies or the reviewer abstains, the agent keeps Max's plan.
+
+Use one `shared_review` instance per paired draw. Identical complete screen and ranking requests receive one shared response, including an abstention. Keep the two author contexts separate. For maximum isolation, use one fresh reviewer context per distinct packet. Code runs as trusted Python on the CPU. Only the local implementation library and independently reviewed draft programs should reach execution.
+
+The [paired public study](../examples/researchers/results/matched_library/README.md) includes decisions, per-task means and sensitivity to individual tasks. Existing defaults remain unchanged.
+
 ### Check training gradient agreement
 
 The optional [training diagnostic](../examples/researchers/evidence_blocks/agreement.py) takes the anonymous sixth-edit vote and tests whether another option has stronger initial rankings and more consistent gradient directions. It lowered the average validation score for both authors in the [public menu audit](../examples/researchers/results/agreement/README.md). Keep it disabled for ordinary comparisons.
