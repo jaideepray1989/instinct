@@ -234,6 +234,11 @@ session lock for `selected` and `validation_best`. Each trial ID includes
 the two supplied models, so subtract two to get the edit number. A zero
 denotes the incumbent.
 
+The [three-draw results](../examples/researchers/results/transfer_ranked/)
+show a 0.072-point increase on the 14 DNN and GR tasks relative to current
+ranked memory. The estimate is uncertain. Positive transfer fell from 36 to
+34 sessions out of 42, so the transfer policy remains experimental.
+
 ## What the 35-task study measured
 
 Astra Max supplied the original plans and decisions for seven tasks in each of five families. The stress test held those decisions fixed and used four new evaluations per task. Each evaluation used two held-out panels and three paired refit seeds per panel. Average the four scores per task, then weight all 35 tasks equally. The repeated evaluations share tasks and plans.
