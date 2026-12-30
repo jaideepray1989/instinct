@@ -1,0 +1,2 @@
+group,tasks,N,A,gain,wins,ties,losses,median,low,high,p,n_nonzero,w_plus,w_minus,holm,previous_holm,bonferroni_eight
+all,14,5.289085167306181,5.062208292089847,-0.22687687521633432,9,0,5,0.1227347338064871,-2.521027325975777,2.133332386011586,0.7608642578125,14,58.0,47.0,1,1,1

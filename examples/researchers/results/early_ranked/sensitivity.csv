@@ -1,0 +1,15 @@
+omit,mean_without
+discovery.dnn.catalog-center,-0.24159741203707477
+discovery.dnn.compatibility,-1.0801372582091704
+discovery.dnn.distinctiveness,-0.29222214270276736
+discovery.dnn.scarcity,-0.0646348169623912
+discovery.dnn.specialist,0.5242068360879557
+discovery.dnn.substitutes,0.040880300686667446
+discovery.dnn.veto,0.0975527030100312
+discovery.gr.comeback,-0.32377183385168923
+discovery.gr.coupled-signals,-0.30144364628143533
+discovery.gr.follow-through,-0.26017573862895194
+discovery.gr.intent-blend,-0.5225587942652562
+discovery.gr.organic-click,-0.24736441319184305
+discovery.gr.price-fit,-0.26023102792567027
+discovery.gr.return-window,-0.24477900875708516

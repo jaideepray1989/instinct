@@ -205,6 +205,30 @@ For **GR follow-through**, the new pointer assigns attention to transitions, usi
 
 These are local hypotheses. Comments in the [DNN](../examples/researchers/signal_blocks/dnn.py) and [GR](../examples/researchers/signal_blocks/gr.py) registries link ingredients to [mechanism IDs](../examples/research_memory/data/mechanisms.json). The evidence reader still exposes only `recall` and `reflect`. Additional registry entries do not authorize more training trials. See the [paired comparison with matched Max](../examples/researchers/results/signal_ranked/README.md).
 
+### Test a mechanism in the opening pair
+
+The [early researcher](../examples/researchers/early_blocks/) is an opt-in DNN and GR workflow. The original lead runs first. A plan-aware search retrieves up to four sources. Reflection must retain a verified paper before the agent can use its implementation menu. The agent chooses a starting hypothesis and an independent relevance check evaluates both structural families, including all three settings of each.
+
+```python
+from examples.researchers import early_blocks, expanded_ranked
+
+
+def run_early(task_id, opening, alternatives, reader, decide):
+    return early_blocks.run(
+        task_id,
+        drafts=opening,
+        fallbacks=alternatives,
+        memory=expanded_ranked.memory(reader),
+        decide=decide,
+    )
+```
+
+Pass a pair of trusted independent draft dictionaries with `idea`, `source` and `hypothesis`. Supply at least four additional distinct, reviewed alternatives in the same format so a complete abstention can still use six edits. The agent uses the proposed backup before those fallbacks. The two `decide` stages are `adapt` and `filter`. The respective instructions specify the exact response schemas. The callback cannot supply source code.
+
+After each pair, the researcher compares improvements against the incumbent separately on both seeds. It revisits hypotheses under different constraints. For example, a tight DNN head can adjust a relative preference only slightly, while a flexible head can assign more weight to its secondary signals. A tight GR pointer limits the probability assigned to the broader attention distribution. Check `result["edits"]` for the tested sequence and `result["selection"]` for the validation decision.
+
+This policy changes final selection as well as generation. A candidate must improve on the incumbent on both seeds. Among improvements within 0.005 NDCG of the best weaker-seed gain, it favors tighter constraints and smaller models. See the [matched evaluation](../examples/researchers/results/early_ranked/README.md) for results and limitations.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
