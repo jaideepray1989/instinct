@@ -350,6 +350,40 @@ The seven [slate operators](../examples/researchers/evidence_blocks/slate.py) an
 
 See the [paired comparison against equally provisioned Astra Max](../examples/researchers/results/catalogue_ranked/README.md) for all 14 tasks. The catalogue changed 11 of 42 finalists and did not establish an improvement, so this option remains experimental.
 
+### Combine the reviewed operator with a tested architecture
+
+For DNN and GR only, set `compose_after_four=True` on either call to [the catalogue researcher](../examples/researchers/evidence_blocks/catalogue.py) above. Use a separate context for the `attachment` decision. The first four edits give the researcher two paired validation measurements per model.
+
+```python
+result = catalogue.run(
+    task_id,
+    draft=draft,
+    decide=decide,
+    memory=expanded_ranked.memory(reader),
+    compose_after_four=True,
+)
+```
+
+Both the standalone branch and its original residual must have passed the opening review. Otherwise the agent keeps the original survivors. When both passed, the agent keeps the standalone branch and replaces the residual option with a single combination.
+
+1. Start with the draft named during adaptation. Use the current validation leader instead if the named draft timed out or the leader beat it on **both** seeds. If a draft scores 0.80 and 0.83 against a leader scoring 0.82 on both seeds, keep that draft. Its second fit did better.
+2. Rebuild the partner and reviewed branch in a single trainable model. Both train from scratch within the standard slot. The branch starts with a 20% share, controlled by one learned scalar.
+3. Check the new code against the problem, both opening plans and original idea. The `attachment` callback returns `task_fit`, `plan_fit`, `mechanism_fit` as Booleans and `reason` as text. An incomplete verdict or a failed check removes the combination. The code must also pass shape, gradient, size and symmetry checks.
+4. Compare the survivors with the backup under anonymous labels. Use only the released observations and behavior on unlabeled training inputs. The fifth plan remains fixed. The agent chooses edit six before training either final plan. All six experiments count normally.
+
+| Family | What the combination computes | Source for the operation |
+| --- | --- | --- |
+| DNN | Center each vector of item utilities across its slate. Divide by the square root of one plus its mean square. Compute a weighted average with a learned positive scale. | [Theory-based residual networks, sections 3.2 and 3.4](https://arxiv.org/abs/2010.11644) |
+| GR | Mix the two normalized item distributions in probability space. Compute the logarithm of the sum stably so one expert can retain an item that the other considers very unlikely. | [RepeatNet, sections 3.1 and 3.3](https://arxiv.org/abs/1812.02646) |
+
+These references document the attachment rules shared by both workflows. The choice of partner, scale control, overlapping item support and global gate are local design choices. RepeatNet uses a session-dependent gate. The two citations are separate from the evidence retrieved to authorize the original operator.
+
+The [behavior diagnostic](../examples/researchers/evidence_blocks/diversity.py) uses 32 unlabeled training examples at three fixed initializations. It measures top-item disagreement, Jensen–Shannon divergence and differences in the first-order logit response to a shared random direction. It does no fitting. It cannot establish accuracy or equivalence on new inputs. Probe only reviewed, trusted programs.
+
+Inspect `result["decisions"][2]["review"]`. The `attachment` entry contains the partner trial and source fingerprints. The `behavior` entry contains the observations shown to the ranker. In a chosen combination, `grounding["design_anchor"]` records the original paper adaptation and `grounding["anchor"]` records when the new code was assembled. The plan's original target remains unchanged.
+
+See the [public validation replay](../examples/researchers/results/composed_ranked/README.md) for the matched comparison and its limits.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
