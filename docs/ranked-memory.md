@@ -185,6 +185,55 @@ found no significant improvement over the original bank. Keep the original
 as the starting point. Use the calibrated bank to study which sixth proposals
 change validation selection.
 
+### Check whether a late ranking gain is stable
+
+The optional `transfer_ranked` policy changes the agent's DNN and GR
+candidates and its validation selection. The benchmark and paper KB are
+unchanged. With the same callbacks as above, use the following call.
+
+```python
+from core.memory.research import ResearchMemory
+from examples.researchers import agent, agent_run, transfer_blocks
+
+
+def run_transfer(task_id, reader, decide, draft):
+    return agent_run.run(
+        task_id,
+        policy=agent.TRANSFER,
+        reviewed_blocks=transfer_blocks.BLOCKS[task_id],
+        memory=ResearchMemory(agent_run.DATA, reader=reader),
+        decide=decide,
+        draft=draft,
+    )
+```
+
+The [DNN models](../examples/researchers/transfer_blocks/dnn.py) tie weights
+across items. For example, the scarcity model learns separate coefficients
+for the lead over the strongest rival and for mean quality. The
+[GR models](../examples/researchers/transfer_blocks/gr.py) use two signals
+to score each visit and pool the probability of repeated visits by item.
+Five blocks change in each family. On these tasks the reviewer examines
+the number of independent scoring directions, sensitivity to initialization
+and whether a parent introduces unrelated features. Other families retain
+their original options and ranking instructions.
+
+After six edits the [selection rule](../examples/researchers/transfer_blocks/selection.py)
+applies to all DNN and GR tasks, including four with unchanged proposals.
+It compares each of the last two experiments with the best model available
+after edit four on the same two validation seeds. Require a positive mean
+NDCG gain. The worst single-seed loss must be no larger than that mean gain.
+For example, gains of +0.006 and −0.003 average +0.0015, so the challenger
+fails. Gains of +0.006 and −0.001 average +0.0025, so it passes. Choose the
+best passing contender or keep the earlier model. A tie with the earlier
+model retains it. Other families use the ordinary validation winner.
+
+This rule uses both existing seeds without an additional fit. Two observations
+cannot establish statistical confidence. Inspect
+`result["decisions"][-1]["validation_selection"]` for each check, and the
+session lock for `selected` and `validation_best`. Each trial ID includes
+the two supplied models, so subtract two to get the edit number. A zero
+denotes the incumbent.
+
 ## What the 35-task study measured
 
 Astra Max supplied the original plans and decisions for seven tasks in each of five families. The stress test held those decisions fixed and used four new evaluations per task. Each evaluation used two held-out panels and three paired refit seeds per panel. Average the four scores per task, then weight all 35 tasks equally. The repeated evaluations share tasks and plans.

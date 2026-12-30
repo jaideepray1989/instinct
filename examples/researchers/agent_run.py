@@ -228,7 +228,12 @@ def run(
         _require(task_id in burst_tasks(), "Outside the five-family evaluation")
     session = challenge.start(task)
     names, tried, audit = ["incumbent"], [], []
-    reserved = policy in (agent.PROTECTED, agent.STABLE)
+    transfer = policy == agent.TRANSFER
+    if transfer:
+        from .transfer_blocks import reviewer
+        from .transfer_blocks.selection import shortlist
+
+    reserved = policy in (agent.PROTECTED, agent.STABLE, agent.TRANSFER)
     bank = None
     while len(session["trials"]) < engine.BUDGET:
         state, released = _state(
@@ -247,7 +252,7 @@ def run(
                 state,
                 drafts,
                 blocks=reviewed_blocks,
-                stable=policy == agent.STABLE,
+                stable=policy in (agent.STABLE, agent.TRANSFER),
                 memory=memory,
                 decide=decide,
                 check=partial(probe, task),
@@ -258,7 +263,7 @@ def run(
                 bank,
                 state,
                 drafts,
-                decide=decide,
+                decide=reviewer(task_id, decide) if transfer else decide,
                 profile=partial(reserve.initialization_profile, task),
             )
         else:
@@ -282,7 +287,12 @@ def run(
             )
             names.append(proposal["idea"])
     challenge.check(session, require_edit=True)
-    study.lock(session)
+    if transfer:
+        decision = shortlist(task, session["trials"])
+        audit[-1]["validation_selection"] = decision
+        study.lock(session, pick=decision["selected"])
+    else:
+        study.lock(session)
     study.check_lock(session)
     return {"run": session, "decisions": audit}
 

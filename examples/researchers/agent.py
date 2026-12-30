@@ -27,6 +27,7 @@ GROUNDED_OPEN = "grounded_open"
 RANKED_OPEN = "ranked_open"
 PROTECTED = "protected_ranked"  # Stateful policy orchestrated by agent_run.run.
 STABLE = "stable_ranked"  # Protected ranking with a specialized SLM and set bank.
+TRANSFER = "transfer_ranked"  # Paired NDCG stability check before locking.
 POLICIES = {
     "1": (),
     "4": ("opening",),
