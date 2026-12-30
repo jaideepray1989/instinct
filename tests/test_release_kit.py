@@ -37,8 +37,12 @@ class ReleaseKit(unittest.TestCase):
             "benchmark/autoresearch/results/pack/manifest.json",
             "benchmark/autoresearch/results/private.jsonl",
             "examples/research_memory/diagnostics/new-run.json",
+            "examples/research_memory/data/unreviewed.json",
+            "examples/research_memory/paired/private/pack.json",
+            "examples/research_memory/paired/decisions/new-draw.json",
             "examples/research_memory/results-local/traces.json",
             "examples/researchers/results/decisions.json",
+            "examples/researchers/results/expanded_ranked/raw.json",
             "examples/researchers/results/ranked_memory/raw.json",
             "results/unified/drafts.csv",
             "benchmark/native/results/users.csv",
@@ -57,6 +61,17 @@ class ReleaseKit(unittest.TestCase):
         self.assertIn("examples/researchers/selection.py", names)
         self.assertIn("docs/ranked-memory.md", names)
         self.assertIn("examples/researchers/ranked_demo.py", names)
+        for path in (
+            "core/memory/expanded.py",
+            "core/memory/mechanisms.py",
+            "examples/research_memory/data/literature.json",
+            "examples/research_memory/data/mechanisms.json",
+            "examples/researchers/expanded_demo.py",
+            "examples/researchers/expanded_ranked.py",
+            "examples/researchers/results/expanded_ranked/demo.json",
+            "examples/researchers/results/replication/verify.py",
+        ):
+            self.assertIn(path, names)
         for filename in (
             "options.csv",
             "normalized-load.json",
