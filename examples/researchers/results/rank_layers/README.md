@@ -6,6 +6,8 @@ This is a public analysis of familiar tasks. It leaves the [previous private res
 
 [Run the optional agent](../../../../docs/ranked-memory.md#compare-ranking-layers) · [Implementation](../../rank_layers/) · [Task results](tasks.csv) · [All sixth options](options.csv)
 
+[How much could a better vote recover?](OPPORTUNITY.md) includes task-level bounds and a calculator for planning an independent comparison.
+
 ## What limited the result?
 
 Even with hindsight, choosing the best alternative for the new layers on every menu would have scored **0.8943541**. That falls below the original expanded ranker's actual score of **0.8944762**. Improving the final vote alone could not have closed the gap in this comparison.
