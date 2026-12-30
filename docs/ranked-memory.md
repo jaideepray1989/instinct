@@ -187,6 +187,24 @@ The new wrapper defaults to `combined`. Existing agents keep their original defa
 
 By default the researcher can use only the original reviewed implementation. Set `alternatives=True` to let adaptation choose one block from the original, calibrated and transfer registries. Ten tasks have distinct alternatives. The four others retain a single implementation. This choice precedes the relevance check. The final ranker still compares at most two challengers against the sixth draft, without seeing private scores.
 
+### Choose a signal-based implementation
+
+For the 14 DNN and generative retrieval tasks, the [signal block researcher](../examples/researchers/signal_blocks/) keeps the same full library and offers two implementations for each task. The original reviewed block and the new block share the same paper anchor. The agent chooses at most one in adaptation. It compiles just that implementation as a direct model and a residual. A fresh reviewer checks task, plan and mechanism fit. A final blind vote decides whether one of the surviving proposals should replace the sixth draft.
+
+```python
+from examples.researchers.signal_blocks import run
+
+
+def run_signals(task_id, reader, decide, draft):
+    return run(task_id, reader=reader, decide=decide, draft=draft)
+```
+
+For **DNN scarcity**, the new block compares each item with the best other item along each attribute. When an item leads, the runner-up sets the reference. A bounded parameter controls how much a deficit matters. A separate feature tracks overall quality. The scorer shares its weights across the slate.
+
+For **GR follow-through**, the new pointer assigns attention to transitions, using source dwell and destination satisfaction. It combines visits to the same item and keeps a broad fallback distribution. The first event has no observed predecessor, so the transition pointer cannot select it directly. The original implementation gives that event a neutral predecessor instead.
+
+These are local hypotheses. Comments in the [DNN](../examples/researchers/signal_blocks/dnn.py) and [GR](../examples/researchers/signal_blocks/gr.py) registries link ingredients to [mechanism IDs](../examples/research_memory/data/mechanisms.json). The evidence reader still exposes only `recall` and `reflect`. Additional registry entries do not authorize more training trials. See the [paired comparison with matched Max](../examples/researchers/results/signal_ranked/README.md).
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import

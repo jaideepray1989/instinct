@@ -1,0 +1,7 @@
+group,arm,runs,mechanisms_kept,new,eligible,replaced,won,transferred,confirmed_winners,confirmed,severe,new_replaced,new_won
+all,N,42,0,0,42,23,7,6,1,7,0,0,0
+all,S,42,39,29,42,37,11,8,3,5,0,26,7
+dnn,N,21,0,0,21,14,7,6,1,3,0,0,0
+dnn,S,21,18,10,21,17,3,2,0,2,0,8,0
+gr,N,21,0,0,21,9,0,0,0,4,0,0,0
+gr,S,21,21,19,21,20,8,6,3,3,0,18,7
