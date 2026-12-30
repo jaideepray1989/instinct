@@ -9,6 +9,10 @@ This is a standalone evidence reader for Instinct. It keeps the reusable library
 
 No model training, hosted memory service or API credentials are needed to inspect evidence or replay the diagnostic. A semantic reader is required to answer new free-text questions. The Python library does not contact a provider. You can supply your own coding agent, or connect a callback. Different readers can give different results.
 
+## DNN and GR mechanisms
+
+The [700-record architecture index](mechanisms.md) supports plan-aware retrieval and reflection with source-linked operators, failure modes and controls. It is separate from the historical snapshots below.
+
 ## Researcher interface
 
 [Follow a FiLM example](../../docs/ranked-memory.md#predicting-normalized-load) from a two-plan question through reflection, implementation, ranking and validation.
