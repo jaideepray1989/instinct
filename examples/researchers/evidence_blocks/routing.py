@@ -125,7 +125,9 @@ def probe(task, source):
             if not grads or not all(torch.isfinite(g).all() for g in grads):
                 raise ValueError(f"Missing or nonfinite gradient for {name}")
             gradients[name] = max(g.abs().max().item() for g in grads)
-            if gradients[name] == 0:
+            # Identical initial predictions give the mixing weight zero gradient.
+            # Both experts can still learn and then disagree on later batches.
+            if name != "route" and gradients[name] == 0:
                 raise ValueError(f"No ranking gradient for {name}")
         return {"parameters": parameters, "buffers": buffers, "gradients": gradients}
 
