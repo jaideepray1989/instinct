@@ -148,6 +148,38 @@ def run_ranked(task_id, reader, decide, draft):
 
 **Operational limits.** The general ranker validates vote structure. A stale vote can still use the right labels for the wrong programs. The demo checks the recorded context and program keys before reusing its vote. For a live integration, bind cached replies to the full request, validate profile outputs and handle transport failures in the callbacks. An unhandled `ConnectionError` can interrupt a session. Run untrusted programs in an isolated environment with no secrets or evaluator access. See [security guidance](../SECURITY.md).
 
+### Try the calibrated implementations
+
+To change the implementation of 15 paper-based hypotheses, import
+`calibrated_blocks` from `examples.researchers` and pass
+`reviewed_blocks=calibrated_blocks.BLOCKS[task_id]` in the example above.
+Keep the same policy, reader, draft generator and reviewer. To list the
+changed tasks, run the following command.
+
+```bash
+python -c 'from examples.researchers.calibrated_blocks import REVISED; print(*sorted(REVISED), sep="\n")'
+```
+
+Each family below changes five of its seven tasks. The other 20 tasks share
+the original implementations. Both banks offer 37 blocks across 35 tasks.
+Every replacement uses the same paper ID and the same two attachment modes
+as its predecessor. These architectural details are local hypotheses for
+known tasks. Only the underlying mechanism is attributed to the paper.
+
+| Family | Implementation | What can go wrong |
+|---|---|---|
+| [DNN](../examples/researchers/calibrated_blocks/dnn.py) | Compare each item with the slate average and its strongest rival. The second feature compresses large gaps. Tied leaders have zero margin. | A large gap can carry information that the bounded feature loses. |
+| [GR](../examples/researchers/calibrated_blocks/gr.py) | Learn a bounded attention precision and the odds of copying an item versus a uniform alternative. Sum visit mass for repeated items. | A shared precision can miss changes in uncertainty from session to session. |
+| [Sets](../examples/researchers/calibrated_blocks/sets.py) | Begin at a symmetric statistic and learn a small adjustment. For outlier rejection, compare the trimmed mean and the central ranks. | A small adjustment can leave a biased anchor largely unchanged. |
+
+The memory interface still has only `recall` and `reflect`. The agent uses
+both opening plans, adapts the retained paper, screens relevance, checks the
+program and asks a blind reviewer to rank candidates after four experiments.
+A replacement can use only the sixth slot. When comparing implementations,
+hold the independent drafts fixed and obtain new adaptation, filter and review
+responses for changed programs. The archived votes for the original bank
+apply only to their original requests.
+
 ## What the 35-task study measured
 
 Astra Max supplied the original plans and decisions for seven tasks in each of five families. The stress test held those decisions fixed and used four new evaluations per task. Each evaluation used two held-out panels and three paired refit seeds per panel. Average the four scores per task, then weight all 35 tasks equally. The repeated evaluations share tasks and plans.
