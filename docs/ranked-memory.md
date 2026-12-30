@@ -307,6 +307,49 @@ The independent `cross_initializers=True` option applies only when reflection re
 
 For query **q** and item **x**, the direct score starts at −½‖q − x‖² or q·x. The second option removes the item norm penalty. For example, with q = (1, 0, 0, 0), distance prefers (1, 0, 0, 0) over (2, 0, 0, 0), while alignment prefers the second item. Both learn the full cross matrix. Both residuals start at zero. These starting values are local design choices. The cited paper supports the feature cross. With the option off, the original program and opening schema stay unchanged.
 
+### Tell the researcher which mechanisms it can implement
+
+The [catalogue researcher](../examples/researchers/evidence_blocks/catalogue.py) makes one opening request about two independent plans. The query includes the applicable implementation descriptions and pairs of evidence IDs. A supported pair consists of a general paper anchor and a specific mechanism with its own source. The full library remains searchable. An unsupported idea may still be relevant, but the researcher cannot compile it from free text.
+
+For example, a sequence model may rank a productive visit when the next item is the page **after** that visit. For this gap, the researcher can ask for `pointer` and `gh-left-padding`. Pointer Networks supports attention over input positions. The second record cites NextItNet for a causal convolution with left padding. This local implementation applies the filter to the prefix, attaches its output to the following visit, combines it with satisfaction there and pools the position weights by item. A high dwell on the final page has no observed successor. It cannot vote for an invented thirteenth page.
+
+```python
+from examples.researchers import expanded_ranked
+from examples.researchers.evidence_blocks import catalogue
+
+
+def research(task_id, draft, decide, reader):
+    return catalogue.run(
+        task_id,
+        draft=draft,
+        decide=decide,
+        memory=expanded_ranked.memory(reader),
+    )
+
+
+def control(task_id, draft, decide, author):
+    return catalogue.run(
+        task_id,
+        draft=draft,
+        decide=decide,
+        independent=author,
+    )
+```
+
+Use a fresh session for each call. Supply a trusted pair generator `draft(task_id, released)`, a separate decision callback `decide(packet)`, and either the reader or a trusted independent author. See [the author contract](#keep-an-independent-challenger-available). Read the instructions and return schema in each packet. Keep the contexts for the reader, adapting researcher and reviewer separate. Only locally reviewed code may run. The protocol does not sandbox user programs.
+
+| Stage | What the agent can use |
+| --- | --- |
+| Recall and reflection | The two opening plans, public task information, a list of local implementations for that tensor layout and the selected evidence. Only these two methods call memory. |
+| Adaptation | Both the primary paper and the specific record must survive reflection with the exact reviewed content. The researcher selects at most one implementation and names the plan it addresses. |
+| Relevance | A reviewer inspects the program in standalone and residual form. Reject off-topic changes before a shape, gradient and symmetry check on unlabeled inputs. The control receives its own relevance check. |
+| Ranking | Train four common proposals in pairs. Keep the fifth lead and compare eligible challengers against the sixth backup before training either. The review sees the released history and code. It can keep the backup. |
+| Selection | Apply the regular validation rule after all six attempts. Inspect `result["decisions"][0]["opening"]` for the admission trace and `result["decisions"][2]["review"]` for the vote. |
+
+The seven [slate operators](../examples/researchers/evidence_blocks/slate.py) and eight [event operators](../examples/researchers/evidence_blocks/events.py) share the same menu across tasks of their family. The 15 entries are a reviewed subset of 700 mechanism records. None of the menus takes a task ID. Features, priors and placement are local design choices. General paper support does not establish that those choices work.
+
+See the [paired comparison against equally provisioned Astra Max](../examples/researchers/results/catalogue_ranked/README.md) for all 14 tasks. The catalogue changed 11 of 42 finalists and did not establish an improvement, so this option remains experimental.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
