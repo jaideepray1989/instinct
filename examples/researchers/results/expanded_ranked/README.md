@@ -13,6 +13,8 @@ We compared six policies on seven DNN and seven GR Hard Discovery tasks. Each sc
 
 [Run a public example](../../../../docs/ranked-memory.md#use-the-expanded-library-on-dnn-and-gr) · [Implementation](../../expanded_ranked.py) · [Earlier fixed-template study](../template_memory/README.md)
 
+The [later paired replication](../replication/README.md) used fresh Astra Max decisions and test samples for the single comparison between the full library and matched Max. The two studies report separate results.
+
 ## What explains the difference?
 
 The full library had the highest mean. No comparison passed the prespecified 5% Holm threshold. Against matched Max the raw p-value was 0.032, rising to 0.129 after adjustment. All six policies confirmed improvements on 8 of 42 runs.

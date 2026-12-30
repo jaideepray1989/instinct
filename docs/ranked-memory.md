@@ -12,6 +12,8 @@ The [fixed-template study](../examples/researchers/results/template_memory/READM
 
 The [expanded-library study](../examples/researchers/results/expanded_ranked/README.md) puts the original evidence, the literature supplement and all 700 mechanisms in one search. [Run it offline](#use-the-expanded-library-on-dnn-and-gr) to inspect the decisions on one task.
 
+The [prospective replication](../examples/researchers/results/replication/README.md) compares that same expanded ranker with matched Astra Max on 14 DNN and GR tasks. It uses new decisions and new private samples. The [offline verifier](../examples/researchers/results/replication/verify.py) recomputes the paired comparison from the measured NDCG scores.
+
 ## Run it locally
 
 From the repository root, use Python 3.12 on Linux for the recorded example. Review the [draft programs and recorded replies](../examples/researchers/results/ranked_memory/normalized-load.json) and [tabular blocks](../examples/researchers/ranked_blocks/tabular.py) first. The CPU runner executes Python from the checkout.
