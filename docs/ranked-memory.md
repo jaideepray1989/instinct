@@ -408,6 +408,50 @@ Keep each workflow's training examples separate. Group related tasks outside thi
 
 The ranker learns relative preferences within each menu and gives each historical problem equal weight. Its training target is halfway between the average gain and the smaller seed gain, bounded between zero and the protocol margin. Compare the fitted order with the original vote. A replacement must lead by at least 0.02 normalized units in the full fit and after removing each other problem in turn. This is a sensitivity check. It does not provide a confidence interval. Inspect `audit` for the original vote, number of eligible training tasks, relative scores and smallest lead.
 
+### Write a challenger after four experiments
+
+The experimental [late author](../examples/researchers/evidence_blocks/authored.py) lets the researcher use the first four experiments to write one new architecture for DNN or GR. The original two plans still drive recall. Reflection must retain a paper and a compatible mechanism record together. The memory service has no role in writing code, filtering it or picking winners.
+
+```mermaid
+flowchart TD
+    A[Two opening plans] --> B[Recall and reflect once]
+    A --> C[Run edits 1 to 4 in pairs]
+    B --> D[Author one operator]
+    C --> D
+    E[Untrained fifth plan and backup] --> D
+    D --> F[Review relevance and exact source]
+    F -->|Rejected or no usable branch| G[Keep backup]
+    F -->|Approved| H[Probe standalone and residual variants]
+    H --> I[Rank survivors and backup]
+    G --> J[Run fixed fifth plan and chosen sixth plan]
+    I --> J
+    J --> K[Lock best validation score]
+```
+
+A useful contrast names two inputs that might swap rank. For example, a retrieval model may give the same recency bonus to every item. A paper about position embeddings suggests learning a feature for each event position. A local experiment can let the size of that bonus depend on satisfaction. An older, highly rated visit could then trade places with a recent, moderately rated one. The interaction and its expected benefit remain hypotheses.
+
+```python
+from examples.researchers import expanded_ranked
+from examples.researchers.evidence_blocks import authored
+
+
+def compare_one(task, draft, author, reviewer, approved, reader=None):
+    return authored.run(
+        task,
+        draft=draft,
+        author=author,
+        decide=reviewer,
+        approved_sources=approved,
+        memory=expanded_ranked.memory(reader) if reader is not None else None,
+    )
+```
+
+Use separate researcher contexts for the author, the reviewer receiving `stage="screen"` and the reviewer receiving `stage="review"`. Omit the reader for an independent author with the same experiments. For paired evaluation, replay the same trusted drafts and released histories. The final reviewer sees both the fifth plan and the sixth-slot options before either has trained.
+
+**Trust boundary.** Python execution requires review. Treat proposed code as text. Review the imports, initialization, forward method, memory use and both composed programs in isolation. Provide a task-specific set of SHA-256 digests of the reviewed raw UTF-8 operator strings. For example, use `{authored.digest(reviewed_source)}` and a callback that returns that exact recorded design. Never populate this set automatically from an author response. Empty approvals leave the original backup in place. The draft generator, host programs and callbacks themselves must already be trusted. The structural tests do not sandbox Python.
+
+Read `result["decisions"][-1]["author"]` for the design, source digest, rejection reasons and passing branches. Read `["review"]` on that decision for the ranking and `result["run"]["lock"]` for the validation winner. The [paired study](../examples/researchers/results/authored_ranked/README.md) reports the comparison and the [predeclared conditions](../examples/researchers/results/authored_ranked/PLAN.md) for moving forward.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import

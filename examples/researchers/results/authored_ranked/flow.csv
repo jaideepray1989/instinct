@@ -1,0 +1,7 @@
+arm,group,runs,proposals,approved,offered,voted,direct,residual,challengers,won,both_seeds,beats_backup,distinct,unique_winners,papers,mechanisms
+N,all,42,42,42,42,42,31,8,39,12,9,11,39,12,0,0
+N,dnn,21,21,21,21,21,15,5,20,5,4,4,20,5,0,0
+N,gr,21,21,21,21,21,16,3,19,7,5,7,19,7,0,0
+K,all,42,42,42,41,41,19,13,32,12,5,11,32,12,3,14
+K,dnn,21,21,21,20,20,8,11,19,9,4,8,19,9,2,7
+K,gr,21,21,21,21,21,11,2,13,3,1,3,13,3,1,7
