@@ -32,6 +32,7 @@ Something not working? See [troubleshooting](quickstart.md#troubleshooting).
 
 ## Memory studies
 
+- [Ranking tradeoffs](../benchmark/tradeoffs/README.md) tests memory on 12 pairs of real search and video objectives. [Results by task](../benchmark/tradeoffs/results/README.md)
 - [Ranked memory](ranked-memory.md) follows one paper mechanism from the opening plans to a sixth experiment, with a runnable example and results for 35 tasks.
 - [Four policies on the same tasks](../results/complementary/README.md)
 - [Combined Reflection](../benchmark/combined/README.md) joins paper notes with earlier trials.

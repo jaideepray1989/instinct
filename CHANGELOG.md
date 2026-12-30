@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Added [Ranking Tradeoffs](benchmark/tradeoffs/README.md), a separate suite for 12 two-objective ranking tasks, with a validation-only proposer API and [paired memory results](benchmark/tradeoffs/results/README.md).
+
 * Added [ranked memory](docs/ranked-memory.md) for Hard Discovery, with plan-aware recall, paper-grounded architectures, an offline FiLM example and a 35-task comparison. The six-edit budget and scoring rules are unchanged.
 
 * Added [Resilience](benchmark/harnesses/oss/resilience/README.md) as the default OSS comparison. The same decision must survive an update, with two model proposals and one helper call per request. Use `--difficulty hard` to replay earlier single-plan runs.

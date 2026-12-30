@@ -10,6 +10,13 @@ The [expanded research memory](examples/research_memory/literature.md) includes 
 
 The ranking tasks generate simulated features. [Tutorials](core/tutorial.py) generate their own examples. Neither the assistant package nor the training tasks need the former third-party search graphs, GitHub issue titles, source indexes, embedding caches or recommendation histories.
 
+## Ranking tradeoffs
+
+[Ranking Tradeoffs](benchmark/tradeoffs/README.md) downloads data only on request. The repository contains original evaluation code, model decisions and aggregate measurements. Source records and derived impression packets stay local. Review dataset and mirror terms before downloading or sharing data. Apache-2.0 applies to the original code.
+
+* Microsoft Research, [MSLR-WEB10K](https://www.microsoft.com/en-us/research/project/mslr/). The runner uses the [Parquet mirror](https://huggingface.co/datasets/philipphager/MSLR-WEB10k). The mirror does not specify an open data license.
+* Gao et al., [KuaiRand](https://kuairand.com/), CIKM 2022, [DOI 10.1145/3511808.3557624](https://doi.org/10.1145/3511808.3557624). See the [project license](https://github.com/chongminggao/KuaiRand/blob/main/LICENSE) and [data release](https://zenodo.org/records/10439422). The runner uses [1K logs](https://huggingface.co/datasets/numberbeat6/kuairand) and [mapped metadata](https://huggingface.co/datasets/RuihaoZhang/KuaiRand-1k). It groups logged exposures, computes first-week histories and transforms feedback into ranking gains.
+
 ## Harness optimization
 
 The [harness suite](benchmark/harnesses/README.md) and [architecture selection study](benchmark/harness/README.md) use separately installed [GEPA](https://github.com/gepa-ai/gepa) (MIT) and [Google Research Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191) (Apache-2.0). The release includes GPT-6 Luna’s rankings of Instinct architecture options. The optimizer packages and model weights are external.

@@ -31,6 +31,13 @@ INCLUDE = {
     ".github/ISSUE_TEMPLATE/": "benchmark.md bug_report.md",
     ".github/workflows/": "autoresearch.yml release.yml test.yml",
     "benchmark/": ".gitignore README.md",
+    "benchmark/tradeoffs/": """
+        README.md PROTOCOL.md __init__.py __main__.py custom.py data.py experiment.py
+        metrics.py models.py policy.py report.py requirements.txt suite.py
+    """,
+    "benchmark/tradeoffs/results/": """
+        README.md audit.jsonl locks.jsonl scores.jsonl tradeoffs.svg
+    """,
     "benchmark/harness/": """
         README.md __init__.py __main__.py data.py discovery.csv evolution.py experiment.py
         google.py policy.py prepare.py ranking.py rankings.json refit.py report.py requirements.txt
@@ -376,7 +383,7 @@ INCLUDE = {
         test_research_literature.py test_research_memory.py test_routed_architecture.py
         test_routing_components.py test_routing_results.py test_scorecard.py
         test_signal_results.py test_slate_operators.py test_template_memory.py
-        test_training_agreement.py test_tutorial.py test_unified_scorecard.py
+        test_tradeoffs.py test_training_agreement.py test_tutorial.py test_unified_scorecard.py
         test_utility_scorecard.py
     """,
 }

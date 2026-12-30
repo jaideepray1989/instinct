@@ -32,6 +32,11 @@ def main():
         "replay", help="verify locks and report the saved study offline"
     )
     replay.add_argument("directory", nargs="?", type=Path, default=RESULTS)
+    replay.add_argument(
+        "--task",
+        choices=[t.name for t in TASKS],
+        help="show both outcomes at each priority",
+    )
     args = p.parse_args()
     if args.action == "list":
         for task in TASKS:
@@ -56,7 +61,7 @@ def main():
     else:
         from .report import replay
 
-        print(replay(args.directory))
+        print(replay(args.directory, args.task))
 
 
 if __name__ == "__main__":

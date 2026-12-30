@@ -37,7 +37,10 @@ PARTS = ("train", "validation", "test")
 
 def verify(path, expected):
     with path.open("rb") as source:
-        if hashlib.file_digest(source, "sha256").hexdigest() != expected:
+        checksum = hashlib.sha256()
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            checksum.update(block)
+        if checksum.hexdigest() != expected:
             raise ValueError(f"Unexpected SHA-256 for {path.name}")
 
 

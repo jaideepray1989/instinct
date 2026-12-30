@@ -58,10 +58,13 @@ This is one selected success from a GPT-6.3 Astra High calibration run. [Read ho
 | name the cause of a bottleneck, then repair it? | [Diagnosis](benchmark/autoresearch/diagnosis/README.md) | 50 tasks |
 | beat a strong model within six edits? | [Hard Discovery](benchmark/autoresearch/discovery/README.md) | 50 tasks |
 | predict whether two changes work together? | [Interactions](benchmark/autoresearch/interactions/README.md) | 40 tasks |
+| balance competing goals in a single ranking? | [Ranking Tradeoffs](benchmark/tradeoffs/README.md) | 12 pairs |
 | improve a reusable prompt and tool policy? | [Harness Optimization](benchmark/harnesses/README.md) | 12 harnesses |
 | rank ideas that were tested in the past? | [Research Proposals](benchmark/proposals/README.md) | 178 cases |
 
 The first six suites contain **240 trainable tasks**, and every model trains on a CPU. Research Proposals trains nothing and is scored separately. You can [browse its cases](benchmark/proposals/cases/README.md) by goal and architecture family.
+
+**Ranking Tradeoffs** uses real search queries and video logs. Compare relevance with dwell time or clicks with long views. Run `python -m benchmark.tradeoffs replay` to see [the held-out memory comparison](benchmark/tradeoffs/results/README.md) offline. This suite is scored separately from the 240 architecture tasks.
 
 In **Harness Optimization**, each task gives the researcher a starting harness to improve. GEPA and a supervised adaptation of Harness² each return one prompt and tool policy per harness. Six harnesses use the architecture problems. Six [OSS tool-use harnesses](benchmark/harnesses/oss/README.md) use BFCL, API-Bank and When2Call. The default [Resilience setting](benchmark/harnesses/oss/resilience/README.md) requires a valid plan before and after a configuration change. Each harness has one helper call to share between the two plans. Run `python -m benchmark.harnesses list` to see all 12 jobs and `python -m benchmark.harnesses replay` to compare policies offline.
 

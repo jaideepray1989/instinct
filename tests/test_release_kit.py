@@ -36,6 +36,9 @@ class ReleaseKit(unittest.TestCase):
             "benchmark/proposals/archive/release-archives/import.zip",
             "benchmark/autoresearch/results/pack/manifest.json",
             "benchmark/autoresearch/results/private.jsonl",
+            "benchmark/tradeoffs/train.parquet",
+            "benchmark/tradeoffs/gallery-test.npz",
+            "benchmark/tradeoffs/results/raw.csv",
             "examples/research_memory/diagnostics/new-run.json",
             "examples/research_memory/data/unreviewed.json",
             "examples/research_memory/paired/private/pack.json",
@@ -51,6 +54,8 @@ class ReleaseKit(unittest.TestCase):
         self.assertFalse(names & forbidden)
         self.assertIn("benchmark/proposals/oss/data/measurements.jsonl", names)
         self.assertIn("examples/architecture_example.py", names)
+        self.assertIn("benchmark/tradeoffs/results/locks.jsonl", names)
+        self.assertIn("benchmark/tradeoffs/results/scores.jsonl", names)
         self.assertIn("core/memory/research.py", names)
         self.assertIn("examples/research_memory/data/cards.json", names)
         self.assertIn("examples/research_memory/diagnostics/design.sha256", names)
