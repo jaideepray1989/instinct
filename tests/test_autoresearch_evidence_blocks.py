@@ -209,3 +209,95 @@ class RoutingTests(TestCase):
                 for mode in ("direct", "residual"):
                     with self.subTest(name=block.name, mode=mode):
                         policy.probe(t, reserve.compose(state, block, mode))
+
+    def test_independent_fallback_and_citation_boundary(self):
+        from unittest.mock import Mock
+
+        block = policy.implementations("dnn", (16, 8))[0]
+        author = Mock(
+            return_value={
+                "source": block.source,
+                "hypothesis": "Test a learned prototype distance.",
+                "target": "fixed_lead",
+                "evidence": "Four shared query fields per row.",
+            }
+        )
+        memory = expanded_ranked.memory(self.reader)
+        bank = policy.prepare(
+            self.task,
+            self.state,
+            self.drafts,
+            memory=memory,
+            decide=self.decide,
+            independent=author,
+        )
+        self.assertTrue(bank.candidates)
+        author.assert_not_called()
+        self.retained = ["deepsets"]
+        self.events.clear()
+
+        def decide(packet):
+            self.events.append(packet["stage"])
+            if packet["stage"] == "screen":
+                self.assertNotIn("reflection", packet)
+                self.assertIsNone(packet["mechanism"])
+                self.direct = packet["options"]["independent.direct"]
+                return {
+                    k: [k.endswith("direct"), "Check the prototype alone."]
+                    for k in packet["options"]
+                }
+            opts = packet["candidates"]
+            return {
+                "order": sorted(opts, key=lambda key: opts[key] != self.direct),
+                "clear": True,
+                "reasons": {k: "Scripted comparison." for k in opts},
+            }
+
+        bank = policy.prepare(
+            self.task,
+            self.state,
+            self.drafts,
+            memory=memory,
+            decide=decide,
+            independent=author,
+        )
+        first, second = author.call_args.args
+        self.assertEqual(first, self.state)
+        self.assertEqual(list(second.values()), self.drafts)
+        self.assertNotIn("reflection", first)
+        self.assertEqual(list(bank.candidates), ["independent.direct"])
+        state = dict(self.state, through=4, observations=[{}, {}])
+        pair, trace = reserve.select(
+            bank, state, self.drafts, decide=decide, middle=True, require_clear=True
+        )
+        self.assertEqual(self.events, ["recall", "reflect", "screen", "review"])
+        self.assertEqual(pair[0], self.drafts[0])
+        self.assertEqual(pair[1]["source"], self.direct)
+        self.assertEqual(trace["grounding"]["origin"], "independent")
+        self.assertNotIn("paper", trace["grounding"])
+        self.assertEqual(pair[1]["hypothesis"], author.return_value["hypothesis"])
+
+    def test_independent_fallback_fails_closed_before_execution(self):
+        from unittest.mock import Mock
+
+        self.retained = ["deepsets"]
+        author = Mock(
+            return_value={
+                "source": "this is not executable",
+                "hypothesis": "A learned distance.",
+                "target": "fixed_lead",
+                "evidence": "Four attributes.",
+            }
+        )
+        with patch.object(policy, "probe") as probe:
+            bank = policy.prepare(
+                self.task,
+                self.state,
+                self.drafts,
+                memory=expanded_ranked.memory(self.reader),
+                decide=lambda _: {},
+                independent=author,
+            )
+            self.assertFalse(bank.candidates)
+            self.assertIn("Incomplete", bank.trace["fallback"]["reason"])
+            probe.assert_not_called()

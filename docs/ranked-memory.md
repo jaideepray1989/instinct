@@ -259,6 +259,21 @@ The researcher logs the source record and local adaptation in `result["decisions
 
 In a [transfer study on 14 separately authored problems](../examples/researchers/results/operator_transfer/README.md), the memory agent scored 36.156 versus 43.854 for matched Max. Only three operator IDs were available across 42 openings. None of the nine trained memory challengers became a finalist. Keep this policy experimental.
 
+#### Keep an independent challenger available
+
+After the transfer study, we added an optional `independent` callback to `evidence_blocks.run`. It receives copies of the untouched public state and both independent drafts only when no grounded candidate survived. It sees no retrieval results. It can abstain with an empty dictionary or supply one operator with these fields.
+
+| Field | Meaning |
+| --- | --- |
+| `source` | Operator-reviewed Python implementing a trainable `Correction` with a `readout`, under the same trust boundary as `draft` |
+| `target` | The plan it addresses, either `fixed_lead` or `replaceable_backup` |
+| `hypothesis` | A testable change and its risk |
+| `evidence` | A descriptive observation from the public training inputs |
+
+Pass the callable with `independent=author`. The separate `decide` stage named `screen` checks each attachment against both plans before probing. It must return each option ID mapped to `[boolean, reason]`. It cannot supply source. Only reviewed code can run locally. The subsequent blind comparison, retirement rule, budget and validation lock stay unchanged. Independent candidates have an explicit origin and no paper attribution. When the callback is omitted, the original behavior remains available for reproducibility.
+
+The [post-study input check](../examples/researchers/results/operator_transfer/fallback-check.csv) matched the independent fourth-edit review packets in all 24 openings with no memory candidates. The other 18 kept their original candidates. The fallback has no held-out score.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import

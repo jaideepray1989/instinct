@@ -438,7 +438,11 @@ def select(
     )
     proposal = {
         "source": pool[winner],
-        "hypothesis": grounding.hypothesis(proof),
+        "hypothesis": (
+            chosen["independent_hypothesis"]
+            if proof.get("origin") == "independent"
+            else grounding.hypothesis(proof)
+        ),
         "card": plan["card"],
         "idea": winner + " " + plan["block"],
         "grounding": deepcopy(proof),

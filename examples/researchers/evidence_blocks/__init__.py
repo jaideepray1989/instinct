@@ -5,6 +5,7 @@ from functools import partial
 
 from .. import reserve
 from ..early_blocks import gains
+from . import fallback
 from .pins import PINS
 
 
@@ -65,11 +66,11 @@ def probe(task, source):
     return result
 
 
-def prepare(task, state, drafts, *, memory, decide):
+def prepare(task, state, drafts, *, memory, decide, independent=None):
     """Restrict code to both the verified paper and the exact reflected record."""
     if task.family != state["family"] or state["metric"] != "ndcg@10":
         raise ValueError("Mismatched ranking interface")
-    return reserve.prepare(
+    bank = reserve.prepare(
         state,
         drafts,
         blocks=implementations(task.family, state["input"]),
@@ -77,6 +78,9 @@ def prepare(task, state, drafts, *, memory, decide):
         decide=decide,
         check=partial(probe, task),
         record_hashes=PINS,
+    )
+    return fallback.offer(
+        bank, state, drafts, independent, decide, partial(probe, task)
     )
 
 
@@ -97,8 +101,8 @@ def retire(bank, record, leader, challenger):
     }
 
 
-def run(task_id, *, memory, draft, decide):
-    """Use only trusted local draft code. No extra fits or private feedback."""
+def run(task_id, *, memory, draft, decide, independent=None):
+    """Use trusted local draft and independent code. No extra fits or private feedback."""
     from benchmark.autoresearch import challenge, engine, study
 
     from .. import agent_run
@@ -114,7 +118,14 @@ def run(task_id, *, memory, draft, decide):
         if len(drafts) != 2:
             raise ValueError("Expected a pair of independent drafts")
         if turn == 0:
-            bank = prepare(task, state, drafts, memory=memory, decide=decide)
+            bank = prepare(
+                task,
+                state,
+                drafts,
+                memory=memory,
+                decide=decide,
+                independent=independent,
+            )
             pair, trace = drafts, bank.trace
         else:
             pair, trace = reserve.select(

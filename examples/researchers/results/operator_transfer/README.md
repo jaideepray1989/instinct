@@ -56,6 +56,10 @@ The memory agent could implement a retained mechanism in 22 of 42 runs, down fro
 
 The practical issue is the loss of a task-specific implementation slot. The same independently written challenger should remain available when memory has no suitable implementation. A new comparison would need to match the number of candidate proposals and blind reviews. This recommendation is a hypothesis.
 
+### Follow-up implementation check
+
+The [optional independent fallback](../../../../docs/ranked-memory.md#keep-an-independent-challenger-available) was added after scoring. We replayed the 42 opening packets, with the same independent author and review responses from the control arm. In all 24 openings with an empty bank the fallback reproduced the independent fourth-edit review request, including program text, observations, anonymous labels, lead and backup. The other 18 candidate sets were untouched. See [the routing log](fallback-check.csv). No new study scores were calculated. The table above describes the frozen, pre-fallback implementation.
+
 ## Evaluation and audit
 
 The [protocol](PLAN.md) fixes the contrast, budgets and analysis. Each fit uses 2,048 training and 1,024 validation requests. Each draw has two independent test panels of 4,096 examples apiece and three refits per panel. All 84 finalists were locked before private scoring. The score is 100 times the smaller of the two headroom fractions, with −100 for a severe regression. Higher is better. The observations are 14 paired task differences averaged over three draws per task. Related tasks, shared authors and model weights limit the assumptions of independent symmetric differences. Draw and family results are descriptive.
