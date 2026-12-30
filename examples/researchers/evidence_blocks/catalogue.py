@@ -66,7 +66,9 @@ def prepare(task, state, drafts, *, decide, memory=None, independent=None):
     )
 
 
-def run(task_id, *, draft, decide, memory=None, independent=None):
+def run(
+    task_id, *, draft, decide, memory=None, independent=None, compose_after_four=False
+):
     """Protect five independent edits. Rank the final backup before edit five."""
     from benchmark.autoresearch import challenge, engine, study
 
@@ -85,12 +87,20 @@ def run(task_id, *, draft, decide, memory=None, independent=None):
             raise ValueError("Expected two proposals")
         trace = {"drafts": deepcopy(list(pair))}
         if turn == 0:
+            opening = deepcopy(pair)
             bank = prepare(
                 task, state, pair, decide=decide, memory=memory, independent=independent
             )
             trace["opening"] = bank.trace
         if turn == 2:
-            pair, trace["review"] = reserve.select(bank, state, pair, decide=decide)
+            if compose_after_four:
+                from . import composition
+
+                pair, trace["review"] = composition.select(
+                    task, bank, state, opening, pair, decide=decide
+                )
+            else:
+                pair, trace["review"] = reserve.select(bank, state, pair, decide=decide)
         for proposal in pair:
             trial = study.attempt(
                 session, {"source": proposal["source"]}, proposal["hypothesis"]
