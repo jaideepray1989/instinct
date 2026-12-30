@@ -229,6 +229,34 @@ After each pair, the researcher compares improvements against the incumbent sepa
 
 This policy changes final selection as well as generation. A candidate must improve on the incumbent on both seeds. Among improvements within 0.005 NDCG of the best weaker-seed gain, it favors tighter constraints and smaller models. See the [matched evaluation](../examples/researchers/results/early_ranked/README.md) for results and limitations.
 
+### Choose code from the reflected mechanism
+
+[Source-bound ranking](../examples/researchers/evidence_blocks/) is an opt-in DNN and GR agent. It supports the slate and two-token retrieval interfaces. The same list of reviewed operators is available for every task with a given input layout. The agent first asks about the two independent plans. A paper and the corresponding mechanism record must both survive reflection, with the reviewed contents intact. A changed source requires a fresh review. Arbitrary code from the knowledge base or the reviewer cannot enter the model.
+
+```python
+from examples.researchers import evidence_blocks, expanded_ranked
+
+
+def run_with_mechanisms(task_id, reader, draft, decide):
+    return evidence_blocks.run(
+        task_id,
+        memory=expanded_ranked.memory(reader),
+        draft=draft,
+        decide=decide,
+    )
+```
+
+The trusted `draft(task_id, released)` callback supplies two distinct independent programs per pair. Each has `source`, `idea` and `hypothesis`. The reader handles recall and reflection once. The agent asks `decide` to adapt a retained operator to a named plan, then uses a separate relevance review of the actual code. Follow the schema in each request. The agent can abstain at every stage.
+
+| Experiments | Agent behavior |
+| --- | --- |
+| 1 and 2 | Preserve both independent drafts. Prepare the reviewed candidates without fitting them. |
+| 3 and 4 | Keep the lead. Rank the backup and eligible challengers anonymously. Only a clear preference can displace the backup. |
+| 5 and 6 | Keep the lead. Repeat the comparison over untried candidates. Drop both versions of a mechanism if edit four failed to beat the prior leader on either validation seed. |
+| Selection | Use the standard validation leader, with the benchmark tie rule. |
+
+The researcher logs the source record and local adaptation in `result["decisions"][0]["grounding"]` when a design is proposed. Inspect the review, program fingerprints and any fourth-edit retirement in later decisions. See [operator checks and recorded coverage](../examples/researchers/results/evidence_blocks/README.md) for limitations.
+
 ### Try the calibrated implementations
 
 To change the implementation of 15 paper-based hypotheses, import
