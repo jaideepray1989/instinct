@@ -11,6 +11,8 @@ The 156 sources include 153 papers and three engineering posts. A source may sup
 
 For example, `ds-order-shortfall` sums squared positive deficits. `ds-order-bottleneck` is a proposed variation that penalizes the worst deficit. These give different predictions when several small violations compete against one large violation. Only the former operation is attributed directly to the [order-embeddings paper](https://arxiv.org/abs/1511.06361).
 
+See the [independent validation panel](mechanism_checks/README.md) for the question design, exact evidence matching, and reflection results.
+
 ## Query the index
 
 Use the checkout with Python 3.12. Supply a callback which receives one JSON-compatible dictionary and returns a parsed JSON object. Each stage needs a separate reader context. The library performs no downloads, model calls outside that callback, or candidate execution.
