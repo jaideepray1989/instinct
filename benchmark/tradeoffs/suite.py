@@ -52,7 +52,7 @@ SETTINGS = {
         "delivery",
         (8, 3),
         ("late", "poor_review", "wait", "dispatch", "transit"),
-        ((0, 1), (2, 1), (3, 4), (0, 3)),
+        ((3, 1), (2, 1), (3, 4), (0, 3)),
     ),
 }
 SIZES = {k: v.size for k, v in SETTINGS.items()}
