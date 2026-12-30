@@ -4,7 +4,7 @@
 
 This is a standalone evidence reader for Instinct. It keeps the reusable library separate from candidate code, case shortlists, evaluation questions and held-out outcomes. It supports two distinct sources.
 
-- Literature notes describe a mechanism, its intended setting, a proposed test, a limitation and a paper URL. The 66 notes refer to 64 arXiv papers. Two papers have separate domain-specific notes.
+- The original literature notes describe a mechanism, its intended setting, a proposed test, a limitation and a paper URL. The 66 notes refer to 64 arXiv papers. Two papers have separate domain-specific notes.
 - Synthetic experiment records come from 51 Search and Transfer tasks. The loader turns 544 paired validation comparisons into 255 groups with a common task, intervention and option pair. The groups keep per-seed gains and trial IDs, including negative evidence.
 
 No model training, hosted memory service or API credentials are needed to inspect evidence or replay the diagnostic. A semantic reader is required to answer new free-text questions. The Python library does not contact a provider. You can supply your own coding agent, or connect a callback. Different readers can give different results.
@@ -26,6 +26,31 @@ def evidence_for(question, complete_json):
 ```
 
 Give each reader call a fresh context with just its JSON packet and return the parsed JSON response. For the installed package, import `ResearchMemory` from `instinct_core.memory.research`. The two evidence files live in this checkout. The older experiment ledger remains a separate facility.
+
+## Use the expanded literature
+
+[Browse the full source index](literature.md) for 122 papers and 20 engineering posts. The optional supplement adds 78 sources. It extends the same question and reflection pipeline without changing the original diagnostic or the paired experiment history.
+
+```python
+from pathlib import Path
+
+from core.memory.research import ResearchMemory
+
+
+def expanded_memory(complete_json):
+    data = Path("examples/research_memory/data")
+    return ResearchMemory(data, reader=complete_json, supplement=data / "literature.json")
+```
+
+Pass the result as `memory` to the ranked researcher. Include both untested opening plans in the question, then adapt the retained evidence and check the proposal for relevance. The reader can return up to four references. Keep the primary paper for each applicable mechanism and add supporting sources only for concrete gaps. A post can suggest an implementation detail, a failure mode or a control. Only reviewed paper mechanisms can authorize code in the ranked agent. Empirical comparisons come exclusively from the existing history.
+
+```sh
+KB=examples/research_memory/data
+python -m core.memory.knowledge "$KB" --supplement "$KB/literature.json" record covisit
+python -m core.memory.knowledge "$KB" --supplement "$KB/literature.json" catalog
+```
+
+Use the same supplement for every stage of a request. Snapshot checks reject stale selections, changed evidence and reused identifiers. The reader works offline with the supplied notes and never downloads the linked material. To add your own notes, supply one JSON object keyed by unique IDs using the same fields as the bundled supplement. Use `kind` equal to `paper` for an arXiv abstract URL or `blog` for a direct HTTPS article URL. Give each engineering post a publisher and section. Keep hypotheses separate from published findings.
 
 ## Operator tools for inspecting packets
 
@@ -60,6 +85,8 @@ A historical ID such as `H019` is local to its snapshot. Prefix it with a minus 
 The loader rejects duplicate trial pairs, nonfinite values and incomplete seed pairs. The response checker rejects unfamiliar IDs, duplicate or reversed duplicates, stale packets and sources borrowed from another question. Checksums detect accidental changes, they do not authenticate an author or execution time. A passing structural check cannot establish that a written claim is true or that subsequent model code implements the stated mechanism.
 
 ## Reproduce the diagnostic
+
+The archived diagnostic covers the original 66 notes. Its original design manifest remains intact. Replay pins the compatible loader separately and verifies the complete sequence of original retrieval and reflection packets against a digest from the original loader. These historical scores do not measure precision or recall on the expanded library.
 
 ```sh
 python -m examples.research_memory.diagnose --out results-local

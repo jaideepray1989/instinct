@@ -10,11 +10,20 @@ from pathlib import Path
 from statistics import mean
 
 from core.memory.knowledge import Knowledge, _load
+from core.memory.records import encode
 
 HERE = Path(__file__).resolve().parent
 DIAG = HERE / "diagnostics"
 ROOT = HERE.parents[1]
 METHODS = ("bm25", "recall", "citations")
+
+
+# The design manifest identifies the source at collection time. The optional
+# literature loader preserves the archived packets. Pin both its source and
+# the packets generated with the original loader at a3a8222.
+ORIGINAL_LOADER = "2d90c8ba434ceec22ae09cc39dc90d06124ed46d7e02a88b8bd97471bd6912c9"
+REPLAY_LOADER = "eda39e23740d7c683280ffc6277082f8250f1947c7e96c890049b11bb7a1b9e8"
+ARCHIVED_PACKETS = "c9e13fe50dec2b0e340fe443b5798966f16d808598255bc5b7673ef0ab515148"
 
 
 def verify():
@@ -40,6 +49,10 @@ def verify():
         for row in entries:
             digest, name = row.split("  ", 1)
             path = (ROOT / name).resolve()
+            if name == "core/memory/knowledge.py":
+                if digest != ORIGINAL_LOADER:
+                    raise ValueError("Changed original reader manifest")
+                digest = REPLAY_LOADER
             if (
                 not path.is_relative_to(ROOT)
                 or hashlib.sha256(path.read_bytes()).hexdigest() != digest
@@ -217,6 +230,7 @@ def replay(fresh=None):
     if fresh is not None:
         recall, reflect, grades = fresh_outputs(fresh, gold)
     questions = {k: r["query"] for k, r in gold.items()}
+    packets = hashlib.sha256()
     baseline = kb.lexical(questions)
     rows = []
     for start in range(0, len(gold), 25):
@@ -224,6 +238,7 @@ def replay(fresh=None):
         p = kb.request({k: questions[k] for k in keys})
         s = {k: recall[k] for k in keys}
         review = kb.review(p, s)
+        packets.update(encode([p, review]).encode())
         answers = kb.resolve(p, s, review, {k: reflect[k] for k in keys})
         for k, r in answers.items():
             targets = gold[k]["ids"]
@@ -266,6 +281,8 @@ def replay(fresh=None):
             label: summarize([r for r in rows if r[field] == label])
             for label in sorted({r[field] for r in rows})
         }
+    if fresh is None and packets.hexdigest() != ARCHIVED_PACKETS:
+        raise ValueError("Changed archived reader packets")
     return rows, stats
 
 

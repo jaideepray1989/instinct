@@ -27,8 +27,8 @@ class ResearchMemory:
 
     __slots__ = ("_kb", "_reader")
 
-    def __init__(self, folder, reader):
-        self._kb = Knowledge.load(folder)
+    def __init__(self, folder, reader, *, supplement=None):
+        self._kb = Knowledge.load(folder, supplement=supplement)
         self._reader = reader
 
     def _prepare(self, request, selected):

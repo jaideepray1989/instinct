@@ -6,6 +6,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from ..search import BM25
 from .records import encode, number, text
@@ -117,13 +118,54 @@ def _group(rows):
     return {k: (metrics[k[0]], sorted(v)) for k, v in sorted(out.items())}
 
 
+def _valid_link(note):
+    """Only bibliographic HTTPS links. Reading a snapshot never fetches a URL."""
+    kind, url = note.get("kind", "paper"), note.get("url")
+    if not text(url):
+        return False
+    if kind == "paper":
+        return bool(
+            re.fullmatch(r"https://arxiv.org/abs/[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?", url)
+        )
+    if kind != "blog" or any(c.isspace() or c in "<>\\|" for c in url):
+        return False
+    try:
+        u = urlsplit(url)
+        return bool(
+            u.scheme == "https"
+            and u.hostname
+            and u.netloc == u.hostname
+            and "." in u.hostname
+            and not u.hostname.endswith("arxiv.org")
+            and u.path.strip("/")
+            and not u.fragment
+            and not u.query
+            and _key(note.get("publisher"))
+            and _key(note.get("section"))
+        )
+    except ValueError:
+        return False
+
+
 class Knowledge:
     """A read-only memory snapshot. The caller supplies a semantic reader."""
 
     @classmethod
-    def load(cls, folder):
+    def load(cls, folder, *, supplement=None):
+        """Extend frozen notes with an explicit, non-overwriting literature file."""
         root = Path(folder)
-        return cls(_load(root / "cards.json"), _load(root / "comparisons.json"))
+        cards = _load(root / "cards.json")
+        if supplement is not None:
+            extra = _load(supplement)
+            _require(
+                isinstance(cards, dict) and isinstance(extra, dict) and extra,
+                "Expected a nonempty literature supplement",
+            )
+            _require(
+                not cards.keys() & extra.keys(), "A supplement cannot replace evidence"
+            )
+            cards.update(extra)
+        return cls(cards, _load(root / "comparisons.json"))
 
     def __init__(self, cards, rows):
         _require(
@@ -138,18 +180,23 @@ class Knowledge:
                 and all(
                     text(c.get(k)) for k in ("idea", "title", "check", "limit", "url")
                 )
-                and re.fullmatch(
-                    r"https://arxiv.org/abs/[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?", c["url"]
-                )
+                and _valid_link(c)
+                and all(_key(c[k]) for k in ("publisher", "section") if k in c)
                 and isinstance(c.get("families"), list)
                 and c["families"]
                 and all(_key(v) for v in c["families"]),
-                f"Invalid paper note {key}",
+                f"Invalid literature note {key}",
             )
             self._cards[key] = {
                 k: c[k] for k in ("title", "idea", "check", "limit", "url")
             }
             self._cards[key]["families"] = sorted(set(c["families"]))
+            # Preserve the original normalized paper representation and digests.
+            if c.get("kind") == "blog":
+                self._cards[key]["kind"] = "blog"
+            for field in ("publisher", "section"):
+                if field in c:
+                    self._cards[key][field] = c[field]
         self._history = {
             f"H{i:03}": (key, x) for i, (key, x) in enumerate(_group(rows).items(), 1)
         }
@@ -157,11 +204,17 @@ class Knowledge:
 
     def catalog(self):
         """Return scope and interventions only. No validation scores enter recall."""
-        lines = ["Papers · ID | scope | title | mechanism"]
+        extended = any(c.get("kind") == "blog" for c in self._cards.values())
+        lines = [
+            "Literature · ID | scope | title | mechanism"
+            if extended
+            else "Papers · ID | scope | title | mechanism"
+        ]
         for k, c in self._cards.items():
-            lines.append(
-                " | ".join([k, ",".join(c["families"]), c["title"], c["idea"]])
-            )
+            title = c["title"]
+            if c.get("kind") == "blog":
+                title = f"[Engineering post · {c['publisher']}] {title}"
+            lines.append(" | ".join([k, ",".join(c["families"]), title, c["idea"]]))
         lines.append(
             "Observed interventions · source task / varied axis / option pairs"
         )
@@ -191,9 +244,11 @@ class Knowledge:
         """Resolve a local ID to a stable source, preserving direction and trial provenance."""
         _require(text(key), "Missing source ID")
         if key in self._cards:
-            return dict(
-                kind="paper", source=key, **json.loads(encode(self._cards[key]))
-            )
+            return {
+                "kind": "paper",
+                "source": key,
+                **json.loads(encode(self._cards[key])),
+            }
         token = key.removeprefix("-")
         _require(token in self._history, f"Unknown source {key}")
         (t, axis, left, right), (metric, rows) = self._history[token]
@@ -315,6 +370,9 @@ def main():
     parser.add_argument(
         "folder", type=Path, help="Folder with cards.json and comparisons.json"
     )
+    parser.add_argument(
+        "--supplement", type=Path, help="Optional additional literature JSON"
+    )
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("catalog")
     for action, fields in (
@@ -327,7 +385,7 @@ def main():
         for field in fields:
             cmd.add_argument(field)
     args = parser.parse_args()
-    kb = Knowledge.load(args.folder)
+    kb = Knowledge.load(args.folder, supplement=args.supplement)
     if args.action == "catalog":
         print(kb.catalog())
         return
