@@ -29,6 +29,8 @@ Give each reader call a fresh context with just its JSON packet and return the p
 
 ## Use the expanded literature
 
+[See the 35-task evaluation](../researchers/results/expanded_memory/README.md) with 105 matched draws per policy and an audit of which sources reached adaptation.
+
 [Browse the full source index](literature.md) for 122 papers and 20 engineering posts. The optional supplement adds 78 sources. It extends the same question and reflection pipeline without changing the original diagnostic or the paired experiment history.
 
 ```python
