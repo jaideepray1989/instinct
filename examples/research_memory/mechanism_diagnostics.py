@@ -1,6 +1,7 @@
 """Recompute the independent reader metrics from the archived evidence decisions."""
 
 import json
+import random
 from collections import Counter
 from pathlib import Path
 
@@ -17,6 +18,18 @@ CHECKS = BASE / "mechanism_checks"
 DATA = BASE / "data/mechanisms.json"
 
 
+def sampled_targets(records, part):
+    """Reconstruct the stratified draw used by one question writer."""
+    rng = random.Random("instinct-700-blind-23/" + part)
+    pool = sorted(key for key in records if key.startswith(part + "-"))
+    chosen = []
+    for basis, limit in (("blog", 2), ("adaptation", 6)):
+        eligible = [key for key in pool if records[key]["basis"] == basis]
+        chosen.extend(rng.sample(eligible, min(limit, len(eligible))))
+    chosen.extend(rng.sample([k for k in pool if k not in chosen], 34 - len(chosen)))
+    return set(chosen)
+
+
 def replay():
     panel = _load(CHECKS / "panel.json")
     records = read_records(DATA)
@@ -28,6 +41,17 @@ def replay():
         or Counter(len(c["gold"]) for c in cases) != {0: 20, 1: 112, 2: 12}
     ):
         raise ValueError("Invalid panel or changed mechanism snapshot")
+    for part in ("ds", "dx", "gg", "gh"):
+        batch = [c for c in cases if c["id"].startswith(part + "-")]
+        targets = [target for c in batch for target in c["gold"]]
+        if (
+            len(batch) != 36
+            or len(targets) != 34
+            or set(targets) != sampled_targets(records, part)
+        ):
+            raise ValueError(
+                f"Reference sample disagrees with the frozen draw for {part}"
+            )
     rows = []
     active = {}
 
