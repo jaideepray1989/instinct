@@ -12,15 +12,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="show the objective pairs")
-    fetch = commands.add_parser(
-        "fetch", help="download and verify the six public inputs"
-    )
+    fetch = commands.add_parser("fetch", help="download and verify the public inputs")
     fetch.add_argument("directory", type=Path)
     prep = commands.add_parser(
         "prepare", help="verify local files and prepare evaluation slates"
     )
     prep.add_argument("directory", type=Path)
     prep.add_argument("packets", type=Path)
+    audit = commands.add_parser(
+        "conflicts", help="measure disagreement between the two objectives"
+    )
+    audit.add_argument("packets", type=Path)
     for name in ("search", "score"):
         job = commands.add_parser(name)
         job.add_argument("packets", type=Path)
@@ -50,6 +52,10 @@ def main():
         from .data import prepare
 
         prepare(args.directory, args.packets)
+    elif args.action == "conflicts":
+        from .groups import conflicts
+
+        print(conflicts(args.packets))
     elif args.action == "search":
         from .experiment import search
 

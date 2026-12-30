@@ -5,7 +5,7 @@ from statistics import fmean
 
 from .experiment import check, digest, read
 from .metrics import utility
-from .suite import DRAWS, POLICIES, PREFERENCES, TASKS
+from .suite import DRAWS, POLICIES, PREFERENCES, SOURCES, TASKS
 
 
 def verify(directory):
@@ -58,8 +58,8 @@ def mean_scores(rows):
 
 def standard_error(audit, arm):
     moments = audit["variance"][arm]
-    if set(moments) != {"web", "video"}:
-        raise ValueError("Expected separate user and query clusters")
+    if set(moments) != set(SOURCES):
+        raise ValueError("Expected independent cluster namespaces for each source")
     variance = 0.0
     for record in moments.values():
         n, ss = record["count"], record["sum_squares"]

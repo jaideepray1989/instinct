@@ -6,7 +6,10 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from .suite import SIZES
+from .delivery import delivery_batches
+from .news import news_batches
+from .retail import retail_batches
+from .suite import SIZES, TARGETS
 
 # Author releases mirrored on Hugging Face. Pin file bytes, including CSV headers.
 WEB = "philipphager/MSLR-WEB10k"
@@ -15,6 +18,9 @@ ITEM = "RuihaoZhang/KuaiRand-1k"
 EARLY = "log_standard_4_08_to_4_21_1k.csv"
 LATE = "log_standard_4_22_to_5_08_1k.csv"
 ITEMS = "item_features_mapped.csv"
+RETAIL = "DanielKiani/RetailRocket-Recommender-Data"
+NEWS = "open-index/hacker-news"
+DELIVERY = "bulutttt/olist-raw-data"
 FILES = {
     "train.parquet": (
         WEB,
@@ -31,7 +37,52 @@ FILES = {
     EARLY: (LOG, "355355897a84baa4df26b78b0271bb9a27b127a39cd7aa4a898cf86db0bc1810"),
     LATE: (LOG, "548daf771e54e2b73086cc8e7c6f56787d44421f5026c2100421810e47ae9dd4"),
     ITEMS: (ITEM, "ae0108559e182825643c04a9d46a31eb1fdeb609e47f5c464ee689b8d1ff107c"),
+    "events.csv": (
+        RETAIL,
+        "3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7",
+    ),
+    "2020-01.parquet": (
+        NEWS,
+        "7d8784b404d9830a048ce61be146debca439994ca6f2195644263dc12f6c0a5c",
+    ),
+    "2020-02.parquet": (
+        NEWS,
+        "f474bb59565ce9f61b5285cac0486cc78d35e5ca7eb9dacfb053e7892442d634",
+    ),
+    "2020-03.parquet": (
+        NEWS,
+        "26ed428444c25b5c4113858cb8af1a273f3ea2bc888336f42d959836d347f082",
+    ),
+    "2020-04.parquet": (
+        NEWS,
+        "cdeba2ef71d56114e69de157d7b711f34e4b3c68d3de0e94e9730b88b7035c12",
+    ),
+    "olist_sellers_dataset.csv": (
+        DELIVERY,
+        "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    ),
+    "olist_products_dataset.csv": (
+        DELIVERY,
+        "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    ),
+    "olist_customers_dataset.csv": (
+        DELIVERY,
+        "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    ),
+    "olist_order_reviews_dataset.csv": (
+        DELIVERY,
+        "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    ),
+    "olist_order_items_dataset.csv": (
+        DELIVERY,
+        "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    ),
+    "olist_orders_dataset.csv": (
+        DELIVERY,
+        "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    ),
 }
+REMOTE_DIRS = {RETAIL: "data/RetailRocket-Recommender-Data/data/", NEWS: "data/2020/"}
 PARTS = ("train", "validation", "test")
 
 
@@ -50,7 +101,8 @@ def sources(root, *, fetch=False):
     for name, (dataset, digest) in FILES.items():
         target = root / name
         if fetch and not target.exists():
-            url = f"https://huggingface.co/datasets/{dataset}/resolve/main/{name}"
+            remote = REMOTE_DIRS.get(dataset, "") + name
+            url = f"https://huggingface.co/datasets/{dataset}/resolve/main/{remote}"
             print(f"Downloading {name}", flush=True)
             with tempfile.TemporaryDirectory(dir=root) as temp:
                 path = Path(temp) / name
@@ -274,10 +326,12 @@ def prepare(root, output):
 
     def write(domain, split, data):
         x, gains, cluster = data
+        x, gains = x.astype("float32", copy=False), gains.astype("float32", copy=False)
         if (
             len(x) < 1000
             or x.shape[:2] != (len(cluster), SIZES[domain][0])
-            or gains.shape != (*x.shape[:2], 4)
+            or gains.shape != (*x.shape[:2], len(TARGETS[domain]))
+            or not (gains.max(axis=1) > 0).any(axis=0).all()
             or not np.isfinite(x).all()
             or not np.isfinite(gains).all()
             or gains.min() < 0
@@ -294,5 +348,6 @@ def prepare(root, output):
             raise ValueError("MSLR query overlap")
         seen.update(data[2])
         write("web", split, data)
-    for domain, split, data in video_batches(root):
-        write(domain, split, data)
+    for batches in (video_batches, retail_batches, news_batches, delivery_batches):
+        for domain, split, data in batches(root):
+            write(domain, split, data)

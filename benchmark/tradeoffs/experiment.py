@@ -7,7 +7,17 @@ from concurrent.futures import ProcessPoolExecutor
 
 from .metrics import Evaluate, choose, normalize
 from .policy import available, schedule
-from .suite import DRAWS, EDITS, MIXES, POLICIES, PREFERENCES, SIZES, TASKS
+from .suite import (
+    DRAWS,
+    EDITS,
+    MIXES,
+    POLICIES,
+    PREFERENCES,
+    SETTINGS,
+    SIZES,
+    SOURCES,
+    TASKS,
+)
 
 
 def encode(obj):
@@ -173,10 +183,10 @@ def score(packets, output, workers, expected):
     tasks = {t.name: t for t in TASKS}
     jobs = [(packets, tasks[r["task"]], r) for r in rows]
     records = []
-    totals = {arm: {"web": {}, "video": {}} for arm in POLICIES if arm != "plain"}
+    totals = {arm: {key: {} for key in SOURCES} for arm in POLICIES if arm != "plain"}
     for record, ids, by_arm in run_parallel(refit, jobs, workers):
         records.append(record)
-        source = "web" if record["task"].startswith("web.") else "video"
+        source = SETTINGS[tasks[record["task"]].domain].source
         for arm, groups in totals.items():
             contributions = (by_arm[arm] - by_arm["plain"]) / len(rows)
             for unit, contribution in zip(ids, contributions, strict=True):

@@ -40,6 +40,13 @@ def query(task, opening):
             base
             + "Click probability and conditional conversion on all impressions form a joint event."
         )
+    context = {
+        "retail": "Popular products may get many views but few buyers. Consider transfer between task towers when purchases are sparse.",
+        "news": "Audience votes and replies value different story features. Consider task masks on shared ranking features.",
+        "delivery": "Shipping delays and customer complaints have shared and separate causes. Consider task-specific gates over experts.",
+    }
+    if task.domain in context:
+        return base + context[task.domain]
     if task.domain == "web":
         return (
             base
