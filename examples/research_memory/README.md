@@ -11,7 +11,7 @@ No model training, hosted memory service or API credentials are needed to inspec
 
 ## DNN and GR mechanisms
 
-The [700-record architecture index](mechanisms.md) supports plan-aware retrieval and reflection with source-linked operators, failure modes and controls. It is separate from the historical snapshots below.
+The [700-record architecture index](mechanisms.md) supports plan-aware retrieval and reflection with source-linked operators, failure modes and controls. It is separate from the historical snapshots below. See the [three-draw Astra Max comparison](../researchers/results/mechanism_memory/README.md) for all 14 DNN and GR tasks.
 
 ## Researcher interface
 

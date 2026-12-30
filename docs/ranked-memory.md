@@ -2,7 +2,7 @@
 
 A Hard Discovery researcher has six chances to improve an incumbent model. Suppose a paper suggests a promising alternative to the first plan. Is it worth spending an experiment on it?
 
-Instinct’s **`stable_ranked`** policy separates when the agent finds an idea from when it decides to train it. The agent consults memory once, using both opening plans. It saves eligible implementations, runs four independent experiments and then compares the alternatives with the researcher’s sixth draft. **Only edit 6 can change.** Validation still decides which model to keep.
+Instinct’s **`stable_ranked`** policy separates when the agent finds an idea from when it decides to train it. The agent consults memory once, using both opening plans. It saves eligible implementations, runs four independent experiments and then compares the alternatives with the researcher’s sixth draft. **Only edit 6 can change.** Validation still decides which model to keep. The [14-task DNN and GR study](../examples/researchers/results/mechanism_memory/README.md) compares this policy with a 700-record library and an equally provisioned researcher without supplied memory.
 
 ![Two opening plans guide recall and reflection. The agent saves filtered options for review after four edits. Both final choices are made before edit 5 runs. Validation selects one model.](figures/ranked-memory.svg)
 
