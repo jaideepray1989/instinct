@@ -197,6 +197,8 @@ def reviewer(task, decide, *, approved_programs, report):
             return vote
         if (
             packet["state"]["problem"] != task.problem
+            or packet["state"]["family"] != task.family
+            or packet["state"].get("task_id", task.id) != task.id
             or packet["state"]["through"] != 6
         ):
             raise ValueError("Mismatched review context")
