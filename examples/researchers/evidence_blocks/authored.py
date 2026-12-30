@@ -372,7 +372,7 @@ def run(task_id, *, draft, author, decide, approved_sources=(), memory=None):
     return _session(task_id, draft, begin, finish, decide)
 
 
-def _session(task_id, draft, begin, finish, decide):
+def _session(task_id, draft, begin, finish, decide, *, selector=choose):
     from benchmark.autoresearch import challenge, engine, study
 
     from .. import agent_run
@@ -397,7 +397,7 @@ def _session(task_id, draft, begin, finish, decide):
         if turn == 2:
             bank = finish(task, state, opening, pair, log, evidence)
             log["author"] = bank.trace
-            pair, log["review"] = choose(task, bank, state, pair, decide=decide)
+            pair, log["review"] = selector(task, bank, state, pair, decide=decide)
         for p in pair:
             row = study.attempt(session, {"source": p["source"]}, p["hypothesis"])
             if not row.get("eligible"):
