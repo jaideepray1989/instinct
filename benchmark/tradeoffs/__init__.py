@@ -1,1 +1,1 @@
-"""Two-objective ranking on logged web and video slates."""
+"""Two-objective ranking on logged search, video, retail, news and delivery data."""

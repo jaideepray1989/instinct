@@ -32,11 +32,11 @@ INCLUDE = {
     ".github/workflows/": "autoresearch.yml release.yml test.yml",
     "benchmark/": ".gitignore README.md",
     "benchmark/tradeoffs/": """
-        README.md PROTOCOL.md __init__.py __main__.py custom.py data.py experiment.py
-        metrics.py models.py policy.py report.py requirements.txt suite.py
+        README.md PROTOCOL.md __init__.py __main__.py custom.py data.py delivery.py experiment.py
+        groups.py metrics.py models.py news.py policy.py report.py requirements.txt retail.py suite.py
     """,
     "benchmark/tradeoffs/results/": """
-        README.md audit.jsonl locks.jsonl scores.jsonl tradeoffs.svg
+        README.md audit.jsonl conflicts.csv locks.jsonl scores.jsonl tradeoffs.svg
     """,
     "benchmark/harness/": """
         README.md __init__.py __main__.py data.py discovery.csv evolution.py experiment.py

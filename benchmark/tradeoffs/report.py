@@ -5,7 +5,7 @@ from statistics import fmean
 
 from .experiment import check, digest, read
 from .metrics import utility
-from .suite import DRAWS, POLICIES, PREFERENCES, SOURCES, TASKS
+from .suite import DRAWS, POLICIES, PREFERENCES, SETTINGS, SOURCES, TASKS
 
 
 def verify(directory):
@@ -56,29 +56,48 @@ def mean_scores(rows):
     return {arm: fmean(score(row, arm) for row in rows) for arm in POLICIES}
 
 
-def standard_error(audit, arm):
+def by_setting(rows):
+    groups = {domain: [] for domain in SETTINGS}
+    for row in rows:
+        domain = row["task"].split(".", 1)[0]
+        groups[domain].append(row)
+    return {domain: mean_scores(group) for domain, group in groups.items()}
+
+
+def _source_tasks(sources):
+    sources = frozenset(sources)
+    if not sources or not sources.issubset(SOURCES):
+        raise ValueError("Expected a nonempty subset of sources")
+    return [t for t in TASKS if SETTINGS[t.domain].source in sources]
+
+
+def standard_error(audit, arm, sources=SOURCES):
+    """Reweight only complete sources, keeping both video interfaces together."""
     moments = audit["variance"][arm]
     if set(moments) != set(SOURCES):
         raise ValueError("Expected independent cluster namespaces for each source")
     variance = 0.0
-    for record in moments.values():
+    for source, record in moments.items():
         n, ss = record["count"], record["sum_squares"]
         if type(n) is not int or n < 2 or not math.isfinite(ss) or ss < 0:
             raise ValueError("Invalid cluster moments")
-        variance += n / (n - 1) * ss
-    return math.sqrt(variance)
+        if source in sources:
+            variance += n / (n - 1) * ss
+    # Stored contributions use the full suite denominator. Each task has equal weight.
+    size = len(_source_tasks(sources))
+    return math.sqrt(variance) * len(TASKS) / size
 
 
-def results(scores, audit):
-    total = mean_scores(scores)
+def results(scores, audit, sources=SOURCES):
     tasks = {
         task.name: mean_scores([s for s in scores if s["task"] == task.name])
-        for task in TASKS
+        for task in _source_tasks(sources)
     }
+    total = mean_scores([s for s in scores if s["task"] in tasks])
     intervals = {}
     for arm in ("shared", "ranked", "guided"):
         d = total[arm] - total["plain"]
-        margin = 1.96 * standard_error(audit, arm)
+        margin = 1.96 * standard_error(audit, arm, sources)
         intervals[arm] = d - margin, d + margin
     return tasks, total, intervals
 
@@ -122,36 +141,47 @@ def replay(directory, task_name=None):
         values = operating_points(scores, task)
         lines = [
             f"{task.name} · held-out NDCG points",
-            f"Left weight   Strategy   {task.left:>14} {task.right:>14}    Utility",
+            f"Left weight   Strategy   {task.left:>17} {task.right:>17}    Utility",
         ]
         for i, w in enumerate(PREFERENCES):
             for arm, series in values.items():
                 x, y = series[i]
                 lines.append(
-                    f"{w:>11.0%}   {arm:<9}  {x:14.3f} {y:14.3f} {utility((x, y), w):10.3f}"
+                    f"{w:>11.0%}   {arm:<9}  {x:17.3f} {y:17.3f} {utility((x, y), w):10.3f}"
                 )
         return "\n".join(lines)
-    tasks, total, intervals = results(scores, audit)
-    lines = [
-        "Held-out NDCG points averaged across 20/50/80% priorities",
-        f"{'Objective pair':<33}  Shared    Plain   Ranked   Guided   ΔRanked  ΔGuided",
-    ]
-    for name, arm in [*tasks.items(), ("Mean", total)]:
+    full = results(scores, audit)
+    original = results(scores, audit, ("web", "video"))
+    added = results(scores, audit, ("retail", "news", "delivery"))
+    tasks, total, _ = full
+    lines = ["Held-out NDCG points averaged across 20/50/80% priorities"]
+    for title, table in (
+        ("Objective pair", tasks),
+        ("Mean by setting", by_setting(scores)),
+        ("Scope", {"Original 12": original[1], "Added 12": added[1], "Mean": total}),
+    ):
         lines.append(
-            f"{name:<33}"
-            + "".join(f"{v:9.3f}" for v in arm.values())
-            + "".join(f"{arm[k] - arm['plain']:+9.3f}" for k in ("ranked", "guided"))
+            f"{title:<37}  Shared    Plain   Ranked   Guided   ΔRanked  ΔGuided"
         )
-    lines.append("Differences from Plain with conditional 95% intervals")
-    for arm, (low, high) in intervals.items():
-        diff = total[arm] - total["plain"]
-        wins = sum(t[arm] > t["plain"] for t in tasks.values())
-        losses = sum(t[arm] < t["plain"] for t in tasks.values())
-        ties = len(tasks) - wins - losses
-        lines.append(
-            f"{arm:<8} {diff:+.3f} [{low:+.3f}, {high:+.3f}] "
-            f"{wins} wins, {ties} ties, {losses} losses"
-        )
+        for name, arm in table.items():
+            deltas = [round(arm[k] - arm["plain"], 3) for k in ("ranked", "guided")]
+            lines.append(
+                f"{name:<37}"
+                + "".join(f"{v:9.3f}" for v in arm.values())
+                + "".join(f"{d:+9.3f}" if d else "    0.000" for d in deltas)
+            )
+    for scope, (subset, means, intervals) in (("Added 12", added), ("All 24", full)):
+        lines.append(f"{scope} · Differences from Plain with conditional 95% intervals")
+        for arm, (low, high) in intervals.items():
+            diff = means[arm] - means["plain"]
+            wins = sum(t[arm] > t["plain"] for t in subset.values())
+            losses = sum(t[arm] < t["plain"] for t in subset.values())
+            ties = len(subset) - wins - losses
+            lines.append(
+                f"{arm:<8} {diff:+.3f} [{low:+.3f}, {high:+.3f}] "
+                f"{wins} wins, {ties} ties, {losses} losses"
+            )
+    lines.append("Decisions across all 24 tasks (mean point contribution)")
     for arm in ("ranked", "guided"):
         groups = attribution(locks, scores, arm)
         n = sum(map(len, groups.values()))

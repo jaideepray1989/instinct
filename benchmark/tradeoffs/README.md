@@ -12,11 +12,12 @@ From the repository root, Python 3.12 can replay the saved comparison using just
 python -m benchmark.tradeoffs list
 python -m benchmark.tradeoffs replay
 python -m benchmark.tradeoffs replay --task gallery.click-long_view
+python -m benchmark.tradeoffs replay --task delivery.dispatch-transit
 ```
 
 Replay checks the proposed architectures against the memory snapshot, reconstructs the validation choices, checks the test receipts and recomputes the summaries. It reads recorded measurements. To independently verify the fits, use the training commands below.
 
-## The 12 problems
+## The 24 problems
 
 | Setting | Left objective | Competing objectives | Test groups |
 |---|---|---|---:|
@@ -26,8 +27,16 @@ Replay checks the proposed architectures against the memory snapshot, reconstruc
 | Two-column gallery | Completion | Watch seconds | 20,000 groups |
 | Autoplay feed | Long view | Completion, like | 20,000 groups |
 | Autoplay feed | Watch seconds | Completion, like | 20,000 groups |
+| Retail | Distinct viewers | Cart users, buyers | 3,584 groups |
+| Retail | Cart users | Returning viewers | 3,584 groups |
+| Retail | New viewers | Returning viewers | 3,584 groups |
+| News | Story points | Discussion breadth, first response speed, thread depth | 4,100 groups |
+| News | First response speed | Thread depth | 4,100 groups |
+| Delivery | Dispatch time | Poor review, transit time | 1,450 groups |
+| Delivery | Total wait | Poor review | 1,450 groups |
+| Delivery | Late arrival | Dispatch time | 1,450 groups |
 
-Rows within a setting share data. These 12 pairs are a separate benchmark from the 240 core architecture tasks. They were constructed for Instinct from public logged data. No random responses or fabricated relevance grades are used.
+Rows within a setting share data. These 24 pairs are a separate benchmark from the 240 core architecture tasks. They were constructed for Instinct from public logged data. No random responses or fabricated relevance grades are used.
 
 ### Web search
 
@@ -57,14 +66,47 @@ Use metadata with a positive duration band. Group by interface, user and exact t
 
 Inputs are categorical metadata, duration band, activity counts and smoothed first-week rates for the user, creator and user interactions with duration, music type and video type. The trainer never sees ordered IDs, playback, clicks or responses from the current exposure as inputs. We use the published long-view and like flags. A complete play requires positive duration and watch time at least as long as that duration. Watch seconds are capped at 60 and scaled to [0,1]. In the gallery, downstream gains require a click. A long view usually means 18 seconds or finishing a shorter video, following the [dataset definitions](https://kuairand.com/).
 
+### Retail product discovery
+
+At the beginning of each UTC day, pick five products out of 16 to feature. A product that attracts first-time visitors can have little returning interest. A high-traffic product can also convert fewer distinct buyers than a niche alternative.
+
+The [Retailrocket event log](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset) contains views, cart additions and transactions. [The loader](retail.py) discards the two partial boundary days. Use 14 days to initialize the history, then forecast 67 training days, 28 validation days and 28 test days in chronological order. Each day the 2,048 products with the highest distinct viewer counts over the preceding 14 days are shuffled into 128 lists. Input features use only earlier completed days. History advances daily, including during evaluation. The model stays fixed.
+
+Each gain counts distinct shoppers that day for one product. Reach counts viewers, carts counts shoppers adding the item, and buyers counts shoppers completing a transaction for the item. New and returning partition today's viewers by whether they viewed that product in the previous 14 days. Counts are capped at 100 and transformed by log(1 + count) / log(101). These logs do not identify all impressions or measure incremental sales from placement.
+
+### Community news
+
+Choose three stories from eight submitted in the same UTC hour. Promoting a story that gets a fast reply can favor a different discussion from one that develops a deep thread.
+
+We use the [Open Index archive of Hacker News](https://huggingface.co/datasets/open-index/hacker-news) and [the public API definitions](https://github.com/HackerNews/API). The [loader](news.py) uses title and host indicators, URL length and calendar features. It keeps nonempty titles without using votes or replies for admission. January–February 2020 provides 7,218 training lists, March provides 4,043 for validation and April provides 4,100 for testing. Exclude the final UTC day of each month for a full 24 hours of follow-up. Within each hour, shuffle stories without using labels and drop incomplete groups.
+
+* **Points** uses archived score minus one, clipped to [0,500]. The snapshot includes later votes and may contain edited titles. This is a retrospective ranking exercise.
+* **Breadth** counts up to 50 distinct non-author accounts replying directly within 24 hours.
+* **Depth** counts up to 16 levels of continuously linked replies within 24 hours, including self-replies. Comments without an author and chains missing a parent are skipped.
+* **Speed** is 30 / (30 + minutes to the first direct non-author reply), or zero with no qualifying reply.
+
+For the first three targets, apply log(1 + value) / log(1 + cap). The discussion targets use only the first 24 hours. The archived points target has a longer observation horizon.
+
+### Order monitoring
+
+Select three of eight orders for follow-up. A late warehouse handoff may warrant action from a seller while slow transit calls for a carrier check. Both demand attention, so this task ranks **higher risk first**. Evaluation measures risk identification. It cannot measure whether an intervention would prevent a delay.
+
+The [Olist orders](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) are grouped by approval day. The [loader](delivery.py) includes delivered, reviewed orders with valid event order, taking the earliest answered review. It uses price, freight, weight, item and seller counts, state information, calendar features and the delivery promise. It excludes actual fulfillment events and review scores from features. Approval cohorts before 2018, in March–April 2018 and in July–August 2018 supply 5,226, 1,626 and 1,450 lists. Training and validation require delivery and review before the following period. The comparison is conditional on completed, reviewed orders.
+
+Late arrival means after the promised calendar day. A poor review is at most two stars out of five. Wait measures approval to delivery, dispatch measures approval to carrier handoff and transit measures handoff to delivery. Durations are capped at 30, 10 and 30 days respectively and divided by their cap. All inputs are grouped by day without using these outcomes to assign competitors.
+
+### Check whether there is a genuine conflict
+
+[Disagreement counts](results/conflicts.csv) show how often the two objectives have **no common best item**. If two candidates tie on one goal and either also wins the other goal, the list counts as agreement. We used at least 10% disagreement across all training lists as a screen for the 12 added pairs. The original tasks remain unchanged. This is a property of the data, independent of the fitted rankers.
+
 ## What the researcher optimizes
 
 Each network has two prediction heads. Rank candidates by a mixture of the two within-group standardized predictions. The **priority** expresses the product goal. The **mix** controls the model output. A 50% priority can select a 70% mix if it produces a better balanced list on validation.
 
 1. Train a shared-bottom incumbent, then try six distinct architectures. Each gets 128 AdamW steps. The loss averages the two listwise cross-entropies over groups with a positive target, plus 0.2 times a pointwise binary cross-entropy with bounded gains.
 2. For each architecture, test 11 output mixes from 0 to 1. Pick the model and mix that maximize validation utility separately for each left priority of 0%, 20%, 50%, 80% and 100%. Keep the incumbent eligible.
-3. Freeze every choice before test refits. Evaluate both objectives on the same ranked list using NDCG@5 for web and NDCG@3 for video. A slate without positive gain for an objective is excluded from that objective’s denominator only.
-4. At left priority *w*, utility is 100 × [*w* × left NDCG + (1 − *w*) × right NDCG]. Average equally over the three interior priorities, three draws and 12 pairs. The two endpoints diagnose conflicts. A higher score is better. The units are ranking points. A change in click-through rate would require separate measurement.
+3. Freeze every choice before test refits. Evaluate both objectives on the same ranked list using NDCG@5 for web and retail, and NDCG@3 for video, news and delivery. A slate without positive gain for an objective is excluded from that objective’s denominator only.
+4. At left priority *w*, utility is 100 × [*w* × left NDCG + (1 − *w*) × right NDCG]. Average equally over the three interior priorities, three draws and 24 pairs. The two endpoints diagnose conflicts. A higher score is better. The units are ranking points. A change in click-through rate would require separate measurement.
 
 ## How memory changes the experiment
 
@@ -76,7 +118,7 @@ This tests a constrained adaptation of [ranked memory](../../docs/ranked-memory.
 
 ## Reproduce from source
 
-Check the [terms](../../THIRD_PARTY.md#ranking-tradeoffs) before downloading. Use Linux x86-64, Python 3.12 and the pinned CPU dependencies. Allow about 1.45 GB of downloads plus 340 MB for derived packets and space for dependencies. The [input manifest](data.py) verifies each file before parsing. Keep your working directory outside the checkout.
+Check the [terms](../../THIRD_PARTY.md#ranking-tradeoffs) before downloading. Retailrocket and Olist specify noncommercial use. Offline replay requires no source downloads. Use Linux x86-64, Python 3.12 and the pinned CPU dependencies. Allow about 2.0 GB of downloads plus 450 MB for derived packets and space for dependencies. The [input manifest](data.py) verifies each file before parsing. Keep your working directory outside the checkout.
 
 ```bash
 python3.12 -m venv .venv
@@ -86,10 +128,11 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 work=$(mktemp -d)
 python -m benchmark.tradeoffs fetch "$work/raw"
 python -m benchmark.tradeoffs prepare "$work/raw" "$work/packets"
+python -m benchmark.tradeoffs conflicts "$work/packets"
 python -m benchmark.tradeoffs search "$work/packets" "$work/run" --workers 4
 ```
 
-Copy the commitment printed by search into the next command. Prefer one worker on small machines. Create a fresh run directory for another search. The validation ledger contains the receipts for all 36 draws.
+Copy the commitment printed by search into the next command. Prefer one worker on small machines. Create a fresh run directory for another search. The validation ledger contains the receipts for all 72 task-and-draw combinations.
 
 ```bash
 python -m benchmark.tradeoffs score "$work/packets" "$work/run" --workers 4 --commitment YOUR_LOCK_SHA256
@@ -109,9 +152,11 @@ from benchmark.tradeoffs.custom import search_one, score_one
 from benchmark.tradeoffs.policy import available
 from benchmark.tradeoffs.suite import TASKS
 
+
 def propose(task, history):
     used = {trial["model"] for trial in history}
     return next(name for name in available(task) if name not in used)
+
 
 packets = Path("/path/to/packets")
 row, commitment = search_one(packets, TASKS[0], 101, propose)

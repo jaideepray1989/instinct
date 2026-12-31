@@ -78,6 +78,6 @@ class Evaluate:
             realized, self.ideal, where=self.active, out=np.zeros_like(self.ideal)
         )
         mean = values.sum(0) / self.count
-        # Center each ratio estimator before grouping repeated users or queries.
+        # Center each ratio estimator before grouping repeated users, queries or dates.
         influence = (values - mean * self.active) / self.count
         return mean.tolist(), influence

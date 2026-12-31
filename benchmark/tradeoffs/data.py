@@ -21,6 +21,14 @@ ITEMS = "item_features_mapped.csv"
 RETAIL = "DanielKiani/RetailRocket-Recommender-Data"
 NEWS = "open-index/hacker-news"
 DELIVERY = "bulutttt/olist-raw-data"
+REVISIONS = {
+    WEB: "e8b9021084b6824f950175d3d23df7ffbfb14bac",
+    LOG: "b86438794b71ac3ebb95d96e167f52d22edccda7",
+    ITEM: "69344b394642cb79afcaaa3b3bf8c6683a1e4dac",
+    RETAIL: "8fd99d33aec35ddce7cbcf5f94d9e51f644be5ca",
+    NEWS: "c54ced5973b95d80cd934b8921f44ec8d87c3cd1",
+    DELIVERY: "5acf1f37d7197d4979e714721a1ec13a7c3da728",
+}
 FILES = {
     "train.parquet": (
         WEB,
@@ -95,14 +103,19 @@ def verify(path, expected):
             raise ValueError(f"Unexpected SHA-256 for {path.name}")
 
 
+def source_url(name):
+    dataset, _ = FILES[name]
+    remote = REMOTE_DIRS.get(dataset, "") + name
+    return f"https://huggingface.co/datasets/{dataset}/resolve/{REVISIONS[dataset]}/{remote}"
+
+
 def sources(root, *, fetch=False):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
-    for name, (dataset, digest) in FILES.items():
+    for name, (_, digest) in FILES.items():
         target = root / name
         if fetch and not target.exists():
-            remote = REMOTE_DIRS.get(dataset, "") + name
-            url = f"https://huggingface.co/datasets/{dataset}/resolve/main/{remote}"
+            url = source_url(name)
             print(f"Downloading {name}", flush=True)
             with tempfile.TemporaryDirectory(dir=root) as temp:
                 path = Path(temp) / name
