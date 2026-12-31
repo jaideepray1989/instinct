@@ -25,7 +25,7 @@ Version 0.6.0 uses the [175 plans](../results/README.md) kept from the historica
 | Comparison studies | [Complementary generation](../results/complementary/README.md) · [Utility ranking](../results/utility/README.md) |
 | Example | [Candidate definitions](../benchmark/autoresearch/discovery/proposals.jsonl#L30) · [Paired measurements](../benchmark/autoresearch/results/discovery-hard/refits.jsonl#L30) |
 
-Three commands check the numbers. The first needs only Python 3.10 or newer. The others need the [CPU environment](quickstart.md#train-and-score-a-model).
+Three commands check the numbers. The first needs only Python 3.12 or newer. The others need the [CPU environment](quickstart.md#train-and-score-a-model).
 
 ```bash
 python -m scripts.leaderboard --check

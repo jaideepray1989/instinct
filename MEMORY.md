@@ -6,7 +6,7 @@ Instinct can keep your validation experiments in one local SQLite file, called a
 - When did the change help, and when did it hurt?
 - How much training did it take to find the best result?
 
-Each trial is one record. A trial can name an earlier successful trial in the same run as its baseline, and Instinct compares the two. It works offline with Python 3.10 or newer and needs no server or tracking service.
+Each trial is one record. A trial can name an earlier successful trial in the same run as its baseline, and Instinct compares the two. It works offline with Python 3.12 or newer and needs no server or tracking service.
 
 Run the commands from the root of a checkout. If you [installed the package](docs/quickstart.md#try-the-assistant), type `instinct` in place of `python -m core`.
 

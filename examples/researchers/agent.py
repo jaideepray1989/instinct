@@ -1,6 +1,7 @@
 """Paired Hard Discovery researcher. Model callbacks return data, never Python."""
 
 import ast
+import sys
 from copy import deepcopy
 from hashlib import sha256
 from textwrap import indent
@@ -111,7 +112,12 @@ def compose(parent, family, shape, card):
 
 
 def program_key(source):
-    return sha256(ast.dump(ast.parse(source)).encode()).hexdigest()
+    # Python 3.13 omits empty fields by default. Keep the Python 3.12
+    # representation so archived catalog IDs and review labels stay stable.
+    # Exact-source approval uses its separate SHA-256 digest unchanged.
+    tree = ast.parse(source)
+    options = {"show_empty": True} if sys.version_info >= (3, 13) else {}
+    return sha256(ast.dump(tree, **options).encode()).hexdigest()
 
 
 def _text(value):

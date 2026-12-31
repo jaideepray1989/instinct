@@ -6,7 +6,7 @@ Resilience is the default OSS difficulty. It reuses the [six tasks and 240 publi
 
 ## Replay locally
 
-Use Python 3.10 or newer in the checkout or [benchmark kit](../../../../docs/kit.md). No network, credentials or extra packages are needed for replay.
+Use Python 3.12 or newer in the checkout or [benchmark kit](../../../../docs/kit.md). No network, credentials or extra packages are needed for replay.
 
 ```bash
 python -m benchmark.harnesses replay --track oss

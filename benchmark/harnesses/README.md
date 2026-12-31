@@ -13,7 +13,7 @@ The default [Resilience study](oss/resilience/README.md) requires a correct tool
 
 ## Try it offline
 
-Run from the checkout or [benchmark kit](../../docs/kit.md) with Python 3.10 or newer. No model endpoint, packages or training are required for replay.
+Run from the checkout or [benchmark kit](../../docs/kit.md) with Python 3.12 or newer. No model endpoint, packages or training are required for replay.
 
 ```bash
 python -m benchmark.harnesses list

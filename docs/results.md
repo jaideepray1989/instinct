@@ -51,7 +51,7 @@ Run these from the root of a checkout, an extracted [benchmark kit](kit.md#verif
 
 ### With Python only
 
-Python 3.10 or newer is enough. Nothing is downloaded or trained. This command checks all three [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements.
+Python 3.12 or newer is enough. Nothing is downloaded or trained. This command checks all three [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements.
 
 ```bash
 python -m scripts.leaderboard --check

@@ -4,7 +4,7 @@ Use `--difficulty hard` to run this single-plan study. [Resilience](../resilienc
 
 **Can an optimizer improve how a model uses one extra tool?** Each harness selects one prompt and decides when to spend a single local helper call. The deployed harness must get the source decision and both parts of its execution plan right. Reuse the same harness on every test request.
 
-Run from the checkout or [benchmark kit](../../../../docs/kit.md) with Python 3.10 or later. Replay uses only the standard library.
+Run from the checkout or [benchmark kit](../../../../docs/kit.md) with Python 3.12 or later. Replay uses only the standard library.
 
 ```bash
 python -m benchmark.harnesses replay --track oss --difficulty hard

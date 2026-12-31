@@ -27,6 +27,20 @@ def on_topic(packet):
     }
 
 
+class ProgramKeyTests(unittest.TestCase):
+    def test_python_312_key_and_ast_equivalence(self):
+        # Existing reviews and archived rank order depend on this 3.12 key.
+        original = "def build(task):\n    return task\n"
+        formatted = "def build(task): return task  # same program"
+        changed = "def build(task): return None"
+        self.assertEqual(
+            program_key(original),
+            "52d9f9e5bc4263a6772febdf058cbdd669dbaaaf13945404a54fd9ef86d71109",
+        )
+        self.assertEqual(program_key(original), program_key(formatted))
+        self.assertNotEqual(program_key(original), program_key(changed))
+
+
 class ProposalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

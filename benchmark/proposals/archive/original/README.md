@@ -10,7 +10,7 @@ WinningIdeaBench asks a researcher to rank five changes to a real ML system. A j
 
 ## Run it
 
-From this directory, run the local checks with Python 3.10 or later.
+From this directory, run the local checks with Python 3.12 or later.
 
 ```bash
 python -m winidea validate

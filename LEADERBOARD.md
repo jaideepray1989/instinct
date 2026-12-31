@@ -78,7 +78,7 @@ These are counts from one run per policy. Plain Max and the evidence gate reused
 
 ## Verify the tables
 
-Run this from a source checkout with Python 3.10 or newer. It recomputes all three scorecards from the recorded measurements, checks them against the published summaries and compares the resulting tables with this page. It runs offline with the standard library.
+Run this from a source checkout with Python 3.12 or newer. It recomputes all three scorecards from the recorded measurements, checks them against the published summaries and compares the resulting tables with this page. It runs offline with the standard library.
 
 ```bash
 python -m scripts.leaderboard --check

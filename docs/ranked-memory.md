@@ -28,7 +28,7 @@ python -m examples.researchers.ranked_demo
 
 The [demo](../examples/researchers/ranked_demo.py) uses recorded Astra Max decisions for one task and trains the six public experiments locally. It needs no API key. Look for `film.direct` as the sixth experiment, validation RMSE near **0.03554**, and `Selected edit 6`. Small numerical differences can occur across CPUs. The archived program identifiers depend on Python’s syntax tree representation.
 
-To check the study tables without training or installing packages, run the following command with Python 3.10 or later.
+To check the study tables without training or installing packages, run the following command with Python 3.12 or later.
 
 ```bash
 python examples/researchers/results/ranked_memory/summarize.py

@@ -99,7 +99,7 @@ Memory confirmed the most improvements here. [Only six tasks](docs/results.md#wh
 
 ## Check the published numbers
 
-These commands rebuild the leaderboard and recheck all 178 proposal cases from saved measurements. They run offline with Python 3.10 or newer and no packages.
+These commands rebuild the leaderboard and recheck all 178 proposal cases from saved measurements. They run offline with Python 3.12 or newer and no packages.
 
 ```bash
 python -m scripts.leaderboard --check
@@ -111,7 +111,7 @@ They work from a checkout or from the downloadable [benchmark kit](docs/kit.md#v
 
 ## Install the modeling assistant
 
-The assistant is a separate, lightweight tool. It searches notes about implementation choices, records your validation results in SQLite and reviews new ideas against them. It needs Python 3.10 or newer and Git to install, then runs offline.
+The assistant is a separate, lightweight tool. It searches notes about implementation choices, records your validation results in SQLite and reviews new ideas against them. It needs Python 3.12 or newer and Git to install, then runs offline.
 
 ```bash
 python -m pip install 'git+https://github.com/jaideepray1989/instinct.git@main'
