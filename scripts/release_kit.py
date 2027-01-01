@@ -97,7 +97,8 @@ INCLUDE = {
     "benchmark/autoresearch/plateau/": "README.md",
     "benchmark/autoresearch/results/": """
         calibration-pilots.jsonl diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json
-        paired.json paired-sample.json plateau-probes.jsonl plateaus.jsonl reference-scores.jsonl references.jsonl refits.jsonl
+        paired.json paired-example-agent.json paired-sample.json plateau-probes.jsonl
+        plateaus.jsonl reference-scores.jsonl references.jsonl refits.jsonl
         research-receipts.json research-refits.jsonl research-replication.jsonl
         research-search.jsonl retired-refits.jsonl retired-search.jsonl search.jsonl
     """,
@@ -144,7 +145,7 @@ INCLUDE = {
         code.py ranking.py runtime.py storage.py tabular.py vision.py
     """,
     "docs/": """
-        architecture-example.md assistant.md benchmark.md evaluation.md github-settings.md index.md
+        agent-evaluation.md architecture-example.md assistant.md benchmark.md evaluation.md github-settings.md index.md
         instinct-report.pdf kit.md quickstart.md ranked-memory.md release.md requirements.txt results.md
         technical-report.md
     """,

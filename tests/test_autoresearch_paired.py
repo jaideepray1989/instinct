@@ -59,6 +59,19 @@ class Benchmark(unittest.TestCase):
             with self.assertRaises(ValueError):
                 catalog.select(index, tasks=invalid)
 
+    def test_agent_guide_example(self):
+        card = cards.read(cards.EXAMPLE.with_name("paired-example-agent.json"))
+        self.assertEqual(card["plan"]["tasks"], self.card["plan"]["tasks"])
+        guide = Path("docs/agent-evaluation.md").read_text(encoding="utf-8")
+        self.assertIn(f"--sha256 {card['sha256']}", guide)
+        total = cards.summary(card)["overall"]
+        self.assertEqual(total["resolved"], 12)
+        self.assertEqual(total["agents"]["Ada"]["success"], 8)
+        self.assertEqual(total["agents"]["Candidate"]["success"], 6)
+        pair = total["comparisons"]["Candidate vs Ada"]
+        self.assertEqual((pair["wins"], pair["ties"], pair["losses"]), (0, 10, 2))
+        self.assertEqual(pair["sign_p"], 0.5)
+
     def test_default_replay_covers_every_assigned_task(self):
         digest = "c1ebb8b57bcea2f2413d3c48647fe11e7d4304f6e38409210b01afbf31a29110"
         result = command("replay", "--require-all", "--sha256", digest, "--json")

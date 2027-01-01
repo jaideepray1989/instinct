@@ -8,10 +8,11 @@ Instinct tests ML research decisions. Pick a task, run a fixed number of experim
 
 | I want to… | Read this | I end up with |
 |---|---|---|
+| Evaluate a new research agent | [Illustrated evaluation guide](agent-evaluation.md) | A 12-task pilot, a full comparison plan and a worked scorecard |
 | Benchmark a local researcher | [Paired benchmark](benchmark.md) | A matching control, per-task measurements and a shareable result file |
 | Train and score one model | [Quickstart](quickstart.md#train-and-score-a-model) | Three paired test scores |
 | Understand a successful change | [Architecture example](architecture-example.md) | Four trained models and a replayed comparison |
-| Test my own agent | [Blind evaluation walkthrough](evaluation.md#run-a-blind-transfer-trial) | A participant packet, a locked choice and a private score |
+| Run a blind trial | [Blind evaluation walkthrough](evaluation.md#run-a-blind-transfer-trial) | A participant packet, a locked choice and a private score |
 | Optimize a prompt and tool policy | [Harness Optimization](../benchmark/harnesses/README.md) | 12 harnesses covering architecture research and OSS tool use |
 | Check the published numbers | [Results and verification](results.md) | The leaderboard, rebuilt from saved measurements |
 | Score written ideas without training | [Research Proposals](../benchmark/proposals/README.md) | Matches against historical experiments |

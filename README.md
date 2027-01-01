@@ -8,7 +8,11 @@
 
 The six core suites contain **240 CPU-trainable tasks across seven architecture families**. A person, script or language model gets validation feedback for 3–7 edits per task. The evaluator locks the choices, then refits each selected model and its reference on matched seeds. On 220 tasks the evaluator draws private workloads. The 20 Architecture Search tasks use public tests.
 
-[Benchmark guide](docs/benchmark.md) · [Bring your own researcher](docs/benchmark.md#bring-your-own-researcher) · [Leaderboard](LEADERBOARD.md) · [Blind evaluation](docs/evaluation.md) · [Documentation](docs/index.md) · [Contribute](CONTRIBUTING.md)
+> **[Start here to benchmark your own research agent](docs/agent-evaluation.md)**
+>
+> Connect your agent, run a 12-task pilot and [interpret a real scorecard](docs/agent-evaluation.md#worked-example-from-the-trusted-adapter) before scaling up to all 240 tasks.
+
+[Benchmark reference](docs/benchmark.md) · [Agent API](docs/benchmark.md#bring-your-own-researcher) · [Leaderboard](LEADERBOARD.md) · [Blind evaluation](docs/evaluation.md) · [Documentation](docs/index.md) · [Contribute](CONTRIBUTING.md)
 
 ![Validation scores guide each edit. Lock one model, then refit it and the baseline on the same seeds for the held-out comparison.](docs/figures/experiment.svg)
 

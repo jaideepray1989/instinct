@@ -14,7 +14,8 @@ NAVIGATION = {
     "Start here": [
         ("Overview", "../../START.html"),
         ("Quickstart", "docs/quickstart.html"),
-        ("Evaluate an agent", "docs/evaluation.html"),
+        ("Evaluate an agent", "docs/agent-evaluation.html"),
+        ("Blind evaluation", "docs/evaluation.html"),
         ("Architecture example", "docs/architecture-example.html"),
         ("Leaderboard", "LEADERBOARD.html"),
         ("Technical report", "docs/technical-report.html"),

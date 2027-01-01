@@ -68,6 +68,10 @@ class ReleaseKit(unittest.TestCase):
         self.assertIn("benchmark/autoresearch/configs/catalog.json", names)
         self.assertIn("benchmark/autoresearch/results/paired.json", names)
         self.assertIn("benchmark/autoresearch/results/paired-sample.json", names)
+        self.assertIn("benchmark/autoresearch/results/paired-example-agent.json", names)
+        self.assertIn("docs/agent-evaluation.md", names)
+        for figure in ("experiment", "blind-transfer", "paired-gains"):
+            self.assertIn(f"docs/figures/{figure}.svg", names)
         self.assertIn("benchmark/tradeoffs/results/locks.jsonl", names)
         self.assertIn("benchmark/tradeoffs/results/scores.jsonl", names)
         self.assertIn("core/memory/research.py", names)
