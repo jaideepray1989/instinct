@@ -22,33 +22,34 @@ Factor A switches on `bigrams`. Factor B switches on `last_skip`. The four model
 
 ## Measurements
 
-Scores use **Log loss ↓**. Each of the three refits uses the same 2,048 held-out examples. The check mark identifies the locked model.
+Scores use **Log loss ↓**. Each of the 24 refits uses the same 2,048 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 8,153 | 3.21071 · 3.19111 | 3.20091 | 3.14683 · 3.16891 · 3.13803 | 3.15126 |
-| B | 8,153 | 2.89694 · 2.94043 | 2.91869 | 2.85932 · 2.90613 · 2.85041 | 2.87195 |
-| A | 9,329 | 3.22063 · 3.19386 | 3.20724 | 3.15982 · 3.16987 · 3.15126 | 3.16032 |
-| **AB** ✓ | 9,329 | 2.84562 · 2.82475 | 2.83518 | 2.7883 · 2.84803 · 2.79834 | 2.81156 |
+| base | 8,153 | 3.21071 · 3.19111 | 3.20091 | 3.12041 – 3.16595 | 3.13824 |
+| B | 8,153 | 2.89694 · 2.94043 | 2.91869 | 2.79929 – 2.87794 | 2.82774 |
+| A | 9,329 | 3.22063 · 3.19386 | 3.20724 | 3.11699 – 3.16172 | 3.14203 |
+| **AB** ✓ | 9,329 | 2.84562 · 2.82475 | 2.83518 | 2.70965 – 2.78776 | 2.7551 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.365726 on validation and +0.3397 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.292947, +0.386453]. The required gains were 0.0320091 and 0.0315126, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.365725 on validation and +0.383141 on test. It won 24 of 24 pairs. The 95% paired interval is [+0.37282, +0.393462]. The required gains were 0.0320091 and 0.0313824, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
 | Validation | +0.0898411 | [-0.273517, +0.453199] | synergy | No | +0.0835053 |
-| Test | +0.0694576 | [+0.0372132, +0.101702] | synergy | Yes | +0.0603971 |
+| First pack | +0.0764386 | [+0.0673947, +0.0854824] | synergy | Yes | +0.0726474 |
+| Replication | +0.0765301 | [+0.0666904, +0.0863699] | synergy | Yes | +0.0711976 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Synergy** on both packs. The additive forecast missed.
+
+The practical boundaries are ±0.0313824 on the first pack and ±0.0315386 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 2,048 examples. The starter averaged 3.21849 and the selection averaged 2.87015. Signed gain was +0.348334 with a 95% paired interval of [+0.31299, +0.383678]. **Confirmed with interval support**.
-
-The replication contrast was +0.097749 (synergy). The interval supports this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 2,048 examples. The starter averaged 3.15386 and the selection averaged 2.79736. Signed gain was +0.356499 with a 95% paired interval of [+0.34538, +0.367618]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

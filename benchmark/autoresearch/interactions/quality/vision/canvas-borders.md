@@ -1,4 +1,4 @@
-# Can coarse spatial pooling mitigate the effect of reflected canvas borders?
+# Can global pooling mitigate the effect of reflected canvas borders?
 
 [AutoResearch](../../../README.md) › [Interactions](../../README.md) › Computer vision · `interactions.vision.canvas-borders`
 
@@ -6,49 +6,50 @@
 
 ## Research question
 
-Predict one of ten digits placed at a variable offset on a 12×12 canvas. Use the entire canvas without test-time alignment or cropping. Use reflection instead of zero padding at the first convolution. Separately reduce the final feature maps to quadrant means before the fixed-size readout.
+Predict one of ten digits placed at a variable offset on a 12×12 canvas. Use the entire canvas without test-time alignment or cropping. Use reflection instead of zero padding at the first convolution. Separately reduce the final feature maps to global channel means before the fixed-size readout.
 
 **Data** · UCI optical digits via scikit-learn load_digits, fixed stratified scan partitions. Place each intact scan on a blank canvas at a random offset. Input protocol shared with `transfer.vision.canvas`.
 
 **Evaluation** · Test images reach the canvas boundary. Training and validation leave a margin.
 
-**Objective** · Log loss ↓. Each architecture trains for 64 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · Log loss ↓. Each architecture trains for 16 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
-Reflection changes edge responses while coarse pooling removes precise location. A smaller border effect after pooling would suggest boundary details matter chiefly to location-specific weights.
+Reflection changes edge responses while global pooling removes precise location. A smaller border effect after pooling would suggest boundary details matter chiefly to location-specific weights.
 
-Factor A switches on `reflect`. Factor B switches on `quadrants`. The four models use matched data, optimization steps and seeds. The reference forecast is always additive. The evaluator locks the validation leader before refitting every arm.
+Factor A switches on `reflect`. Factor B switches on `global_pool`. The four models use matched data, optimization steps and seeds. The reference forecast is always additive. The evaluator locks the validation leader before refitting every arm.
 
 ## Measurements
 
-Scores use **Log loss ↓**. Each of the three refits uses the same 399 held-out examples. The check mark identifies the locked model.
+Scores use **Log loss ↓**. Each of the 24 refits uses the same 399 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 3,358 | 1.30011 · 1.72793 | 1.51402 | 2.75658 · 2.75792 · 2.6008 | 2.7051 |
-| B | 3,358 | 1.63375 · 2.0886 | 1.86117 | 2.4789 · 2.48703 · 2.4716 | 2.47918 |
-| **A** ✓ | 3,358 | 1.24966 · 1.48909 | 1.36937 | 2.71911 · 2.67836 · 2.66942 | 2.68896 |
-| AB | 3,358 | 1.62052 · 2.02072 | 1.82062 | 2.40193 · 2.44624 · 2.37241 | 2.40686 |
+| base | 3,358 | 2.21078 · 2.28326 | 2.24702 | 2.27914 – 2.30689 | 2.2919 |
+| B | 3,358 | 2.3029 · 2.30289 | 2.30289 | 2.29599 – 2.30379 | 2.30197 |
+| **A** ✓ | 3,358 | 2.20598 · 2.27759 | 2.24179 | 2.27338 – 2.30811 | 2.28994 |
+| AB | 3,358 | 2.3025 · 2.30169 | 2.30209 | 2.29549 – 2.30429 | 2.302 |
 
-**Below confirmation criteria** · The locked model's signed gain over the starter was +0.144645 on validation and +0.0161382 on test. It won 2 of 3 pairs. The 95% paired interval is [-0.173546, +0.205822]. The required gains were 0.0151402 and 0.027051, respectively.
+**Below confirmation criteria** · The locked model's signed gain over the starter was +0.0052321 on validation and +0.00195242 on test. It won 20 of 24 pairs. The 95% paired interval is [+0.00050441, +0.00340043]. The required gains were 0.0224702 and 0.022919, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
-| Validation | -0.104094 | [-0.953731, +0.745543] | antagonism | No | -0.451248 |
-| Test | +0.0561767 | [-0.202897, +0.315251] | synergy | No | +0.0723149 |
+| Validation | -0.00443161 | [-0.00478756, -0.00407565] | additive | Yes | -0.060308 |
+| First pack | -0.00197711 | [-0.00338294, -0.000571272] | additive | Yes | -0.0120517 |
+| Replication | -0.000974546 | [-0.00222798, +0.000278891] | additive | Yes | -0.0188863 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Additive** on both packs. The additive forecast matched.
+
+The practical boundaries are ±0.022919 on the first pack and ±0.0228437 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 399 examples. The starter averaged 2.66423 and the selection averaged 2.67114. Signed gain was -0.00690556 with a 95% paired interval of [-0.0793258, +0.0655147]. **Regressed**.
-
-The replication contrast was +0.00219798 (additive). The interval does not resolve this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 399 examples. The starter averaged 2.28437 and the selection averaged 2.28355. Signed gain was +0.000823259 with a 95% paired interval of [-0.000581775, +0.00222829]. **Below confirmation criteria**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

@@ -11,6 +11,7 @@ import torch
 from benchmark.autoresearch import (
     challenge,
     engine,
+    factorial,
     judge,
     participant,
     plateau,
@@ -43,7 +44,7 @@ def validate_task(task, pack, packet):
         raise ValueError(f"Non-finite validation score on {task.id}")
     if task.policy.private:
         held_out, seeds, _ = judge.private_data(task, pack)
-        if len(set(seeds)) != 3:
+        if len(set(seeds)) != judge.refit_count(task):
             raise ValueError(f"Missing paired refits on {task.id}")
     else:
         held_out = engine.public_data(task.id, "test")
@@ -88,18 +89,22 @@ def score_example(task, pack, replica):
         scores = [row["final"] for row in result["packs"]]
         if len(scores) != 2:
             raise ValueError("Missing Discovery replication")
+    elif task.suite == "interactions":
+        judge.provision(replica, [task])
+        result = factorial.score(run, pack, replica)
+        scores = [result["final"], result["replication"]["final"]]
+        if "reason" not in result["interactions"]:
+            raise ValueError("Missing replicated interaction verdict")
     else:
         result = judge.score(run, pack)
         scores = [result["final"]]
-        if (
-            task.suite in {"diagnosis", "interactions", "plateau"}
-            and task.suite not in result
-        ):
+        if task.suite in {"diagnosis", "plateau"} and task.suite not in result:
             raise ValueError(f"Missing suite-specific assessment for {task.id}")
-    if any(len(row) != 3 or not all(map(math.isfinite, row)) for row in scores):
+    count = judge.refit_count(task)
+    if any(len(row) != count or not all(map(math.isfinite, row)) for row in scores):
         raise ValueError(f"Incomplete paired evaluation for {task.id}")
     print(
-        f"Scored {task.id} on {len(scores)} workload(s) with three paired seeds",
+        f"Scored {task.id} on {len(scores)} workload(s) with {count} paired seeds",
         flush=True,
     )
 
@@ -125,7 +130,7 @@ def main():
                 flush=True,
             )
         for key in EXAMPLES:
-            score_example(engine.TASKS[key], pack, root / "replication")
+            score_example(engine.TASKS[key], pack, root / "replication" / key)
 
 
 if __name__ == "__main__":

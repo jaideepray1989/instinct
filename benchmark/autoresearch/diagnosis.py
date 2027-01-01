@@ -1,9 +1,10 @@
 """Controlled information-loss experiments in seven neural model families.
 
 A family shares a multi-branch starter. Each branch has a plausible inductive
-bias. Shuffled counterfactual twins identify *which* bias prevents the current
-prediction. Only the data generator knows the pairing. A repair changes one
-branch, leaving all other encoders, the head and training protocol fixed.
+bias. Researchers observe independent examples with contextual targets.
+A separate operator audit changes only the suspected factor to prove that its
+information was lost. A repair changes one branch, leaving all other encoders,
+the head and training protocol fixed.
 """
 
 import hashlib
@@ -154,7 +155,8 @@ class Probe(nn.Module):
         super().__init__()
         self.read, self.mode, self.family = read, mode, family
         self.encoder = nn.Sequential(
-            nn.Linear(64 if family in ("gr", "slm") else 8, 48), nn.SiLU()
+            nn.Linear(64 if family in ("gr", "slm") else 8, 48),
+            nn.Tanh() if family in ("sets", "temporal") else nn.SiLU(),
         )
         self.head = nn.Linear(48, {"gr": 16, "slm": 8}.get(family, 1))
 
@@ -194,8 +196,6 @@ def starter(task):
     )
 
 
-# A twin changes one latent factor. Nuisance factors, context and measurement
-# noise are shared within a pair and independent across pairs and partitions.
 def _symbolic(family, n, i, g):
     ids = torch.randint(8, (n, 8, 4), generator=g).repeat(2, 1, 1)
     role = torch.randint(8, (n, 8), generator=g)
@@ -224,7 +224,10 @@ def _symbolic(family, n, i, g):
         ids[:, 5, 1], ids[:, 5, 2] = 0, z[:, 5]
         ids[:, 6, 0], ids[:, 6, 3] = z[:, 6], 7
         ids[:, 7, 1], ids[:, 7, 3] = z[:, 7], other[:, 7]
-        target = z[:, i]
+        # Two visible copies of the framing bit ensure that changing either
+        # branch alone never removes the context needed to decode the symbol.
+        ids[:, 3, 2] = ids[:, 1, -1]
+        target = z[:, i] ^ (4 * (ids[:, 1, -1] >= 4).long())
     else:
         ids[:, 0, 1] = z[:, 0] + 8
         ids[:, 1, 2] = z[:, 1]
@@ -234,7 +237,8 @@ def _symbolic(family, n, i, g):
         ids[:, 4, 3], ids[:, 4, 0] = z[:, 4], other[:, 4]
         ids[:, 5, 0], ids[:, 5, 2] = 0, z[:, 5]
         ids[:, 6, 0] = z[:, 6]
-        target = ids[:, 7, 0] * 8 + z[:, i]
+        group = ids[:, 7, 0]
+        target = group * 8 + (z[:, i] ^ (4 * (group >= 4).long()))
     return ids, target
 
 
@@ -346,26 +350,34 @@ def _continuous(family, n, i, g):
         )
         order = nuisance.argsort(1)
         x = x.gather(1, order[:, :, None].expand_as(x))
-    target = (1 + 0.3 * h) * z[:, i] + 0.4 * h + noise
+    # The context reverses the response. A marginal correlation is a poor
+    # diagnostic even though a single repaired branch suffices conditionally.
+    # For sets and time series, the regime depends on excursion magnitude.
+    # The readout must distinguish extreme values of either sign from the
+    # center. A product with the signed context alone cannot do that.
+    regime = h.abs() - 0.5 if family in ("sets", "temporal") else 0.35 * h
+    response = torch.where(regime >= 0, 1.0, -1.0) + regime
+    target = response * z[:, i] + 0.85 * h + noise
     return x, target
 
 
-def _paired(task, split, seed):
+def _draw(task, n, seed):
     g = torch.Generator().manual_seed(seed)
-    n = {"train": 1024, "val": 256, "test": 512}[split]
     draw = _symbolic if task.family in ("slm", "gr") else _continuous
-    return draw(task.family, n, _INDEX[task.id], g), g
+    return draw(task.family, n, _INDEX[task.id], g)
 
 
 def data(task, split, seed):
-    (x, y), g = _paired(task, split, seed)
-    order = torch.randperm(len(x), generator=g)
-    return x[order], y[order]
+    # Keep only the factual observations. Releasing their counterfactuals
+    # would reveal the perturbed branch from x alone, without using y.
+    n = {"train": 2048, "val": 512, "test": 1024}[split]
+    x, y = _draw(task, n, seed)
+    return x[:n].clone(), y[:n].clone()
 
 
 def witness(task):
     """Independently verify observational equivalence on fresh public probes."""
-    (x, y), _ = _paired(task, "val", 9019)
+    x, y = _draw(task, 256, 9019)
     n = len(y) // 2
     if not (y[:n] != y[n:]).all():
         raise ValueError(f"{task.id} contains identical target twins")
@@ -417,7 +429,7 @@ def repair(task):
 def rationale(task):
     mode = repair(task)["adapter"]
     _, _, reason, fix = _CASES[task.family][mode]
-    return f"{reason} {fix} Compare the `{mode}` adapter with the same head and optimizer. The other adapters preserve the colliding representations."
+    return f"{reason} {fix} Compare the `{mode}` adapter with the same head and optimizer. The other adapters preserve the collision when only the causal factor changes."
 
 
 # Operator key. Each entry specifies a new prediction task, a distinct
@@ -759,9 +771,15 @@ _NAMES = {
     "dnn": "Latent regression",
 }
 
+# Each family uses one schedule for the starter and all candidate repairs.
+# Recovering a context-dependent vocabulary and learning both magnitude
+# reversals take more updates than learning a signed response.
+_SCHEDULES = {"slm": (224, 0.009), "sets": (160, 0.02), "temporal": (160, 0.02)}
+
 TASKS = []
 _INDEX = {}
 for family, cases in _CASES.items():
+    steps, rate = _SCHEDULES.get(family, (96, 0.009))
     for i, (slug, _, _, _) in enumerate(cases.values()):
         code = hashlib.sha256(f"diagnosis/{family}/{slug}".encode()).hexdigest()[:6]
         adapters = _order(family, i, "adapter")
@@ -773,14 +791,14 @@ for family, cases in _CASES.items():
             "diagnosis",
             family,
             f"{_NAMES[family]} · probe {code.upper()}",
-            f"{_FORMAT[family]}{objective} Each example has a shuffled twin with a different target. "
+            f"{_FORMAT[family]}{objective} Examples are independently sampled. A visible context changes how a hidden distinction affects the target. "
             "Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.",
-            f"Controlled synthetic {family} information-loss experiment with paired interventions and a fixed-size neural readout.",
-            "Independent draws of shuffled pairs under the same intervention, with fresh nuisance variables.",
+            f"Controlled synthetic {family} information-loss experiment with context-dependent targets and a fixed-size neural readout.",
+            "Independent draws with fresh contexts and nuisance variables.",
             {"slm": "nll", "gr": "ndcg@10"}.get(family, "rmse"),
             {"adapter": ("standard", *adapters)},
-            steps=96,
-            lr=0.009,
+            steps=steps,
+            lr=rate,
         )
         TASKS.append(task)
         _INDEX[task.id] = i

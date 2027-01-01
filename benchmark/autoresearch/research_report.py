@@ -1,11 +1,14 @@
 """Audit and publish the operator reference experiments without private inputs."""
 
+import csv
+import io
 import json
 import math
 from pathlib import Path
 from statistics import mean
 
-from . import engine, research, scoring, study
+from . import engine, judge, research, scoring, study
+from . import factorial as experiment
 from .report import FAMILIES, METRICS, ROOT, require
 from .spec import SUITES
 from .validate_research import tasks
@@ -71,7 +74,7 @@ def verify(task, run, result):
         v = history[trial - 1]["validation"]
         check(result[field + "_size"] == v["parameters"] + v["buffers"])
         check(
-            len(result[field]) == len(engine.REFITS)
+            len(result[field]) == judge.refit_count(task)
             and all(math.isfinite(x) for x in result[field])
         )
     expected = engine.compare(
@@ -119,7 +122,7 @@ def verify(task, run, result):
         )
         for name, row in research.arms(task, run).items():
             check(
-                len(scores[name]) == len(engine.REFITS)
+                len(scores[name]) == judge.refit_count(task)
                 and all(math.isfinite(x) for x in scores[name])
             )
             if row["trial"] == selected:
@@ -237,6 +240,8 @@ def verdict(r):
 
 
 def measurements(values):
+    if len(values) > 3:
+        return f"{min(values):.6g} – {max(values):.6g}"
     return " · ".join(f"{v:.6g}" for v in values)
 
 
@@ -245,6 +250,9 @@ def card(i, t, run, r, replication, ablations):
     a = r["assessment"]
     metric = METRICS[t.metric]
     factorial = t.suite == "interactions"
+    count = len(r["baseline"])
+    refits = f"{count} refits" if factorial else "three refits"
+    column = "Held-out range" if factorial else "Three held-out refits"
     lines = [
         f"# {title(t)}",
         "",
@@ -345,11 +353,11 @@ def card(i, t, run, r, replication, ablations):
             "## Measurements",
             "",
             (
-                f"Scores use **{metric}**. Each of the three refits uses the same {r['examples']:,} held-out examples. "
+                f"Scores use **{metric}**. Each of the {refits} uses the same {r['examples']:,} held-out examples. "
                 "The check mark identifies the locked model."
             ),
             "",
-            "| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |",
+            f"| Model | Elements | Validation seeds 209 · 331 | Validation mean | {column} | Held-out mean |",
             "|---|---:|---:|---:|---:|---:|",
         ]
     )
@@ -378,7 +386,7 @@ def card(i, t, run, r, replication, ablations):
             "",
             (
                 f"**{verdict(r)}** · The locked model's signed gain over the starter was {a['validation_delta']:+.6g} on validation "
-                f"and {a['delta']:+.6g} on test. It won {a['quality_wins']} of 3 pairs. "
+                f"and {a['delta']:+.6g} on test. It won {a['quality_wins']} of {count} pairs. "
                 f"The 95% paired interval is [{lo:+.6g}, {hi:+.6g}]. The required gains were {a['validation_minimum']:.6g} and {a['test_minimum']:.6g}, respectively."
             ),
             "",
@@ -395,22 +403,34 @@ def card(i, t, run, r, replication, ablations):
                     "The last column compares the joint mean with the stronger single intervention on that split."
                 ),
                 "",
-                "| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |",
+                "| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |",
                 "|---|---:|---:|---|---|---:|",
             ]
         )
-        for split in ("validation", "test"):
-            effect = info[split]
+        decision = experiment.verdict(run, r, replication)
+        for split, effect in (
+            ("Validation", info["validation"]),
+            ("First pack", info["test"]),
+            ("Replication", replication["interactions"]["test"]),
+        ):
             lo, hi = effect["interval"]
             lines.append(
-                f"| {split.title()} | {effect['contrast']:+.6g} | [{lo:+.6g}, {hi:+.6g}] | {effect['effect']} | {'Yes' if effect['supported'] else 'No'} | {effect['joint_over_best_single']:+.6g} |"
+                f"| {split} | {effect['contrast']:+.6g} | [{lo:+.6g}, {hi:+.6g}] | {effect['effect']} | {'Yes' if effect['supported'] else 'No'} | {effect['joint_over_best_single']:+.6g} |"
             )
+        if decision["correct"] is None:
+            outcome = f"**Unresolved** ({decision['reason']}). The forecast is excluded from accuracy."
+        else:
+            match = "matched" if decision["correct"] else "missed"
+            outcome = f"**{decision['effect'].capitalize()}** on both packs. The additive forecast {match}."
         lines.extend(
             [
                 "",
+                outcome,
+                "",
                 (
-                    f"The additive forecast {'matched' if info['correct'] else 'missed'} the measured test category. "
-                    "An interval that crosses a category boundary leaves the effect unresolved."
+                    f"The practical boundaries are ±{info['test']['threshold']:.6g} on the first pack "
+                    f"and ±{replication['interactions']['test']['threshold']:.6g} on replication. "
+                    "Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below."
                 ),
                 "",
             ]
@@ -429,17 +449,6 @@ def card(i, t, run, r, replication, ablations):
             "",
         ]
     )
-    if factorial:
-        other = replication["interactions"]["test"]
-        lines.extend(
-            [
-                (
-                    f"The replication contrast was {other['contrast']:+.6g} ({other['effect']}). "
-                    f"The interval {'supports' if other['supported'] else 'does not resolve'} this category."
-                ),
-                "",
-            ]
-        )
     lines.extend(
         [
             (
@@ -458,13 +467,57 @@ def card(i, t, run, r, replication, ablations):
     return "\n".join(lines) + "\n"
 
 
+def interaction_table(rows):
+    """One record per forecast, including both boundaries and unresolved cases."""
+    output = io.StringIO()
+    fields = ("effect", "supported", "contrast", "threshold", "ci_low", "ci_high")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(
+        [
+            "task",
+            "metric",
+            "factor_a",
+            "factor_b",
+            "steps",
+            "refits_per_arm_per_pack",
+            "replicated_effect",
+            "reason",
+            *(f"pack_{i}_{field}" for i in (1, 2) for field in fields),
+        ]
+    )
+    for _, task, run, first, second, _ in rows:
+        decision = experiment.verdict(run, first, second)
+        row = [
+            task.id,
+            task.metric,
+            *task.choices,
+            task.steps,
+            judge.refit_count(task),
+            decision["effect"],
+            decision["reason"],
+        ]
+        for record in (first, second):
+            test = record["interactions"]["test"]
+            row.extend(
+                [
+                    test["effect"],
+                    test["supported"],
+                    test["contrast"],
+                    test["threshold"],
+                    *test["interval"],
+                ]
+            )
+        writer.writerow(row)
+    return output.getvalue()
+
+
 def render_research():
     records = list(verified())
     files = {}
     intro = {
         "diagnosis": "Identify the branch that loses information before testing a repair. The operator used the known cause to check the repair. These controlled probes share seven starter families.",
         "discovery": "Design a trainable architecture without preset options. Each case shows a reviewed example, including failures to transfer.",
-        "interactions": "Predict how two changes combine and measure all four combinations. The effect column describes the held-out contrast. A separate outcome compares the validation selection against its starter.",
+        "interactions": "Predict how two changes combine and measure all four combinations. A forecast is scorable when both 95% paired intervals lie inside the same effect region. The effect column reports that replicated verdict. A separate outcome compares the validation selection against its starter.",
     }
     for suite in research.SUITES:
         rows = [row for row in records if row[1].suite == suite]
@@ -489,6 +542,25 @@ def render_research():
             f"List the tasks with `python -m benchmark.autoresearch list --suite {suite}`. Give participants only exported packets.",
             "",
         ]
+        if suite == "interactions":
+            files["interactions/replication.csv"] = interaction_table(rows)
+            effects = {
+                t.id: experiment.verdict(run, first, second)["effect"]
+                for _, t, run, first, second, _ in rows
+            }
+            resolved = sum(value is not None for value in effects.values())
+            hits = sum(value == "additive" for value in effects.values())
+            lines.extend(
+                [
+                    (
+                        f"**Forecast coverage** · {resolved}/{len(rows)} resolved. "
+                        f"The constant additive forecast was correct on {hits} of {resolved} resolved cases. "
+                        "Unresolved cases remain visible and count toward coverage. "
+                        "[Download contrasts, thresholds and intervals](replication.csv)."
+                    ),
+                    "",
+                ]
+            )
         for family, label in FAMILIES.items():
             subset = [row for row in rows if row[1].family == family]
             if not subset:
@@ -504,7 +576,7 @@ def render_research():
             )
             for i, t, run, r, replication, ablations in subset:
                 path = f"{t.track}/{t.family}/{t.slug}.md"
-                suffix = f" {r['interactions']['test']['effect']} |" if extra else ""
+                suffix = f" {effects[t.id] or 'unresolved'} |" if extra else ""
                 lines.append(
                     f"| `{t.id}` | [{title(t)}]({path}) | {METRICS[t.metric]} | {verdict(r)} |{suffix}"
                 )

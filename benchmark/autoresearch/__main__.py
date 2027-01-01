@@ -195,7 +195,7 @@ def cli():
     score.add_argument(
         "--replication-pack",
         type=Path,
-        help="Second fresh test pack required for hard Discovery",
+        help="Second fresh test pack required for hard Discovery and Interactions",
     )
     score.add_argument("--out", type=Path, required=True)
     score.add_argument(
@@ -238,6 +238,8 @@ def cli():
             evaluation = "private test pack" if policy.private else "public test split"
             if name == "discovery":
                 evaluation = "strong incumbent, two private test packs"
+            if name == "interactions":
+                evaluation = "paired factorial, two private test packs"
             if policy.plateau:
                 evaluation += ", optional stalled search"
             print(f"{name:10} {count:3} tasks   {policy.title} ({evaluation})")
@@ -411,9 +413,19 @@ def cli():
                     args.allow_reviewed_code,
                     profile=args.profile,
                 )
+            elif task.suite == "interactions":
+                from . import factorial
+
+                if not args.pack or not args.replication_pack:
+                    parser.error("Interactions requires --pack and --replication-pack")
+                result = factorial.score(
+                    run, args.pack, args.replication_pack, profile=args.profile
+                )
             else:
                 if args.replication_pack:
-                    parser.error("--replication-pack is only for hard Discovery")
+                    parser.error(
+                        "--replication-pack is only for hard Discovery and Interactions"
+                    )
                 result = judge.score(
                     run, args.pack, args.allow_reviewed_code, profile=args.profile
                 )

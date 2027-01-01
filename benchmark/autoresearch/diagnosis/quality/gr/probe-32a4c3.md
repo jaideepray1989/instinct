@@ -6,17 +6,17 @@
 
 ## Research question
 
-Rank 64 items in eight groups of eight styles from eight four-field records. The final record supplies the group context. Each example has a shuffled twin with a different target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
+Rank 64 items in eight groups of eight styles from eight four-field records. The final record supplies the group context. Examples are independently sampled. A visible context changes how a hidden distinction affects the target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
 
-**Data** · Controlled synthetic gr information-loss experiment with paired interventions and a fixed-size neural readout.
+**Data** · Controlled synthetic gr information-loss experiment with context-dependent targets and a fixed-size neural readout.
 
-**Evaluation** · Independent draws of shuffled pairs under the same intervention, with fresh nuisance variables.
+**Evaluation** · Independent draws with fresh contexts and nuisance variables.
 
 **Objective** · NDCG@10 ↑. Each architecture trains for 96 AdamW steps at learning rate 0.009, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
-The intent tower discards variation within each product pair. Adjacent styles map to one coarse bucket. Restore the low bit of the style address. Compare the `intent` adapter with the same head and optimizer. The other adapters preserve the colliding representations.
+The intent tower discards variation within each product pair. Adjacent styles map to one coarse bucket. Restore the low bit of the style address. Compare the `intent` adapter with the same head and optimizer. The other adapters preserve the collision when only the causal factor changes.
 
 The operator supplied the known diagnosis **A** and locked the `intent` repair. The experiment measures whether the repair works. A participant must identify the cause independently before seeing any edits.
 
@@ -34,21 +34,21 @@ An independent development probe compares 256 pairs with different labels. The s
 
 Starter training loss at the first, middle and last updates
 
-- Seed 209 · 4.18389 · 0.761726 · 0.716116
-- Seed 331 · 4.16759 · 0.807548 · 0.761881
+- Seed 209 · 4.16343 · 1.45041 · 1.43844
+- Seed 331 · 4.16898 · 1.57232 · 1.45026
 
 Separate [validation audit](../../../results/diagnosis-ablations.jsonl#L10) of every registered adapter with the same training budget
 
 | Adapter | Mean NDCG@10 ↑ | Colliding pairs |
 |---|---:|---:|
-| `standard` | 0.815465 | 256/256 |
-| `multiplex` | 0.815465 | 256/256 |
-| `neighbors` | 0.815465 | 256/256 |
-| `session` | 0.815465 | 256/256 |
-| `recency` | 0.815465 | 256/256 |
-| `intent` | 1 | 0/256 |
-| `tail` | 0.815465 | 256/256 |
-| `fields` | 0.815465 | 256/256 |
+| `standard` | 0.649712 | 256/256 |
+| `multiplex` | 0.648816 | 256/256 |
+| `neighbors` | 0.656619 | 256/256 |
+| `session` | 0.653048 | 256/256 |
+| `recency` | 0.647093 | 256/256 |
+| `intent` | 0.817627 | 0/256 |
+| `tail` | 0.651974 | 256/256 |
+| `fields` | 0.643124 | 256/256 |
 
 ## Measurements
 
@@ -56,14 +56,14 @@ Scores use **NDCG@10 ↑**. Each of the three refits uses the same 1,024 held-ou
 
 | Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| Starter | 3,904 | 0.815465 · 0.815465 | 0.815465 | 0.815465 · 0.815465 · 0.815465 | 0.815465 |
-| **Repair** ✓ | 3,904 | 1 · 1 | 1 | 1 · 1 · 1 | 1 |
+| Starter | 3,904 | 0.659789 · 0.639634 | 0.649712 | 0.655029 · 0.651008 · 0.651131 | 0.652389 |
+| **Repair** ✓ | 3,904 | 0.825557 · 0.809698 | 0.817627 | 0.834207 · 0.833486 · 0.821592 | 0.829762 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.184535 on validation and +0.184535 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.184535, +0.184535]. The required gains were 0.002 and 0.002, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.167916 on validation and +0.177372 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.161948, +0.192796]. The required gains were 0.002 and 0.002, respectively.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 0.815465 and the selection averaged 1. Signed gain was +0.184535 with a 95% paired interval of [+0.184535, +0.184535]. **Confirmed with interval support**.
+The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 0.648371 and the selection averaged 0.818348. Signed gain was +0.169977 with a 95% paired interval of [+0.161171, +0.178783]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

@@ -172,11 +172,15 @@ def export(task, folder, *, include_plateau=False, classic=False):
             "with build(task) for operator review. Architecture edits only."
         )
     elif task.suite == "interactions":
+        from .judge import refit_count
+
         proposal = (
             "Before any edit, use `predict --effect LABEL --evidence TEXT`. Choose synergy, "
             "additive or antagonism for the direction-adjusted contrast AB − A − B + base. "
             "Measure the three remaining combinations with complete choice dictionaries. "
-            "The evaluator refits all four arms after you lock one selection."
+            f"The evaluator uses {refit_count(task)} paired refits per arm on each of two private packs. "
+            "A prediction is scored only if both 95% intervals support the same category. "
+            "The practical threshold is 1% of starter loss or 0.002 NDCG."
         )
     if task.family == "sets":
         proposal += " Keep predictions invariant to row permutations."

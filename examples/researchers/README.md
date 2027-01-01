@@ -8,9 +8,9 @@ Try [ranked memory](../../docs/ranked-memory.md) to preserve five independent ex
 
 For Hard Discovery, see how the agent [uses both research plans to recall, adapt and filter ideas](AGENT.md#how-the-agent-uses-both-research-plans) at [opening](AGENT.md#generate-one-paper-grounded-opening-experiment) or [after a stall](AGENT.md#when-thread-burst-memory-is-used).
 
-## Inspect the 240-task comparison
+## Inspect the historical 240-task comparison
 
-Python 3.12 or newer can summarize [the recorded outcomes](paired.csv) without installing anything.
+The table predates the Diagnosis and Interactions recalibration. Python 3.12 or newer can summarize [the recorded outcomes](paired.csv) without installing anything.
 
 ```bash
 python -m examples.researchers replay
@@ -29,6 +29,30 @@ Hybrid gained 3 successes and lost 4 against Ada, with 233 ties. Against Bo it g
 Hybrid switched on 182 tasks. It selected Bo's model on 37, including 12 where Ada independently found the same design. On 12 other tasks, giving up Ada's later edits changed the selection even though no Bo design won. All four losses against Ada occurred in that last group. This one round gives little evidence of an advantage from switching.
 
 **Scope.** The CSV records one paired round at [afdef4d](https://github.com/jaideepray1989/instinct/commit/afdef4ddfb26f5574f4e2d42c95351983895cca2). Replay recomputes totals from per-task outcomes. A fresh run uses the current checkout and new private samples. The [Search update](https://github.com/jaideepray1989/instinct/commit/906281c02cbc75511fddf42ee76cfedc7a235bd7) changed training and menus and replaced three task IDs. The grid policies here support those changes. Compare policies **within** the same run.
+
+## Diagnosis calibration
+
+The earlier paired examples let a researcher identify the affected branch by omitting each branch in turn and counting duplicate input rows. The current participant packet contains independent observations. Ada and Bo still use the duplicate-count rule, with ties resolved in branch order. Bo now considers only branches that have a registered repair. Hybrid inherits Ada’s prediction.
+
+Run the [training-only diagnostic](diagnosis_audit.py) to compare evidence before fitting any new model. It uses the starter's frozen feature mappings. For every adapter it finds which feature columns change and measures their strongest absolute correlation with the response or a class indicator. The second probe adds products with standardized starter features. The negative control repeats the product probe with training labels shuffled using seed 1337. Each prediction is frozen before consulting the answer key.
+
+| Evidence available before edits | Correct causes |
+|---|---:|
+| Marginal feature correlations | 23/50 |
+| Marginal correlations and context products | 37/50 |
+| Context products with shuffled labels | 4/50 |
+
+The [per-case probe predictions](diagnosis-evidence.csv) measure **cause identification only**. The simple context product identified 7/7 DNN causes but just 1/7 Temporal and 0/7 Sets causes. In the latter families, both large negative and large positive contexts can reverse the response. A signed product misses that pattern.
+
+In the [full calibration run](diagnosis-calibration.csv), Ada, Bo and Hybrid each correctly diagnosed **7/50**, selected the intended repair on **49/50** and solved **7/50**. All use the same pre-edit heuristic, so these results do not rank the three policies. The older 50/50 score came from the paired data shortcut. Every policy had the same seven edits. Identical configurations shared deterministic fits on matching data and seeds. After changing the SLM training schedule we reran those eight tasks for all three researchers on a fresh common workload.
+
+The full researcher run also requires an isolating repair and a confirmed gain. The public IDs and registered causes are retained. Treat these tasks as controlled tests of a policy's behavior. Do not infer generalization to unseen architectures from this study.
+
+```bash
+python -m examples.researchers.diagnosis_audit
+python -m examples.researchers replay examples/researchers/diagnosis-calibration.csv
+python -m examples.researchers run --suite diagnosis --workers 4 --out "$HOME/instinct-diagnosis-round"
+```
 
 ## Train one task
 
@@ -56,7 +80,7 @@ python -m examples.researchers run --suite discovery --workers 4 --out "$work/di
 python -m examples.researchers run --all --workers 4 --out "$work/all"
 ```
 
-[The runner](runner.py) prepares the same data for all three policies and writes every selection commitment to `receipts.json` before scoring any task. Search uses a public test split. The other suites use fresh private data. Hard Discovery uses two independent packs. Each pack has three paired refits. Keep the output directory private. It includes held-out data and evaluator seeds.
+[The runner](runner.py) prepares the same data for all three policies and writes every selection commitment to `receipts.json` before scoring any task. Search uses a public test split. The other suites use fresh private data. Hard Discovery and Interactions use two independent packs. Each pack has three paired refits per model, except Interactions which has 24 per arm. Keep the output directory private. It includes held-out data and evaluator seeds.
 
 **Trust boundary.** This local example executes the bundled Python policies in the evaluator environment. The Discovery scorer accepts their reviewed model templates. For external agents, follow the [blind evaluation guide](../../docs/evaluation.md) and [security guidance](../../SECURITY.md). Give them only their participant packet and permitted feedback. Review all submitted code before execution.
 
@@ -71,9 +95,9 @@ python -m examples.researchers run --all --workers 4 --out "$work/all"
 | `plateau` | 4 | Confirmed gain over the supplied incumbent |
 | `diagnosis` | 7 | Correct cause, registered repair and confirmed gain |
 | `discovery` | 6 | Confirmed improvement over the incumbent on both packs |
-| `interactions` | 3 | Correct pre-edit prediction of the interaction class |
+| `interactions` | 3 | Correct pre-edit prediction when both packs support the same class |
 
-See the [scoring rules](../../benchmark/autoresearch/SCORING.md) for thresholds. Hard Discovery points measure the size of the gain and penalize severe regressions. Current grid results also include the menu comparison under `reference` in the score JSON. The historical summary uses the criteria above.
+See the [scoring rules](../../benchmark/autoresearch/SCORING.md) for thresholds. Hard Discovery points measure the size of the gain and penalize severe regressions. Current grid results also include the menu comparison under `reference` in the score JSON. An unresolved Interactions forecast has a blank success field for all researchers. The scorecard excludes those tasks from success comparisons, prints coverage and retains model gains. The historical CSV used single-pack point estimates for forecasts.
 
 ## How to adapt the experiment
 

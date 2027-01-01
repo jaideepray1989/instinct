@@ -6,13 +6,13 @@
 
 ## Research question
 
-Two upstream recommenders score each product. Their offsets and scales vary with the request, and their outputs have different predictive strength. Choose a compact slate scorer. Score the same sixteen candidates with a shared neural network. Center each channel on its slate mean and independently divide it by its within-slate population standard deviation. Keep the same nonlinear head.
+Two upstream recommenders score each product. Their offsets and scales vary with the request, and their outputs have different predictive strength. Choose a compact slate scorer. Score the same sixteen candidates with a shared neural network. Center each channel on its slate mean and independently divide it by its within-slate population standard deviation. All arms then bound each channel with tanh(2x) before the same nonlinear head.
 
 **Data** · Simulated choice data. Two noisy recommendation channels with market-dependent affine calibration. Input protocol shared with `transfer.dnn.slate-scale`.
 
 **Evaluation** · Larger between-market differences in the scale of each signal.
 
-**Objective** · NDCG@10 ↑. Each architecture trains for 64 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · NDCG@10 ↑. Each architecture trains for 48 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
@@ -22,33 +22,34 @@ Factor A switches on `center`. Factor B switches on `scale`. The four models use
 
 ## Measurements
 
-Scores use **NDCG@10 ↑**. Each of the three refits uses the same 512 held-out examples. The check mark identifies the locked model.
+Scores use **NDCG@10 ↑**. Each of the 24 refits uses the same 512 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 97 | 0.683912 · 0.680675 | 0.682293 | 0.682136 · 0.677303 · 0.676807 | 0.678749 |
-| B | 97 | 0.711456 · 0.707912 | 0.709684 | 0.746656 · 0.745996 · 0.741873 | 0.744841 |
-| A | 97 | 0.684664 · 0.680157 | 0.682411 | 0.687343 · 0.680176 · 0.681345 | 0.682955 |
-| **AB** ✓ | 97 | 0.71316 · 0.713347 | 0.713253 | 0.746781 · 0.742773 · 0.745273 | 0.744942 |
+| base | 97 | 0.660043 · 0.657587 | 0.658815 | 0.631138 – 0.634393 | 0.632969 |
+| B | 97 | 0.64572 · 0.643159 | 0.644439 | 0.626517 – 0.631482 | 0.62938 |
+| A | 97 | 0.67185 · 0.675547 | 0.673699 | 0.659295 – 0.662583 | 0.660916 |
+| **AB** ✓ | 97 | 0.676727 · 0.679519 | 0.678123 | 0.666634 – 0.671058 | 0.668534 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.0309602 on validation and +0.0661935 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.0611992, +0.0711878]. The required gains were 0.002 and 0.002, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.0193079 on validation and +0.0355655 on test. It won 24 of 24 pairs. The 95% paired interval is [+0.0349723, +0.0361588]. The required gains were 0.002 and 0.002, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
-| Validation | +0.00345216 | [-0.0283174, +0.0352218] | synergy | No | +0.00356974 |
-| Test | -0.00410463 | [-0.0106101, +0.00240082] | antagonism | No | +0.000101103 |
+| Validation | +0.0188007 | [+0.0137168, +0.0238845] | synergy | Yes | +0.00442477 |
+| First pack | +0.0112072 | [+0.0103652, +0.0120491] | synergy | Yes | +0.00761874 |
+| Replication | +0.0308784 | [+0.0297444, +0.0320124] | synergy | Yes | -0.00323853 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Synergy** on both packs. The additive forecast missed.
+
+The practical boundaries are ±0.002 on the first pack and ±0.002 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 512 examples. The starter averaged 0.640199 and the selection averaged 0.709199. Signed gain was +0.0689999 with a 95% paired interval of [+0.0624851, +0.0755148]. **Confirmed with interval support**.
-
-The replication contrast was -0.00512256 (antagonism). The interval does not resolve this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 512 examples. The starter averaged 0.638558 and the selection averaged 0.65525. Signed gain was +0.0166919 with a 95% paired interval of [+0.0159578, +0.017426]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

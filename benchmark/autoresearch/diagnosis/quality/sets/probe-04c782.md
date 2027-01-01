@@ -6,17 +6,17 @@
 
 ## Research question
 
-Each observation is an unordered bag of eight rows with eight fields. Preserve permutation invariance. Predict a calibrated scalar response. Each example has a shuffled twin with a different target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
+Each observation is an unordered bag of eight rows with eight fields. Preserve permutation invariance. Predict a calibrated scalar response. Examples are independently sampled. A visible context changes how a hidden distinction affects the target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
 
-**Data** · Controlled synthetic sets information-loss experiment with paired interventions and a fixed-size neural readout.
+**Data** · Controlled synthetic sets information-loss experiment with context-dependent targets and a fixed-size neural readout.
 
-**Evaluation** · Independent draws of shuffled pairs under the same intervention, with fresh nuisance variables.
+**Evaluation** · Independent draws with fresh contexts and nuisance variables.
 
-**Objective** · RMSE ↓. Each architecture trains for 96 AdamW steps at learning rate 0.009, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · RMSE ↓. Each architecture trains for 160 AdamW steps at learning rate 0.02, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
-The high bid readout ignores a low outlier. An isolated underbid leaves the highest offer fixed. Retain the minimum bid. Compare the `floor` adapter with the same head and optimizer. The other adapters preserve the colliding representations.
+The high bid readout ignores a low outlier. An isolated underbid leaves the highest offer fixed. Retain the minimum bid. Compare the `floor` adapter with the same head and optimizer. The other adapters preserve the collision when only the causal factor changes.
 
 The operator supplied the known diagnosis **F** and locked the `floor` repair. The experiment measures whether the repair works. A participant must identify the cause independently before seeing any edits.
 
@@ -34,21 +34,21 @@ An independent development probe compares 256 pairs with different labels. The s
 
 Starter training loss at the first, middle and last updates
 
-- Seed 209 · 1.0018 · 0.972851 · 1.00985
-- Seed 331 · 1.02162 · 1.05922 · 1.05964
+- Seed 209 · 1.69083 · 1.58781 · 1.49743
+- Seed 331 · 1.88235 · 1.63339 · 1.53061
 
 Separate [validation audit](../../../results/diagnosis-ablations.jsonl#L15) of every registered adapter with the same training budget
 
 | Adapter | Mean RMSE ↓ | Colliding pairs |
 |---|---:|---:|
-| `standard` | 1.01495 | 256/256 |
-| `binding` | 1.01426 | 256/256 |
-| `floor` | 0.0424604 | 0/256 |
-| `mass` | 1.01371 | 256/256 |
-| `capacity` | 1.01606 | 256/256 |
-| `dispersion` | 1.01422 | 256/256 |
-| `quantile` | 1.01502 | 256/256 |
-| `polarity` | 1.01431 | 256/256 |
+| `standard` | 1.25596 | 256/256 |
+| `binding` | 1.25249 | 256/256 |
+| `floor` | 0.463792 | 0/256 |
+| `mass` | 1.25403 | 256/256 |
+| `capacity` | 1.26333 | 256/256 |
+| `dispersion` | 1.26512 | 256/256 |
+| `quantile` | 1.25544 | 256/256 |
+| `polarity` | 1.25233 | 256/256 |
 
 ## Measurements
 
@@ -56,14 +56,14 @@ Scores use **RMSE ↓**. Each of the three refits uses the same 1,024 held-out e
 
 | Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| Starter | 481 | 1.01349 · 1.01641 | 1.01495 | 1.01455 · 1.01555 · 1.02303 | 1.01771 |
-| **Repair** ✓ | 481 | 0.0485458 · 0.036375 | 0.0424604 | 0.0434441 · 0.0434362 · 0.0461317 | 0.0443373 |
+| Starter | 481 | 1.26373 · 1.24818 | 1.25596 | 1.27157 · 1.27525 · 1.33898 | 1.29527 |
+| **Repair** ✓ | 481 | 0.458925 · 0.468659 | 0.463792 | 0.427391 · 0.430897 · 0.437534 | 0.431941 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.972489 on validation and +0.973374 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.965681, +0.981067]. The required gains were 0.0101495 and 0.0101771, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.792163 on validation and +0.863325 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.781317, +0.945332]. The required gains were 0.0125596 and 0.0129527, respectively.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 1.02372 and the selection averaged 0.0422767. Signed gain was +0.981442 with a 95% paired interval of [+0.953935, +1.00895]. **Confirmed with interval support**.
+The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 1.27652 and the selection averaged 0.51665. Signed gain was +0.759872 with a 95% paired interval of [+0.624707, +0.895038]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

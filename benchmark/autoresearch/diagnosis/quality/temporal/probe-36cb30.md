@@ -6,17 +6,17 @@
 
 ## Research question
 
-The input has eight time steps and eight simultaneous sensor channels. Predict a calibrated scalar response. Each example has a shuffled twin with a different target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
+The input has eight time steps and eight simultaneous sensor channels. Predict a calibrated scalar response. Examples are independently sampled. A visible context changes how a hidden distinction affects the target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
 
-**Data** · Controlled synthetic temporal information-loss experiment with paired interventions and a fixed-size neural readout.
+**Data** · Controlled synthetic temporal information-loss experiment with context-dependent targets and a fixed-size neural readout.
 
-**Evaluation** · Independent draws of shuffled pairs under the same intervention, with fresh nuisance variables.
+**Evaluation** · Independent draws with fresh contexts and nuisance variables.
 
-**Objective** · RMSE ↓. Each architecture trains for 96 AdamW steps at learning rate 0.009, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · RMSE ↓. Each architecture trains for 160 AdamW steps at learning rate 0.02, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
-A difference filter discards the operating point. A common offset cancels in the endpoint difference. Restore a low frequency path through the time average. Compare the `level` adapter with the same head and optimizer. The other adapters preserve the colliding representations.
+A difference filter discards the operating point. A common offset cancels in the endpoint difference. Restore a low frequency path through the time average. Compare the `level` adapter with the same head and optimizer. The other adapters preserve the collision when only the causal factor changes.
 
 The operator supplied the known diagnosis **F** and locked the `level` repair. The experiment measures whether the repair works. A participant must identify the cause independently before seeing any edits.
 
@@ -34,21 +34,21 @@ An independent development probe compares 256 pairs with different labels. The s
 
 Starter training loss at the first, middle and last updates
 
-- Seed 209 · 1.25536 · 1.03882 · 1.02799
-- Seed 331 · 1.04315 · 1.08186 · 0.995197
+- Seed 209 · 2.04886 · 1.43462 · 1.58751
+- Seed 331 · 1.46728 · 1.51662 · 1.57077
 
 Separate [validation audit](../../../results/diagnosis-ablations.jsonl#L39) of every registered adapter with the same training budget
 
 | Adapter | Mean RMSE ↓ | Colliding pairs |
 |---|---:|---:|
-| `standard` | 1.01106 | 256/256 |
-| `sampling` | 1.01184 | 256/256 |
-| `peaks` | 1.0121 | 256/256 |
-| `coupling` | 1.01165 | 256/256 |
-| `direction` | 1.01144 | 256/256 |
-| `phase` | 1.01215 | 256/256 |
-| `level` | 0.189416 | 0/256 |
-| `memory` | 1.01295 | 256/256 |
+| `standard` | 1.25079 | 256/256 |
+| `sampling` | 1.25675 | 256/256 |
+| `peaks` | 1.25603 | 256/256 |
+| `coupling` | 1.25188 | 256/256 |
+| `direction` | 1.25464 | 256/256 |
+| `phase` | 1.24907 | 256/256 |
+| `level` | 0.534605 | 0/256 |
+| `memory` | 1.25249 | 256/256 |
 
 ## Measurements
 
@@ -56,14 +56,14 @@ Scores use **RMSE ↓**. Each of the three refits uses the same 1,024 held-out e
 
 | Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| Starter | 481 | 1.01083 · 1.01128 | 1.01106 | 1.02516 · 1.02447 · 1.02308 | 1.02424 |
-| **Repair** ✓ | 481 | 0.190488 · 0.188345 | 0.189416 | 0.178523 · 0.178948 · 0.178034 | 0.178502 |
+| Starter | 481 | 1.25336 · 1.24821 | 1.25079 | 1.26477 · 1.26253 · 1.27997 | 1.26909 |
+| **Repair** ✓ | 481 | 0.561113 · 0.508098 | 0.534605 | 0.518426 · 0.579918 · 0.554299 | 0.550881 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.821641 on validation and +0.845733 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.843713, +0.847754]. The required gains were 0.0101106 and 0.0102424, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.716183 on validation and +0.718209 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.63745, +0.798967]. The required gains were 0.0125079 and 0.0126909, respectively.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 1.01163 and the selection averaged 0.177218. Signed gain was +0.834408 with a 95% paired interval of [+0.82924, +0.839576]. **Confirmed with interval support**.
+The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 1.26444 and the selection averaged 0.528299. Signed gain was +0.73614 with a 95% paired interval of [+0.682613, +0.789667]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

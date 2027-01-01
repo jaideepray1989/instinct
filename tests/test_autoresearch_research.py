@@ -11,6 +11,7 @@ HAS_ML = all(find_spec(x) for x in ("numpy", "torch", "sklearn", "scipy"))
 if HAS_ML:
     from benchmark.autoresearch import (
         engine,
+        factorial,
         judge,
         participant,
         research,
@@ -92,6 +93,24 @@ class ResearchDesign(unittest.TestCase):
                     self.assertIn("causes", info)
                 if suite == "interactions":
                     self.assertEqual(info["effects"], list(research.EFFECTS))
+
+    def test_public_inputs_cannot_reveal_the_intervened_branch(self):
+        # With one draw seed the features must be independent of the answer.
+        # Each task has fresh training seeds in the actual participant export.
+        import torch
+
+        seen = {}
+        for task in validate_research.tasks():
+            if task.suite != "diagnosis":
+                continue
+            owner = engine.OWNERS[task.id]
+            x, _ = owner.data(task, "train", 773)
+            self.assertEqual(len(x), 2048)
+            self.assertTrue(torch.equal(seen.setdefault(task.family, x), x), task.id)
+            proof = owner.witness(task)
+            for mode, count in proof["collisions"].items():
+                expected = 0 if mode == owner.repair(task)["adapter"] else 256
+                self.assertEqual(count, expected, (task.id, mode))
 
     def test_diagnosis_before_edit_is_distinct_from_repair(self):
         task = engine.TASKS["diagnosis.dnn.probe-244f47"]
@@ -183,11 +202,33 @@ class ResearchDesign(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             pack = Path(folder) / "pack"
             judge.provision(pack, [task])
-            result = judge.score(run, pack)
+            second = Path(folder) / "second"
+            judge.provision(second, [task])
+            with self.assertRaisesRegex(ValueError, "two fresh packs"):
+                factorial.score(run, pack, pack)
+            result = factorial.score(run, pack, second)
+            self.assertNotEqual(result["pack"], result["replication"]["pack"])
+            expected = factorial.verdict(run, result, result["replication"])
+            self.assertEqual(result["interactions"]["correct"], expected["correct"])
+            manifest = second / "manifest.json"
+            original = json.loads(manifest.read_text())
+            seeds = original[task.id]["seeds"]
+            for invalid in (
+                seeds[:3],
+                [seeds[0]] * len(seeds),
+                [engine.VALIDATION[0], *seeds[1:]],
+            ):
+                original[task.id]["seeds"] = invalid
+                manifest.write_text(json.dumps(original))
+                with self.assertRaisesRegex(ValueError, "distinct interaction refits"):
+                    judge.private_data(task, second)
         self.assertEqual(result["baseline"], result["final"])
         info = result["interactions"]
         self.assertEqual(set(info["scores"]), set(research.ARMS))
-        self.assertTrue(all(len(s) == 3 for s in info["scores"].values()))
+        self.assertEqual(judge.refit_count(task), 24)
+        self.assertTrue(
+            all(len(s) == judge.refit_count(task) for s in info["scores"].values())
+        )
         self.assertEqual(info["scores"]["base"], result["baseline"])
         self.assertNotIn("seed", json.dumps(info))
 
@@ -203,6 +244,21 @@ class ResearchDesign(unittest.TestCase):
         self.assertTrue(research.contrast(loss, values)["supported"])
         values["AB"] = [0.2, 0.3, 0.4]
         self.assertFalse(research.contrast(loss, values)["supported"])
+
+    def test_only_replicated_effects_receive_forecast_credit(self):
+        positive = {"effect": "synergy", "supported": True}
+        negative = {"effect": "antagonism", "supported": True}
+        uncertain = dict(positive, supported=False)
+        decide = research.interaction_verdict
+        self.assertIs(decide("synergy", positive, positive)["correct"], True)
+        self.assertIs(decide("synergy", negative, negative)["correct"], False)
+        for tests in [(uncertain,), (positive, uncertain), (positive, negative)]:
+            for choice in research.EFFECTS:
+                result = decide(choice, *tests)
+                self.assertIsNone(result["correct"])
+                self.assertIsNone(result["effect"])
+        with self.assertRaises(ValueError):
+            decide("additive")
 
     def test_replaced_workload_preserves_unaffected_locks(self):
         task = engine.TASKS["interactions.dnn.playbook-scale"]
@@ -237,6 +293,32 @@ class ResearchDesign(unittest.TestCase):
         receipts["replacements"][task.id]["prior_lock"] = "changed"
         with self.assertRaisesRegex(ValueError, "original research locks"):
             research_report.verify_receipts(rows, receipts)
+
+    def test_calibration_preserves_initial_failure_records(self):
+        path = research_report.ROOT / "results" / "calibration-pilots.jsonl"
+        pilots = list(map(json.loads, path.read_text().splitlines()))
+        self.assertEqual(len({p["lock"]["task"] for p in pilots}), 11)
+        for pilot in pilots:
+            run = pilot["lock"]
+            task = engine.TASKS[run["task"]]
+            lock = study.digest({k: v for k, v in run.items() if k != "commitment"})
+            self.assertEqual(run["commitment"], lock)
+            self.assertNotEqual(run["protocol"], study.fingerprint(task))
+            self.assertNotEqual(pilot["first"]["pack"], pilot["second"]["pack"])
+            for result in (pilot["first"], pilot["second"]):
+                self.assertEqual(result["commitment"], lock)
+                self.assertEqual(result["task"], task.id)
+                if task.suite == "interactions":
+                    record = result["interactions"]
+                    self.assertEqual(
+                        record["test"], research.contrast(task, record["scores"])
+                    )
+            if task.suite == "interactions":
+                decision = factorial.verdict(run, pilot["first"], pilot["second"])
+                self.assertIsNone(decision["correct"])
+            else:
+                self.assertEqual((task.suite, task.family), ("diagnosis", "slm"))
+                self.assertGreater(task.steps, pilot["training_steps"])
 
     def test_reject_tampered_paired_scores(self):
         examples = {}

@@ -15,6 +15,32 @@ from torch.nn import functional as F
 from . import language, plateau_structured, recsys, structured, vision
 from .spec import Task
 
+# Set from validation-only pilots. Each evaluation pack uses the same
+# paired initializations for all four arms, with no optional stopping.
+REFIT_COUNT = 24
+
+# Each development budget is fixed across arms. Shorter schedules retain
+# differences in sample efficiency before convergence on small tasks.
+_STEPS = {
+    "token-mixture": 48,
+    "indent-layout": 32,
+    "call-boundary": 16,
+    "closure-context": 24,
+    "calendar-scale": 20,
+    "media-routing": 48,
+    "market-calibration": 48,
+    "stroke-pooling": 24,
+    "canvas-borders": 16,
+    "ink-channels": 48,
+    "gap-receptive-field": 56,
+    "noise-threshold": 32,
+    "cloud-origin": 48,
+    "bag-proportions": 48,
+    "panel-coverage": 24,
+    "assay-modulation": 16,
+    "progression-residual": 24,
+}
+
 
 class Prefix(nn.Module):
     """Pool a complete observed prefix before predicting a single target."""
@@ -39,12 +65,13 @@ class Prefix(nn.Module):
         a = self.active
         h = self.token(x)
         if "position" in a:
-            h = h * (1 + self.pos)
+            age = torch.arange(x.size(1), device=x.device) - (x.size(1) - 1)
+            h = h * (1 + self.pos) * torch.exp(0.22 * age[:, None])
         if "bigrams" in a:
             prev = F.pad(h[:, :-1], (0, 0, 1, 0))
             h = h + torch.tanh(self.mix(torch.cat((prev, h), -1)))
         if "local_conv" in a:
-            h = h + F.gelu(self.conv(h.transpose(1, 2)).transpose(1, 2))
+            h = F.gelu(self.conv(h.transpose(1, 2)).transpose(1, 2))
         if "symbol_gate" in a:
             h = h * self.gate(x).sigmoid()
         weights = h.new_zeros(x.shape)
@@ -53,7 +80,7 @@ class Prefix(nn.Module):
         if "ignore_pad" in a:
             weights = weights.masked_fill(x == 0, -1e4)
         if "recency" in a:
-            weights = weights + torch.arange(x.size(1), device=x.device) * 0.25
+            weights = weights + torch.arange(x.size(1), device=x.device) * 0.5
         if "match_query" in a:
             # All but the final query are eligible keys.
             weights[:, :-1] += (h[:, :-1] * h[:, -1:]).sum(-1) / h.size(-1) ** 0.5
@@ -114,7 +141,7 @@ class History(nn.Module):
         if "query_skip" in a:
             h = h + self.group(request[:, 0])
         if "unit_norm" in a:
-            h = F.normalize(h, dim=-1) * 5
+            h = F.normalize(h, dim=-1)
         coarse = self.coarse(h).log_softmax(-1)
         fine = self.fine(h).view(-1, 8, 8)
         if "shared_slots" in a:
@@ -125,9 +152,10 @@ class History(nn.Module):
 class Slate(nn.Module):
     """Share an item scorer across candidates within a request."""
 
-    def __init__(self, inputs, active):
+    def __init__(self, inputs, bounded, active):
         super().__init__()
         self.active = active
+        self.bounded = bounded
         self.embed = nn.Linear(inputs, 24)
         self.read = nn.Linear(24, 1)
         if active & {"products", "distance"}:
@@ -142,7 +170,7 @@ class Slate(nn.Module):
         if "price_hinge" in active:
             self.price = nn.Linear(1, 24)
         if "similarity" in active:
-            self.modality = nn.Linear(8, 24)
+            self.modality = nn.Linear(4, 24)
         if "density" in active:
             self.count = nn.Linear(1, 24)
 
@@ -163,6 +191,8 @@ class Slate(nn.Module):
                 (x[..., :4], x[..., 4:8] * first, x[..., 8:12] * ~first, x[..., 12:]),
                 -1,
             )
+        if self.bounded:
+            x = torch.tanh(2 * x)
         z = self.embed(x)
         if "products" in a or "distance" in a:
             u, v = x.chunk(2, -1)
@@ -174,7 +204,7 @@ class Slate(nn.Module):
             reference = 1 if "budget_ratio" in a else x[..., :1]
             z = z + self.price((x[..., 1:2] - reference).relu())
         if "similarity" in a:
-            z = z + self.modality(x[..., :4].repeat(1, 1, 2) * x[..., 4:12])
+            z = z + self.modality(x[..., :4] * (x[..., 4:8] + x[..., 8:12]))
         if "density" in a:
             topic = x[..., :3]
             near = (
@@ -191,10 +221,10 @@ class Slate(nn.Module):
 class DigitReader(nn.Module):
     """Small local feature extractor followed by a spatial classifier."""
 
-    def __init__(self, channels, active):
+    def __init__(self, channels, kernel, active):
         super().__init__()
         self.active = active
-        self.first = nn.Conv2d(channels, 12, 3, padding=1)
+        self.first = nn.Conv2d(channels, 12, kernel, padding=kernel // 2)
         self.second = nn.Conv2d(12, 12, 3, padding=1)
         self.head = nn.Linear(12 * 4 * 4, 10)
         if "channel_gate" in active:
@@ -202,12 +232,14 @@ class DigitReader(nn.Module):
 
     def forward(self, x):
         a = self.active
+        if "channel_gate" in a:
+            x = 0.3 * x / x.mean((2, 3), keepdim=True).clamp_min(0.03)
         if "gray" in a:
             x = x.mean(1, keepdim=True).expand_as(x)
         if "standardize" in a:
             x = F.layer_norm(x, x.shape[1:])
         if "reflect" in a:
-            x = F.pad(x, (1, 1, 1, 1), mode="reflect")
+            x = F.pad(x, (self.first.padding[0],) * 4, mode="reflect")
             h = F.conv2d(x, self.first.weight, self.first.bias)
         else:
             h = self.first(x)
@@ -215,16 +247,16 @@ class DigitReader(nn.Module):
             h = F.group_norm(h, 3)
         h = h.relu()
         if "channel_gate" in a:
-            h = h * self.gate(h.mean((2, 3))).sigmoid()[:, :, None, None]
+            h = h * self.gate(6 * h.mean((2, 3))).sigmoid()[:, :, None, None]
         if "max_pool" in a:
             h = F.max_pool2d(h, 2)
         else:
             h = F.avg_pool2d(h, 2)
         z = self.second(h).relu()
         if "residual" in a:
-            z = z + h
-        if "quadrants" in a:
-            z = F.adaptive_avg_pool2d(z, 2)
+            z = z + F.group_norm(h, 3)
+        if "global_pool" in a:
+            z = F.adaptive_avg_pool2d(z, 1)
         return self.head(F.adaptive_avg_pool2d(z, 4).flatten(1))
 
 
@@ -259,6 +291,11 @@ class Restore(nn.Module):
     def forward(self, x):
         a = self.active
         image = x[:, :1]
+        if "mask_branch" in a:
+            observed = x[:, 1:]
+            count = F.avg_pool2d(observed, 3, 1, 1)
+            local = F.avg_pool2d(image, 3, 1, 1) / count.clamp_min(0.1)
+            image = image + (1 - observed) * local
         if self.mode == "thumbnail":
             mode = "bilinear" if "bilinear" in a else "nearest"
             image = F.interpolate(image, 8, mode=mode)
@@ -269,12 +306,15 @@ class Restore(nn.Module):
         else:
             h = self.first(image)
         if "mask_branch" in a:
-            h = h + self.mask(x[:, 1:])
+            h = h + self.mask(1 - observed)
         if "soft_threshold" in a:
-            h = F.softshrink(h, lambd=0.15)
+            h = F.softshrink(h, lambd=0.42)
         else:
             h = h.relu()
-        pred = self.last(h)
+        if "dilated" in a:
+            pred = F.conv2d(h, self.last.weight, self.last.bias, padding=2, dilation=2)
+        else:
+            pred = self.last(h)
         if "residual" in a:
             pred = pred + image
         if self.mode == "sensor-gap":
@@ -293,12 +333,14 @@ class Bag(nn.Module):
         if "gate" in active:
             self.gate = nn.Linear(32, 32)
         if "radius" in active:
-            self.radius = nn.Linear(1, 32)
+            self.radius = nn.Linear(8, 32)
 
     def forward(self, x):
         a = self.active
         if "contrast" in a:
             x = F.layer_norm(x, (x.size(-1),))
+        if "unit_scan" in a:
+            x = F.normalize(x, dim=-1)
         if "center" in a:
             x = x - x.mean(1, keepdim=True)
         anchor = 0
@@ -309,12 +351,12 @@ class Bag(nn.Module):
             x = 2 * torch.tanh(x / 2)
         h = self.embed(x)
         if "radius" in a:
-            h = h + self.radius(x.norm(dim=-1, keepdim=True))
+            centers = 0.4 * torch.arange(8, device=x.device)
+            delta = x.norm(dim=-1, keepdim=True) - centers
+            h = h + self.radius(torch.exp(-12 * delta.square()))
         h = F.silu(h)
         if "gate" in a:
             h = h * self.gate(h).sigmoid()
-        if "instance_sigmoid" in a:
-            return self.head(h).sigmoid().mean(1).squeeze(-1)
         pooled = h.amax(1) if "max_pool" in a else h.mean(1)
         return self.head(pooled).squeeze(-1) + anchor
 
@@ -331,8 +373,10 @@ class Table(nn.Module):
             self.gate = nn.Linear(inputs, 24)
         if "linear_skip" in active:
             self.shortcut = nn.Linear(inputs, outputs)
-        if "missing_embed" in active:
-            self.flags = nn.Linear(inputs, 24, bias=False)
+            nn.init.zeros_(self.shortcut.weight)
+            nn.init.zeros_(self.shortcut.bias)
+        if "sentinel" in active:
+            self.sentinel = nn.Parameter(torch.full((inputs,), -2.0))
         if "squares" in active:
             self.quad = nn.Linear(inputs, 24, bias=False)
 
@@ -340,6 +384,8 @@ class Table(nn.Module):
         a = self.active
         if x.ndim == 3:
             x, present = x.unbind(-1)
+            if "sentinel" in a:
+                x = x + self.sentinel * (1 - present)
             if "block_scale" in a:
                 coverage = present.view(-1, 3, 10).mean(-1).clamp_min(0.25)
                 x = x / coverage.repeat_interleave(10, dim=-1)
@@ -348,13 +394,11 @@ class Table(nn.Module):
         z = self.input(x)
         if "squares" in a:
             z = z + self.quad(x.square())
-        if "missing_embed" in a:
-            z = z + self.flags(1 - present)
         if "layer_norm" in a:
             z = F.layer_norm(z, (24,))
         if "assay_gate" in a:
             z = z * self.gate(x).sigmoid()
-        z = z.tanh() if "tanh" in a else z.relu()
+        z = (0.25 * z).tanh() if "tanh" in a else z.relu()
         out = self.head(z)
         if "linear_skip" in a:
             out = out + self.shortcut(x)
@@ -444,10 +488,10 @@ _QUESTIONS = (
         "token-mixture",
         Prefix,
         (6, 6),
-        ("salience", "recency"),
-        "Does learned token weighting complement a recency bias?",
-        "Replace uniform pooling with learned scalar content scores, a linear bias of 0.25 per position toward the end of the prefix, or their sum before softmax.",
-        "A content scorer can emphasize delimiters anywhere in the prefix. Recency may help it ignore closures from earlier expressions or suppress useful distant context.",
+        ("last_skip", "recency"),
+        "Does a last-token skip complement a recency bias?",
+        "Add the last token embedding directly to the pooled vector. Independently bias pooling logits by 0.5 per position toward the end of the prefix.",
+        "Both paths emphasize recent syntax. A direct skip preserves the last token exactly, whereas recency also carries evidence from its neighbors.",
     ),
     Question(
         "indent",
@@ -456,7 +500,7 @@ _QUESTIONS = (
         (256, 3),
         ("position", "max_pool"),
         "Do absolute positions help max pooling anticipate indentation?",
-        "Multiply embeddings by learned position-specific gains. Independently switch the readout from the mean to the maximum of each channel.",
+        "Multiply embeddings by learned position gains with exponential decay at rate 0.22 per step back from the end. Independently switch the readout from the mean to the maximum of each channel.",
         "Max pooling preserves strong whitespace or punctuation responses but discards location. A larger position gain under max pooling would indicate that placement helps interpret these peaks.",
     ),
     Question(
@@ -466,7 +510,7 @@ _QUESTIONS = (
         (256, 2),
         ("ignore_pad", "local_conv"),
         "Does masking padded positions change the value of a local convolution?",
-        "Exclude zero padding from the pooled mean and add a three-byte residual convolution before pooling. The convolution still sees the line boundary.",
+        "Exclude zero padding from the pooled mean and apply a three-byte convolution with GELU before pooling. The convolution still sees the line boundary.",
         "Padding length can reveal where a name occurs on its line. Masking the readout may protect short names from dilution while retaining local boundary cues in the convolution.",
     ),
     Question(
@@ -484,10 +528,10 @@ _QUESTIONS = (
         "closure-context",
         Prefix,
         (256, 3),
-        ("bigrams", "recency"),
-        "When predicting a closing bracket, should local pairs favor the end of a line?",
-        "Add a residual projection of consecutive bytes and replace uniform pooling with softmax weights increasing by 0.25 log units per position.",
-        "Neighboring bytes identify indexing and call syntax. A recency bias may amplify the relevant pair in a short expression but suppress a distant opener.",
+        ("bigrams", "max_pool"),
+        "Can maximum pooling preserve local cues for closing brackets?",
+        "Add a residual projection of consecutive bytes. Independently switch the readout from a mean to a channelwise maximum.",
+        "A rare opener or call prefix can be diluted by the rest of the line. A maximum could preserve strong pair features or favor a distracting earlier expression.",
     ),
     Question(
         "marked",
@@ -536,7 +580,7 @@ _QUESTIONS = (
         (),
         ("weekday_match", "unit_norm"),
         "Should calendar-weighted grocery histories have fixed norm?",
-        "Increase the pooling logit of each weekday match by three. Independently rescale the pooled history to Euclidean norm five.",
+        "Increase the pooling logit of each weekday match by three. Independently rescale the pooled history to unit Euclidean norm.",
         "The number of comparable weekdays varies by household. Normalization may stabilize the decoder across different match counts or remove an informative confidence signal.",
     ),
     Question(
@@ -573,7 +617,7 @@ _QUESTIONS = (
         "support-search",
         "playbook-scale",
         Slate,
-        (5,),
+        (5, False),
         ("rms_norm", "linear"),
         "Does per-query channel normalization make a linear playbook ranker competitive?",
         "Normalize each input channel by its root mean square across the fourteen candidates. Separately remove the SiLU activation from the shared scorer.",
@@ -583,7 +627,7 @@ _QUESTIONS = (
         "bundle",
         "accessory-metrics",
         Slate,
-        (12,),
+        (12, False),
         ("products", "distance"),
         "Do coordinate products complement absolute compatibility gaps?",
         "Add learned projections of pairwise coordinate products and absolute coordinate differences to the same hidden layer of a shared scorer.",
@@ -593,7 +637,7 @@ _QUESTIONS = (
         "price-band",
         "budget-threshold",
         Slate,
-        (3,),
+        (3, False),
         ("budget_ratio", "price_hinge"),
         "Should a hotel ranker measure excess cost in budget-relative units?",
         "Represent price in budget units and test an extra projection for positive excess over budget. The excess uses the same units as the price input.",
@@ -603,27 +647,27 @@ _QUESTIONS = (
         "creative",
         "media-routing",
         Slate,
-        (13,),
+        (13, False),
         ("route", "similarity"),
         "Should a reliability gate precede viewer–media feature products?",
-        "Zero the unreliable embedding and add a projection of coordinate products between the viewer and each modality. Routing applies before computing products.",
+        "Zero the unreliable embedding and add a shared projection of the summed viewer–modality coordinate products. Routing applies before computing products.",
         "A route can suppress the noisy modality but leaves the network to infer viewer agreement. Products may help most when computed only on trusted embeddings.",
     ),
     Question(
         "slate-scale",
         "market-calibration",
         Slate,
-        (2,),
+        (2, True),
         ("center", "scale"),
         "Does centering recommendation scores change the benefit of rescaling them?",
-        "Center each channel on its slate mean and independently divide it by its within-slate population standard deviation. Keep the same nonlinear head.",
+        "Center each channel on its slate mean and independently divide it by its within-slate population standard deviation. All arms then bound each channel with tanh(2x) before the same nonlinear head.",
         "Scale changes the relative weight of the two channels. Centering can prevent large request offsets from moving hidden units into saturation after division by a small spread.",
     ),
     Question(
         "novelty",
         "story-density",
         Slate,
-        (4,),
+        (4, False),
         ("density", "context_max"),
         "Does story density help more when each hidden feature is compared with its slate maximum?",
         "Add a soft count of neighboring topics using a Gaussian kernel. Test subtracting the slate maximum of each hidden feature before applying SiLU.",
@@ -633,10 +677,10 @@ _QUESTIONS = (
         "digit-pooling",
         "stroke-pooling",
         DigitReader,
-        (1,),
+        (1, 3),
         ("max_pool", "residual"),
         "Do peak stroke features benefit from a shortcut around the second convolution?",
-        "Compare 2×2 average and maximum pooling after the first layer. Independently add the pooled maps to the second layer's output.",
+        "Compare 2×2 average and maximum pooling after the first layer. Independently add the three-group normalized pooled maps to the second layer's output.",
         "Max pooling keeps narrow stroke responses. Their direct contribution at the classifier could recover fine details or duplicate high responses already retained by the second layer.",
         "Classify a centered 8×8 grayscale scan as one of ten digits using both convolutional stages.",
     ),
@@ -666,18 +710,18 @@ _QUESTIONS = (
         "canvas",
         "canvas-borders",
         DigitReader,
-        (1,),
-        ("reflect", "quadrants"),
-        "Can coarse spatial pooling mitigate the effect of reflected canvas borders?",
-        "Use reflection instead of zero padding at the first convolution. Separately reduce the final feature maps to quadrant means before the fixed-size readout.",
-        "Reflection changes edge responses while coarse pooling removes precise location. A smaller border effect after pooling would suggest boundary details matter chiefly to location-specific weights.",
+        (1, 3),
+        ("reflect", "global_pool"),
+        "Can global pooling mitigate the effect of reflected canvas borders?",
+        "Use reflection instead of zero padding at the first convolution. Separately reduce the final feature maps to global channel means before the fixed-size readout.",
+        "Reflection changes edge responses while global pooling removes precise location. A smaller border effect after pooling would suggest boundary details matter chiefly to location-specific weights.",
         "Predict one of ten digits placed at a variable offset on a 12×12 canvas. Use the entire canvas without test-time alignment or cropping.",
     ),
     Question(
         "exposure",
         "exposure-norms",
         DigitReader,
-        (1,),
+        (1, 3),
         ("standardize", "group_norm"),
         "Should a digit CNN normalize both the scan and its first feature maps?",
         "Standardize intensities within each scan and test three-group normalization of first-layer feature maps before rectification.",
@@ -688,10 +732,10 @@ _QUESTIONS = (
         "ink-tint",
         "ink-channels",
         DigitReader,
-        (3,),
+        (3, 7),
         ("gray", "channel_gate"),
-        "Does a global channel gate depend on color information?",
-        "Replicate the channel mean across the three input planes. Independently gate each first-layer feature map using a learned function of global channel averages.",
+        "Does channel recalibration depend on color information?",
+        "Replicate the channel mean across the three input planes. The separate recalibration path balances input channels before grayscale conversion and gates 7×7 convolution features using global averages.",
         "A learned channel gate can specialize in tint as well as stroke patterns. Compare its gain with and without chromatic variation to identify reliance on the changing palette.",
         "Classify RGB handwriting scans as one of ten digits. Ink tint correlates with digit class during training, and the palette can change at deployment.",
     ),
@@ -702,7 +746,7 @@ _QUESTIONS = (
         ("sensor-gap",),
         ("mask_branch", "dilated"),
         "Does explicit mask encoding help a dilated inpainting network?",
-        "Add features from a convolution over the validity mask. Test dilation two in place of dilation one on the first image convolution.",
+        "Fill gaps with observed 3×3 neighborhood means and add a convolution over the missingness mask. Test dilation two on both image convolutions.",
         "Dilation sees beyond a missing strip but skips adjacent observations. Mask features may help distinguish unavailable neighbors from valid background in a larger receptive field.",
         "Restore a missing strip of an 8×8 digit from zero-filled pixels and a validity mask. Copy observed pixels exactly. Score all 64 intensities.",
     ),
@@ -713,7 +757,7 @@ _QUESTIONS = (
         ("grain",),
         ("soft_threshold", "residual"),
         "Is soft thresholding more useful when predicting an image correction?",
-        "Replace the hidden ReLU with signed soft shrinkage at threshold 0.15. Test adding the observed image directly to the predicted output.",
+        "Replace the hidden ReLU with signed soft shrinkage at threshold 0.42. Test adding the observed image directly to the predicted output.",
         "Soft shrinkage suppresses weak signed features. The residual path can preserve faint strokes that shrinkage might remove when reconstructing every intensity directly.",
         "Denoise a grayscale digit scan and predict all 64 clean intensities. Evaluate the unbounded predictions without output clipping.",
     ),
@@ -735,7 +779,7 @@ _QUESTIONS = (
         (2, 2),
         ("center", "radius"),
         "Does centering help a radial feature separate elongated from round clouds?",
-        "Subtract the cloud centroid and add a learned projection of the point radius. Radius is measured in whichever coordinate frame the encoder receives.",
+        "Subtract the cloud centroid and add a learned projection of eight Gaussian basis functions of point radius. Radius is measured in whichever coordinate frame the encoder receives.",
         "Radius from the camera origin confounds position and shape. Centering may make radial spread informative across unfamiliar viewing angles.",
         "Distinguish round from elongated objects using 24 unordered planar detections. The object center and camera orientation are unavailable.",
     ),
@@ -755,10 +799,10 @@ _QUESTIONS = (
         "bag-proportions",
         Bag,
         (64, 1),
-        ("contrast", "instance_sigmoid"),
-        "Does normalizing each scan help a bounded instance-level readout?",
-        "Standardize each flattened scan. Independently replace a linear readout of the bag mean with an average of per-scan sigmoid predictions.",
-        "Averaging instance probabilities encodes a proportion but can saturate under changing contrast. Scan normalization may reduce this effect without individual digit labels.",
+        ("contrast", "unit_scan"),
+        "Should scan contrast and intensity norm both be standardized?",
+        "Standardize each flattened scan to zero mean and unit variance. Independently scale each resulting vector to unit Euclidean norm. All arms average learned scan features before the linear readout.",
+        "Contrast normalization removes background offsets. Unit norm alone preserves these offsets and changes the scale reaching the encoder. The combination may suppress useful variation for estimating a proportion.",
     ),
     Question(
         "demand-cycle",
@@ -822,7 +866,7 @@ _QUESTIONS = (
         (10, 1),
         ("tanh", "linear_skip"),
         "Does a direct linear path complement a saturating progression model?",
-        "Replace ReLU with a hyperbolic tangent and add a linear predictor from the original measurements to the network output.",
+        "Replace ReLU with tanh(0.25x) and add a zero-initialized linear predictor from the original measurements to the network output.",
         "A bounded hidden layer can learn corrections around ordinary measurements. A shortcut may restore linear extrapolation lost in saturated units or amplify outliers.",
         "Predict standardized one-year progression from ten baseline measurements. No additional patient measurements are available.",
     ),
@@ -831,10 +875,10 @@ _QUESTIONS = (
         "panel-coverage",
         Table,
         (30, 2),
-        ("block_scale", "missing_embed"),
-        "Does blockwise rescaling reduce the need for missingness embeddings?",
-        "Divide each block by its observed fraction, floored at one quarter. Separately add a learned hidden projection of the missingness indicators.",
-        "Rescaling restores input magnitude when part of a panel fails. The embedding may still be useful for identifying which measurements are absent, especially for complete outages.",
+        ("block_scale", "sentinel"),
+        "Should coverage scaling also apply to learned missing values?",
+        "Replace missing zeros with a learned value per measurement initialized two standard deviations below the mean. Independently divide each block after imputation by its observed fraction, floored at one quarter.",
+        "Coverage scaling can restore the magnitude of observed inputs. During a complete outage it multiplies all ten imputed values by four, which could distort the decision.",
         "Classify a specimen from thirty standardized measurements arranged in three blocks of ten. A second channel marks the available readings.",
     ),
     Question(
@@ -876,7 +920,7 @@ def _task(q):
         shift=shift,
         metric="nll" if original.metric == "accuracy" else original.metric,
         choices={axis: ("off", "on") for axis in q.axes},
-        steps=64,
+        steps=_STEPS.get(q.slug, 64),
         lr=0.006,
     )
 

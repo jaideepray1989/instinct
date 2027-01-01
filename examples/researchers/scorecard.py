@@ -51,7 +51,7 @@ def make_row(task_id, runs, scores, routes) -> dict[str, str]:
         elif suite == "plateau":
             success = score["plateau"]["confirmed"]
         key = arm.lower()
-        row[f"{key}_success"] = str(int(success))
+        row[f"{key}_success"] = "" if success is None else str(int(success))
         row[f"{key}_confirmed"] = str(int(assessment["confirmed"]))
         row[f"{key}_points"] = str(assessment.get("points", ""))
 
@@ -67,10 +67,13 @@ def make_row(task_id, runs, scores, routes) -> dict[str, str]:
 
 def _check_outcomes(row, suite):
     task = row["task_id"]
+    unresolved = suite == "interactions" and all(
+        row[f"{arm.lower()}_success"] == "" for arm in ARMS
+    )
     for arm in ARMS:
         key = arm.lower()
         success, gain = row[f"{key}_success"], row[f"{key}_confirmed"]
-        if success not in BINARY or gain not in BINARY:
+        if (not unresolved and success not in BINARY) or gain not in BINARY:
             raise ValueError(f"Expected binary outcomes for {task}")
         if suite == "diagnosis":
             if success == "1" and gain == "0":
@@ -174,11 +177,17 @@ def render(rows) -> str:
     for suite, group in groups.items():
         if not group:
             continue
+        scored = [r for r in group if r["ada_success"] != ""]
         lines.append(
             f"{suite.capitalize():<12} {len(group):4d}  "
-            f"{_counts(group, 'success')}  {_counts(group, 'confirmed')}  "
-            f"{_paired(group, 'ada'):>10}  {_paired(group, 'bo'):>10}"
+            f"{_counts(scored, 'success')}  {_counts(group, 'confirmed')}  "
+            f"{_paired(scored, 'ada'):>10}  {_paired(scored, 'bo'):>10}"
         )
+        if len(scored) < len(group):
+            lines.append(
+                f"  Predictions scored on {len(scored)}/{len(group)} tasks. "
+                "Unresolved interactions excluded from successes and paired comparisons."
+            )
 
     if groups["discovery"]:
         points = []

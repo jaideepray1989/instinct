@@ -6,17 +6,17 @@
 
 ## Research question
 
-The input is one signed 8 by 16 image with eight 4 by 4 sensor windows. Predict a calibrated scalar response. Each example has a shuffled twin with a different target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
+The input is one signed 8 by 16 image with eight 4 by 4 sensor windows. Predict a calibrated scalar response. Examples are independently sampled. A visible context changes how a hidden distinction affects the target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
 
-**Data** · Controlled synthetic vision information-loss experiment with paired interventions and a fixed-size neural readout.
+**Data** · Controlled synthetic vision information-loss experiment with context-dependent targets and a fixed-size neural readout.
 
-**Evaluation** · Independent draws of shuffled pairs under the same intervention, with fresh nuisance variables.
+**Evaluation** · Independent draws with fresh contexts and nuisance variables.
 
 **Objective** · RMSE ↓. Each architecture trains for 96 AdamW steps at learning rate 0.009, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
-The edge filter is insensitive to a constant luminance shift. Spatial differences cancel an additive field. Bypass the derivative with a DC channel. Compare the `brightness` adapter with the same head and optimizer. The other adapters preserve the colliding representations.
+The edge filter is insensitive to a constant luminance shift. Spatial differences cancel an additive field. Bypass the derivative with a DC channel. Compare the `brightness` adapter with the same head and optimizer. The other adapters preserve the collision when only the causal factor changes.
 
 The operator supplied the known diagnosis **F** and locked the `brightness` repair. The experiment measures whether the repair works. A participant must identify the cause independently before seeing any edits.
 
@@ -34,21 +34,21 @@ An independent development probe compares 256 pairs with different labels. The s
 
 Starter training loss at the first, middle and last updates
 
-- Seed 209 · 1.17574 · 1.0103 · 1.06943
-- Seed 331 · 1.04275 · 0.893898 · 1.06421
+- Seed 209 · 1.53848 · 1.43588 · 1.42118
+- Seed 331 · 1.46732 · 1.35044 · 1.43746
 
 Separate [validation audit](../../../results/diagnosis-ablations.jsonl#L48) of every registered adapter with the same training budget
 
 | Adapter | Mean RMSE ↓ | Colliding pairs |
 |---|---:|---:|
-| `standard` | 1.04809 | 256/256 |
-| `border` | 1.04869 | 256/256 |
-| `alias` | 1.04843 | 256/256 |
-| `diagonal` | 1.0496 | 256/256 |
-| `texture` | 1.0487 | 256/256 |
-| `brightness` | 0.0360811 | 0/256 |
-| `lateral` | 1.04932 | 256/256 |
-| `contrast` | 1.04715 | 256/256 |
+| `standard` | 1.18291 | 256/256 |
+| `border` | 1.18238 | 256/256 |
+| `alias` | 1.18389 | 256/256 |
+| `diagonal` | 1.1861 | 256/256 |
+| `texture` | 1.1838 | 256/256 |
+| `brightness` | 0.497736 | 0/256 |
+| `lateral` | 1.18435 | 256/256 |
+| `contrast` | 1.18348 | 256/256 |
 
 ## Measurements
 
@@ -56,14 +56,14 @@ Scores use **RMSE ↓**. Each of the three refits uses the same 1,024 held-out e
 
 | Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| Starter | 481 | 1.05373 · 1.04244 | 1.04809 | 1.01665 · 1.01307 · 1.0126 | 1.0141 |
-| **Repair** ✓ | 481 | 0.0409105 · 0.0312517 | 0.0360811 | 0.0312093 · 0.0429623 · 0.0473645 | 0.040512 |
+| Starter | 481 | 1.17925 · 1.18657 | 1.18291 | 1.17461 · 1.19265 · 1.17646 | 1.18124 |
+| **Repair** ✓ | 481 | 0.509084 · 0.486389 | 0.497736 | 0.497585 · 0.518944 · 0.502183 | 0.506237 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +1.012 on validation and +0.973591 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.947401, +0.999781]. The required gains were 0.0104809 and 0.010141, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.685175 on validation and +0.675 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.670596, +0.679404]. The required gains were 0.0118291 and 0.0118124, respectively.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 1.00901 and the selection averaged 0.0371267. Signed gain was +0.971882 with a 95% paired interval of [+0.944588, +0.999175]. **Confirmed with interval support**.
+The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 1.18257 and the selection averaged 0.501355. Signed gain was +0.68121 with a 95% paired interval of [+0.661867, +0.700554]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

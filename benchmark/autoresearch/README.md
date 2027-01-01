@@ -13,7 +13,7 @@ Can an agent identify a failing layer, design a better model and predict how two
 | [Plateau](plateau/README.md) (`plateau`) | 24 | 6 | Resume a stalled search or run all eight trials. Evaluate on a private workload. |
 | [Diagnosis](diagnosis/README.md) (`diagnosis`) | 50 | 0 | Diagnose a bottleneck before submitting an isolated repair. |
 | [Discovery](discovery/README.md) (`discovery`) | 50 | 0 | Beat a strong incumbent on two fresh workloads with up to six edits. [Calibration](DISCOVERY.md) |
-| [Interactions](interactions/README.md) (`interactions`) | 40 | 0 | Predict an interaction, run a 2×2 ablation and refit all four arms. |
+| [Interactions](interactions/README.md) (`interactions`) | 40 | 0 | Forecast a 2×2 interaction and check the effect on two private workloads. |
 | **Total** | **217** | **23** | **240 architecture tasks** |
 
 [Run Diagnosis, Discovery and Interactions](RESEARCH.md) · [Read the scoring rules](SCORING.md) · [Compare five search policies](BASELINES.md) · [Astra High with and without paper memory](../paper_memory/README.md) · [Combined Reflection](../combined/README.md)

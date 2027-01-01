@@ -1,5 +1,7 @@
 # Astra Max on Plateau and Interactions
 
+This historical study used single-pack interaction forecasts. Use the [original protocol snapshot](https://github.com/jaideepray1989/Instinct/tree/0669fbf0fc9d83e8b56590858b132bfc348c2b16) for archived runs. The [current protocol](../../../benchmark/autoresearch/RESEARCH.md#interactions) requires two packs.
+
 [Follow-up study · Delay Plateau ranking until the fourth rescue](delayed/README.md)
 
 **Extra generation without memory tied for the most confirmed rescues and had the most correct interaction predictions.** It scored 38/63 on Plateau, tied with paper reflection, and 57/84 on Interactions. Combined reflection scored 37/63 and 53/84. There is no statistically significant advantage for any policy. This study does not establish equivalence.

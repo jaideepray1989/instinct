@@ -12,7 +12,7 @@ Assign one of three cultivar labels to each wine sample using all thirteen stand
 
 **Evaluation** · Public test partition from the same collection. Each pack samples 90% of these held-out rows, rounded down, without replacement. Packs can overlap.
 
-**Objective** · Log loss ↓. Each architecture trains for 64 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · Log loss ↓. Each architecture trains for 16 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
@@ -22,33 +22,34 @@ Factor A switches on `layer_norm`. Factor B switches on `assay_gate`. The four m
 
 ## Measurements
 
-Scores use **Log loss ↓**. Each of the three refits uses the same 32 held-out examples. The check mark identifies the locked model.
+Scores use **Log loss ↓**. Each of the 24 refits uses the same 32 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 411 | 0.0744743 · 0.0616539 | 0.0680641 | 0.0383692 · 0.0342691 · 0.0299983 | 0.0342122 |
-| B | 747 | 0.0863699 · 0.0785192 | 0.0824445 | 0.0321889 · 0.0341966 · 0.0258534 | 0.0307463 |
-| **A** ✓ | 411 | 0.054973 · 0.0545863 | 0.0547797 | 0.0723201 · 0.0486554 · 0.0321067 | 0.0510274 |
-| AB | 747 | 0.0511948 · 0.0616613 | 0.056428 | 0.0479142 · 0.0407676 · 0.0337748 | 0.0408188 |
+| base | 411 | 0.361186 · 0.4319 | 0.396543 | 0.345685 – 0.579266 | 0.450068 |
+| B | 747 | 0.503609 · 0.583874 | 0.543742 | 0.471023 – 0.685436 | 0.572924 |
+| **A** ✓ | 411 | 0.325226 · 0.344344 | 0.334785 | 0.21847 – 0.402441 | 0.324969 |
+| AB | 747 | 0.45471 · 0.510331 | 0.482521 | 0.360914 – 0.534151 | 0.466261 |
 
-**Regressed** · The locked model's signed gain over the starter was +0.0132844 on validation and -0.0168152 on test. It won 0 of 3 pairs. The 95% paired interval is [-0.0567094, +0.023079]. The required gains were 0.000680641 and 0.000342122, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.0617584 on validation and +0.125099 on test. It won 24 of 24 pairs. The 95% paired interval is [+0.113059, +0.137138]. The required gains were 0.00396543 and 0.00450068, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
-| Validation | +0.0127321 | [-0.0246464, +0.0501105] | synergy | No | -0.00164836 |
-| Test | +0.00674268 | [-0.0232039, +0.0366892] | synergy | No | -0.0100725 |
+| Validation | -0.000537336 | [-0.171766, +0.170691] | additive | No | -0.147736 |
+| First pack | -0.0184351 | [-0.024736, -0.0121341] | antagonism | Yes | -0.141292 |
+| Replication | -0.0202343 | [-0.0242642, -0.0162044] | antagonism | Yes | -0.149049 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Antagonism** on both packs. The additive forecast missed.
+
+The practical boundaries are ±0.00450068 on the first pack and ±0.00433729 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 32 examples. The starter averaged 0.0321052 and the selection averaged 0.0427928. Signed gain was -0.0106877 with a 95% paired interval of [-0.0353815, +0.0140062]. **Regressed**.
-
-The replication contrast was -0.00423796 (antagonism). The interval supports this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 32 examples. The starter averaged 0.433729 and the selection averaged 0.311854. Signed gain was +0.121875 with a 95% paired interval of [+0.110404, +0.133347]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

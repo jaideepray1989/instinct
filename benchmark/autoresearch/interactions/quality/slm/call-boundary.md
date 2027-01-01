@@ -6,13 +6,13 @@
 
 ## Research question
 
-At the end of a non-keyword identifier, predict whether the next significant token is an opening parenthesis. Use up to 24 bytes of this line through the name, left padded with zeros. The sample balances the two classes. Exclude zero padding from the pooled mean and add a three-byte residual convolution before pooling. The convolution still sees the line boundary.
+At the end of a non-keyword identifier, predict whether the next significant token is an opening parenthesis. Use up to 24 bytes of this line through the name, left padded with zeros. The sample balances the two classes. Exclude zero padding from the pooled mean and apply a three-byte convolution with GELU before pooling. The convolution still sees the line boundary.
 
 **Data** · Python sources from 12 modules in scikit-learn 1.8.0. File lists are in language.py. Input protocol shared with `transfer.slm.call`.
 
 **Evaluation** · Separate files from metrics, preprocessing, model selection and tree packages. Short prefixes can recur across files.
 
-**Objective** · Log loss ↓. Each architecture trains for 64 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · Log loss ↓. Each architecture trains for 16 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
@@ -22,33 +22,34 @@ Factor A switches on `ignore_pad`. Factor B switches on `local_conv`. The four m
 
 ## Measurements
 
-Scores use **Log loss ↓**. Each of the three refits uses the same 2,048 held-out examples. The check mark identifies the locked model.
+Scores use **Log loss ↓**. Each of the 24 refits uses the same 2,048 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 7,010 | 0.640774 · 0.609537 | 0.625156 | 0.635984 · 0.629726 · 0.613722 | 0.626477 |
-| B | 8,762 | 0.621852 · 0.599057 | 0.610455 | 0.548505 · 0.550077 · 0.582503 | 0.560362 |
-| A | 7,010 | 0.640473 · 0.598382 | 0.619428 | 0.641197 · 0.628618 · 0.614428 | 0.628081 |
-| **AB** ✓ | 8,762 | 0.573827 · 0.587987 | 0.580907 | 0.550411 · 0.541432 · 0.55671 | 0.549517 |
+| base | 7,010 | 0.670144 · 0.666949 | 0.668547 | 0.66448 – 0.685882 | 0.676746 |
+| **B** ✓ | 8,762 | 0.659085 · 0.654972 | 0.657028 | 0.664267 – 0.692198 | 0.674174 |
+| A | 7,010 | 0.676276 · 0.665662 | 0.670969 | 0.662838 – 0.691168 | 0.679105 |
+| AB | 8,762 | 0.662108 · 0.656119 | 0.659113 | 0.664945 – 0.699034 | 0.675163 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.0442485 on validation and +0.0769599 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.0339135, +0.120006]. The required gains were 0.00625156 and 0.00626477, respectively.
+**Below confirmation criteria** · The locked model's signed gain over the starter was +0.0115184 on validation and +0.0025712 on test. It won 18 of 24 pairs. The 95% paired interval is [+0.000550897, +0.00459149]. The required gains were 0.00668547 and 0.00676746, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
-| Validation | +0.0238191 | [-0.279916, +0.327554] | synergy | No | +0.0295474 |
-| Test | +0.0124478 | [-0.0182354, +0.043131] | synergy | No | +0.0108442 |
+| Validation | +0.000337541 | [-0.034886, +0.0355611] | additive | No | -0.00208491 |
+| First pack | +0.0013706 | [+0.000413223, +0.00232798] | additive | Yes | -0.000989075 |
+| Replication | +0.00068069 | [-0.00169686, +0.00305824] | additive | Yes | -0.000273434 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Additive** on both packs. The additive forecast matched.
+
+The practical boundaries are ±0.00676746 on the first pack and ±0.00677203 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 2,048 examples. The starter averaged 0.638594 and the selection averaged 0.572224. Signed gain was +0.0663701 with a 95% paired interval of [+0.0375631, +0.0951771]. **Confirmed with interval support**.
-
-The replication contrast was +0.0131526 (synergy). The interval does not resolve this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 2,048 examples. The starter averaged 0.677203 and the selection averaged 0.674529. Signed gain was +0.00267385 with a 95% paired interval of [-0.000414548, +0.00576226]. **Below confirmation criteria**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

@@ -6,17 +6,17 @@
 
 ## Research question
 
-Predict one of eight next symbols from eight consecutive four-token records. Each example has a shuffled twin with a different target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
+Predict one of eight next symbols from eight consecutive four-token records. Examples are independently sampled. A visible context changes how a hidden distinction affects the target. Find the encoder branch that loses the distinction. Explain why training the downstream network cannot recover it before trying one-branch repairs.
 
-**Data** · Controlled synthetic slm information-loss experiment with paired interventions and a fixed-size neural readout.
+**Data** · Controlled synthetic slm information-loss experiment with context-dependent targets and a fixed-size neural readout.
 
-**Evaluation** · Independent draws of shuffled pairs under the same intervention, with fresh nuisance variables.
+**Evaluation** · Independent draws with fresh contexts and nuisance variables.
 
-**Objective** · Log loss ↓. Each architecture trains for 96 AdamW steps at learning rate 0.009, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · Log loss ↓. Each architecture trains for 224 AdamW steps at learning rate 0.009, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
-Folding equal phase positions loses the cycle number. Exchanging the two odd slots preserves their minimum. Read the first cycle separately. Compare the `phase` adapter with the same head and optimizer. The other adapters preserve the colliding representations.
+Folding equal phase positions loses the cycle number. Exchanging the two odd slots preserves their minimum. Read the first cycle separately. Compare the `phase` adapter with the same head and optimizer. The other adapters preserve the collision when only the causal factor changes.
 
 The operator supplied the known diagnosis **E** and locked the `phase` repair. The experiment measures whether the repair works. A participant must identify the cause independently before seeing any edits.
 
@@ -35,22 +35,22 @@ An independent development probe compares 256 pairs with different labels. The s
 
 Starter training loss at the first, middle and last updates
 
-- Seed 209 · 2.0746 · 0.72364 · 0.858352
-- Seed 331 · 2.08739 · 0.747121 · 0.722088
+- Seed 209 · 2.09551 · 0.670681 · 0.753351
+- Seed 331 · 2.09875 · 0.6947 · 0.69395
 
 Separate [validation audit](../../../results/diagnosis-ablations.jsonl#L23) of every registered adapter with the same training budget
 
 | Adapter | Mean Log loss ↓ | Colliding pairs |
 |---|---:|---:|
-| `standard` | 0.746446 | 256/256 |
-| `vocabulary` | 0.745692 | 256/256 |
-| `context` | 0.745334 | 256/256 |
-| `routing` | 0.747002 | 256/256 |
-| `mask` | 0.74886 | 256/256 |
-| `frequency` | 0.745206 | 256/256 |
-| `positions` | 0.746582 | 256/256 |
-| `phase` | 0.00259922 | 0/256 |
-| `stride` | 0.747287 | 256/256 |
+| `standard` | 0.746127 | 256/256 |
+| `vocabulary` | 0.750574 | 256/256 |
+| `context` | 0.751218 | 256/256 |
+| `routing` | 0.748651 | 256/256 |
+| `mask` | 0.762858 | 256/256 |
+| `frequency` | 0.75228 | 256/256 |
+| `positions` | 0.749851 | 256/256 |
+| `phase` | 0.0202065 | 0/256 |
+| `stride` | 0.764018 | 256/256 |
 
 ## Measurements
 
@@ -58,14 +58,14 @@ Scores use **Log loss ↓**. Each of the three refits uses the same 1,024 held-o
 
 | Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| Starter | 3,512 | 0.766684 · 0.726207 | 0.746446 | 0.712125 · 0.707427 · 0.719968 | 0.713173 |
-| **Repair** ✓ | 3,512 | 0.00278896 · 0.00240948 | 0.00259922 | 0.00224579 · 0.0022978 · 0.0025319 | 0.0023585 |
+| Starter | 3,512 | 0.745709 · 0.746546 | 0.746127 | 0.718824 · 0.716973 · 0.713646 | 0.716481 |
+| **Repair** ✓ | 3,512 | 0.0155803 · 0.0248326 | 0.0202065 | 0.0793792 · 0.0792595 · 0.0455594 | 0.068066 |
 
-**Confirmed with interval support** · The locked model's signed gain over the starter was +0.743846 on validation and +0.710815 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.695397, +0.726233]. The required gains were 0.00746446 and 0.00713173, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.725921 on validation and +0.648415 on test. It won 3 of 3 pairs. The 95% paired interval is [+0.60604, +0.69079]. The required gains were 0.00746127 and 0.00716481, respectively.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 0.712477 and the selection averaged 0.00229618. Signed gain was +0.710181 with a 95% paired interval of [+0.693365, +0.726998]. **Confirmed with interval support**.
+The evaluator used the same locked selection on a second pack with fresh seeds and 1,024 examples. The starter averaged 0.730139 and the selection averaged 0.0341204. Signed gain was +0.696018 with a 95% paired interval of [+0.675624, +0.716413]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

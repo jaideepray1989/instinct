@@ -25,15 +25,17 @@ def locate(p, t):
     if f in ("sets", "temporal"):
         x = x.transpose(0, 2, 1)
     x = x.reshape(len(x), 8, -1)
-    twins = [
+    # A context channel may collide frequently without being a legal cause.
+    adapters = REPAIRS[f].split()
+    duplicates = [
         len(x) - len({row.tobytes() for row in np.delete(x, i, axis=1)})
-        for i in range(8)
+        for i in range(len(adapters))
     ]
-    i = int(np.argmax(twins))
+    i = int(np.argmax(duplicates))
     key = next(
         k for k, s in t["causes"].items() if s.startswith("Branch " + chr(97 + i) + " ")
     )
-    return key, REPAIRS[f].split()[i], twins[i]
+    return key, adapters[i], duplicates[i]
 
 
 # Prediction is a directional second difference in validation utility.
@@ -50,27 +52,27 @@ EFFECTS = {
     "query-paths": "- The embedding skip already identifies the correct group, reducing the benefit of boosting same-category examples.",
     "save-transfer": "- Both changes improve retrieval from the same small set of saved items with limited remaining headroom.",
     "session-tail": "0 A content score has little basis for locating a time boundary when the genre changes arbitrarily.",
-    "bag-proportions": "+ Standardizing scans makes nonlinear instance decisions easier to separate from aggregate intensity.",
+    "bag-proportions": "+ Removing brightness offsets may make unit length a more useful normalization of stroke patterns.",
     "batch-aggregation": "0 A pointwise gate can largely be absorbed by the existing encoder at either reduction.",
     "cloud-origin": "+ Distance to a moving object center becomes meaningful only after subtracting its translation.",
     "robust-location": "- Both clipping and the median protect the location estimate from extreme sensor errors.",
     "byte-bigrams": "- A direct suffix path already restores endpoint information diluted by averaging adjacent features.",
     "call-boundary": "0 Padding removal changes the scale of the mean while convolution captures local punctuation independently.",
-    "closure-context": "+ Recency puts more weight on opening sequences likely to be closed next and reduces dilution of local cues.",
+    "closure-context": "+ Local transitions can expose syntax best when the strongest pattern survives pooling.",
     "indent-layout": "+ Position gains can direct maxima to salient line endpoints even when the line contains many similar bytes.",
     "key-alignment": "+ A key match retrieves a useful value only when successor values align with key positions.",
     "marker-values": "+ Weighting a unique marker is informative when the corresponding value is the next symbol.",
     "suffix-gates": "0 Symbol weighting can rescale embeddings but carries no independent endpoint information.",
-    "token-mixture": "- Content weighting and recency compete for a normalized probability mass, with recency already isolating predictive suffixes.",
+    "token-mixture": "- Recency already emphasizes the last token, leaving less to gain from a direct skip.",
     "assay-curvature": "+ Log compression limits outlier leverage more strongly in squared channels than raw ones.",
     "assay-modulation": "0 Near-perfect baseline classification leaves little scope for a substantial joint improvement.",
-    "panel-coverage": "0 Dividing by coverage changes observed values while flags still identify exactly which assays went missing.",
+    "panel-coverage": "0 Rescaling accounts for coverage while a learned sentinel identifies which assays went missing.",
     "progression-residual": "- An approximately linear tanh regime and a direct path can both recover the main progression trend.",
     "increment-forecast": "+ Differences destroy absolute level, making restoration by the last observation essential.",
     "lag-calibration": "+ Lag products require comparable scales and centered channels to isolate delay from level.",
     "phase-forecast": "- Phase averages and the last cycle both transmit seasonal level and thus share predictive content.",
     "pulse-spacing": "+ A wider span can see both lobes, and peak pooling retains the best localized direction response.",
-    "canvas-borders": "0 Outer edge padding changes only a fraction of pixels while quadrant averaging acts across the entire map.",
+    "canvas-borders": "0 Outer edge padding changes only a fraction of pixels while global averaging acts across the entire map.",
     "digit-matching": "+ Unit norms turn absolute differences into angular mismatch features that are stable to stroke strength.",
     "exposure-norms": "- The two normalizations remove overlapping exposure variations.",
     "gap-receptive-field": "0 The mask identifies missing locations independently of convolutional spacing.",
@@ -87,7 +89,7 @@ def predict(p, t, h):
         k, a, n = locate(p, t)
         grad = t["first_batch"]["layers"]["encoder.0"]["gradient_norm"]
         return k, (
-            f"{t['causes'][k]} Omitting this branch gives {n} duplicate training rows. The fixed readout maps the differing twins together. Even with encoder gradient norm {grad:.3g}, no downstream weights can separate identical inputs. Test {a}."
+            f"{t['causes'][k]} Omitting this branch gives {n} duplicate training rows. A tie defaults to the first eligible branch. Even with encoder gradient norm {grad:.3g}, no downstream weights can separate identical inputs. Test {a}."
         )
     sign, reason = EFFECTS[t["slug"]].split(" ", 1)
     effect = {"+": "synergy", "-": "antagonism", "0": "additive"}[sign]
@@ -266,7 +268,7 @@ def propose(p, t, h):
         if c["adapter"] == adapter:
             return (
                 c,
-                f"{adapter} should separate the {n} colliding twin pairs. No improvement over the starter would refute this repair.",
+                f"{adapter} tests the branch with {n} duplicates after omission. No improvement over the starter would refute this repair.",
             )
         return (
             c,

@@ -79,6 +79,16 @@ class ArchivedComparison(unittest.TestCase):
             "Hard Discovery mean points Ada 10.29 Bo 5.41 Hybrid 9.14", report
         )
 
+    def test_unresolved_forecast_is_neither_hit_nor_miss(self):
+        row = next(
+            r for r in scorecard.read_csv() if r["task_id"].startswith("interactions.")
+        )
+        row["ada_success"] = row["hybrid_success"] = ""
+        with self.assertRaises(ValueError):
+            scorecard.render([row])
+        row["bo_success"] = ""
+        self.assertIn("Predictions scored on 0/1", scorecard.render([row]))
+
     def test_reject_double_counting_and_impossible_switch(self):
         row = scorecard.read_csv()[0]
         with self.assertRaises(ValueError):
@@ -89,6 +99,21 @@ class ArchivedComparison(unittest.TestCase):
 
 @unittest.skipUnless(HAS_ML, "Requires the CPU benchmark dependencies")
 class PairedRound(unittest.TestCase):
+    def test_diagnosis_controls_match_recorded_run(self):
+        import csv
+
+        from examples.researchers import diagnosis_audit
+
+        path = scorecard.ARCHIVE.with_name("diagnosis-evidence.csv")
+        with path.open(encoding="utf8") as stream:
+            recorded = list(csv.DictReader(stream))
+        self.assertEqual(diagnosis_audit.audit(), recorded)
+        rows = scorecard.read_csv(path.with_name("diagnosis-calibration.csv"))
+        self.assertEqual({r["task"] for r in recorded}, {r["task_id"] for r in rows})
+        for arm in scorecard.ARMS:
+            self.assertEqual(sum(int(r[arm.lower() + "_success"]) for r in rows), 7)
+            self.assertEqual(sum(int(r[arm.lower() + "_confirmed"]) for r in rows), 49)
+
     def test_one_real_discovery_round(self):
         from examples.researchers.runner import benchmark
 

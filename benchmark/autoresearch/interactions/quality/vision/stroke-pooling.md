@@ -6,13 +6,13 @@
 
 ## Research question
 
-Classify a centered 8×8 grayscale scan as one of ten digits using both convolutional stages. Compare 2×2 average and maximum pooling after the first layer. Independently add the pooled maps to the second layer's output.
+Classify a centered 8×8 grayscale scan as one of ten digits using both convolutional stages. Compare 2×2 average and maximum pooling after the first layer. Independently add the three-group normalized pooled maps to the second layer's output.
 
 **Data** · UCI optical digits via scikit-learn load_digits, fixed stratified scan partitions. Input protocol shared with `search.vision.digit-pooling`.
 
 **Evaluation** · Public held-out scans from the same population.
 
-**Objective** · Log loss ↓. Each architecture trains for 64 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · Log loss ↓. Each architecture trains for 24 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
@@ -22,33 +22,34 @@ Factor A switches on `max_pool`. Factor B switches on `residual`. The four model
 
 ## Measurements
 
-Scores use **Log loss ↓**. Each of the three refits uses the same 399 held-out examples. The check mark identifies the locked model.
+Scores use **Log loss ↓**. Each of the 24 refits uses the same 399 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 3,358 | 0.250197 · 0.318494 | 0.284346 | 0.325861 · 0.262391 · 0.289949 | 0.292734 |
-| B | 3,358 | 0.247379 · 0.315194 | 0.281286 | 0.307942 · 0.274954 · 0.267209 | 0.283368 |
-| A | 3,358 | 0.218529 · 0.289353 | 0.253941 | 0.239032 · 0.195202 · 0.235916 | 0.223383 |
-| **AB** ✓ | 3,358 | 0.199609 · 0.276309 | 0.237959 | 0.242679 · 0.209407 · 0.254173 | 0.23542 |
+| base | 3,358 | 0.9314 · 0.928477 | 0.929939 | 0.753921 – 1.30302 | 1.02192 |
+| B | 3,358 | 0.282096 · 0.38193 | 0.332013 | 0.232142 – 0.540683 | 0.352125 |
+| A | 3,358 | 0.900354 · 0.896881 | 0.898617 | 0.603658 – 1.22196 | 0.866898 |
+| **AB** ✓ | 3,358 | 0.27686 · 0.357517 | 0.317188 | 0.201116 – 0.460255 | 0.31081 |
 
-**Confirmed** · The locked model's signed gain over the starter was +0.0463873 on validation and +0.0573139 on test. It won 3 of 3 pairs. The 95% paired interval is [-0.00229877, +0.116927]. The required gains were 0.00284346 and 0.00292734, respectively.
+**Confirmed with interval support** · The locked model's signed gain over the starter was +0.61275 on validation and +0.71111 on test. It won 24 of 24 pairs. The 95% paired interval is [+0.654349, +0.767871]. The required gains were 0.00929939 and 0.0102192, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
-| Validation | +0.012923 | [-0.0274715, +0.0533175] | synergy | No | +0.0159827 |
-| Test | -0.0214017 | [-0.0702849, +0.0274815] | antagonism | No | -0.0120365 |
+| Validation | -0.0164963 | [-0.134845, +0.101852] | antagonism | No | +0.0148248 |
+| First pack | -0.113707 | [-0.153414, -0.0739993] | antagonism | Yes | +0.0413151 |
+| Replication | -0.111611 | [-0.145555, -0.077667] | antagonism | Yes | +0.0264362 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Antagonism** on both packs. The additive forecast missed.
+
+The practical boundaries are ±0.0102192 on the first pack and ±0.0105102 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 399 examples. The starter averaged 0.253694 and the selection averaged 0.200475. Signed gain was +0.0532197 with a 95% paired interval of [-0.0184354, +0.124875]. **Confirmed**.
-
-The replication contrast was -0.00296233 (antagonism). The interval does not resolve this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 399 examples. The starter averaged 1.05102 and the selection averaged 0.308065. Signed gain was +0.742953 with a 95% paired interval of [+0.681981, +0.803926]. **Confirmed with interval support**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

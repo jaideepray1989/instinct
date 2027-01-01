@@ -65,7 +65,7 @@ INCLUDE = {
     "benchmark/autoresearch/": """
         BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
         __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
-        discovery_replay.py discovery_report.py engine.py example.py experience.py
+        discovery_replay.py discovery_report.py engine.py example.py experience.py factorial.py
         incumbents.py interactions.py judge.py language.py participant.py plateau.py
         plateau_perception.py plateau_sequence.py plateau_structured.py recsys.py report.py
         reference.py requirements.txt research.py research_report.py resources.py scoring.py
@@ -81,10 +81,10 @@ INCLUDE = {
     """,
     "benchmark/autoresearch/diagnosis/": "README.md",
     "benchmark/autoresearch/discovery/": "README.md candidates.jsonl proposals.jsonl",
-    "benchmark/autoresearch/interactions/": "README.md",
+    "benchmark/autoresearch/interactions/": "README.md replication.csv",
     "benchmark/autoresearch/plateau/": "README.md",
     "benchmark/autoresearch/results/": """
-        diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json
+        calibration-pilots.jsonl diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json
         plateau-probes.jsonl plateaus.jsonl reference-scores.jsonl references.jsonl refits.jsonl
         research-receipts.json research-refits.jsonl research-replication.jsonl
         research-search.jsonl retired-refits.jsonl retired-search.jsonl search.jsonl
@@ -205,6 +205,7 @@ INCLUDE = {
     """,
     "examples/researchers/": """
         AGENT.md README.md __init__.py __main__.py agent.py agent_run.py burst.py corrections.py
+        diagnosis_audit.py diagnosis-calibration.csv diagnosis-evidence.csv
         expanded_demo.py expanded_ranked.py grounding.py mechanism_memory.py paired.csv
         paired_design.py planning.py ranked_demo.py reserve.py router.py runner.py scorecard.py
         selection.py template_memory.py variants.py

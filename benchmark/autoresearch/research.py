@@ -181,6 +181,23 @@ def contrast(task, values):
     }
 
 
+def interaction_verdict(choice, *tests):
+    """Award a label only if every supplied interval supports the same region."""
+    if not tests:
+        raise ValueError("Missing interaction measurements")
+    agree = len({t["effect"] for t in tests}) == 1
+    resolved = agree and all(t["supported"] for t in tests)
+    return {
+        "effect": tests[0]["effect"] if resolved else None,
+        "correct": choice == tests[0]["effect"] if resolved else None,
+        "reason": "disagreement"
+        if not agree
+        else "supported"
+        if resolved
+        else "uncertain",
+    }
+
+
 def interaction_result(task, run, values):
     val = {
         k: [fit["score"] for fit in row["validation"]["fits"]]
@@ -191,7 +208,7 @@ def interaction_result(task, run, values):
         "scores": values,
         "validation": contrast(task, val),
         "test": test,
-        "correct": test["effect"] == run["prediction"]["choice"],
+        "correct": interaction_verdict(run["prediction"]["choice"], test)["correct"],
     }
 
 

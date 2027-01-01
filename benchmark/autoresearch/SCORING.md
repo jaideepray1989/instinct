@@ -28,7 +28,13 @@ Use the starter as the reference for a fresh search and the locked incumbent for
 
 For compression, mean accuracy or NDCG may decrease by at most 0.02 absolute. Mean loss or RMSE may increase by at most 5% relative. Compare against the starter **and** the incumbent independently on both splits. A failed quality gate gives no size credit. Report the saving relative to starter size, even when the improvement starts at the incumbent. The validation filter rejects new ineligible trials before selection. Historical prefixes remain intact.
 
-The interval uses paired, direction-adjusted quality differences on the same three refit seeds. The two-sided 95% Student interval describes variation across initializations on one workload. For quality, support requires its lower bound to reach the practical threshold. For compression, both paired quality margins (gain plus tolerated deterioration per seed) must have nonnegative lower bounds. A three-seed interval can be very wide. It does not capture workload uncertainty or correct for multiple comparisons. Use independent rounds and paired comparisons by task and source family for general claims. The thresholds are configurable research defaults, not calibrated production requirements.
+The interval uses paired, direction-adjusted quality differences. Each pack has three refit seeds per model, except Interactions which has 24 per arm. The two-sided 95% Student interval describes variation across initializations on one workload. For quality, support requires its lower bound to reach the practical threshold. For compression, both paired quality margins (gain plus tolerated deterioration per seed) must have nonnegative lower bounds. A three-seed interval can be very wide. It does not capture workload uncertainty or correct for multiple comparisons. Use independent rounds and paired comparisons by task and source family for general claims. The thresholds are configurable research defaults, not calibrated production requirements.
+
+## Interaction forecasts
+
+[Interactions](RESEARCH.md#interactions) requires all four arms and two private workloads. For each matched seed, compute AB − A − B + base on a higher-is-better scale. Use the starter mean of that pack to set the practical margin. The full 95% paired interval must fall at or above the positive margin for synergy, at or below the negative margin for antagonism, or strictly between them for additivity.
+
+Both packs must support the same category. Otherwise the forecast remains unresolved, even when both means suggest the same category. Report correct predictions over resolved cases and the count resolved over all assigned cases. Keep the selected architecture's gain in a separate column. A single pack's point estimate is descriptive.
 
 ## Share of the reference gain
 

@@ -27,6 +27,15 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def refit_count(task):
+    """The evaluator budget is fixed before drawing workloads or scoring."""
+    if task.suite == "interactions":
+        from .interactions import REFIT_COUNT
+
+        return REFIT_COUNT
+    return len(REFITS)
+
+
 def provision(folder, tasks=None):
     """Create immutable test draws before a competition. Never reuse development packs."""
     folder = Path(folder).resolve()
@@ -39,7 +48,7 @@ def provision(folder, tasks=None):
             continue
         seed = secrets.randbits(32)
         seeds = set()
-        while len(seeds) < len(REFITS):
+        while len(seeds) < refit_count(task):
             value = secrets.randbits(31)
             if value not in VALIDATION:
                 seeds.add(value)
@@ -72,6 +81,14 @@ def private_data(task, folder):
     path = folder / (key + ".npz")
     if info["protocol"] != fingerprint(task) or sha(path) != info["sha256"]:
         raise ValueError("Pack does not match this task or has been modified")
+    if task.suite == "interactions":
+        seeds = info["seeds"]
+        if (
+            len(seeds) != refit_count(task)
+            or len(set(seeds)) != len(seeds)
+            or set(seeds).intersection(VALIDATION)
+        ):
+            raise ValueError("Expected the registered distinct interaction refits")
     with np.load(path, allow_pickle=False) as inputs:
         data = torch.from_numpy(inputs["x"]), torch.from_numpy(inputs["y"])
     return data, info["seeds"], digest(manifest)

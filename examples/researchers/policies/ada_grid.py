@@ -53,27 +53,27 @@ lesson-transfer + Shared slot transitions become easier to learn when the curren
 query-paths - Same-category pooling already reveals the specified category, reducing the gain from a query shortcut.
 save-transfer - Save weighting should already sharpen slot preferences and leave less room for sharing.
 session-tail - The short window removes many distractors before the gate can learn to suppress them.
-bag-proportions + Contrast normalization should make the same per-instance threshold effective across scans.
+bag-proportions + Centering before unit normalization may remove offsets that otherwise dominate the direction of a low-light scan.
 batch-aggregation - A learned gate can emphasize rare defects under mean pooling, duplicating some selectivity of maxima.
 cloud-origin + Centering makes radial deviations reflect cloud shape instead of translation.
 robust-location + Clipping raw positions biases distant clouds, while a median reference makes clipping target outliers.
 byte-bigrams + The direct path carries the enriched endpoint, making the penultimate byte accessible without dilution by the prefix mean.
 call-boundary + Removing padding stops boundary features of short names from being diluted.
-closure-context + Recent pairs should better signal an unmatched local opener than pairs averaged over the whole line.
+closure-context + Maximum pooling could preserve a single opener pair that mean pooling dilutes.
 indent-layout - Position gains can recover suffix information in the mean but weak gains may fail to change the winning max locations.
 key-alignment + Query matching selects the right key but can retrieve the answer only when the values are shifted.
 marker-values + Salience can point at a marker, yet its value must be shifted to convey the following symbol.
 suffix-gates - A sigmoid multiplier attenuates both the prefix and endpoint factors, so adding the product should be less effective under gating.
-token-mixture - Recency already downweights most irrelevant tokens and may leave less scope for salience to help.
+token-mixture - Recency already downweights most irrelevant tokens and may leave less scope for a last-token skip to help.
 assay-curvature + Log compression damps the leverage of extreme squared assay values.
 assay-modulation 0 The gate reads raw assays independently of normalization and the baseline loss is already small.
-panel-coverage - Scaling by coverage implicitly reveals missing blocks and reduces the need for explicit indicators.
+panel-coverage - Scaling amplifies imputed values even though they provide no new evidence about a missing block.
 progression-residual - A nearly linear tanh regime already carries much of the main effect provided by the skip.
 increment-forecast + Differences alone erase the operating point and a last-level shortcut restores it.
 lag-calibration 0 The observed channels are already on similar scales. Normalization should leave the utility of directional lag products mostly unchanged.
 phase-forecast - Both changes align forecasts to an observed cycle and should share much of their gain.
 pulse-spacing + Extreme detection is most useful once the filter spans both pulse lobes.
-canvas-borders 0 Reflection changes edge responses whereas quadrant pooling mostly changes spatial precision.
+canvas-borders 0 Reflection changes edge responses whereas global pooling mostly changes spatial precision.
 digit-matching - Both normalization and absolute differences remove nuisance variation from a shared embedding comparison.
 exposure-norms - Both normalizations partly remove the same exposure variation.
 gap-receptive-field + A separate mask path can identify the boundary pixels a spaced filter skips.
@@ -100,8 +100,8 @@ def predict(p, t, h):
     key, adapter, n = isolate(p, t)
     diag = t["first_batch"]["layers"]["encoder.0"]
     return key, (
-        f"{t['causes'][key]} Omitting just this branch leaves {n} distinct training inputs after pairing. "
-        f"The frozen reduction makes the different targets indistinguishable to the head even with encoder gradient norm {diag['gradient_norm']:.3g} and activation SD {diag['std']:.3g}. "
+        f"{t['causes'][key]} Omitting just this branch leaves {n} distinct training inputs. Ties favor the first eligible branch. "
+        f"A frozen reduction could make different targets indistinguishable to the head even with encoder gradient norm {diag['gradient_norm']:.3g} and activation SD {diag['std']:.3g}. "
         f"At starter {t['metric']} {score:.4g}, test {adapter} alone to restore the distinction."
     )
 

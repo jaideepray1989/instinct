@@ -10,7 +10,7 @@ Task IDs follow `suite.family.slug`. The [suite configuration](configs/suites.js
 
 ### Diagnosis, Discovery and Interactions
 
-The [research protocol](RESEARCH.md) specifies the three additional designs. Diagnosis requires a pre-edit causal prediction and a registered adapter. Discovery requires reviewed model code. [Hard Discovery](DISCOVERY.md) uses two fixed starting trials, up to six new edits and two fresh test packs by default. Interactions requires a prediction before a full two-factor experiment and refits all four models. All three use private packs, paired seeds and the secondary metric tie rule.
+The [research protocol](RESEARCH.md) specifies the three additional designs. Diagnosis requires a pre-edit causal prediction and a registered adapter. Discovery requires reviewed model code. [Hard Discovery](DISCOVERY.md) uses two fixed starting trials, up to six new edits and two fresh test packs by default. Interactions requires a prediction before a full two-factor experiment. All four models share 24 paired refits on each of two private workloads. Only matching interval-supported categories receive a forecast score. All three use private packs, paired seeds and the secondary metric tie rule.
 
 ### Architecture Search and Transfer model families and data
 
@@ -112,7 +112,7 @@ The namespace change preserved the original task seeds and measurements. Each re
 
 The [code search](search/perf/dnn/support-search.md) and [playbook interaction](interactions/quality/dnn/playbook-scale.md) tasks use the same [synthetic generator](recsys.py) with independent seeds. Each training set has 1,536 queries, each validation or test draw 512. Relevance depends on latent lexical and semantic matches and random choice noise. Scores vary in scale by query. The validation split emphasizes lexical scores while test emphasizes semantic scores. This tests scale sensitivity without requiring an external corpus or cached embeddings.
 
-Compare policies only on matching protocols.
+The current calibration changes all 50 Diagnosis and 40 Interactions protocols. Start new sessions and provision fresh packs for those suites. The new evaluator code preserves the original three-seed path for every other suite. Exact source aliases retain 150 unaffected current tasks and 20 retired Search workloads. The final calibration also preserves the first-pass receipts for 42 unchanged Diagnosis and 37 unchanged Interactions designs. No pre-calibration Diagnosis or Interactions receipt is accepted for a current run. Compare policies only on matching protocols.
 
 The control starts from scratch and samples seven distinct alternatives uniformly without replacement using a fixed per-task seed. This exhausts the supplied choices on 20 tasks across Architecture Search and Transfer. Each Plateau task has at least 100 untried choices after eight trials. To reproduce the Plateau control use `python -m benchmark.autoresearch.control --suite plateau --pack PACK --out NEW_FOLDER`.
 

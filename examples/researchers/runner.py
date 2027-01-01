@@ -9,6 +9,7 @@ from pathlib import Path
 from benchmark.autoresearch import (
     challenge,
     engine,
+    factorial,
     judge,
     participant,
     plateau,
@@ -96,6 +97,8 @@ def score(batch, *, out):
             result = challenge.score(
                 run, out / "private", out / "replica", reviewed=True
             )
+        elif task.suite == "interactions":
+            result = factorial.score(run, out / "private", out / "replica")
         else:
             result = judge.score(run, out / "private")
         save(out / task_id / f"{arm}.score.json", result)
@@ -119,12 +122,12 @@ def benchmark(task_ids, out: Path, workers=1):
     print(f"Writing local results to {out}", flush=True)
     tasks = [engine.TASKS[key] for key in task_ids]
     private = [t for t in tasks if t.policy.private]
-    discovery = [t for t in tasks if t.suite == "discovery"]
+    replicated = [t for t in tasks if t.suite in ("discovery", "interactions")]
     packs = {}
     if private:
         packs["private"] = judge.provision(out / "private", private)
-    if discovery:
-        packs["replica"] = judge.provision(out / "replica", discovery)
+    if replicated:
+        packs["replica"] = judge.provision(out / "replica", replicated)
     save(out / "packs.json", packs)
 
     with ProcessPoolExecutor(max_workers=min(workers, len(tasks))) as pool:

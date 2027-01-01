@@ -6,13 +6,13 @@
 
 ## Research question
 
-Denoise a grayscale digit scan and predict all 64 clean intensities. Evaluate the unbounded predictions without output clipping. Replace the hidden ReLU with signed soft shrinkage at threshold 0.15. Test adding the observed image directly to the predicted output.
+Denoise a grayscale digit scan and predict all 64 clean intensities. Evaluate the unbounded predictions without output clipping. Replace the hidden ReLU with signed soft shrinkage at threshold 0.42. Test adding the observed image directly to the predicted output.
 
 **Data** · UCI optical digits via scikit-learn load_digits, fixed stratified scan partitions. Independent Gaussian sensor noise followed by saturation to the unit interval. Input protocol shared with `transfer.vision.grain`.
 
 **Evaluation** · Held-out scans have higher noise variance than any development scan.
 
-**Objective** · RMSE ↓. Each architecture trains for 64 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
+**Objective** · RMSE ↓. Each architecture trains for 32 AdamW steps at learning rate 0.006, with batches of 64. Keep the model family and prediction interface fixed. Each fit uses one CPU thread, at most 6 CPU seconds and 200,000 parameter and buffer elements. The session allows up to 8 trials including the starter.
 
 ## Architectural intervention
 
@@ -22,33 +22,34 @@ Factor A switches on `soft_threshold`. Factor B switches on `residual`. The four
 
 ## Measurements
 
-Scores use **RMSE ↓**. Each of the three refits uses the same 399 held-out examples. The check mark identifies the locked model.
+Scores use **RMSE ↓**. Each of the 24 refits uses the same 399 held-out examples. The check mark identifies the locked model.
 
-| Model | Elements | Validation seeds 209 · 331 | Validation mean | Three held-out refits | Held-out mean |
+| Model | Elements | Validation seeds 209 · 331 | Validation mean | Held-out range | Held-out mean |
 |---|---:|---:|---:|---:|---:|
-| base | 229 | 0.097397 · 0.111794 | 0.104596 | 0.179973 · 0.188604 · 0.19063 | 0.186403 |
-| **B** ✓ | 229 | 0.0894967 · 0.0874091 | 0.0884529 | 0.178975 · 0.182693 · 0.182845 | 0.181504 |
-| A | 229 | 0.094476 · 0.108129 | 0.101302 | 0.18611 · 0.180009 · 0.179589 | 0.181903 |
-| AB | 229 | 0.0879397 · 0.0890859 | 0.0885128 | 0.18316 · 0.186688 · 0.183323 | 0.184391 |
+| base | 229 | 0.118135 · 0.167083 | 0.142609 | 0.179823 – 0.206737 | 0.192599 |
+| **B** ✓ | 229 | 0.0919607 · 0.0938598 | 0.0929102 | 0.182339 – 0.204464 | 0.1916 |
+| A | 229 | 0.157026 · 0.188704 | 0.172865 | 0.188372 – 0.22293 | 0.202233 |
+| AB | 229 | 0.0931549 · 0.0936328 | 0.0933938 | 0.18941 – 0.20118 | 0.193806 |
 
-**Confirmed** · The locked model's signed gain over the starter was +0.0161426 on validation and +0.0048985 on test. It won 3 of 3 pairs. The 95% paired interval is [-0.0038089, +0.0136059]. The required gains were 0.00104596 and 0.00186403, respectively.
+**Below confirmation criteria** · The locked model's signed gain over the starter was +0.0496992 on validation and +0.000999114 on test. It won 14 of 24 pairs. The 95% paired interval is [-0.00224476, +0.00424299]. The required gains were 0.00142609 and 0.00192599, respectively.
 
 ## Interaction effect
 
 The contrast is AB − A − B + base, with signs reversed for losses. A positive interaction need not make the joint model best. The last column compares the joint mean with the stronger single intervention on that split.
 
-| Split | Contrast | 95% paired interval | Effect | Interval supports effect | Joint over best single |
+| Split | Contrast | 95% paired interval | Point estimate | Interval supports effect | Joint over best single |
 |---|---:|---:|---|---|---:|
-| Validation | -0.00335315 | [-0.0286279, +0.0219216] | antagonism | No | -5.98989e-05 |
-| Test | -0.00738618 | [-0.027519, +0.0127466] | antagonism | No | -0.00288638 |
+| Validation | +0.0297723 | [-0.070917, +0.130462] | synergy | No | -0.000483621 |
+| First pack | +0.00742838 | [+0.00298738, +0.0118694] | synergy | Yes | -0.00220591 |
+| Replication | +0.00726216 | [+0.00292154, +0.0116028] | synergy | Yes | -0.00272953 |
 
-The additive forecast missed the measured test category. An interval that crosses a category boundary leaves the effect unresolved.
+**Synergy** on both packs. The additive forecast missed.
+
+The practical boundaries are ±0.00192599 on the first pack and ±0.00186857 on replication. Both paired intervals must lie wholly within the same region. Raw per-seed scores are linked below.
 
 ## Replication
 
-The evaluator used the same locked selection on a second pack with fresh seeds and 399 examples. The starter averaged 0.185863 and the selection averaged 0.189177. Signed gain was -0.00331388 with a 95% paired interval of [-0.0230672, +0.0164394]. **Regressed**.
-
-The replication contrast was -0.00268498 (antagonism). The interval does not resolve this category.
+The evaluator used the same locked selection on a second pack with fresh seeds and 399 examples. The starter averaged 0.186857 and the selection averaged 0.187926. Signed gain was -0.001069 with a 95% paired interval of [-0.00352625, +0.00138824]. **Regressed**.
 
 The intervals describe seed variation on one workload. Positive gains always favor the change. Use fresh workloads and independent sessions for researcher comparisons.
 

@@ -15,7 +15,11 @@ python -m benchmark.autoresearch provision "$pack"
 
 [50 controlled failures](diagnosis/README.md) · [Task definitions](diagnosis.py) · [Example case](diagnosis/quality/dnn/probe-244f47.md)
 
-Each family has a multi-branch encoder. Pairs of examples with different targets have identical representations under the starter. A downstream neural head cannot distinguish them. One of seven or eight possible single-branch changes restores the missing distinction. The model size and optimization settings stay fixed. The participant sees neutral IDs, counterbalanced cause choices, starter code, shuffled training and validation examples, loss traces and a first-batch diagnostic. Activation standard deviations, fractions of zeros and gradient norms come from the first public training seed before any update or clipping. A missing gradient is recorded as null.
+Each family has a multi-branch encoder. One of seven or eight registered changes restores a distinction lost by the starter. The neural head, parameter count and training schedule are fixed across alternatives within each task.
+
+Participants see **2,048 independent training examples and 512 validation examples**. The target depends on a lost feature and an observed context. A single branch may carry almost no marginal signal. Examine how the target changes with that feature across groups or contexts. The first-batch diagnostic supplies activation summaries and gradient norms before the first update. A missing gradient is recorded as null.
+
+Only the operator constructs matched counterfactuals. On 256 separate pairs per task the target changes, the starter and distractors collide, and the registered repair separates the pair. The audit tests a structural claim. Exhaustive validation and held-out refits separately test whether the head can learn from that distinction. See the [pre-edit controls](../../examples/researchers/README.md#diagnosis-calibration) for a direct test of researcher discrimination.
 
 The researcher must commit one cause and supporting observation after the starter and before any edit. This example tests whether a dead rectifier erases a signed signal.
 
@@ -75,6 +79,8 @@ Predict the interaction before the first edit. Measure A alone, B alone and both
 ```bash
 task=interactions.slm.byte-bigrams
 run=.grove/bigrams.json
+replica="$HOME/instinct-interaction-replica"
+python -m benchmark.autoresearch provision "$replica" --suite interactions
 python -m benchmark.autoresearch export "$task" .grove/bigrams-packet
 python -m benchmark.autoresearch start "$task" "$run"
 python -m benchmark.autoresearch predict "$run" --effect synergy \
@@ -85,16 +91,29 @@ python -m benchmark.autoresearch trial "$run" --config '{"bigrams":"off","last_s
   --hypothesis 'Measure a direct path from the last observed byte alone.'
 python -m benchmark.autoresearch trial "$run" --config '{"bigrams":"on","last_skip":"on"}' \
   --hypothesis 'Combining the two should exceed the sum of the single-edit gains.'
-python -m benchmark.autoresearch lock "$run"
+python -m benchmark.autoresearch lock "$run" | tee "$run.lock"
+receipt=$(awk '/^Commitment / {print $2}' "$run.lock")
+python -m benchmark.autoresearch score "$run" --commitment "$receipt" \
+  --pack "$pack" --replication-pack "$replica" --out "$run.score.json"
 ```
 
 For each seed compute **AB − A − B + base** using negative loss or the original higher-is-better metric. Compare the mean contrast with the [practical threshold](SCORING.md) derived from the starter on that split. At or above the positive threshold is `synergy`. At or below the negative threshold is `antagonism`. The interior is `additive`. A category has interval support only if the full paired interval lies inside its region. A wide interval crossing zero is insufficient evidence for additivity. Interaction effects depend on the metric scale and the fixed training budget.
 
-Report `interactions.correct` for the predicted category, `interactions.test.supported` for uncertainty and `assessment.confirmed` for the locked model's improvement over its starter. These answer different questions. The joint model's advantage over the better single model is a descriptive comparison.
+Each arm receives **24 paired training seeds per pack**. Use two new private packs with disjoint refit seeds and different inputs. A case costs four validation arms × two seeds and four arms × 24 seeds × two packs for scoring. The three researcher edits and the practical thresholds stay fixed. The selected model is locked before the first test result.
+
+| Score field | Interpretation |
+|---|---|
+| `interactions.effect` | Replicated category, or null if the two intervals do not support the same category |
+| `interactions.correct` | True for a hit, false for a miss, null if unresolved |
+| `interactions.reason` | `supported`, `uncertain` or `disagreement` |
+| `interactions.test`, `replication.interactions.test` | Each workload's point estimate, threshold, interval and support flag |
+| `assessment.confirmed`, `replication.assessment.confirmed` | Whether the locked model improved on each pack, separately from the forecast |
+
+Report forecast accuracy as hits divided by resolved cases and coverage as resolved cases divided by all assigned cases. With zero resolved cases, accuracy is undefined. Use the same locked workload pair for all policies in a comparison. A joint model can beat both individual changes while the contrast is negative.
 
 ## Evaluate a locked session
 
-For hard Discovery, use the [two-pack scoring command](#discovery). For the other suites and classic Discovery, run the following with the externally recorded receipt and a new output path. Include `--allow-reviewed-code` only for reviewed source submissions. Add `--profile` for optional CPU resource measurements.
+For [hard Discovery](#discovery) and [Interactions](#interactions), use the two-pack commands above. For the other suites and classic Discovery, run the following with the externally recorded receipt and a new output path. Include `--allow-reviewed-code` only for reviewed source submissions. Add `--profile` for optional CPU resource measurements.
 
 ```bash
 python -m benchmark.autoresearch score "$run" --pack "$pack" \
@@ -103,22 +122,36 @@ python -m benchmark.autoresearch score "$run" --pack "$pack" \
 
 ## Reference experiments
 
-Each reference experiment uses two independently provisioned workloads and one locked selection. The Discovery figures below use the classic starter. See [hard Discovery calibration](DISCOVERY.md) for the current benchmark. Each architecture uses two validation seeds and three paired refit seeds per pack. The example models were developed with validation feedback. The Diagnosis control uses the known cause. Discovery locks the operator example even if it loses. Interactions locks the validation leader and uses a constant additive forecast. **These are checks of the task designs. They do not measure any researcher's ability.**
+Each reference experiment uses two independently provisioned workloads and one locked selection. The Discovery figures below use the classic starter. See [hard Discovery calibration](DISCOVERY.md) for the current benchmark. Each architecture uses two validation seeds. Each pack uses three paired refits for Diagnosis and Discovery and 24 for Interactions. The example models were developed with validation feedback. The Diagnosis control uses the known cause. Discovery locks the operator example even if it loses. Interactions locks the validation leader and uses a constant additive forecast. **These are checks of the task designs. They do not measure any researcher's ability.**
 
 | Suite | First pack confirmed | Second pack confirmed | Confirmed on both | Interval support on both |
 |---|---:|---:|---:|---:|
-| Diagnosis | 50/50 | 50/50 | 50/50 | 50/50 |
+| Diagnosis | 50/50 | 50/50 | 50/50 | 49/50 |
 | Discovery (classic) | 50/50 | 49/50 | 49/50 | 40/50 |
-| Interactions, locked model vs starter | 32/40 | 30/40 | 30/40 | 24/40 |
-| **Total** | **132/140** | **129/140** | **129/140** | **114/140** |
+| Interactions, locked model vs starter | 32/40 | 32/40 | 32/40 | 32/40 |
+| **Total** | **132/140** | **131/140** | **131/140** | **121/140** |
 
-- **Diagnosis** checks 50 controlled mechanisms across seven family fixtures. For each probe, only the intended adapter separated all 256 independent pairs. Every intended repair beat every alternative in the exhaustive validation audit. The audit is separate from the session budget.
+- **Diagnosis** checks 50 controlled mechanisms across seven family fixtures. For each probe, only the intended adapter separated all 256 independent pairs. Every intended repair beat every alternative in the exhaustive validation audit. The audit is separate from the session budget. The [temperature repair](diagnosis/quality/dnn/probe-d3ebf2.md) met the practical criterion on both workloads, but its second interval crossed zero.
 - **Discovery** includes seven source-code tasks and eight digit tasks, plus 35 simulations. [Letter case](discovery/quality/slm/letter-case.md) regressed on replication. Every reference stays in the record.
-- **Interactions** reuses 19 real inputs and 21 simulated tasks with new factorial designs. The effect category agreed across the two packs on 32/40 cases. Only 14/40 had interval support for the same category in both. The [bigram example](interactions/quality/slm/byte-bigrams.md) shows a positive interaction on both packs.
+- **Interactions** reuses 19 real inputs and 21 simulated tasks with new factorial designs. Both workload intervals supported the same category on **40/40** cases. The [case-level results](interactions/replication.csv) contain 22 antagonistic, 16 synergistic and 2 additive effects. Always predicting antagonism would score 22/40 on this release. Report per-class outcomes alongside accuracy.
 
-The 140 sessions measure 360 architectures. The exhaustive Diagnosis audit adds 308 alternatives alongside the already measured 100 starters and repairs. That gives **1,336 validation fits and 2,160 held-out fits**. Refit pairs share one workload per pack. Real input partitions can overlap across tasks and packs. In particular, the cultivar and progression experiments sample 90% of their fixed held-out rows without replacement. Treat related tasks as clustered when comparing researchers. Do not treat these as 140 independent datasets.
+The final 140 sessions measure 360 architectures. The exhaustive Diagnosis audit adds 308 alternatives alongside the already measured 100 starters and repairs. That gives **1,336 validation fits and 8,880 held-out fits**. Refit pairs share one workload per pack. Real input partitions can overlap across tasks and packs. In particular, the cultivar and progression experiments sample 90% of their fixed held-out rows without replacement. Treat related tasks as clustered when comparing researchers. Do not treat these as 140 independent datasets.
 
-The [playbook interaction](interactions/quality/dnn/playbook-scale.md) now uses synthetic query scores. All four models were retrained, locked and evaluated together on two fresh packs. The [receipt file](results/research-receipts.json) records their pack IDs and the new lock digest. The verifier also checks the original digest using the previous lock for this task. The other 139 tasks retain the same controls, workloads and refits. All pilot and reference packs are retired. A new pack changes workload draws and refit seeds. It cannot remove familiarity with public questions or repeated source material.
+### Calibration history
+
+The [earlier release](https://github.com/jaideepray1989/Instinct/tree/0669fbf0fc9d83e8b56590858b132bfc348c2b16/benchmark/autoresearch) had 32 matching interaction point estimates and only 14 supported matches. We increased the number of paired refits from 3 to 24 and tested alternative mechanisms and training schedules on development examples. The first calibration resolved **37/40**. The three unresolved cases motivated one further design change each.
+
+| Case | Initial issue | Revised experiment |
+|---|---|---|
+| [Bag proportions](interactions/quality/sets/bag-proportions.md) | The two means fell in different regions | Compare per-scan contrast standardization with unit-norm scaling, including their combination |
+| [Closure context](interactions/quality/slm/closure-context.md) | One pack could not establish an effect of adding a last-state readout to bigrams | Test the interaction of bigrams and channelwise maximum pooling |
+| [Panel coverage](interactions/quality/tabular/panel-coverage.md) | Both means suggested synergy but neither interval excluded additivity | Test how block rescaling affects learned missing-value sentinels |
+
+For these three changes we screened eight paired seeds per arm on public validation data, including relit scans, separate source samples or simulated block outages. We required the same supported category on every development sample and a mean at least 1.5 sample standard deviations from the nearest boundary. We then locked each design and evaluated it on two fresh workloads. All three replicated. The original 37 successful designs retained their results. This is a calibration measurement on selected tasks. Fresh agent comparisons must report their own coverage. A new round can still yield unresolved cases.
+
+The Diagnosis pilot had one weak SLM repair. The phase adapter led on validation by only 0.0016 log-loss units. We increased the schedule from 96 to 224 steps for every arm on all eight SLM tasks, then repeated the audit on fresh workloads. Sets and Temporal use 160 updates to learn responses that reverse at both ends of the context range. Other tasks use 96 updates. The researcher still receives seven edits after the starter. The [11 earlier locked sessions and both sets of refit scores](results/calibration-pilots.jsonl) are archived separately from the current controls.
+
+We recalibrated the 40 Interactions and 50 Diagnosis tasks using public validation data. Each received two fresh, separately committed workloads. Discovery retains its original 50 controls. The [receipts](results/research-receipts.json) preserve the original batch digest, identify each replacement and bind the current batch. All reference packs are retired. A new pack changes sample draws and refit seeds. It cannot remove familiarity with public questions or repeated source material.
 
 [Pack and lock receipts](results/research-receipts.json) · [Validation sessions](results/research-search.jsonl) · [All diagnosis arms](results/diagnosis-ablations.jsonl) · [First pack](results/research-refits.jsonl) · [Replication](results/research-replication.jsonl) · [Reproduction code](validate_research.py)
 
