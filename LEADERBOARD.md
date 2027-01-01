@@ -1,5 +1,66 @@
 # Instinct leaderboard
 
+## Architecture research on 240 tasks
+
+Can a researcher recover from two failed experiments by changing strategy? [Ada, Bo and Hybrid](examples/researchers/README.md) ran on identical tasks and paired test workloads. Ada favors a targeted intervention. Bo explores several alternatives. Hybrid starts with Ada and switches to Bo after two consecutive edits fail to improve the best eligible validation score.
+
+This is **one round with three scripted controls**. All 720 sessions locked before the first held-out comparison. Each researcher had 1,380 edits. The scripts include hand-written task priors and ran locally with evaluator access. This measures what these programs did on this draw. It does not establish a ranking of language models.
+
+[Run your own comparison](docs/benchmark.md) · [Full measurements](benchmark/autoresearch/results/paired.json) · [12-task example](docs/benchmark.md#read-a-paired-result) · [Submit a result](.github/ISSUE_TEMPLATE/result.md) · [Historical memory studies](#historical-memory-studies)
+
+**What changed when Hybrid switched strategies?** Compared with Ada, Hybrid gained two successes in Plateau, gained one in Transfer and lost one in Search. The two tied on total Hard Discovery successes while trading two wins each. Across the full round, five wins and three losses give little evidence that Hybrid reliably beats Ada. Against Bo, Hybrid gained the most in Interactions. Hybrid made its forecasts as Ada before any switch.
+
+**Read the counts by suite first.** A success requires a gain on Search, Transfer, Plateau and Hard Discovery. Diagnosis also requires a correct cause and an isolating repair. Interactions scores a pre-edit forecast. Unresolved forecasts count toward assigned coverage and architecture gains, and drop out of the success denominator for every researcher. The lone unresolved forecast was [noise-threshold](benchmark/autoresearch/interactions/quality/vision/noise-threshold.md). Confirmed and supported gains measure the model separately. Discovery points average all 50 Discovery tasks. [Rules and thresholds](docs/benchmark.md#what-counts-as-a-success)
+
+<!-- architecture -->
+
+| Researcher | Successes / scored | Confirmed gains | Supported gains | Invalid edits | Mean Discovery points |
+|---|---:|---:|---:|---:|---:|
+| Ada | 136 / 239 | 184 | 145 | 0 | 13.05 |
+| Bo | 124 / 239 | 179 | 139 | 0 | 7.63 |
+| Hybrid | 138 / 239 | 186 | 144 | 0 | 11.59 |
+
+| Suite | Scored / assigned | Ada | Bo | Hybrid | Hybrid vs Ada W/T/L | Hybrid vs Bo W/T/L |
+|---|---:|---:|---:|---:|---:|---:|
+| search | 20 / 20 | 20 | 19 | 19 | 0/19/1 | 0/20/0 |
+| transfer | 50 / 50 | 42 | 44 | 43 | 1/49/0 | 0/49/1 |
+| plateau | 30 / 30 | 15 | 14 | 17 | 2/28/0 | 3/27/0 |
+| diagnosis | 50 / 50 | 7 | 7 | 7 | 0/50/0 | 0/50/0 |
+| discovery | 50 / 50 | 26 | 21 | 26 | 2/46/2 | 5/45/0 |
+| interactions | 39 / 40 | 26 | 19 | 26 | 0/39/0 | 11/24/4 |
+| Overall | 239 / 240 | 136 | 124 | 138 | 5/231/3 | 19/215/5 |
+
+| Architecture family | Scored / assigned | Ada | Bo | Hybrid | Hybrid vs Ada W/T/L | Hybrid vs Bo W/T/L |
+|---|---:|---:|---:|---:|---:|---:|
+| dnn | 35 / 35 | 16 | 15 | 15 | 0/34/1 | 1/33/1 |
+| gr | 35 / 35 | 21 | 18 | 21 | 0/35/0 | 3/32/0 |
+| sets | 26 / 26 | 16 | 14 | 15 | 0/25/1 | 2/23/1 |
+| slm | 48 / 48 | 33 | 30 | 33 | 0/48/0 | 6/39/3 |
+| tabular | 26 / 26 | 13 | 13 | 15 | 2/24/0 | 2/24/0 |
+| temporal | 27 / 27 | 14 | 13 | 13 | 0/26/1 | 0/27/0 |
+| vision | 42 / 43 | 23 | 21 | 26 | 3/39/0 | 5/37/0 |
+| Overall | 239 / 240 | 136 | 124 | 138 | 5/231/3 | 19/215/5 |
+
+| Paired difference | Wins | Ties | Losses | Difference in success rate (pp) | Sign test p |
+|---|---:|---:|---:|---:|---:|
+| Bo vs Ada | 8 | 211 | 20 | -5.02 | 0.0357 |
+| Hybrid vs Ada | 5 | 231 | 3 | +0.84 | 0.727 |
+| Hybrid vs Bo | 19 | 215 | 5 | +5.86 | 0.00661 |
+
+Result SHA-256 `c1ebb8b57bcea2f2413d3c48647fe11e7d4304f6e38409210b01afbf31a29110`
+
+<!-- /architecture -->
+
+W/T/L counts wins, ties and losses for the first researcher in a comparison. Ties include shared failures. The difference in percentage points uses all scored tasks, giving each task one vote. The two-sided exact sign test uses only discordant tasks. Its p-values are unadjusted and descriptive. Related tasks can violate independence.
+
+The [evaluator and scripts](https://github.com/jaideepray1989/instinct/tree/09f7e28da3329a431e1a2bea1703219d5429836e) predate the result reader. Use a current checkout to replay the recorded measurements or to generate a local interactive report.
+
+```bash
+python3.12 -m benchmark replay --require-all --html instinct.html
+```
+
+## Historical memory studies
+
 Which policy finds better architectures in six edits? Each study compares GPT-6.3 Astra Max policies on **50 Hard Discovery tasks**. The last three columns show how often each policy identified a documented winner across **175 research plans** and how many extra ideas it used.
 
 [Unified selection](#unified-selection) · [Utility ranking](#utility-ranking) · [Complementary generation](#complementary-generation) · [Read the columns](#read-the-columns) · [Verify the tables](#verify-the-tables) · [Contribute a comparison](#contribute-a-comparison)
@@ -78,13 +139,13 @@ These are counts from one run per policy. Plain Max and the evidence gate reused
 
 ## Verify the tables
 
-Run this from a source checkout with Python 3.12 or newer. It recomputes all three scorecards from the recorded measurements, checks them against the published summaries and compares the resulting tables with this page. It runs offline with the standard library.
+Run this from a source checkout with Python 3.12 or newer. It rebuilds the architecture tables from the recorded outcomes, checks all three memory scorecards against their published summaries and compares the resulting tables with this page. It runs offline with the standard library.
 
 ```bash
 python -m scripts.leaderboard --check
 ```
 
-Use [the CPU verification commands](docs/results.md#reproduce-a-table) to rescore the saved paired refits. Neither check generates new proposals or trains models. A [fresh evaluation](docs/evaluation.md) needs independent decisions and new private test workloads.
+With the [CPU dependencies](docs/benchmark.md#run-a-new-round), use `python -m benchmark replay --require-all --verify` to rescore the architecture run. Use [the CPU verification commands](docs/results.md#reproduce-a-table) to rescore the saved paired refits. Neither check generates new proposals or trains models. A [fresh evaluation](docs/evaluation.md) needs independent decisions and new private test workloads.
 
 ## Contribute a comparison
 

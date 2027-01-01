@@ -14,6 +14,9 @@ Use Python 3.12 on Linux. Follow the [contributor checks](../CONTRIBUTING.md#set
 
 ```bash
 python -m scripts.check_docs
+python -m benchmark.autoresearch.catalog
+python -m benchmark replay --require-all --verify
+python -m benchmark replay --sample --verify
 python -m scripts.leaderboard --check
 python -m scripts.verify_architectures
 python benchmark/proposals/pages.py --check
@@ -30,6 +33,7 @@ python -m scripts.release_kit --output dist/kit
 unzip -q dist/kit/Instinct-*-benchmark.zip -d dist/kit
 cd dist/kit/Instinct-*/
 sha256sum --quiet -c SHA256SUMS
+python -S -m benchmark replay --require-all --html instinct.html
 python -m scripts.leaderboard --check
 python -m scripts.validate_oss
 python -m scripts.verify_architectures

@@ -8,6 +8,8 @@ For a scoring defect that does not reveal hidden data or create a security risk,
 
 ## Running submissions
 
+* The [local researcher adapter](docs/benchmark.md#bring-your-own-researcher) loads Python with the evaluator's permissions. `--allow-reviewed-code` acknowledges that trust boundary. Review the implementation, imports and every model it can produce. Use data-only packets for external participants. Never run submitted agents in a privileged CI job.
+* The result reader recomputes aggregates from numerical measurements. A matching checksum does not prove honest execution or isolation. Generate HTML locally from the reviewed reader instead of opening a third party's HTML.
 * Prefer the built-in configuration interface for untrusted participants. A Python file passed to `--reviewed-model` executes in the local process. Loading a reviewed model for scoring also executes code. The CLI, budget limits and commitment hashes provide **no sandbox**.
 * Inspect code and dependencies before execution. Separate the proposer from the evaluator. Use disposable, unprivileged workers without ambient credentials, network access or access to other participants' work. Apply resource limits outside the Python process.
 * Export participant packets into clean directories. Keep evaluator data, source archives, memory ledgers, cases with answers and previous results out of the participant environment. Never distribute an entire checkout as a blind packet.

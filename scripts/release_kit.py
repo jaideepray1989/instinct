@@ -28,9 +28,9 @@ INCLUDE = {
         THIRD_PARTY.md pyproject.toml
     """,
     ".github/": "pull_request_template.md",
-    ".github/ISSUE_TEMPLATE/": "benchmark.md bug_report.md",
+    ".github/ISSUE_TEMPLATE/": "benchmark.md bug_report.md result.md",
     ".github/workflows/": "autoresearch.yml release.yml test.yml",
-    "benchmark/": ".gitignore README.md",
+    "benchmark/": ".gitignore README.md __init__.py __main__.py",
     "benchmark/heuristics/": """
         __init__.py __main__.py baselines.py catalog.py cohorts.json encoders.py
         protocol.py report.py scoring.py session.py study.py train.py validation.py
@@ -76,16 +76,16 @@ INCLUDE = {
     "benchmark/harnesses/oss/resilience/results/": "plan.json",
     "benchmark/autoresearch/": """
         BASELINES.md DISCOVERY.md PROTOCOL.md README.md RESEARCH.md SCORING.md __init__.py
-        __main__.py baselines.py challenge.py compare.py control.py diagnosis.py discovery.py
-        discovery_replay.py discovery_report.py engine.py example.py experience.py factorial.py
+        __main__.py baselines.py catalog.py challenge.py compare.py control.py diagnosis.py discovery.py
+        discovery_replay.py discovery_report.py engine.py example.py experience.py explorer.html explorer.py factorial.py
         incumbents.py interactions.py judge.py language.py participant.py plateau.py
         plateau_perception.py plateau_sequence.py plateau_structured.py recsys.py report.py
         reference.py requirements.txt research.py research_report.py resources.py scoring.py
-        screening.py search.py
+        results_card.py rounds.py screening.py search.py
         spec.py structured.py study.py validate_research.py vision.py
     """,
     "benchmark/autoresearch/configs/": """
-        README.md discovery.json protocol.json scoring.json suites.json
+        README.md catalog.json discovery.json protocol.json sample.json scoring.json suites.json
     """,
     "benchmark/autoresearch/configs/examples/": """
         plateau.slm.operator.json plateau.slm.statement.json search.dnn.ad-fields.json
@@ -97,7 +97,7 @@ INCLUDE = {
     "benchmark/autoresearch/plateau/": "README.md",
     "benchmark/autoresearch/results/": """
         calibration-pilots.jsonl diagnosis-ablations.jsonl discovery-incumbents.jsonl legacy-protocols.json
-        plateau-probes.jsonl plateaus.jsonl reference-scores.jsonl references.jsonl refits.jsonl
+        paired.json paired-sample.json plateau-probes.jsonl plateaus.jsonl reference-scores.jsonl references.jsonl refits.jsonl
         research-receipts.json research-refits.jsonl research-replication.jsonl
         research-search.jsonl retired-refits.jsonl retired-search.jsonl search.jsonl
     """,
@@ -144,7 +144,7 @@ INCLUDE = {
         code.py ranking.py runtime.py storage.py tabular.py vision.py
     """,
     "docs/": """
-        architecture-example.md assistant.md evaluation.md github-settings.md index.md
+        architecture-example.md assistant.md benchmark.md evaluation.md github-settings.md index.md
         instinct-report.pdf kit.md quickstart.md ranked-memory.md release.md requirements.txt results.md
         technical-report.md
     """,
@@ -154,7 +154,7 @@ INCLUDE = {
     """,
     "docs/manual/": "home.html manual.css manual.js page.html",
     "docs/report/": "build.py",
-    "examples/": "agent_memory.py architecture_example.py audit.py",
+    "examples/": "agent_memory.py architecture_example.py audit.py researcher.py",
     "examples/research_memory/": """
         README.md diagnose.py literature.md mechanism_diagnostics.py mechanisms.md packets.py
         size_control.py
@@ -368,7 +368,7 @@ INCLUDE = {
         test_autoresearch_cross_init.py test_autoresearch_early_blocks.py
         test_autoresearch_evidence.py test_autoresearch_evidence_blocks.py
         test_autoresearch_expanded.py test_autoresearch_experience.py
-        test_autoresearch_models.py test_autoresearch_paper_memory.py test_autoresearch_pilot.py
+        test_autoresearch_models.py test_autoresearch_paired.py test_autoresearch_paper_memory.py test_autoresearch_pilot.py
         test_autoresearch_planning.py test_autoresearch_plateau.py
         test_autoresearch_quickstart.py test_autoresearch_ranked_blocks.py
         test_autoresearch_ranked_demo.py test_autoresearch_research.py

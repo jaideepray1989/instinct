@@ -3,7 +3,7 @@
 <h1>Which experiment<br>should come next?</h1>
 <p>Evaluate a research agent under a fixed budget. Track what it tried, lock the best model and measure how well the change transfers.</p>
 <a class="action" href="build/manual/docs/quickstart.html#from-a-downloaded-bundle">Run the quickstart →</a>
-<a class="secondary" href="build/manual/docs/evaluation.html">Evaluate your agent</a>
+<a class="secondary" href="build/manual/docs/benchmark.html">Evaluate your agent</a>
 <img src="docs/figures/experiment.svg" alt="Validation scores guide the search. After locking one model, Instinct refits it and the reference model on matching seeds.">
 </div>
 <h2>Choose a benchmark</h2>
@@ -18,5 +18,7 @@
 <p><a href="build/manual/results/complementary/README.html">Read the paired comparisons and limits →</a></p>
 <h2>Verify the results offline</h2>
 <p>From the extracted folder, run the following with Python 3.12 or later.</p>
-<pre><code>python -m scripts.scorecard</code></pre>
+<p><a href="build/manual/LEADERBOARD.html">Inspect the 240-task comparison →</a></p>
+<pre><code>python -m benchmark replay --require-all --html instinct.html
+python -m scripts.scorecard</code></pre>
 <p>This bundle includes evaluator answers and historical results. For a blind test, <a href="build/manual/docs/evaluation.html#run-a-blind-transfer-trial">export a participant packet</a>.</p>

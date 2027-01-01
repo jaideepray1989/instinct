@@ -4,6 +4,8 @@ You bring the agent. It can be a person, a language model or a program. Instinct
 
 **Keep this page away from the agent.** It contains an example answer.
 
+For a trusted Python policy, the [paired runner](benchmark.md#bring-your-own-researcher) automates the full loop. Use the isolated procedure below for a blind evaluation or a model producing unreviewed code.
+
 | Question | Start here | Main result |
 |---|---|---|
 | Can the agent choose a model that still works when the data shifts? | [Blind Transfer trial](#run-a-blind-transfer-trial) | Held-out gain over the starter |

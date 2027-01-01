@@ -6,6 +6,8 @@ Instinct contributors · Technical report · 27 December 2026 · v0.6.0
 
 [Read the paper (PDF)](instinct-report.pdf) · [Leaderboard](../LEADERBOARD.md) · [BibTeX](../CITATION.bib) · [CITATION.cff](../CITATION.cff)
 
+> This report covers the historical memory studies. For the current 240-task comparison, including the recalibrated Diagnosis and Interactions tasks, use the [leaderboard](../LEADERBOARD.md) and [protocol guide](benchmark.md).
+
 ## Main finding
 
 **An idea can beat the one it replaced and still not improve the model.** In the [unified selection study](../results/unified/README.md), the uncertainty policy replaced 134 drafts with ideas from memory. In 115 of those cases both could be compared on validation, and the replacement won 65. But none of the 134 beat the current best model by the required margin with both seeds improving.
@@ -33,7 +35,7 @@ python -m scripts.unified_scorecard --verify
 python -m examples.architecture_example --train
 ```
 
-They compare all three tables with their measurements, recheck saved paired scores, and retrain the four example models on public data.
+They compare the historical memory tables with their measurements, recheck saved paired scores, and retrain the four example models on public data.
 
 ## How to cite
 

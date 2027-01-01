@@ -1,8 +1,17 @@
 # Results and verification
 
-Instinct reports four kinds of result. Keep the scores apart, because they answer different questions.
+Start with the [240-task leaderboard](../LEADERBOARD.md#architecture-research-on-240-tasks). The [paired protocol](benchmark.md) reports coverage, success on each suite, measured model gains and pairwise differences. Run the first command with only Python 3.12 or newer. The second uses the [CPU dependencies](benchmark.md#run-a-new-round).
+
+```bash
+python -m benchmark replay --require-all --html instinct.html
+python -m benchmark replay --require-all --verify
+```
+
+Keep the following results separate because they answer different questions.
 
 - **Trained architectures.** Did the new model beat the old one on held-out data?
+- **Heuristic learning.** When did earlier experiments improve a later research decision?
+- **Ranking tradeoffs.** Could the agent improve one objective without sacrificing the other?
 - **Harness optimization.** Did a reusable prompt and tool policy improve on new examples?
 - **Research proposals.** Did an idea match a past experiment that worked?
 - **Code search.** Did the assistant return the right notes?
@@ -51,7 +60,7 @@ Run these from the root of a checkout, an extracted [benchmark kit](kit.md#verif
 
 ### With Python only
 
-Python 3.12 or newer is enough. Nothing is downloaded or trained. This command checks all three [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements.
+Python 3.12 or newer is enough. Nothing is downloaded or trained. This command checks the [leaderboard tables](../LEADERBOARD.md#verify-the-tables) against the recorded measurements.
 
 ```bash
 python -m scripts.leaderboard --check

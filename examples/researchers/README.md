@@ -8,6 +8,10 @@ Try [ranked memory](../../docs/ranked-memory.md) to preserve five independent ex
 
 For Hard Discovery, see how the agent [uses both research plans to recall, adapt and filter ideas](AGENT.md#how-the-agent-uses-both-research-plans) at [opening](AGENT.md#generate-one-paper-grounded-opening-experiment) or [after a stall](AGENT.md#when-thread-burst-memory-is-used).
 
+## Current comparison
+
+[View the current 240-task results](../../LEADERBOARD.md#architecture-research-on-240-tasks) after recalibration or run `python -m benchmark replay --require-all`. For a new paired evaluation, use [the benchmark guide](../../docs/benchmark.md). It includes a sample, instructions for adapting a researcher, and a shareable result format.
+
 ## Inspect the historical 240-task comparison
 
 The table predates the Diagnosis and Interactions recalibration. Python 3.12 or newer can summarize [the recorded outcomes](paired.csv) without installing anything.

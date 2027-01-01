@@ -1,9 +1,10 @@
 # Quickstart
 
-Pick a starting point. Both run offline after installation and need no API key.
+Pick a starting point. These examples run offline after installation and need no API key.
 
 | I want to… | I need | I get |
 |---|---|---|
+| [Replay the paired benchmark](benchmark.md) | A checkout and Python 3.12 or newer | Successes, uncertainty and measured gains by suite and architecture family |
 | [Train and score a model](#train-and-score-a-model) | Linux x86-64, Python 3.12, Git and a CPU | A validation log, a locked choice and three paired test scores |
 | [Try the assistant](#try-the-assistant) | Python 3.12 or newer and Git | Answers linked to code, and a ledger for your own experiments |
 

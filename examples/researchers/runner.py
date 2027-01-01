@@ -31,7 +31,7 @@ def save(path, data):
     )
 
 
-def experiment(arm, task, packet, metadata, start):
+def experiment(arm, task, packet, metadata, start, *, policy=None):
     """Use a private copy of the same starting session for each researcher."""
     run = deepcopy(start)
     history = deepcopy(run["trials"])
@@ -39,9 +39,11 @@ def experiment(arm, task, packet, metadata, start):
     if discovery:
         # Only the second model (the incumbent) is exposed in the Discovery packet.
         history[0]["candidate"] = {}
-    policies = DISCOVERY if discovery else GRID
+    policies = {arm: policy} if policy is not None else DISCOVERY if discovery else GRID
     router = Router(arm, history)
     if task.suite in {"diagnosis", "interactions"}:
+        if not callable(policies[router.agent].predict):
+            raise TypeError(f"{task.suite} requires predict(packet, task, history)")
         prediction = policies[router.agent].predict(
             packet, deepcopy(metadata), deepcopy(history)
         )
@@ -65,11 +67,11 @@ def experiment(arm, task, packet, metadata, start):
     return run, router.record()
 
 
-def train(task_id, *, out):
+def train(task_id, *, out, agent=None):
     task = engine.TASKS[task_id]
     folder = out / task_id
     packet = folder / "packet"
-    participant.export(task, packet, include_plateau=task.policy.plateau)
+    participant.export(task, packet, include_plateau=task.policy.plateau, paired=True)
     metadata = json.loads((packet / "task.json").read_text(encoding="utf-8"))
     if task.suite == "discovery":
         start = challenge.start(task)
@@ -79,8 +81,12 @@ def train(task_id, *, out):
         start = study.new_session(task)
 
     runs, routes = {}, {}
-    for arm in scorecard.ARMS:
-        runs[arm], routes[arm] = experiment(arm, task, packet, metadata, start)
+    arms = scorecard.ARMS if agent is None else ("Ada", "Candidate")
+    for arm in arms:
+        policy = agent() if arm == "Candidate" else None
+        runs[arm], routes[arm] = experiment(
+            arm, task, packet, metadata, start, policy=policy
+        )
         save(folder / f"{arm}.json", runs[arm])
     save(folder / "routes.json", routes)
     return task_id, runs, routes
@@ -93,7 +99,7 @@ def score(batch, *, out):
     for arm, run in runs.items():
         task = study.check_lock(run)
         if task.suite == "discovery":
-            # The only source generators in this example are the two reviewed modules.
+            # Bundled templates or an explicitly reviewed local source generator.
             result = challenge.score(
                 run, out / "private", out / "replica", reviewed=True
             )
@@ -103,10 +109,13 @@ def score(batch, *, out):
             result = judge.score(run, out / "private")
         save(out / task_id / f"{arm}.score.json", result)
         scores[arm] = result
-    return scorecard.make_row(task_id, runs, scores, routes)
+    if "Candidate" in runs:
+        # The separate paired runner audits these files for its public result.
+        return task_id, None
+    return task_id, scorecard.make_row(task_id, runs, scores, routes)
 
 
-def benchmark(task_ids, out: Path, workers=1):
+def benchmark(task_ids, out: Path, workers=1, *, agent=None, plan=None):
     """Freeze every selection before the first held-out refit."""
     if not task_ids or len(set(task_ids)) != len(task_ids):
         raise ValueError("Choose at least one task and list each task only once")
@@ -119,6 +128,8 @@ def benchmark(task_ids, out: Path, workers=1):
     if out.is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError("Choose an output directory outside the checkout")
     out.mkdir(parents=True, exist_ok=False, mode=0o700)
+    if plan is not None:
+        save(out / "plan.json", plan)
     print(f"Writing local results to {out}", flush=True)
     tasks = [engine.TASKS[key] for key in task_ids]
     private = [t for t in tasks if t.policy.private]
@@ -132,7 +143,7 @@ def benchmark(task_ids, out: Path, workers=1):
 
     with ProcessPoolExecutor(max_workers=min(workers, len(tasks))) as pool:
         locked = []
-        for batch in pool.map(partial(train, out=out), task_ids):
+        for batch in pool.map(partial(train, out=out, agent=agent), task_ids):
             locked.append(batch)
             print(f"Locked {len(locked)}/{len(tasks)} {batch[0]}", flush=True)
         receipts = {
@@ -141,8 +152,10 @@ def benchmark(task_ids, out: Path, workers=1):
         }
         save(out / "receipts.json", receipts)
         rows = []
-        for row in pool.map(partial(score, out=out), locked):
-            rows.append(row)
-            print(f"Scored {len(rows)}/{len(tasks)} {row['task_id']}", flush=True)
-    scorecard.write_csv(out / "paired.csv", rows)
+        for i, (key, row) in enumerate(pool.map(partial(score, out=out), locked), 1):
+            if row is not None:
+                rows.append(row)
+            print(f"Scored {i}/{len(tasks)} {key}", flush=True)
+    if agent is None:
+        scorecard.write_csv(out / "paired.csv", rows)
     return rows

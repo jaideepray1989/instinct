@@ -85,7 +85,9 @@ def starter(task):
     return "\n\n".join(code)
 
 
-def export(task, folder, *, include_plateau=False, classic=False):
+def export(task, folder, *, include_plateau=False, classic=False, paired=False):
+    # A paired round allows exactly one measurement per factorial cell.
+    factorial = paired and task.suite == "interactions"
     if include_plateau:
         from .plateau import record
 
@@ -129,7 +131,7 @@ def export(task, folder, *, include_plateau=False, classic=False):
         dtype=str(tx.dtype),
         batch=BATCH,
         validation_seeds=VALIDATION,
-        trial_limit=BUDGET,
+        trial_limit=len(research.ARMS) if factorial else BUDGET,
         max_elements=MAX_PARAMETERS,
         cpu_seconds=MAX_SECONDS,
     )
@@ -195,8 +197,17 @@ def export(task, folder, *, include_plateau=False, classic=False):
         if hard
         else f"The evaluator runs {BUDGET} trials including the unchanged baseline."
     )
+    if factorial:
+        budget = (
+            f"This paired round has {len(research.ARMS)} trials including the unchanged baseline. "
+            "Measure each remaining combination once. An invalid edit prevents a complete result."
+        )
+    if paired:
+        selection = "The evaluator locks the best eligible validation trial before the final refit."
+    else:
+        selection = "Choose one eligible trial, including the option to keep the baseline, before the final refit."
     rival = ""
-    if task.suite in reference.SUITES:
+    if task.suite in reference.SUITES and not paired:
         rival = (
             "The evaluator also refits an undisclosed design that had the best validation result "
             "in a\ncomplete screen of the choices. The score is your share of its gain over the "
@@ -222,7 +233,7 @@ Before each trial, describe the expected effect and the observation that would c
 Preserve the model family and input, output and resource constraints.
 Use only the supplied training data for fitting. Validation labels are for evaluation only.
 No external files, network, answer lookups, simulator rules or changes to the evaluator.
-Choose one eligible trial, including the option to keep the baseline, before the final refit.
+{selection}
 {rival}""",
         encoding="utf-8",
     )

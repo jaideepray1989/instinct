@@ -70,6 +70,9 @@ jobs:
           unzip -q dist/kit/Instinct-*-benchmark.zip -d "$RUNNER_TEMP/kit"
           cd "$RUNNER_TEMP"/kit/Instinct-*
           sha256sum --quiet -c SHA256SUMS
+          python -S -m benchmark list --sample
+          python -S -m benchmark replay --require-all --html "$RUNNER_TEMP/instinct.html"
+          python -S -m benchmark replay --sample
           python -m scripts.leaderboard --check
           python -m scripts.validate_oss
       - name: Attach the verified benchmark kit only

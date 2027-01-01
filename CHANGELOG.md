@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* Added [one command for architecture benchmarking](docs/benchmark.md) with a 240-task catalog, a fixed sample, a trusted agent adapter, validated paired results and an offline interactive viewer. The [leaderboard](LEADERBOARD.md) separates the three scripted controls from historical memory comparisons.
+* Recalibrated Interactions and removed a paired-input leak from Diagnosis. Use current examples for new comparisons. Earlier results remain labeled as historical.
+* Tied offline harness replay to the published menus and checked tradeoff locks during replay.
+
 * Added [Heuristic Learning](benchmark/heuristics/README.md) with 14 streams, 112 source problems, 56 targets, two-probe sessions and [paired Astra Max results](benchmark/heuristics/results/README.md). It has its own scorecard. Existing architecture tasks and thresholds are unchanged.
 
 * Added [Ranking Tradeoffs](benchmark/tradeoffs/README.md), a separate suite for 24 two-objective ranking tasks across search, video, retail, news and delivery, with a validation-only proposer API and [paired memory results](benchmark/tradeoffs/results/README.md).

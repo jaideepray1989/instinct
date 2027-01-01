@@ -1,10 +1,11 @@
-"""Rebuild the three leaderboard tables from published measurements."""
+"""Rebuild the architecture and memory leaderboard tables from published measurements."""
 
 import argparse
 import json
 from pathlib import Path
 from statistics import mean
 
+from benchmark.autoresearch import catalog, results_card
 from scripts import scorecard, unified_scorecard, utility_scorecard
 
 PAGE = Path(__file__).resolve().parents[1] / "LEADERBOARD.md"
@@ -56,6 +57,63 @@ def table(discovery, plans):
     return "\n".join(lines)
 
 
+def architecture(card):
+    """Show the matched sample size even when forecasts cannot be resolved."""
+    report = results_card.summary(card)
+    names = card["plan"]["agents"]
+    totals = report["overall"]
+    if (
+        names != ["Ada", "Bo", "Hybrid"]
+        or card["results"].keys() != catalog.read()["tasks"].keys()
+    ):
+        raise ValueError(
+            "Leaderboard requires all tasks and all three scripted controls"
+        )
+    lines = [
+        "| Researcher | Successes / scored | Confirmed gains | Supported gains | Invalid edits | Mean Discovery points |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name in names:
+        row = totals["agents"][name]
+        lines.append(
+            f"| {name} | {row['success']} / {totals['resolved']} | {row['confirmed']} "
+            f"| {row['supported']} | {row['invalid']} | {row['discovery_points']:.2f} |"
+        )
+    for section, heading in (("suite", "Suite"), ("family", "Architecture family")):
+        lines.extend(
+            [
+                "",
+                f"| {heading} | Scored / assigned | Ada | Bo | Hybrid | Hybrid vs Ada W/T/L | Hybrid vs Bo W/T/L |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        groups = report[section]
+        pairs = groups.items() if section == "suite" else sorted(groups.items())
+        for key, g in [*pairs, ("Overall", totals)]:
+            cells = [key, f"{g['resolved']} / {g['assigned']}"]
+            cells.extend(str(g["agents"][agent]["success"]) for agent in names)
+            for other in ("Ada", "Bo"):
+                comp = g["comparisons"][f"Hybrid vs {other}"]
+                cells.append(f"{comp['wins']}/{comp['ties']}/{comp['losses']}")
+            lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(
+        [
+            "",
+            "| Paired difference | Wins | Ties | Losses | Difference in success rate (pp) | Sign test p |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for label, comparison in totals["comparisons"].items():
+        p = comparison["sign_p"]
+        display = "—" if p is None else f"{p:.3g}"
+        lines.append(
+            f"| {label} | {comparison['wins']} | {comparison['ties']} | "
+            f"{comparison['losses']} | {comparison['delta_pp']:+.2f} | {display} |"
+        )
+    lines.extend(["", f"Result SHA-256 `{card['sha256']}`"])
+    return "\n".join(lines)
+
+
 def tables():
     unified = unified_scorecard.summarize()
     check_summary(unified_scorecard.ROOT, unified)
@@ -66,6 +124,7 @@ def tables():
 
     # Only unified selection allows a reserve to displace the fifth draft.
     return {
+        "architecture": architecture(results_card.read(results_card.FULL)),
         "unified": table(
             unified["policies"],
             {
@@ -119,7 +178,9 @@ def main():
             raise SystemExit(
                 "Stale LEADERBOARD.md. Run python -m scripts.leaderboard --write"
             )
-        print("Verified all three leaderboard tables against the published scorecards.")
+        print(
+            "Verified architecture and memory tables against the published measurements."
+        )
     elif args.write:
         PAGE.write_text(rebuilt, encoding="utf-8")
     else:

@@ -2,6 +2,7 @@ name: Verify architecture experiments
 on:
   push:
     paths:
+      - 'benchmark/__*.py'
       - 'benchmark/autoresearch/**'
       - 'benchmark/harness/**'
       - 'benchmark/tradeoffs/**'
@@ -16,6 +17,7 @@ on:
       - 'results/utility/**'
       - 'results/unified/**'
       - 'examples/architecture_example.py'
+      - 'examples/researcher.py'
       - 'examples/researchers/**'
       - 'tests/test_architecture_example.py'
       - 'tests/test_*scorecard.py'
@@ -50,6 +52,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r benchmark/autoresearch/requirements.txt
+      - name: Verify the architecture catalog and rescore the paired benchmark
+        run: |
+          python -m benchmark.autoresearch.catalog
+          python -m benchmark replay --require-all --verify
+          python -m benchmark replay --sample --verify
       - run: python -m unittest discover -s tests -p 'test_heuristic*.py' -v
       - run: python -m benchmark.heuristics validate
       - run: python -m benchmark.heuristics pages

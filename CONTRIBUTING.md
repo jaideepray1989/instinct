@@ -2,6 +2,10 @@
 
 Useful changes come in all sizes: a failing example, a corrected citation, a new baseline, or a task that separates two research strategies. Say what a reader can check once your change is in. For a new suite or a scoring change, first describe the research question and how existing results could change.
 
+## Share a benchmark result
+
+Start with the [paired evaluation guide](docs/benchmark.md) and the [result template](.github/ISSUE_TEMPLATE/result.md). Include a reproducible control, disclose reuse and failures, and share only the reviewed numerical export. For a blind test, the evaluator keeps the checkout, pack directories and raw logs private. Maintain the distinction between task success and confirmed model improvement.
+
 ## Find your way around
 
 | Folder | What is inside |
@@ -12,7 +16,7 @@ Useful changes come in all sizes: a failing example, a corrected citation, a new
 | `benchmark/combined/` | Memory policies and the reflection study |
 | `benchmark/paper_memory/` | Paper notes and the paper-only study |
 | `core/` | The assistant: search, experiment ledger and review |
-| `results/` | Saved measurements for the three leaderboard studies |
+| `results/` | Saved measurements for the three historical memory studies |
 | `examples/` | Short programs that use the Python API |
 | `scripts/` | Checks, scorecards and release builders |
 | `tests/` | The test suite |
@@ -33,7 +37,7 @@ python scripts/check_docs.py
 python -m scripts.leaderboard --check
 ```
 
-Tests that need PyTorch are skipped until you install the CPU packages. This block installs them, runs every test and rescores the saved refits for all three studies.
+Tests that need PyTorch are skipped until you install the CPU packages. This block installs them, runs every test and rescores the saved measurements.
 
 ```bash
 python -m pip install -r benchmark/autoresearch/requirements.txt
@@ -44,6 +48,7 @@ python -m benchmark.combined.report --check
 python -m scripts.scorecard --verify
 python -m scripts.utility_scorecard --verify
 python -m scripts.unified_scorecard --verify
+python -m benchmark replay --require-all --verify
 ```
 
 If you changed the proposal cases, run these too. Add new data only if you can verify its source and document the right to share it.
@@ -56,6 +61,8 @@ python benchmark/proposals/pages.py --check
 
 ### Pages you shouldn't edit by hand
 
+`python -m benchmark.autoresearch.catalog` compares the committed catalog to the evaluator. For a protocol change, regenerate with `--write`, review every changed fingerprint and obtain compatible measurements. Keep historical data tied to its original protocol. A change to training or scoring can invalidate comparisons.
+
 Scripts write these pages from saved data. Change the source, rebuild the page and review the diff.
 
 | Page | Rebuild it with |
@@ -66,7 +73,7 @@ Scripts write these pages from saved data. Change the source, rebuild the page a
 | `benchmark/combined/RESULTS.md` | `python -m benchmark.combined.report` |
 | `PAPERS.md` and `RESULTS.md` in `benchmark/paper_memory/` | `python -m benchmark.paper_memory.report` |
 
-The leaderboard check uses [`scripts.leaderboard.tables()`](scripts/leaderboard.py#L59-L65) to compare all three scorecards with their published summaries. If it reports `Stale LEADERBOARD.md`, rebuild the tables. That refreshes the tables only, not the summaries.
+The [leaderboard check](scripts/leaderboard.py) rebuilds the architecture tables from the full result and compares the three historical scorecards with their published summaries. If it reports `Stale LEADERBOARD.md`, rebuild the tables. That refreshes the tables only, not the summaries.
 
 ### Adding or removing a file
 

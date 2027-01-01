@@ -22,6 +22,8 @@ The supplied history uses four trials. The command above uses a fifth. Omit `--p
 
 ## Benchmark settings
 
+The [task catalog](catalog.json) records the 240 active protocol fingerprints, metrics, budgets and refit counts. Run `python -m benchmark.autoresearch.catalog` with the CPU packages to check it. After a reviewed protocol change, regenerate it with `--write` and keep historical results tied to their original revision. The [sample](sample.json) fixes the 12 IDs used in the [paired walkthrough](../../../docs/benchmark.md).
+
 The evaluator reads these files automatically. Leave them fixed when comparing researchers or verifying published results.
 
 | File | Setting | Meaning |

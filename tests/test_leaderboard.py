@@ -14,7 +14,16 @@ class Leaderboard(unittest.TestCase):
     def test_published_tables_match_measurements(self):
         page = leaderboard.PAGE.read_text(encoding="utf-8")
         self.assertEqual(leaderboard.refresh(page, self.studies), page)
-        self.assertEqual(set(self.studies), {"unified", "utility", "complementary"})
+        self.assertEqual(
+            set(self.studies), {"architecture", "unified", "utility", "complementary"}
+        )
+
+    def test_full_current_run_required(self):
+        with self.assertRaisesRegex(ValueError, "all tasks"):
+            leaderboard.architecture(leaderboard.results_card.read())
+        self.assertIn("Hybrid vs Ada", self.studies["architecture"])
+        self.assertIn("Sign test p", self.studies["architecture"])
+        self.assertIn("Result SHA-256", self.studies["architecture"])
 
     def test_ranks_restart_and_ties_ignore_points(self):
         expected = {

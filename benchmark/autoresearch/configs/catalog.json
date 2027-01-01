@@ -1,0 +1,2406 @@
+{
+  "scoring": "04fb82fe1ee1469eadb7fcf1d409caefc118d7eeee499a03b35e9d8d9393606b",
+  "discovery": "341c8fe57e705e0974264f1c6f33e10cff2838f283ee6aa298c5e4aab24aa78f",
+  "tasks": {
+    "search.dnn.ad-fields": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "7ec07d02f14ae379c234f920605e2e35a5eff47aa3de6b6e7a8b7463d9c59119"
+    },
+    "search.dnn.bundle": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "761e14c10a6ffec29f2ee41fada9bca82474e8be56a4cb941de0881b807e6537"
+    },
+    "search.dnn.support-search": {
+      "metric": "nll",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "1410c8bb38d0f8681b7ddd4a5a175ad52fd4d56b4e29bc26e822ce55659b07d9"
+    },
+    "search.gr.basket-compression": {
+      "metric": "ndcg@10",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "3c3b6b5aa363a67b4261dd2bf160320d0211157e16f72165908489db40002af5"
+    },
+    "search.gr.lessons": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "36d8d973cb53c2fbc86ef188760becc528040a4fc631d5e1858ee848124fd18f"
+    },
+    "search.gr.session-turn": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "5397ae44ab9a68c8b0fecde140afd07f200fb80bffe14ace9bda9d8a8dcbd536"
+    },
+    "search.sets.batch-defect": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "4677693a2df01fac39b02b83ba6aa5c228657e2c9c89bb974c3f1a54e3a35ccd"
+    },
+    "search.slm.alerts": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "169855280e8aa2469d67fa3b4033b128bf341a73d23d265b2ab2b7af177bc83e"
+    },
+    "search.slm.byte": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "7b4e9b3114416cc36f2564bcd0d167d2dbd80e6ff209606801ac2d801b21fc91"
+    },
+    "search.slm.indent": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "3c177e97f92d609893a6a9d75ee10752edb86b2fbbbe72f72ef5855bc1a82ea7"
+    },
+    "search.slm.lag": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "610502fb374f9d5e9eadce4312185bf2907046c8c80babbe4a3869ce79891915"
+    },
+    "search.slm.nesting": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "e2ef2886b0f8e071b730ecc8c7dfd7f62de6917d54a6f2d5aec2735f6bb646d8"
+    },
+    "search.slm.token-kind": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "c70fb74fa80918c4ed3cd9abde2e69ffe610a3880c8ebb59479df153ee628347"
+    },
+    "search.tabular.cultivar": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "2b45e206111ae82c3813b57687cda919156af10968901db51e0c83d085d31dfa"
+    },
+    "search.tabular.tariff": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "582c0e23d04450e2456663bf67d25f8f409db1d29add26d0cdc8487b00ad368d"
+    },
+    "search.temporal.demand-cycle": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "09b68965b33e3c3bfae0df5d74186e0f25d38a72d8e2d8e149e9a4dc2fbc618e"
+    },
+    "search.vision.digit-pooling": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "d451bcf8acf511121ad8e065f524dc0e954cdc1a425013783cb59310293e1b0f"
+    },
+    "search.vision.patch-positions": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "d6ff237a0b59f342c74a633ae9d5328bd508346b7150c75a370f2c8cc8ac6e77"
+    },
+    "search.vision.scan-pairs": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "27abf6b482c144285422e44285bbf77f7c8fc0200a41b6c9e161af85f768a33c"
+    },
+    "search.vision.thumbnail": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": false,
+      "refits": 3,
+      "protocol": "1a56ac055465421985c2edbef8ea6c97cadb610c2adc2736b84e15cc79bcfccb"
+    },
+    "transfer.dnn.complements": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "d5686937be11b0f9e16e8a2a10972042bb1143ffc2f39c4850e760bb3d7ee308"
+    },
+    "transfer.dnn.creative": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "435b10d1f95c5083b16607433b701007cff4051f414ec7f4401ad2e8dd86fd6a"
+    },
+    "transfer.dnn.feedback": {
+      "metric": "ndcg@10",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "5b45960ca1544d982fe2bd8fc89b94cf0b87f123624b721d77176596250a723f"
+    },
+    "transfer.dnn.novelty": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "36e56932803c1b14a38bbaffa81bbd98bb8f11b638afc01e0619810f0cbded8a"
+    },
+    "transfer.dnn.price-band": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "f11e4b78ffde341f52b40d6288135ae5fde8d85d459a0589d5daa07afd1aa27b"
+    },
+    "transfer.dnn.promotion": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "2d6b0abfbaa1ff87b0d0ebd59721c06e17588d82a1c9c09f20a70318143be599"
+    },
+    "transfer.dnn.slate-scale": {
+      "metric": "ndcg@10",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "099c2b69b4cc3acee090a82c3235f636e9e99abd8860cbbaf01ff0b4be7d97e3"
+    },
+    "transfer.gr.cross-store": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "8d6ea92d910bedfffc127a8345436ea0c1da49997340d7c36f6e0a3ed6415257"
+    },
+    "transfer.gr.intent-strength": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "b920fb8c2e36a2aafe46b4e3a6a118fcdffe00d018d07d4cdbe7ea00dd1eed7d"
+    },
+    "transfer.gr.query-history": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "914b950e3af08e0dc4a0c6f19ae414abae101e2e0328ba913c4eaa2375961828"
+    },
+    "transfer.gr.replay": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "e106e2b1a60dfebbf282be12c29e52eae77eb5635471ee84fa588c1c491c3996"
+    },
+    "transfer.gr.tail-sizes": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a6644c8b9c1816069768a814f72cb04be9d7f96cc794e7ff56dd2ac6d1579b83"
+    },
+    "transfer.gr.uneven-time": {
+      "metric": "ndcg@10",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "63d0576f7a854675718b7c9a657ae7f37871020230cd845063e32615ec0199c9"
+    },
+    "transfer.gr.weekly": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "fc99cdbf8dcdd5172cba4a5689ddffd26aff593b199a01179bfa88ef426541b0"
+    },
+    "transfer.sets.contaminated": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "7f48a208296eb2a06878135d65fef30b46a5522b374d4fb846a8f469e3e92759"
+    },
+    "transfer.sets.duplicate": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "054c8f9febc1c029f4f9ba81a12ff7eaf68672151abb2b3b4a62ce4cfb133d6b"
+    },
+    "transfer.sets.freight": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "8ecedbefea98927a2d153cf12e5032269ece72aafde9ad014d5fd2a5efd58be5"
+    },
+    "transfer.sets.geometry": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "39325ce27a93e72f2e23c292c7789752498291c9202427e666afc7284a3ca632"
+    },
+    "transfer.slm.binding": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a73cd49e57ef073c8b9dc71656375622b6152a1ce8a97a22ea09c3fac543d859"
+    },
+    "transfer.slm.call": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "b01da2ee3eae336d0d57d05a9045374b82b60b1de468a0ea5b8bdc0c1397c818"
+    },
+    "transfer.slm.consensus": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "68457d2c2858855fdf0a6c789e6ca8a24d4e5cc26b55df52cb23588d883cd88f"
+    },
+    "transfer.slm.delimiter": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "f2ab8755198c4ad5fb13e884341e2c366ff0713f1d1266a3b9e6f476ad2db691"
+    },
+    "transfer.slm.first-last": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "2cdd2a0b83dece606b023748b331be329c5eb2f3b57b3de2d1495ec6e8473e1c"
+    },
+    "transfer.slm.frequency": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ba395312693642a12f3a8890251e2d7bd587e1215d3efb54f09ddc2abd92c3e1"
+    },
+    "transfer.slm.induction": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "05b5e2f49b55c81e43fd969dd825a712672c40c6146974407a2b07091fc8bd04"
+    },
+    "transfer.slm.order": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "f6f5c9bdd3ddbfc70ff266fbf4ce33bf875971fb81ba28be161a75abd7a70c43"
+    },
+    "transfer.slm.register": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "95371fc83b93d21c8eaa30b7a863c0b805c6579f7d9ba28fe273f7d8d328645b"
+    },
+    "transfer.slm.relative": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "b74cf1f463ed49392cbeba4ff926f88ec194fd70069f55681c3d6082634bc2ae"
+    },
+    "transfer.slm.repair": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "2fbda2af6e853f58c25a564fe6d8bdf90e6038d096b46fbfab49ce9cdee06575"
+    },
+    "transfer.slm.routing": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "e42c05f10f675cb464a9e3ae8879c3fe7801dcc41f5926f88dea6fc764cff9e4"
+    },
+    "transfer.slm.suffix": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "9c57ac63783e4d0c637fff581a2e6cf0426f1f436f4138ea534fd5d8e52c2621"
+    },
+    "transfer.slm.switch": {
+      "metric": "accuracy",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "caf5e9aa8034c61daf9e6757b1291f7731cf947abf47795cabff67e2401618ef"
+    },
+    "transfer.tabular.load-coupling": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "366e2cb31297dc6f05387fcf48c1d13ba099e6e549159c9a1ca3fd31e1267b36"
+    },
+    "transfer.tabular.material-grades": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "fbc0248ab0ff0f2511f369197c1026835356a8e8754f30916937ca3515288b6e"
+    },
+    "transfer.tabular.panel-outage": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "7735648d2f5caa458eb15c22f190b0f8a03c1be62015f993f0264c9fbc523f74"
+    },
+    "transfer.temporal.irregular": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ad5a71077650c2bfbc51030d4a8e703f038aab54f86287427f8894205934803a"
+    },
+    "transfer.temporal.lead-lag": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "b65992175babd43ae17d6a00904a79c384aead17f6c08d7c79aca843553061ce"
+    },
+    "transfer.temporal.pulse-direction": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ad1b0b1ca4ff4da7e65d825749e825989cbd0cac853cd85e0cf2e4dcaa04a8d1"
+    },
+    "transfer.temporal.trend": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ae215944bb2cdec61c245f3fe23dfae9b151283103cadd7a4d60567b3b978999"
+    },
+    "transfer.vision.beacon": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "1667aeee052149bf07389dec7689b337c069884b00663e17540e6ea6e91abb0d"
+    },
+    "transfer.vision.canvas": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "4dda727f8898a22b61a128d64fd76b315248b1076e43319a31add3af52fbcca4"
+    },
+    "transfer.vision.disk-mask": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "cc662b86de85eee76218ff5fddac80b670a9098ed7ac7593ba17ee384bfb3bf3"
+    },
+    "transfer.vision.exposure": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "029912803891c462ef0b96d25ef8114426985488cc415d5b74fd7dfeec6e1db0"
+    },
+    "transfer.vision.fabric": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "0555b881ced58486829eb9ffd109aa0db49d8bd7eadf453dd3c4de78b80917a5"
+    },
+    "transfer.vision.grain": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "7aa94d47004deac3b233ab9617fcb55f483822742a124a53decd0ebb256d9f03"
+    },
+    "transfer.vision.ink-tint": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "f519be6637cd67fb8b4a779ea02719d06415d60c9d25784224e29e5696af5660"
+    },
+    "transfer.vision.marker-order": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "9e462d8fb41bd1769e28973f7f865c296b9dac1ae326e9571e5d3db1a45211f8"
+    },
+    "transfer.vision.particle-count": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "e263d3de175c7a3b1171bb0a395626446922f126eb680f49f5e0570dd50304c5"
+    },
+    "transfer.vision.rotated-stamps": {
+      "metric": "accuracy",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "8e26a194c004a97cc45bd3f3b30db89065fc7d9d191ec615da87ba618d6abf84"
+    },
+    "transfer.vision.sensor-gap": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "6cd081bf3edd0292d2e754322e5893ef5c87a256be85acaf2db3ee6ac3cef3f7"
+    },
+    "plateau.dnn.ad-wearout": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "89d9938e4ce732c8528f2b19ca7a329555e2c3e468f59f49edee2152f93dcad5"
+    },
+    "plateau.dnn.appointments": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "6ef37c55c5b08aaf426402af5f7ea671180508b5f1cf788a8434d8f93550bab2"
+    },
+    "plateau.dnn.dispatch": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "0132346abc3c60750cb12a03ae7689c408eedb6069f6cca65321c2b9e480c096"
+    },
+    "plateau.dnn.lesson-fit": {
+      "metric": "ndcg@10",
+      "track": "perf",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "1145d2553b41a86a1994c30761bb05a6584f3a8ac01caea4d47535b002b899f4"
+    },
+    "plateau.dnn.seller-trust": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "543c1bc429301f3cc255318082eacb976af7b73c262b7e9a2759c9c48b99c3b8"
+    },
+    "plateau.gr.accessory": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "7fddaf2f0ec38a45b5c8f9af9d3e318e1ea0462cf1431aeafab70b67ddfb81c8"
+    },
+    "plateau.gr.alternation": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "53bc4e9633dc00df9f1b0c09ad8ce936c281bdf282713127651098ea448b8830"
+    },
+    "plateau.gr.dislikes": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "37e19be1257f2fea698ff22ade625635686d5af764ae03d7c9dbd2e45ff9da25"
+    },
+    "plateau.gr.household": {
+      "metric": "ndcg@10",
+      "track": "perf",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "50147defc204deaaf58c459252121ae7a5e24f0042d36b1df622076751c74fce"
+    },
+    "plateau.gr.refill": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "4eacc5da2a9bcf0c3a00afeb5fa3b5d2fe6ecb33bd86424e6a95e9a613019948"
+    },
+    "plateau.sets.clearance": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "536258aadf5d791adc277bfe992194c9caf07e97b44072c51fd7672f66cf25f9"
+    },
+    "plateau.sets.clearing-price": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "949f9a556789954ae0941b95ce792e662376aa0c1f1498d1df98ab5d237f9ea2"
+    },
+    "plateau.sets.digit-share": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "fdef3f6f70ac01557f383d2e8a39fa19f4b2c44dfeefed2d80a7f87d7f9d4f74"
+    },
+    "plateau.slm.agreement": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "07a8f607fc0d6e3ee9ae513feadc47d6e9b1ddc587d59976709824219fd58d1b"
+    },
+    "plateau.slm.dialect": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "af76baecf743371e31c353da7befd0382f4b2f4143a1f52993732a8e66183f98"
+    },
+    "plateau.slm.dialogue": {
+      "metric": "nll",
+      "track": "perf",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "900ab24edc5e269a744efd1c73092fed199b0b4dec0211c6aaf6871902eaa77f"
+    },
+    "plateau.slm.operator": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "cb47fb788c8a9ca008e88635b0dbd47eac46d86594397a7559a158ac94f8fd6c"
+    },
+    "plateau.slm.statement": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "7098287bf149d91248bf0766979622cfc84cc88778de2ea7de647e0c7caaafaf"
+    },
+    "plateau.tabular.assay-alcohol": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "650fdb2f60e9386c2a0aa3bb88307992fc44dd39a8163d1eb80e49aae66c0968"
+    },
+    "plateau.tabular.clock-rate": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "81e24cab7c6e12f37207e74ca10c7f64819e17c0a9ee7079f9f622c7c39da7bf"
+    },
+    "plateau.tabular.dual-gauge": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "16e7e8cbac168c0b5a545413bb4af34121328377b2553ff3b22368642c3d80b1"
+    },
+    "plateau.temporal.coupling-switch": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "2a4b78594ebf3cc86d21c0634ba4266b986826767be0bc3aee9725d07c8c3ab9"
+    },
+    "plateau.temporal.motor-inertia": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "fe3092be0e847270720745ce3031dbb4c766fdb8d36ec8cc2a6040d574a65027"
+    },
+    "plateau.temporal.queue-depth": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "5da7504f4c159d157525b65c762e4eea03764e656c77b7efde6e94d8d620941f"
+    },
+    "plateau.temporal.rotor-band": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a78395cc5d3c567395019bb6476b400bd5d0873ed10e98b8b622834dc17cc5f2"
+    },
+    "plateau.vision.dye-unmixing": {
+      "metric": "rmse",
+      "track": "perf",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ef41ac4a72ffe35df2a4839546e1e8069cb34e226616fc4f78c705e2b8f1ad00"
+    },
+    "plateau.vision.film-pits": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "8f6034159cbcb146f15f9d2eac3a90f9eb7e9559685189075bb42fbc4bdb7281"
+    },
+    "plateau.vision.optical-flow": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "43bb2f1ba49232b2dfef50b5bd6cf5ffb3c9d2d3784b6cb0fa1b416bcc11ed7a"
+    },
+    "plateau.vision.scanner-bands": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "cccfb500f87c38cade838b1e4d5643a2f018b67d35e4a9eb0faee2511ff34550"
+    },
+    "plateau.vision.slanted-writing": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 4,
+      "prefix": 4,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "06e5d22a3500d88f18e971ceeb116fd36a76c140022a6424ff0209b11c98a7d3"
+    },
+    "diagnosis.dnn.probe-244f47": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "632d62df94a87ea7948380ca33af982fd3619d417425aa1fa592431b7e8545e7"
+    },
+    "diagnosis.dnn.probe-45867a": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "564a35fd16af71aa5303c61e9195f87f853d4812184860f6ea5dc150f0268647"
+    },
+    "diagnosis.dnn.probe-4a9f50": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "62af013aa77dbe11b9cefdffda4fdac7e4857bef7833dda0d731da60f3fad1ad"
+    },
+    "diagnosis.dnn.probe-8118e2": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "8f23c4974bc7d9f73c391bc7aa888f378bebd4d93110662de3d3a39ed307ac5b"
+    },
+    "diagnosis.dnn.probe-d3ebf2": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "d3a720ebb80228a9f64a2068e7ffc12fe3bfae77fbc9779f395a769ed869c9b6"
+    },
+    "diagnosis.dnn.probe-e61bd6": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "df006d581b97cf3c8603984365c7d921b0ed90ad8d227bacee77bdb2de7a6ad8"
+    },
+    "diagnosis.dnn.probe-e99474": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "9759a82bb2b20385048faf542dfbbe22b7c8a3757f0514eed4aa0c2d9be38d56"
+    },
+    "diagnosis.gr.probe-062286": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "c7cac8ef82362799a9cd204c4d1daf5dbe60fa854867962ebc57925aa2fe4285"
+    },
+    "diagnosis.gr.probe-24eae9": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "e93b57421828a270c361623074533c066afe16238517a439b8a0dc980b3559f2"
+    },
+    "diagnosis.gr.probe-32a4c3": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "00b60ba43ce7107fa18c55408149a1cf23cfea7bd948bfab182b31e31f012cb3"
+    },
+    "diagnosis.gr.probe-3a5fd1": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "addfd0e8e72eb1e5636f4d7ade64cbcac279614305345ad01e8bf7dbaabee7f7"
+    },
+    "diagnosis.gr.probe-88695a": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a3dbee76a283be5f7925530239dafb9f90b4ba06a1ff745e8b3f92f883bf4f26"
+    },
+    "diagnosis.gr.probe-dba6f1": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "50c4007d3b5bb608685ac7bcdd827b1d8b2c7fbd9790bab655384a24b1e256a3"
+    },
+    "diagnosis.gr.probe-e0a810": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "be50cbf24f308df178245f160da571510293f6eb453e320543246a9d686304f9"
+    },
+    "diagnosis.sets.probe-04c782": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "1351fb62d023a22ae9b4429787f9a957b73126ad2233be3a9cf692e480b87fee"
+    },
+    "diagnosis.sets.probe-22a005": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "23a53185a37b6f37883a19c1eaf5d1c3062e54d151d73fec5e3bb45dcb17df8a"
+    },
+    "diagnosis.sets.probe-a4929f": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "dd02047a86354338316464eff5ae7b19bb833397ae39cc66ef480277b71be195"
+    },
+    "diagnosis.sets.probe-ac4daf": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "3fb2c8337580fa37b12b3d8704535ea1bc4ba76d7b4127c74ccf36dd9506f65d"
+    },
+    "diagnosis.sets.probe-b7b4b2": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "fd484877706f17eb8ebd96602afd735f253bb333949af84d536cc9e8cbbd9d28"
+    },
+    "diagnosis.sets.probe-c69a53": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "281235c16ee99bcf02f1b63a30fcad6da463a13e1ff36a74fb35b2a8b8fde529"
+    },
+    "diagnosis.sets.probe-d507f6": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "784effebdb65013fde05fa2cf6b831993fcd2546bebc5570ec0a855e122b57ca"
+    },
+    "diagnosis.slm.probe-06ad32": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "33b5adf21473b4251576d8fb6a7a1027988e66843349448520bbae21c08a5222"
+    },
+    "diagnosis.slm.probe-39ff9d": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "0cc88f7a07cfd25d8f136f21925e02e712d4b363efd65a102862d5c5d15f9f3b"
+    },
+    "diagnosis.slm.probe-73ada8": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "2f5a28322d14fddb016df98015a2449b98e7748f4dcb00e8f591742922161ac9"
+    },
+    "diagnosis.slm.probe-81a265": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a326765d2287ecfd23413e5cd3019f72ba64d4e2cc2c8f8d4fa89f19e822dab1"
+    },
+    "diagnosis.slm.probe-d6c09f": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "85bb14087b1a41bca7e5dfa86c5959f7cbf7999d7d90d5ceebfa24a921cd1e96"
+    },
+    "diagnosis.slm.probe-df8c84": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "9deed15b339c0c8bc5a8de4802bc984d3eceb0de3219bcc00b5540c2b7978671"
+    },
+    "diagnosis.slm.probe-e5bc24": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "888e669d62e0424701d33ef2fea946a5dcb24df8aad89e970e69874c90e2c999"
+    },
+    "diagnosis.slm.probe-ea3588": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "5d5b3334b764fb93167073550ba4fb1e0ebbba5f55e910367e808fd72c89cc8e"
+    },
+    "diagnosis.tabular.probe-0cb5da": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "9e026e3bb9080efee9b370bef5d3077b16164378ade0b03dc3f560d9e577c81a"
+    },
+    "diagnosis.tabular.probe-10ae49": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ad8314966023751dd86ae8c4cf2f1df9c836c9106e86c33a5e2e0849c9c81f4a"
+    },
+    "diagnosis.tabular.probe-1529ad": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "01ae019c3e4c3df99a8e06bbe463213a1a5d3a7583d5b294b04cd57414a70b60"
+    },
+    "diagnosis.tabular.probe-679ea7": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ecd7a390b357b70d66e24f3344a17028e428240bb33423554df4771595cf516e"
+    },
+    "diagnosis.tabular.probe-80d230": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "fde8eef0c9cd847abf92de85e00b6a20eb5df9d9573deaee0d80d5b7fc37d563"
+    },
+    "diagnosis.tabular.probe-d15487": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "8dd6c75ef994969a569ed2833112af0f3b12d494ab1c3186f3bbab1a875d3201"
+    },
+    "diagnosis.tabular.probe-f04ce3": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "4ae1dd101c2965c5b8fd7c78454e8b1445959a1bfd50e93b7648fe25112564dc"
+    },
+    "diagnosis.temporal.probe-15282b": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "2196058937686716a1786848f7ab3ca9d323d070c18b4114ef91cf400b3e5f20"
+    },
+    "diagnosis.temporal.probe-19c768": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "0214567898ffa5322a7011819cadc19ff33e57cb91743f13423aab99b7bcc3d8"
+    },
+    "diagnosis.temporal.probe-36cb30": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "809e288b708ba6e285d260b780dbbf25216c2141d12ac8ae8d78f2a7a5dcf326"
+    },
+    "diagnosis.temporal.probe-55d6b8": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a72b9e7dd43fa5711017b74aa90d8eaac00f9cb03521dd9eeaf9813c824c5365"
+    },
+    "diagnosis.temporal.probe-96ec0a": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "1ecd3d1992a0f9e2a08ec745bf36d8184e7f156c70778e7876d192ab98048231"
+    },
+    "diagnosis.temporal.probe-d3f408": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "c0b997845934749727bf2121b9d3170cad81594ad13373b61aea8edc61563051"
+    },
+    "diagnosis.temporal.probe-ee57da": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "16ad364ef18b1f954c7bb39dc9c764c1f7cdda9484e0869b01efab21af1a0ce8"
+    },
+    "diagnosis.vision.probe-0bc072": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "a4c1fe327748f0b41d6bb55cfaae34b51a905280f9497e644174d7181137fa96"
+    },
+    "diagnosis.vision.probe-24ef7e": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "24c43a642bf7da690d02a16ef4324569b6e96ec5e5d9781c2fadfac073bf0c39"
+    },
+    "diagnosis.vision.probe-326fa5": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "759059d32892be3635d37a3d602c39c18264df0dd58861155d79f3643dcb49f0"
+    },
+    "diagnosis.vision.probe-690a34": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "870d865f0c81259ad7160933a6a7dbf78472d4e03abf22141f9f391900ba6672"
+    },
+    "diagnosis.vision.probe-74ce75": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "ec6e3d7421b5e468e2bd930752ecd14c95cd4627357b261d96c90e1f8ac37a81"
+    },
+    "diagnosis.vision.probe-ab0a8e": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "60bcda24898d7fd02bb0b31c3717422cf5f79619308052e004a41fe48d1c3ea5"
+    },
+    "diagnosis.vision.probe-cf695c": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 7,
+      "prefix": 1,
+      "workloads": 1,
+      "private": true,
+      "refits": 3,
+      "protocol": "b537e378cebd569aa2b2b8151c9c92352e7df75d28445cdd7f4778e3b252fa35"
+    },
+    "discovery.dnn.catalog-center": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "328b3b03bf215d8307c903c54433910b54aa2f1efce81c554ab501a304e8c2aa"
+    },
+    "discovery.dnn.compatibility": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "ba9b639b4922ca00a1c16f58f729541b0b4cb787ea3385d93a35cb969b86bc94"
+    },
+    "discovery.dnn.distinctiveness": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "9e0517ed925d36cb184fdaab16a57e91cabf081469dfdae2b6817d4b61ec0def"
+    },
+    "discovery.dnn.scarcity": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "45be8d230e45c3094265c76cdd7a3a6c6f9fdff741f7508b22b2586e1ee9d287"
+    },
+    "discovery.dnn.specialist": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "fc3a258fc05e82adc29ef0c5969aa3b2532c126a7c0b737036e4a535d8fac0a3"
+    },
+    "discovery.dnn.substitutes": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "9cb0b7f716a016d6e56eb7c9722cfdd85066870455d08b265bc6caae434f13e0"
+    },
+    "discovery.dnn.veto": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "e881690b8d5c372a72df4c6c673d593f077abc8d36b1b688fa2d55c0cb8ffea8"
+    },
+    "discovery.gr.comeback": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "c1fdd06ec9318db0ee4c6d5217800d6ab1af8dfe8aa2fefc1a24fda5ba3cb007"
+    },
+    "discovery.gr.coupled-signals": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "15e0cee8975a279833033e46e5a3ca62bec475d2d41cccd01f8391f40cc5999b"
+    },
+    "discovery.gr.follow-through": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "2d4cd2c05d34369a57eab2904ddf4786d82d6587a3f4918547ba8717e2ba829e"
+    },
+    "discovery.gr.intent-blend": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "a4e963bdbe1602e9e2edbecfb23394c18bbcd014ea69ba8bc2722d3cfc291963"
+    },
+    "discovery.gr.organic-click": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "04e067c60aaef0e00f2043863cd44c3b1e189513dcb5eede6ba54d65fa35625d"
+    },
+    "discovery.gr.price-fit": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "afc362751784f9639603526f263c4470c297bcfc16585367e0ed04935d7c7c31"
+    },
+    "discovery.gr.return-window": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "4ff20e5a8bd7d55b5aecec6dd2fff181d9f84739ecf17eb5d327b88c8b6bdfc8"
+    },
+    "discovery.sets.consensus": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "e1b5b54ce668e6491f8716fb1afe1fa53b1bb1f8e8a658754ecbfdf143efebf0"
+    },
+    "discovery.sets.dispersion": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "4fa15d6a3abd4312013212af7d77b8adaaa9d836075bfbc4bf11b079af4796c6"
+    },
+    "discovery.sets.gradient": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "79511bfcfb35633ed431b577a02121974b06a131b1b9c6cb3513b45ca90f03dc"
+    },
+    "discovery.sets.locality": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "854e420e9ffaf37e743d6e53e7f15a8a8609f87bd29d091c21cdf2499f51dbbe"
+    },
+    "discovery.sets.outlier-rejection": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "d95a258e1956feffdb37fe11b2d192abdf601ee3529b4884caca138e8fc3295d"
+    },
+    "discovery.sets.peak-load": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "f4c65ad2b8ab390ec29791beb795c26ce5790f4fa89b61192345c7a7934ced2d"
+    },
+    "discovery.sets.range": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "46ac752cdb5042d83486a8c447163521be94cfe6470b1fd89d109053a840c635"
+    },
+    "discovery.slm.call-or-index": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "54a1e4191ed9d2278ba861a57fa4a1dce0e56b01094340e062558c7ab064c44e"
+    },
+    "discovery.slm.letter-case": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "f05ed69d963ee2c620ff423ff480d95ef341d3fa291e71de1af0ef4070ed7ecd"
+    },
+    "discovery.slm.line-wrap": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "ef12d1a322a009a547f5ae0eaf4f2c53b099df1ebe261be48cc349842d3fef6a"
+    },
+    "discovery.slm.list-boundary": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "cfc8d3febc6fdcabd19689cc1cfd41cf0ee82faff70c6c3acb306e833b2170f1"
+    },
+    "discovery.slm.literal-style": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "d1ff65037ba803ebe668fad0a4b5fc5f73bbe8c3f6d379870dee3eeae21d68a9"
+    },
+    "discovery.slm.member-access": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "dca80f7a86edce279918be69b7f2e0b734c52b95bdd0d393a54b6ff227fbe500"
+    },
+    "discovery.slm.operator-end": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "f674b24f5f37dd5accda5ee77da4991669af30c98c140a715a4b75130904d0dd"
+    },
+    "discovery.tabular.load-zone": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "49a57341c6f3b03a7785c8a1175fac834af73ae8bac2ee8dd98e7ba2177102c1"
+    },
+    "discovery.tabular.normalized-load": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "2a962df2af9d74e9bcd28c6b70b9e85b1357bbbda091fb709c520b78d7c1dd62"
+    },
+    "discovery.tabular.panel-match": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "0b5a40b7d33d6dbc839d2cf5de71eba951163916a3547e3464dd957f3a143877"
+    },
+    "discovery.tabular.phase-lock": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "712038931bacaba533f34858ce64779f15c1806bb2cec22daf7792fb5944e99f"
+    },
+    "discovery.tabular.relative-order": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "e225f716eeeb53e251db7fb20d3e4ecea14162e8c8b118f14bc373c509fc9e49"
+    },
+    "discovery.tabular.risk-band": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "17f07f5bcb9293d1b9db2e6090e76533d5876091c7338ea36d092eaa6a20bfe8"
+    },
+    "discovery.tabular.shared-response": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "490fc641083e4cfd7cd528d03bad235c798aa8b2a77530d1b484242d134aa84a"
+    },
+    "discovery.temporal.burst-count": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "3db28f12950a86fcf8b8522080a154c288a46d193dd9ae1341f0e0e03cbd75e8"
+    },
+    "discovery.temporal.cycle-extremes": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "a30fcfc3556a6279d0b5ff9e0965915d7acdba4db7560bb83f937a58b9887998"
+    },
+    "discovery.temporal.delayed-response": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "2dad2949dec71f4252f9b39b25c3faff5c367106d1ef013d6f061e26bccf1774"
+    },
+    "discovery.temporal.energy-decay": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "337b7ccc51d95379ac47c7d2504afec95a3983e38fc470f8988386a8fb137b4c"
+    },
+    "discovery.temporal.resonance": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "3ef2e2f5a3c6ae2801bed668340549f5625be9d800f23bc1878d4af8d645d6f3"
+    },
+    "discovery.temporal.running-record": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "b8e5d485a073b5611e1f5cc29e350752453396ca1cd795251d698649c6374a90"
+    },
+    "discovery.temporal.shock": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "d5c3aa0e5f48b5fada9644e3bfa4aaee85b872e6c4f4a5ba19dc94b0de509087"
+    },
+    "discovery.vision.contrast": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "21217a843160e299d60ba7de89d194713b78d3722ded823186cf51edb46779e1"
+    },
+    "discovery.vision.horizontal-blur": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "37c58057b818ff170ba4c176ced3a397e5d10c1074ae20f6b87efb1c3d9c611a"
+    },
+    "discovery.vision.interlace": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "ba6d364800451a3ab0cdec47bb75a248a025a075a16992c96925982c28e7ef02"
+    },
+    "discovery.vision.line-art": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "4f1f48efd6b73a88c1ff875704df9808745966f0e3963eea67af0d40e6651039"
+    },
+    "discovery.vision.multiple-exposure": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "90bba4d02f3a4c882158c347f74bc8fd611834801e26597e2f6852080964504d"
+    },
+    "discovery.vision.occluded": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "bafe9353b07d631389ba7f180c3de48b8f30ed20b11a0217a60ef5de1ab1ec25"
+    },
+    "discovery.vision.salt": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "09888e99b194e27bc3aad6126a346e2a29e23d607cab92493b271a2b4daa8485"
+    },
+    "discovery.vision.upsample": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 6,
+      "prefix": 2,
+      "workloads": 2,
+      "private": true,
+      "refits": 3,
+      "protocol": "e95619210d3c5f67deda2342a4444ce88a1f15897425343d1715099c495d0621"
+    },
+    "interactions.dnn.accessory-metrics": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "578c6c4de86b3f89d2afdac99986d80734a0c7a6bfdd9fda1e1f46205ecaa4c2"
+    },
+    "interactions.dnn.budget-threshold": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "e17735ff8bccba813ca14903a2f2f964136c605d3a89c45f3af78d31b366a30f"
+    },
+    "interactions.dnn.market-calibration": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "c6fd680996a2a2259de69e29fd1253b8c9d4ffe456fe4c555786a00e1cf58fe4"
+    },
+    "interactions.dnn.media-routing": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "3d09608f0348b46e9df9115ba77209285d3f66425d41db287160794fb3f9c708"
+    },
+    "interactions.dnn.playbook-scale": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "eefef713c0653fb87bd7c6f0c36b5f244145a95771c8c9097d584a2703f0dbf6"
+    },
+    "interactions.dnn.story-density": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "3a79dc06cd103c13ce9a03dce5a7e8967591852ca5a89bd4da445ffe6ec3b1e7"
+    },
+    "interactions.gr.age-encoding": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "6118823d8bed12175d955ce2eaf9a0bc79cf6727dedf52f7585b6912d8301b43"
+    },
+    "interactions.gr.calendar-scale": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "4e7784b0792f472d7dee4134bc1e691a027be2c4fc9f9cafe8262391e8e76ea3"
+    },
+    "interactions.gr.lesson-transfer": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "2b19e775541b37a80ad34e3541d7fe2039f37a7ee38a40b79000cfa73a909633"
+    },
+    "interactions.gr.query-paths": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "a4d2eca80b6af6e701e7075e95911f555865d1cf0961ca4c394c5a988cc591b5"
+    },
+    "interactions.gr.save-transfer": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "d01e8785d3dff018e1258f827aa134377e68c97e659ec631434c525fc1d2428f"
+    },
+    "interactions.gr.session-tail": {
+      "metric": "ndcg@10",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "40aac453019a062a0013ce1b3f6ad176621fc3e139fa323db89e4e03e4589548"
+    },
+    "interactions.sets.bag-proportions": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "aa9fb7b17abb17484b2d6557a8e53333be7d373d42032effd3df066a464542e1"
+    },
+    "interactions.sets.batch-aggregation": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "d627434cee2cef353a28788d4a1a78d9836373309bcb98b891b5693a82da03d1"
+    },
+    "interactions.sets.cloud-origin": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "f21cf4759d35379ed87a952429b12fb275b6c1c7c91ec8c8d7d31f8c0ce1b7ca"
+    },
+    "interactions.sets.robust-location": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "aec4f0a13f89cac038a01ac0fd3cfbc67770e55357d8e36af922ed8d1b56b361"
+    },
+    "interactions.slm.byte-bigrams": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "ffbcf5abfd451be53889798a4b0fd02d7ff89e997298e32afdbfd70a93c8050e"
+    },
+    "interactions.slm.call-boundary": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "8c690b75ea8f90e02f69f4a2b638e8d256c6a3b6522067b7953e390c8921f443"
+    },
+    "interactions.slm.closure-context": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "a841b268e63595036ce380e19addfb566ccf45b0e236fddf4b848576b570173b"
+    },
+    "interactions.slm.indent-layout": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "2fa34d551f4ae54880e8d2cafe40619a2ca4568c1a65b2eae753b6d156aa3bf4"
+    },
+    "interactions.slm.key-alignment": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "b7b2205eeca72718382c263a643121a4abf3e6e7e6b9793a166529c173311c4f"
+    },
+    "interactions.slm.marker-values": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "54388f6ddc27bc64b10e5ab5df5c1c09cee26896e80c98806cc0faa43806fc42"
+    },
+    "interactions.slm.suffix-gates": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "07c60f274ef26f9423eb8defc2829c34f21ddc89b1bdc362cce21077ddcdaf3f"
+    },
+    "interactions.slm.token-mixture": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "bbd3cd62f1c694642218bba0eae20ec8963a43a068ab79a38223e6098ea03fb8"
+    },
+    "interactions.tabular.assay-curvature": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "122b372cb5a50b7d2a31020e7bcf36946033f27b15eb635a95a23dc278223089"
+    },
+    "interactions.tabular.assay-modulation": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "e40c306c80455364a357fdced00f16d1c196c06bc9009392bfbf7bd0687bc1cf"
+    },
+    "interactions.tabular.panel-coverage": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "3fd7b0cdd1c60e0662fbbe55bc087724b4ddf98e4c547251ed63f71565cccd3d"
+    },
+    "interactions.tabular.progression-residual": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "1b241aaddd7d5044f0c11e7017ff3ebb580d855162beb0cc9202451fc042dad2"
+    },
+    "interactions.temporal.increment-forecast": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "d1b1f71b0954b64d412c2cdfa094807b9fde45de6c7b3525be8c04e9e85a817b"
+    },
+    "interactions.temporal.lag-calibration": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "3a9bfddaf2fd338e35f45416274de064f423334e0218154fcd40f62333f67f42"
+    },
+    "interactions.temporal.phase-forecast": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "b93b0597fe86efdeaf1dbe8396fadaefd4729a0310a232c497c85e2f0441a5bd"
+    },
+    "interactions.temporal.pulse-spacing": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "44e8bd4adb15e2f5a64db1fb99907aa569fbcd023310dea5d94d52eb9dcf83f0"
+    },
+    "interactions.vision.canvas-borders": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "7a0a18a35b1e11c935f9ccffdb9927eb24fc8ff677c0de13f83136cc39e0e514"
+    },
+    "interactions.vision.digit-matching": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "94f9f50fa57d253292cdcd5b473e3086126378b1c9d0041a49b7442e32330ff1"
+    },
+    "interactions.vision.exposure-norms": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "58bb67a2baad21f65bbbda4ab6ff39a64532f49bc86c649916afbe8c9e574e34"
+    },
+    "interactions.vision.gap-receptive-field": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "7741d0e01964d586d524953b337dd6affbd351eefb9fe8beb24cecb6bc9aed80"
+    },
+    "interactions.vision.ink-channels": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "e7daf90faf0aaa5902ef6265cb55636ae83f4d159b9ba31163af15c531161c43"
+    },
+    "interactions.vision.noise-threshold": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "df5e589339a91e296cf2606c36caadf9d19549079bff0e0640e1c755bdea8277"
+    },
+    "interactions.vision.stroke-pooling": {
+      "metric": "nll",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "180f9517411ea327bc06eac87253627c32a3c50fb7569ca7f61b48150470e8b7"
+    },
+    "interactions.vision.thumbnail-detail": {
+      "metric": "rmse",
+      "track": "quality",
+      "edits": 3,
+      "prefix": 1,
+      "workloads": 2,
+      "private": true,
+      "refits": 24,
+      "protocol": "595fbd128e14a5e45dea6fdcb51333e8bac1866902dbce26c52e9d49b90c3398"
+    }
+  }
+}

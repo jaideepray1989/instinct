@@ -2,7 +2,9 @@
 
 [Run the CPU demo](../../docs/quickstart.md#train-and-score-a-model) · [Evaluate your own agent](../../docs/evaluation.md) · [Astra Max study](../../results/complementary/README.md)
 
-Can an agent identify a failing layer, design a better model and predict how two edits work together? Each of the **240 tasks** supplies a trainable PyTorch starter and a fixed experiment budget. Up to eight trials use validation feedback. The evaluator retrains the locked selection and the starter on three new seeds.
+Can an agent identify a failing layer, design a better model and predict how two edits work together? Each of the **240 tasks** supplies a trainable PyTorch starter and a fixed experiment budget. Up to eight trials use validation feedback. The evaluator refits the locked model and its reference on three paired seeds per workload. Interactions uses 24 paired seeds per arm on each of two workloads.
+
+For a paired run across suites, start with the [benchmark guide](../../docs/benchmark.md). Run `python -m benchmark list` to see the current task IDs and budgets. The commands below control individual sessions.
 
 ## Choose a suite
 

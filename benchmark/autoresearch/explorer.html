@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Instinct • Architecture research</title>
+<style>
+:root{color-scheme:light;--ink:#142c35;--muted:#49636c;--line:#d4dfde;--accent:#116557;--paper:#f4f7f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e35;color:white}
+main,header>div{width:min(1250px,94%);margin:auto}
+header>div,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header>div{padding:15px 0}
+strong.brand{display:flex;gap:12px;align-items:center;font-size:21px;letter-spacing:-.7px}
+code,small,footer{font-size:13px}
+main{padding:30px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.4vw,42px);line-height:1.15;letter-spacing:-1.4px}
+h2{font-size:19px;letter-spacing:-.4px}
+h3{font-size:15px;margin-top:18px}
+p,small,footer,.muted{color:var(--muted)}
+p{margin:6px 0 0}
+label{font-size:13px;color:var(--muted);font-weight:600}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.5fr 1.3fr auto;gap:12px;align-items:end;margin:22px 0}
+input,select,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #bccdcb;border-radius:6px;padding:9px 12px}
+input,select{display:block;width:100%;margin-top:4px;font-size:15px;font-weight:400;min-height:43px}
+a{color:var(--accent)}
+button,select,summary{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e4f2ee;color:#074a42}
+:focus-visible{outline:3px solid #298ab2;outline-offset:2px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{padding:11px 10px;border-top:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+thead th{border:none}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+.bar{display:inline-block;vertical-align:middle;margin-right:12px;width:clamp(75px,15vw,225px);height:10px;background:#e8eeef;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.grid{display:grid;grid-template-columns:minmax(304px,.76fr) minmax(0,1.24fr);gap:18px;margin-top:18px;align-items:start}
+#tasks{display:flex;flex-direction:column;gap:3px;max-height:640px;overflow:auto;margin:10px -6px -5px;padding:5px}
+#tasks button{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:transparent;padding:12px 10px}
+#tasks button[aria-pressed=true]{border-color:#5bada1}
+#tasks span:first-child{overflow-wrap:anywhere}
+.marks{display:flex;gap:5px}
+.mark{font-size:12px;display:inline-grid;place-items:center;border-radius:4px;width:24px;height:24px;background:#eef1f1;color:#43525c;font-weight:700}
+.win{color:#00513e;background:#cef1e3}.miss{color:#883d18;background:#fae6d9}
+#selected{overflow-wrap:anywhere}
+svg.plot{display:block;width:100%;margin-top:5px}
+.choices{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:baseline;margin:12px 0}
+.choices dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+summary{color:var(--accent);font-weight:600;margin-top:15px}
+footer{margin:20px 0;overflow-wrap:anywhere}
+#summary{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:820px){.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:1/-1}.grid{grid-template-columns:1fr}#tasks{max-height:235px}.panel{padding:15px}td,th{padding:10px 7px}main{padding:22px 0}}
+@media(max-width:600px){
+ .scroll:not(details .scroll) thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .scroll:not(details .scroll) :is(table,tbody){display:block}
+ .scroll:not(details .scroll) tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;padding:9px 0;border-top:1px solid var(--line)}
+ .scroll:not(details .scroll) td{display:block;border:none;padding:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .scroll:not(details .scroll) td:first-child{flex-basis:100%}
+ .scroll:not(details .scroll) td:not(:first-child)::before{content:attr(data-name);display:block;color:var(--muted);font-size:12px}
+ #summary td:nth-child(n+3){flex-basis:46%}
+ #summary td:nth-child(2){flex-basis:100%}
+ #summary td:nth-child(2)::before{display:none}
+ #summary .bar{width:60%}
+}
+@media print{.controls,#list{display:none}.grid{display:block}.scroll{overflow:visible}.bar{width:80px}}
+</style>
+</head>
+<body>
+<header><div><strong class="brand"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26"><path d="M2 22V14H11V9H20V4H28" stroke="#78dfbf" stroke-width="4" fill="none"/><circle cx="27" cy="4" r="3" fill="#ffa56e"/></svg>Instinct</strong><code id="revision"></code></div></header>
+<main>
+<h1>Architecture research</h1>
+<p id="scope"></p>
+<div class="controls">
+<label>Suite<select id="suite"><option value="">All suites</option></select></label>
+<label>Architecture<select id="family"><option value="">All families</option></select></label>
+<label>Task or keyword<input type="search" id="query" placeholder="Search the problems"></label>
+<label>Outcomes<select id="outcomes"><option value="">All outcomes</option><option value="split">Researchers differ</option><option value="unresolved">Unresolved</option><option value="invalid">Invalid edits</option></select></label>
+<button id="reset">Clear filters</button>
+</div>
+<section class="panel">
+<div class="flex"><h2>Paired comparison</h2><span id="coverage" aria-live="polite"></span></div>
+<div class="scroll" id="summary"></div>
+<small>Success follows each suite’s rule. Unresolved forecasts are excluded from the success rate. Gain counts include every selected task.</small>
+</section>
+<div class="grid">
+<section id="list" class="panel"><h2>Task results</h2><p id="order"></p><div id="tasks"></div></section>
+<section id="detail" class="panel" aria-live="polite"></section>
+</div>
+<footer>These measurements describe one paired round. Private draws can change the results. A supported gain clears the paired interval criterion as well as the practical threshold.<p id="receipt"></p></footer>
+</main>
+<script id="data" type="application/json"><!--MEASUREMENTS--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent), names=data.plan.agents, keys=data.plan.tasks;
+const colors=["#067767","#6560b8","#bd501d"];
+const values=k=>names.map(a=>data.results[k][a]);
+const num=v=>v==null?"—":Number(v.toPrecision(5)).toString();
+const avg=xs=>xs.reduce((s,v)=>s+v,0)/xs.length;
+function tag(t,text,cls){const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function table(target,headings,rows){
+ const t=tag("table");
+ function add(section,kind,cells){
+   const tr=tag("tr");
+   cells.forEach((c,i)=>{const cell=tag(kind);cell.dataset.name=headings[i];cell.append(c);tr.append(cell)});
+   section.append(tr);
+ }
+ add(t.createTHead(),"th",headings);
+ const body=t.createTBody();for(const row of rows)add(body,"td",row);
+ target.replaceChildren(t);
+}
+function nameLabel(name,index){
+ const e=tag("strong"),dot=tag("span",null,"dot");dot.style.background=colors[index];e.append(dot,name);return e;
+}
+function mark(success){
+ const text=success==null?"?":success?"✓":"×";
+ const m=tag("span",text,"mark "+(success==null?"":success?"win":"miss"));
+ m.setAttribute("aria-label",success==null?"Unresolved":success?"Success":"Miss");return m;
+}
+function plot(rows,task){
+ const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");
+ const width=608, height=205, n=rows[0].validation.length;
+ svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("class","plot");
+ svg.setAttribute("role","img");svg.setAttribute("aria-label","Measured validation trials. The larger circles mark locked selections. Values are in the table below.");
+ function draw(type,attrs,text){
+   const e=document.createElementNS(NS,type);
+   for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);
+   if(text!=null)e.textContent=text;
+   svg.append(e);return e;
+ }
+ const lines=rows.map(row=>row.validation.map(v=>v==null?null:task.track==="perf"?v.elements:avg(v.scores)));
+ const all=lines.flat().filter(v=>v!==null),lo=Math.min(...all),hi=Math.max(...all);
+ const x=i=>98+482*i/(n-1),y=v=>hi===lo?94:160-135*(v-lo)/(hi-lo);
+ draw("rect",{x:81,y:12,width:x(task.prefix-1)-58,height:158,fill:"#f2f5f5"});
+ for(let j=0;j<=3;j++){
+   const v=lo+(hi-lo)*j/3;if(hi===lo&&j)break;
+   draw("line",{x1:82,x2:592,y1:y(v),y2:y(v),stroke:"#d9e2e0"});
+   draw("text",{x:75,y:y(v)+5,"text-anchor":"end",fill:"#45616a","font-size":13},num(v));
+ }
+ lines[0].forEach((_,i)=>draw("text",{x:x(i),y:193,"text-anchor":"middle",fill:"#45616a","font-size":14},i+1));
+ lines.forEach((line,j)=>{
+   const offset=(j-(lines.length-1)/2)*5;
+   line.forEach((v,i)=>{
+     if(v===null)return;
+     if(i&&line[i-1]!==null)draw("line",{x1:x(i-1)+offset,x2:x(i)+offset,y1:y(line[i-1]),y2:y(v),stroke:colors[j],"stroke-width":1.8,opacity:.75});
+     const locked=rows[j].selected===i+1;
+     const point=draw("circle",{cx:x(i)+offset,cy:y(v),r:locked?6.5:3.4,fill:colors[j],stroke:"white","stroke-width":1.3});
+     const tip=document.createElementNS(NS,"title");tip.textContent=names[j]+" · trial "+(i+1)+" · "+num(v)+(locked?" · selected":"");point.append(tip);
+   });
+ });
+ return [svg,lines];
+}
+function detail(k){
+ const pane=$("detail");pane.replaceChildren();
+ if(!k){pane.append(tag("h2","No matching tasks"),tag("p","Clear a filter to see the measurements."));return}
+ const task=data.tasks[k],pair=values(k),header=tag("h2",k);header.id="selected";pane.append(header);
+ pane.append(tag("h3",task.title),tag("p",task.problem));
+ const quality=task.metric.toUpperCase()+(["nll","rmse"].includes(task.metric)?" ↓":" ↑");
+ const metric=task.track==="perf"?"Elements ↓":quality;
+ const size=pair[0].validation.length;
+ pane.append(tag("p",metric+" · "+(size-task.prefix)+" edits · "+pair[0].workloads.length+" test workload"+(pair[0].workloads.length>1?"s":"")));
+ const tv=tag("div",null,"scroll");pane.append(tv);
+ table(tv,["Researcher","Success","Gain","Trial","Prediction"],pair.map((r,i)=>[nameLabel(names[i],i),mark(r.success),r.supported?"Supported":r.confirmed?"Confirmed":"Miss",r.selected,r.prediction||"—"]));
+ const settings=tag("dl",null,"choices");
+ const code=k.startsWith("discovery.");
+ function describe(trial){
+   return (code?"Design "+trial.design.slice(0,10):Object.entries(trial.design).map(([axis,v])=>axis+"="+v).join(", "))+" · "+trial.elements.toLocaleString("en-US")+" elements";
+ }
+ pane.append(tag("h3","Selected models"),settings);
+ pair.forEach((r,i)=>{
+   const label=tag("dt");label.append(nameLabel(names[i],i));
+   settings.append(label,tag("dd",describe(r.validation[r.selected-1])));
+ });
+ if(code)pane.append(tag("small","Design IDs are the first 10 characters of the implementation digest."));
+ pane.append(tag("h3","Validation by trial"));
+ const [chart,lines]=plot(pair,task);pane.append(chart,tag("small","Shading marks the supplied trials. Large circles mark selections. "+(task.track==="perf"?"Smaller models must also pass quality gates.":"Each point averages two training seeds.")));
+ const raw=tag("details"),scores=tag("div",null,"scroll");
+ raw.append(tag("summary","Trial measurements"),scores);pane.append(raw);
+ table(scores,["Trial",...names],lines[0].map((_,i)=>[i+1,...lines.map(r=>r[i]===null?"Invalid":num(r[i]))]));
+ const changes=tag("details");
+ changes.append(tag("summary","Designs by trial"));
+ lines[0].forEach((_,j)=>{
+   const designs=tag("dl",null,"choices");
+   changes.append(tag("h3","Trial "+(j+1)+(j<task.prefix?" · supplied":"")),designs);
+   pair.forEach((r,i)=>{
+      const label=tag("dt");label.append(nameLabel(names[i],i));
+      designs.append(label,tag("dd",r.validation[j]?describe(r.validation[j]):"Invalid edit"));
+   });
+ });
+ pane.append(changes);
+ pane.append(tag("h3","Held-out "+quality+" · paired means"));
+ const ref=tag("div",null,"scroll");pane.append(ref);
+ const rows=[];
+ pair.forEach((r,i)=>r.workloads.forEach((p,j)=>{
+   const before=p.reference||p.starter||p.base,after=p.selected||p[r.arm];
+   rows.push([nameLabel(names[i],i),j+1,before.length,num(avg(before)),num(avg(after))]);
+ }));
+ table(ref,["Researcher","Pack","Seeds","Reference","Selected"],rows);
+ if(pair[0].points!=null)pane.append(tag("p","Discovery points · "+pair.map((r,i)=>names[i]+" "+r.points.toFixed(2)).join("   ")));
+ if(k.startsWith("diagnosis."))pane.append(tag("p","Success requires a correct pre-edit cause, the designated repair and a confirmed model gain."));
+ if(k.startsWith("interactions.")){
+   const found=pair.find(r=>r.success);
+   const outcome=pair[0].success==null?"Unresolved forecast":found?"Replicated effect · "+found.prediction:"No researcher predicted the resolved effect";
+   pane.append(tag("h3",outcome),tag("p","Success scores the forecast. Both workload intervals must support the same effect. The gain column refers to the primary workload."));
+   const factorial=tag("div",null,"scroll");pane.append(factorial);
+   table(factorial,["Pack","Base","A","B","AB","Contrast"],pair[0].workloads.map((p,i)=>{
+     const [base,a,b,ab]=[p.base,p.A,p.B,p.AB].map(avg);
+     return [i+1,...[base,a,b,ab,(ab-a-b+base)*(["rmse","nll"].includes(task.metric)?-1:1)].map(num)];
+   }));
+   pane.append(tag("small","The contrast compares the joint gain to the sum of the individual gains. A negative contrast means less gain than the sum."));
+ }
+ const link=tag("a","Read the evaluator page with solutions on GitHub");
+ link.href="https://github.com/jaideepray1989/instinct/blob/main/"+task.page;
+ link.target="_blank";link.rel="noopener noreferrer";
+ const info=tag("p");info.append(link);pane.append(info);
+}
+let active;
+function update(){
+ const ids=keys.filter(k=>{
+   const pair=values(k),mode=$("outcomes").value;
+   return (!$("suite").value||k.split(".")[0]===$("suite").value)&&(!$("family").value||k.split(".")[1]===$("family").value)&&[k,data.tasks[k].title,data.tasks[k].problem].join(" ").toLowerCase().includes($("query").value.trim().toLowerCase())&&
+   (!mode||(mode==="split"&&new Set(pair.map(r=>r.success)).size>1)||(mode==="unresolved"&&pair[0].success==null)||(mode==="invalid"&&pair.some(r=>r.invalid)));
+ });
+ const assigned=ids.length,scored=ids.filter(k=>values(k)[0].success!=null).length;
+ $("coverage").textContent=scored+" scored / "+assigned+" assigned";
+ table($("summary"),["Researcher","Success rate","Successes","Confirmed gains","Supported gains","Invalid edits"],names.map((name,i)=>{
+   const rows=ids.map(k=>data.results[k][name]),wins=rows.filter(r=>r.success).length;
+   const rate=scored?wins*100/scored:0,bar=tag("span",null,"bar"),fill=tag("i"),cell=tag("span");
+   fill.style.width=rate+"%";fill.style.background=colors[i];bar.append(fill);cell.append(bar,scored?rate.toFixed(1)+"%":"—");
+   return [nameLabel(name,i),cell,wins,rows.filter(r=>r.confirmed).length,rows.filter(r=>r.supported).length,rows.reduce((s,r)=>s+r.invalid,0)];
+ }));
+ if(!ids.includes(active))active=ids.find(k=>new Set(values(k).map(r=>r.success)).size>1)||ids[0];
+ $("tasks").replaceChildren();
+ for(const k of ids){
+   const b=tag("button"),marks=tag("span",null,"marks");
+   b.setAttribute("aria-pressed",k===active);
+   for(const r of values(k))marks.append(mark(r.success));
+   b.append(tag("span",k),marks);
+   b.onclick=()=>{const old=$("tasks").querySelector('[aria-pressed="true"]');if(old)old.setAttribute("aria-pressed","false");active=k;b.setAttribute("aria-pressed","true");detail(k)};
+   $("tasks").append(b);
+ }
+ detail(active);
+ const selected=$("tasks").querySelector('[aria-pressed="true"]');
+ if(selected)$("tasks").scrollTop=selected.offsetTop-$("tasks").firstChild.offsetTop;
+}
+$("revision").textContent="Revision "+data.plan.revision.slice(0,9);
+$("scope").textContent=keys.length+" tasks · "+names.length+" researchers · One paired evaluation";
+$("order").textContent=names.join(" / ")+" in column order";
+$("receipt").textContent="Result SHA-256  "+data.sha256;
+for(const [field,n] of [["suite",0],["family",1]]){
+ for(const v of [...new Set(keys.map(k=>k.split(".")[n]))].sort())$(field).add(new Option(v,v));
+}
+for(const field of ["suite","family","outcomes","query"])$(field).addEventListener("input",update);
+$("reset").onclick=()=>{for(const field of ["suite","family","outcomes","query"])$(field).value="";active=null;update()};
+update();
+</script>
+</body>
+</html>

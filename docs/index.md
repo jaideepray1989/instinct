@@ -8,6 +8,7 @@ Instinct tests ML research decisions. Pick a task, run a fixed number of experim
 
 | I want to… | Read this | I end up with |
 |---|---|---|
+| Benchmark a local researcher | [Paired benchmark](benchmark.md) | A matching control, per-task measurements and a shareable result file |
 | Train and score one model | [Quickstart](quickstart.md#train-and-score-a-model) | Three paired test scores |
 | Understand a successful change | [Architecture example](architecture-example.md) | Four trained models and a replayed comparison |
 | Test my own agent | [Blind evaluation walkthrough](evaluation.md#run-a-blind-transfer-trial) | A participant packet, a locked choice and a private score |

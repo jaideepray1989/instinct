@@ -1,6 +1,6 @@
 # Instinct benchmarks
 
-[Run the CPU demo](../docs/quickstart.md) · [Evaluate an agent](../docs/evaluation.md) · [Compare policies](../LEADERBOARD.md)
+[Run the paired benchmark](../docs/benchmark.md) · [Run the CPU demo](../docs/quickstart.md) · [Blind evaluation](../docs/evaluation.md) · [Compare policies](../LEADERBOARD.md)
 
 ## Four architecture research questions
 
