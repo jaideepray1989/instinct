@@ -8,7 +8,7 @@ It also includes [12 harness optimization tasks](../benchmark/harnesses/README.m
 
 ## Get the kit
 
-Build it from a checkout with Python 3.10 or newer and Git.
+Build it from a checkout with Python 3.12 or newer and Git.
 
 ```bash
 python -m scripts.release_kit --output dist/kit
@@ -20,7 +20,7 @@ You can also download a kit from GitHub. Open a passing **Verify Instinct** run 
 
 ## Verify the recorded results
 
-If the ZIP came with a separate checksum, compare it first. Then extract the ZIP, open the folder that contains `REVISION` and run these offline with Python 3.10 or newer.
+If the ZIP came with a separate checksum, compare it first. Then extract the ZIP, open the folder that contains `REVISION` and run these offline with Python 3.12 or newer.
 
 ```bash
 sha256sum -c --quiet SHA256SUMS

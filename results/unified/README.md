@@ -90,7 +90,7 @@ We reused GPT-6.3 Astra Max's adaptive proposal scripts and cached identical val
 
 All 1,500 sessions completed six valid edits in three pairs after a fixed starter and incumbent. Only a stalled pair could open the second slot of the next pair to a memory intervention. Earlier completed tasks alone supplied the cross-task ledger. There were 419 distinct task and edit combinations in 9,000 edit slots. The evaluator locked all selections before opening two freshly generated test workloads. It refit 118 distinct task and program combinations, including incumbents, with three paired seeds per workload for 708 measurements. The [scoring rule](../../benchmark/autoresearch/SCORING.md#hard-discovery) uses validation and both workloads. Point scores reflect the weaker workload's normalized gain. Fresh workloads explain why these absolute scores differ from earlier reports.
 
-From the checkout, run the first two commands with Python 3.10 or newer. The third uses the [CPU dependencies](../../benchmark/autoresearch/requirements.txt) to rescore the paired measurements.
+From the checkout, run the first two commands with Python 3.12 or newer. The third uses the [CPU dependencies](../../benchmark/autoresearch/requirements.txt) to rescore the paired measurements.
 
 ```bash
 python -m scripts.unified_scorecard

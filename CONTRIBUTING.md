@@ -21,7 +21,7 @@ The [package configuration](pyproject.toml) installs `core/` as `instinct_core` 
 
 ## Set up a development checkout
 
-Use Python 3.12 on Linux to work on the whole project. The assistant and the checks that need no packages also run on Python 3.10 or newer.
+Use Python 3.12 on Linux to work on the whole project. The assistant and the checks that need no packages also run on Python 3.12 or newer.
 
 ```bash
 python3.12 -m venv .venv

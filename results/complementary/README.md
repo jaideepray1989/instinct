@@ -40,7 +40,7 @@ Of 173 complementary additions, 157 had no agreed match and eight matched winner
 
 ## Rebuild the scorecard
 
-From a repository checkout, use Python 3.10+ for the first command. It verifies the public file digests and recomputes counts, means and paired outcomes. The second command uses the [Linux CPU dependencies](../../docs/quickstart.md#train-and-score-a-model) to check every selected trial, recalculate paired refit scores and reproduce the intervals. Add `--json` to either command for automation.
+From a repository checkout, use Python 3.12+ for the first command. It verifies the public file digests and recomputes counts, means and paired outcomes. The second command uses the [Linux CPU dependencies](../../docs/quickstart.md#train-and-score-a-model) to check every selected trial, recalculate paired refit scores and reproduce the intervals. Add `--json` to either command for automation.
 
 ```bash
 python -m scripts.scorecard

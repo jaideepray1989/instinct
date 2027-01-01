@@ -8,7 +8,7 @@ Given an independent draft, find an important assumption shared by its ideas and
 
 ## Try it
 
-From the repository root, run this example with Python 3.10 or newer. The example uses illustrative, prewritten suggestions and makes no network call.
+From the repository root, run this example with Python 3.12 or newer. The example uses illustrative, prewritten suggestions and makes no network call.
 
 ```sh
 python -m benchmark.combined.reserve --demo

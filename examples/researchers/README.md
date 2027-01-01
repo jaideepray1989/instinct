@@ -10,7 +10,7 @@ For Hard Discovery, see how the agent [uses both research plans to recall, adapt
 
 ## Inspect the 240-task comparison
 
-Python 3.10 or newer can summarize [the recorded outcomes](paired.csv) without installing anything.
+Python 3.12 or newer can summarize [the recorded outcomes](paired.csv) without installing anything.
 
 ```bash
 python -m examples.researchers replay

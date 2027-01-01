@@ -8,7 +8,7 @@ All 240 Instinct architecture tasks contribute once per order. Here every task a
 
 ## Try the benchmark
 
-Run from the checkout root. Python 3.10 or newer is enough to replay the published decisions, recompute the scores from matched refits and inspect the individual calls.
+Run from the checkout root. Python 3.12 or newer is enough to replay the published decisions, recompute the scores from matched refits and inspect the individual calls.
 
 ```bash
 python -m benchmark.harness replay

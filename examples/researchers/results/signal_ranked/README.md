@@ -76,7 +76,7 @@ The same 14 synthetic tasks have been studied before. Task-specific implementati
 
 ## Verify
 
-From the repository root, with Python 3.10 or later, run
+From the repository root, with Python 3.12 or later, run
 
 ```bash
 python examples/researchers/results/signal_ranked/summarize.py

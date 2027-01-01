@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "instinct-core"
 dynamic = ["version"]
 description = "Instinct tools for searching ML implementations and reviewing architecture experiments."
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE", "THIRD_PARTY.md"]
 dependencies = []

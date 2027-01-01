@@ -51,7 +51,7 @@ Three independent Astra Max opening draws from the earlier experiment fixed the 
 
 All 315 sessions completed six edits before scoring. Exact repeat fits were shared. Scoring used two fresh panels per draw with three paired refits per panel. The earlier studies informed development on these familiar tasks. The result does not establish generalization to new tasks.
 
-Run the following command from the repository root with Python 3.10 or newer. It checks the 105 [paired measurements](paired.csv) and reproduces the [family means and comparisons](families.csv) without ML dependencies.
+Run the following command from the repository root with Python 3.12 or newer. It checks the 105 [paired measurements](paired.csv) and reproduces the [family means and comparisons](families.csv) without ML dependencies.
 
 ```bash
 python examples/researchers/results/transfer_ranked/summarize.py

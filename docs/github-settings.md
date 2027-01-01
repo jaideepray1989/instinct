@@ -22,7 +22,7 @@ An administrator can turn the approval off with **Require approval for workflow 
 
 ## Check the repository settings
 
-The [settings script](../scripts/configure_github.py) works only on [jaideepray1989/instinct](https://github.com/jaideepray1989/instinct). It needs Python 3.10 or newer and a signed-in GitHub CLI. Run it from the checkout root. By default it changes nothing.
+The [settings script](../scripts/configure_github.py) works only on [jaideepray1989/instinct](https://github.com/jaideepray1989/instinct). It needs Python 3.12 or newer and a signed-in GitHub CLI. Run it from the checkout root. By default it changes nothing.
 
 ```bash
 python -m scripts.configure_github

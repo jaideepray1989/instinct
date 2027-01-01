@@ -80,7 +80,7 @@ Two separate Max judges classified the shuffled proposals against intervention d
 
 ## Verify the results
 
-From the source checkout, Python 3.10 or newer can recompute the tables, task order alignment, validation rewards, prior donor checks, plan triggers and file hashes without third-party packages. With the [CPU dependencies](../../docs/quickstart.md#train-and-score-a-model), add `--verify` to rescore all locked choices from paired measurements.
+From the source checkout, Python 3.12 or newer can recompute the tables, task order alignment, validation rewards, prior donor checks, plan triggers and file hashes without third-party packages. With the [CPU dependencies](../../docs/quickstart.md#train-and-score-a-model), add `--verify` to rescore all locked choices from paired measurements.
 
 ```bash
 python -m scripts.utility_scorecard

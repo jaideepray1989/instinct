@@ -2,7 +2,7 @@
 
 **Six optimization tasks, 240 examples.** The researcher improves a prompt and an executable tool policy for each job. It returns one harness that runs unchanged on that job’s held-out requests. The evaluator compares structured proposals with reference answers offline. It never calls a live API, executes a proposed function or sends a message.
 
-The [architecture track](../README.md#architecture-research) has six separate jobs. Run these commands from the repository root or [benchmark kit](../../../docs/kit.md) with Python 3.10 or newer. Replay requires only the standard library.
+The [architecture track](../README.md#architecture-research) has six separate jobs. Run these commands from the repository root or [benchmark kit](../../../docs/kit.md) with Python 3.12 or newer. Replay requires only the standard library.
 
 ```bash
 python -m benchmark.harnesses list --track oss

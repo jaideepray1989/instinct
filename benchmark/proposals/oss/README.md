@@ -32,7 +32,7 @@ CPU timings cover a single invocation on an already prepared input, after warm-u
 
 ## Verify the saved snapshot
 
-Run from `benchmark/proposals/oss` with Python 3.10+ and the standard library.
+Run from `benchmark/proposals/oss` with Python 3.12+ and the standard library.
 
 ```bash
 python bench.py validate

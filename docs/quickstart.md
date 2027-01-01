@@ -5,7 +5,7 @@ Pick a starting point. Both run offline after installation and need no API key.
 | I want to… | I need | I get |
 |---|---|---|
 | [Train and score a model](#train-and-score-a-model) | Linux x86-64, Python 3.12, Git and a CPU | A validation log, a locked choice and three paired test scores |
-| [Try the assistant](#try-the-assistant) | Python 3.10 or newer and Git | Answers linked to code, and a ledger for your own experiments |
+| [Try the assistant](#try-the-assistant) | Python 3.12 or newer and Git | Answers linked to code, and a ledger for your own experiments |
 
 The commands use Bash. If you have a ZIP instead of a clone, read [From a downloaded bundle](#from-a-downloaded-bundle) first.
 
@@ -114,7 +114,7 @@ The demo proposes a new topic about sequence leakage and checks whether it helps
 
 There are two ZIP files. Both contain the source, all 240 trainable tasks, the 178 proposal cases and the assistant. **Both also contain the answers**, so never give either one to an agent you're testing.
 
-The [benchmark kit](kit.md) is the smaller one. Extract it, open the folder that contains `REVISION` and check the results with Python 3.10 or newer.
+The [benchmark kit](kit.md) is the smaller one. Extract it, open the folder that contains `REVISION` and check the results with Python 3.12 or newer.
 
 ```bash
 python -m scripts.leaderboard --check
