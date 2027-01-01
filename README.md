@@ -117,7 +117,7 @@ Follow the [evaluator guide](docs/evaluation.md). Two rules keep the results tru
 
 The [scoring rules](benchmark/autoresearch/SCORING.md) define every threshold.
 
-**Does the improvement transfer to Kaggle competitions?** [Run MLE-bench Lite](docs/mlebench-lite.md) to compare two agents on 22 competitions or grade saved predictions with OpenAI's local grader. Report the medal rate separately from Instinct's architecture score.
+**Does the improvement transfer to Kaggle competitions?** Use the [optional MLE-bench Lite integration](integrations/mlebench/README.md) to compare two agents on 22 competitions or grade saved predictions with OpenAI's local grader. Report the medal rate separately from Instinct's architecture score.
 
 ## Does memory improve the next experiment?
 

@@ -7,10 +7,12 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts import mlebench_lite as lite
+from integrations.mlebench import ada
+from integrations.mlebench import evaluate as lite
 
 
 class LiteRunner(unittest.TestCase):
@@ -105,6 +107,31 @@ class LiteRunner(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected"):
             self.study("--dry-run")
 
+    def test_ada_uses_same_selection_and_separate_repeat_seeds(self):
+        args = [
+            "--mlebench",
+            str(self.repo),
+            "--data-dir",
+            str(self.data),
+            "--out",
+            str(self.out),
+            "--exclude",
+            "b",
+            "--repeats",
+            "2",
+        ]
+        with patch.object(ada, "run") as run:
+            ada.main(args)
+            self.assertEqual(
+                [call.args for call in run.call_args_list],
+                [
+                    ("a", self.data / "a/prepared/public", self.out, 1, 2026),
+                    ("a", self.data / "a/prepared/public", self.out, 2, 2027),
+                ],
+            )
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                ada.main([*args, "--competition", "a"])
+
     def test_paired_reports_count_missing_and_invalid_in_every_repeat(self):
         self.predict("new", 1, "a", "gold")
         self.predict("new", 1, "b", "gold")
@@ -187,3 +214,77 @@ class LiteRunner(unittest.TestCase):
         (p.parent.parent / "b").symlink_to(p.parent, target_is_directory=True)
         with self.assertRaisesRegex(ValueError, "linked submission"):
             self.study("--submissions", str(self.inputs))
+
+
+@unittest.skipUnless(find_spec("numpy"), "Ada requires NumPy")
+class AdaIntegration(unittest.TestCase):
+    def test_unchanged_proposer_uses_validation_and_restores_priors(self):
+        from examples.researchers.policies import ada_grid
+
+        priors = ada_grid.HINTS.copy()
+        history = []
+        scores = iter([5, 6, 4, 3, 2, 1, 2, 1])
+        choices = {"features": ["a", "b", "c"], "model": ["a", "b", "c", "d"]}
+        with (
+            redirect_stdout(io.StringIO()),
+            patch.object(ada_grid, "propose", wraps=ada_grid.propose) as propose,
+        ):
+            best = ada.search(
+                "external", choices, "Test", lambda _: next(scores), history
+            )
+        self.assertEqual(propose.call_count, 7)
+        self.assertEqual(
+            history[0]["candidate"]["config"], {"features": "c", "model": "d"}
+        )
+        self.assertEqual(best, history[5]["candidate"]["config"])
+        self.assertEqual(
+            len({tuple(row["candidate"]["config"].values()) for row in history}), 8
+        )
+        self.assertEqual(ada_grid.HINTS, priors)
+        with self.assertRaises(ValueError):
+            ada.search("external", choices, "Test", lambda _: float("nan"), [])
+        self.assertEqual(ada_grid.HINTS, priors)
+
+    @unittest.skipUnless(
+        all(find_spec(dep) for dep in ("pandas", "scipy", "PIL", "sklearn")),
+        "optional Lite dependencies",
+    )
+    def test_short_whale_clips_have_finite_features(self):
+        import numpy as np
+
+        from integrations.mlebench.ada_other import _whale_features
+
+        for length in (539, 4000):
+            features = _whale_features(np.arange(length).reshape(-1, 1))
+            self.assertEqual(features.shape, (3 * 64 + 8 * 20,))
+            self.assertTrue(np.isfinite(features).all())
+
+    @unittest.skipUnless(
+        all(find_spec(dep) for dep in ("pandas", "scipy", "PIL", "sklearn")),
+        "optional Lite dependencies",
+    )
+    def test_public_only_agent_writes_two_gradeable_csvs(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
+            public = Path(tmp) / "public"
+            public.mkdir()
+            train = "id,text,author\n" + "".join(
+                f"{i},sentence repeated class{(i % 3)} word{i % 6},author{i % 3}\n"
+                for i in range(90)
+            )
+            (public / "train.csv").write_text(train)
+            (public / "test.csv").write_text(
+                "id,text\nX,word2 sentence\nY,word1 sentence\n"
+            )
+            task = "spooky-author-identification"
+            out = Path(tmp) / "predictions"
+            ada.run(task, public, out, 1, 2026)
+            report = json.loads((out / "Ada" / "1" / task / "trials.json").read_text())
+            self.assertEqual(len(report["trials"]), 8)
+            for arm in ("Ada", "Initial"):
+                with (out / arm / "1" / task / "submission.csv").open() as f:
+                    rows = list(csv.DictReader(f))
+                self.assertEqual([r.pop("id") for r in rows], ["X", "Y"])
+                for row in rows:
+                    self.assertAlmostEqual(sum(map(float, row.values())), 1.0, places=5)
+            with self.assertRaises(FileExistsError):
+                ada.run(task, public, out, 1, 2026)

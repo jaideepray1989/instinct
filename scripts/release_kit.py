@@ -146,7 +146,7 @@ INCLUDE = {
     """,
     "docs/": """
         agent-evaluation.md architecture-example.md assistant.md benchmark.md evaluation.md github-settings.md index.md
-        instinct-report.pdf kit.md mlebench-lite.md quickstart.md ranked-memory.md release.md requirements.txt results.md
+        instinct-report.pdf kit.md quickstart.md ranked-memory.md release.md requirements.txt results.md
         technical-report.md
     """,
     "docs/figures/": """
@@ -346,6 +346,9 @@ INCLUDE = {
         experience.py knowledge.py mechanisms.py projection.py records.py research.py
         selective.py store.py transfer.py unified.py utility.py utility_ranker.py
     """,
+    "integrations/mlebench/": """
+        README.md ada-results.md ada-results.csv evaluate.py ada.py ada_other.py ada_tabular.py ada_text.py ada_vision.py
+    """,
     "results/": "README.md",
     "results/complementary/": "README.md discovery.csv plans.csv summary.json",
     "results/unified/": """
@@ -357,7 +360,7 @@ INCLUDE = {
     """,
     "scripts/": """
         build_manual.py bundle.py check_distribution.py check_docs.py check_public.py
-        configure_github.py leaderboard.py mlebench_lite.py release_kit.py render_docs.py scorecard.py
+        configure_github.py leaderboard.py release_kit.py render_docs.py scorecard.py
         unified_scorecard.py utility_scorecard.py validate_oss.py verify_architectures.py
     """,
     "tests/": """

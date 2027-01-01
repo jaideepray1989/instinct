@@ -70,6 +70,12 @@ class ReleaseKit(unittest.TestCase):
         self.assertIn("benchmark/autoresearch/results/paired-sample.json", names)
         self.assertIn("benchmark/autoresearch/results/paired-example-agent.json", names)
         self.assertIn("docs/agent-evaluation.md", names)
+        self.assertIn("integrations/mlebench/README.md", names)
+        self.assertIn("integrations/mlebench/ada-results.md", names)
+        self.assertIn("integrations/mlebench/ada-results.csv", names)
+        self.assertIn("integrations/mlebench/evaluate.py", names)
+        for module in ("ada", "ada_other", "ada_tabular", "ada_text", "ada_vision"):
+            self.assertIn(f"integrations/mlebench/{module}.py", names)
         for figure in ("experiment", "blind-transfer", "paired-gains"):
             self.assertIn(f"docs/figures/{figure}.svg", names)
         self.assertIn("benchmark/tradeoffs/results/locks.jsonl", names)

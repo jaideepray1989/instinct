@@ -20,7 +20,9 @@ def select(root, requested, excluded=None):
     split = (root / "experiments/splits/low.txt").read_text().splitlines()
     digest = hashlib.sha256("\n".join(split).encode()).hexdigest()
     if digest != LITE_SHA256:
-        raise ValueError("Unexpected MLE-bench Lite split. See docs/mlebench-lite.md.")
+        raise ValueError(
+            f"Unexpected MLE-bench Lite split. See {Path(__file__).with_name('README.md')}"
+        )
     ids = requested or excluded or []
     if len(ids) != len(set(ids)) or not set(ids) <= set(split):
         raise ValueError(
