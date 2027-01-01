@@ -82,18 +82,23 @@ def _score(key, models, *, root, packs):
     return results
 
 
-def refit(picks: dict[str, dict[str, int]], out: Path, workers: int = 1) -> dict:
+def refit(picks: dict[str, dict[str, int]], out: Path, workers: int = 1, *, current=False) -> dict:
     """Return task -> packs -> string menu index -> three matched measurements.
 
     A pick of zero keeps the incumbent. Use a new private directory for every
     evaluation. Private datasets and refit seeds stay in that directory.
+    Use current=True only for indices deliberately selected from current
+    reviewed menus, never for a published study's selection lock.
     """
     if type(workers) is not int or workers < 1:
         raise ValueError("Expected a positive worker count")
     out = Path(out).expanduser().resolve()
     if out.is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError("Use a private output directory outside the checkout")
-    models = _models(picks, data.load_tasks())
+    tasks = data.load_current_tasks() if current else data.load_tasks()
+    models = _models(picks, tasks)
+    if not current:
+        data.require_current(picks, tasks)
 
     from benchmark.autoresearch import engine, judge
 

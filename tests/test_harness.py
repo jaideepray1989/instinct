@@ -8,6 +8,7 @@ from importlib.util import find_spec
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from benchmark.harness import data, evolution, policy, prepare, ranking, refit
 
@@ -36,17 +37,44 @@ class Harness(unittest.TestCase):
             for order in self.orders[key]:
                 self.assertCountEqual(order, ranking.LETTERS[: len(task.options)])
 
-    @unittest.skipUnless(HAS_ML, "Requires task descriptions from the CPU registry")
     def test_rankings_match_the_published_model_inputs(self):
-        from benchmark.autoresearch.engine import TASKS
-
-        problems = {key: TASKS[key].problem for key in self.tasks}
+        problems = data.load_problems()
         inputs = dict(ranking.packets(self.tasks, problems))
         # A change to a question, including its task description, needs new ranks.
         self.assertEqual(
             data.digest(inputs),
             "0c7fd2cb5ef9dce9e65efdf353c6707a1914d345ee42e7f642175c8101d56eee",
         )
+
+    def test_published_menus_are_independent_of_live_measurements(self):
+        with patch.object(data, "_read", side_effect=AssertionError("live input read")):
+            self.assertEqual(data.load_tasks(), self.tasks)
+            with TemporaryDirectory() as tmp:
+                folder = Path(tmp) / "packets"
+                ranking.export(folder)
+                self.assertEqual(
+                    (folder / "p0/01.txt").read_text(encoding="utf-8"),
+                    dict(ranking.packets(self.tasks, data.load_problems()))["p0/01.txt"],
+                )
+
+    def test_changed_validation_or_protocol_cannot_be_refitted_as_published(self):
+        task = self.tasks[DISCOVERY]
+        revised = replace(task, base=replace(task.base, scores=(0.0, 0.0)))
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / "must-not-exist"
+            with patch.object(data, "load_current_tasks", return_value={DISCOVERY: revised}):
+                with self.assertRaisesRegex(ValueError, "Cannot refit published menus"):
+                    refit.refit({DISCOVERY: {"a": 0}}, output)
+            self.assertFalse(output.exists())
+
+    @unittest.skipUnless(HAS_ML, "Requires CPU benchmark dependencies")
+    def test_changed_evaluator_protocol_cannot_be_refitted_as_published(self):
+        with (
+            patch.object(data, "load_current_tasks", return_value=self.tasks),
+            patch("benchmark.autoresearch.study.fingerprint", return_value="changed"),
+            self.assertRaisesRegex(ValueError, "changed AutoResearch inputs or protocols"),
+        ):
+            data.require_current([DISCOVERY], self.tasks)
 
     def test_luna_response_round_trip_and_missing_row(self):
         with TemporaryDirectory() as tmp:
@@ -139,7 +167,7 @@ class Harness(unittest.TestCase):
     @unittest.skipUnless(HAS_ML, "Requires the CPU benchmark dependencies")
     def test_regenerate_one_ada_menu_and_refit_on_two_packs(self):
         run = prepare._measure(DISCOVERY)
-        models = {o.candidate["source"]: o.size for o in self.tasks[DISCOVERY].options}
+        models = {o.candidate["source"]: o.size for o in data.load_current_tasks()[DISCOVERY].options}
         self.assertEqual(
             {
                 o.candidate["source"]: o.size
@@ -150,7 +178,7 @@ class Harness(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "round"
             picks = {DISCOVERY: {"a": 1, "b": 1}}
-            packs = refit.refit(picks, out)[DISCOVERY]
+            packs = refit.refit(picks, out, current=True)[DISCOVERY]
             self.assertEqual(
                 json.loads((out / "lock.json").read_text())["digest"],
                 data.digest(picks),

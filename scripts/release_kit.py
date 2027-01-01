@@ -42,6 +42,10 @@ INCLUDE = {
         README.md __init__.py __main__.py data.py discovery.csv evolution.py experiment.py
         google.py policy.py prepare.py ranking.py rankings.json refit.py report.py requirements.txt
     """,
+    "benchmark/harness/published/": """
+        dnn.jsonl gr.jsonl sets.jsonl slm.jsonl tabular.jsonl temporal.jsonl
+        vision.jsonl problems.json protocols.json sources.json README.md
+    """,
     "benchmark/harness/results/": "paired.csv plan.json refits.json",
     "benchmark/harnesses/": """
         README.md __init__.py __main__.py evaluation.py experiment.py fit.py

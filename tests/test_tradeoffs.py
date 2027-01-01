@@ -3,6 +3,7 @@
 import copy
 import csv
 import importlib.util
+import sys
 import tempfile
 import unittest
 from datetime import datetime
@@ -175,6 +176,19 @@ class Protocol(unittest.TestCase):
             path.write_bytes(b"content")
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 data.sources(tmp)
+
+    def test_score_checks_lock_before_importing_optional_numpy(self):
+        locks, _, _ = report.verify(RESULTS)
+        bad = copy.deepcopy(locks)
+        bad[0]["locks"]["ranked"][0]["mix"] = -1
+        with patch.dict(sys.modules, {"numpy": None}):
+            with self.assertRaisesRegex(ValueError, "commitment"):
+                experiment.score(Path("."), RESULTS, 1, "incorrect")
+            with (
+                patch.object(experiment, "read", return_value=bad),
+                self.assertRaisesRegex(ValueError, "validation lock"),
+            ):
+                experiment.score(Path("."), RESULTS, 1, experiment.digest(bad))
 
     def test_release_and_tampering(self):
         locks, outcomes, audit = report.verify(RESULTS)
