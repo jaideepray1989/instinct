@@ -136,15 +136,20 @@ class AutoResearch(unittest.TestCase):
 
     def test_catalog_and_saved_results(self):
         files = report.render()
-        self.assertEqual(len(files), 246)
+        markdown = {name for name in files if name.endswith(".md")}
+        self.assertEqual(len(markdown), len(engine.TASKS) + len(engine.SUITES))
         self.assertEqual(
             {
                 p.relative_to(report.ROOT).as_posix()
                 for name in engine.SUITES
                 for p in (report.ROOT / name).rglob("*.md")
             },
-            set(files),
+            markdown,
         )
+        # The recalibrated interaction report also publishes a generated CSV.
+        # Keep the artifact check explicit; the comparison below validates its
+        # full contents along with every Markdown page.
+        self.assertEqual(set(files) - markdown, {"interactions/replication.csv"})
         for filename, text in files.items():
             path = report.ROOT / filename
             self.assertEqual(path.read_text(), text)
