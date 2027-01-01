@@ -28,6 +28,10 @@ class ReleaseKit(unittest.TestCase):
             p.relative_to(kit.ROOT).as_posix()
             for p in (kit.ROOT / "benchmark/proposals/cases").rglob("*.md")
         )
+        tracked.update(
+            p.relative_to(kit.ROOT).as_posix()
+            for p in (kit.ROOT / "benchmark/heuristics/cases").rglob("*.md")
+        )
         forbidden = {
             "modelgrove/assets/minilm.json.gz",
             "core/assets/minilm.json.gz",
@@ -52,6 +56,9 @@ class ReleaseKit(unittest.TestCase):
         }
         names = kit.selected_paths(tracked | forbidden)
         self.assertFalse(names & forbidden)
+        self.assertEqual(
+            sum(n.startswith("benchmark/heuristics/cases/") for n in names), 56
+        )
         self.assertIn("benchmark/proposals/oss/data/measurements.jsonl", names)
         self.assertIn("examples/architecture_example.py", names)
         self.assertIn("benchmark/tradeoffs/results/locks.jsonl", names)

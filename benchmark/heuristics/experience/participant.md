@@ -1,0 +1,22 @@
+# Instinct researcher study
+
+One independent Astra Max draw. Use only files in this participant directory and installed Python libraries. Use /workspace/venv/bin/python -B with OMP_NUM_THREADS=1. No other directories, other researchers, external sources, models, introspection, simulation of hidden data, or training on target labels. Solve each of the 56 rows independently. Never learn a rule across target rows, infer answer counts or exploit row IDs. You may compute statistics and write scripts in your directory. No explanations or commentary are needed.
+
+Each problem is a synthetic population. Three binary encoder switches in order give 000,001,010,011,100,101,110,111. A one enables the change in axes at that position. The networks concatenate the representations, standardize using the training set and fit a 32-unit SiLU hidden layer and a readout with AdamW on 384 examples. Targets depend on a mixture of latent factors. Minimize RMSE or NLL, maximize NDCG@10. Each cue pair is [off,on], the largest absolute single-coordinate sample correlation with the response or one-hot label on 96 noisy public training examples. It misses interactions and redundancy. Private scoring uses two fresh workloads with 24 paired fits each. A practical margin is 1% of starter loss or 0.002 NDCG.
+
+## Experimental memory
+
+Rules summarize eight earlier populations from the same mechanism. Rule bit 1 is leftmost. Take on cue minus off cue for this bit. Use the first branch for a difference at or below cut, the second above cut. A null cut means use the sole branch. Each branch lists the number of sources, how many preferred on when averaging across partner choices, mean gain in percent of each source menu range and four specific gains by partner setting. The other two bits in original order give the partner index 00,01,10,11. Positive always favors on. The loo value counts correct directions out of eight when refitting a threshold without each source. Small groups can mislead.
+
+If supplied, reflection reviews each switch against both drafts in order. effect_on is the change for off to on holding the other two bits fixed. against counts source votes opposing the branch mean. conflict marks a reversal for at least one draft. Alternatives are promising single changes to the drafts with a heuristic priority discounting exceptions, low agreement or limited support. Treat all evidence as fallible. Use your own judgment.
+
+## Exchange
+
+Each stage gives a JSON object with a rows dictionary in STAGE.json. Reply with one JSON object keyed by the exact codes in this stage. Write STAGE-0.json atomically from a temporary file. Wait for STAGE-0.txt. If the batch has a format error, fix it and retry with the next integer. Upon ACCEPTED proceed to the next stage, waiting for its file. No test feedback. Return just the LOCKED receipt from done.txt.
+
+1. draft.json gives the public problem before memory. Submit two distinct preliminary nonstarter designs as an ordered JSON array of strings per row, for example ["110","100"]. No experiment is spent.
+2. plan.json adds the rules and any reflection. Submit one object per code such as {"transfer":0.70,"retry":0.25,"first":"110","confidence":0.73}. For transfer and retry estimate the probability that the challenger in the ordered [reference,challenger] pair beats the reference here. The retry change previously lost on the first source population. Above 0.5 chooses the challenger. Aim for accurate and calibrated forecasts. For the allocation decision, choose any nonstarter to test and give the probability it practically improves on the starter.
+3. probe.json supplies the observed first design and paired starter on 64 validation samples. Pick a second nonstarter design, or repeat the first on a fresh draw. Submit a three-character string per code.
+4. lock.json gives both results. Pick the starter or a tested design as a three-character string. Aim for low final regret and a hit within the practical margin of the best on both workloads.
+5. shortlist.json is a separate selection task. Use only this packet and the following select.json for this decision. No reuse of planning, probe or lock information. The panel has scores on 48 independent validation examples in the standard eight-arm order. Submit two distinct preliminary selections as an ordered JSON array of two arm strings, possibly including the starter.
+6. select.json adds the independent selection memory. Choose any of the eight designs as a string per row. Aim for a practical hit and low regret.

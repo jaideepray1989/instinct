@@ -19,6 +19,7 @@ From an installed [CPU environment](../docs/quickstart.md#train-and-score-a-mode
 
 ## Additional evaluations
 
+* [Heuristic Learning](heuristics/README.md) asks when an earlier edit should transfer or be retried, how to spend two slots, and when to override a validation leader. [56 targets](heuristics/CASES.md) share 14 controlled architecture mechanisms. [Researcher calibration](heuristics/results/README.md) is scored separately.
 * [Ranking Tradeoffs](tradeoffs/README.md) measures how a researcher balances two objectives on a single list. The 24 pairs use MSLR-WEB10K, KuaiRand-1K, Retailrocket, Hacker News and Olist. [Compare the baseline and memory policies](tradeoffs/results/README.md).
 * [Harness Optimization](harnesses/README.md) gives a researcher 12 starting harnesses across architecture research and [OSS tool use](harnesses/oss/README.md). Optimize each prompt and tool policy separately, freeze the result and evaluate it on held-out examples. Run `python -m benchmark.harnesses list`.
 * The earlier [architecture selection study](harness/README.md) compares different test-time probe budgets on 240 problems. It has its own scores.

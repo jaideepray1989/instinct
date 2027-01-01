@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Added [Heuristic Learning](benchmark/heuristics/README.md) with 14 streams, 112 source problems, 56 targets, two-probe sessions and [paired Astra Max results](benchmark/heuristics/results/README.md). It has its own scorecard. Existing architecture tasks and thresholds are unchanged.
+
 * Added [Ranking Tradeoffs](benchmark/tradeoffs/README.md), a separate suite for 24 two-objective ranking tasks across search, video, retail, news and delivery, with a validation-only proposer API and [paired memory results](benchmark/tradeoffs/results/README.md).
 
 * Added [ranked memory](docs/ranked-memory.md) for Hard Discovery, with plan-aware recall, paper-grounded architectures, an offline FiLM example and a 35-task comparison. The six-edit budget and scoring rules are unchanged.

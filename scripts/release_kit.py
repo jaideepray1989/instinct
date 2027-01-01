@@ -31,6 +31,18 @@ INCLUDE = {
     ".github/ISSUE_TEMPLATE/": "benchmark.md bug_report.md",
     ".github/workflows/": "autoresearch.yml release.yml test.yml",
     "benchmark/": ".gitignore README.md",
+    "benchmark/heuristics/": """
+        __init__.py __main__.py baselines.py catalog.py cohorts.json encoders.py
+        protocol.py report.py scoring.py session.py study.py train.py validation.py
+        CASES.md PROTOCOL.md README.md
+    """,
+    "benchmark/heuristics/experience/": """
+        __init__.py __main__.py agent.py audit.py decisions.json experiment.py
+        participant.md plan.md README.md report.py reviewer.md rules.py RESULTS.md RULES.md
+    """,
+    "benchmark/heuristics/results/": """
+        README.md astra.json panel.json participant.md plan.md replication.json
+    """,
     "benchmark/tradeoffs/": """
         README.md PROTOCOL.md __init__.py __main__.py custom.py data.py delivery.py experiment.py
         groups.py metrics.py models.py news.py policy.py report.py requirements.txt retail.py suite.py
@@ -373,7 +385,8 @@ INCLUDE = {
         test_experience.py test_harness.py test_harness_report.py test_harnesses.py
         test_harnesses_decoding.py test_harnesses_fit.py test_harnesses_hard.py
         test_harnesses_helpers.py test_harnesses_oss.py test_harnesses_resilience.py
-        test_harnesses_resilience_policy.py test_harnesses_review.py test_knowledge.py
+        test_harnesses_resilience_policy.py test_harnesses_review.py test_knowledge.py test_heuristics.py
+        test_heuristic_memory.py
         test_leaderboard.py test_matched_library_results.py test_matched_researcher.py
         test_mechanisms.py test_memory.py test_memory_diagnostic.py test_operator_transfer.py
         test_paired_design.py test_proposals.py test_proposals_pages.py test_rank_calibration.py
@@ -407,6 +420,14 @@ def selected_paths(tracked):
                 f"Expected {count} task pages for {suite}, found {len(tasks)}"
             )
         files.update(tasks)
+    if "benchmark/heuristics/" in INCLUDE:
+        page = re.compile(
+            r"benchmark/heuristics/cases/(dnn|gr|sets|slm|tabular|temporal|vision)/[a-z]+-[a-f0-9]{8}\.md"
+        )
+        targets = set(filter(page.fullmatch, tracked))
+        if len(targets) != 56:
+            raise ValueError(f"Expected 56 heuristic task pages, found {len(targets)}")
+        files.update(targets)
     if "benchmark/proposals/" in INCLUDE:
         page = re.compile(
             r"benchmark/proposals/cases/(?:(?:quality|perf)/(?:[a-z0-9-]+/)?)?(?:README|oss-[qp][0-9]+|[qp][0-9]+-[a-z0-9-]+)\.md"

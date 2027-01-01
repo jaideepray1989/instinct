@@ -7,6 +7,7 @@ Useful changes come in all sizes: a failing example, a corrected citation, a new
 | Folder | What is inside |
 |---|---|
 | `benchmark/autoresearch/` | The six trainable suites, the training loop and the scorer |
+| `benchmark/heuristics/` | Four research decisions on 56 held-out target populations |
 | `benchmark/proposals/` | The 178 research proposal cases and their evaluators |
 | `benchmark/combined/` | Memory policies and the reflection study |
 | `benchmark/paper_memory/` | Paper notes and the paper-only study |

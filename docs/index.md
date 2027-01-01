@@ -32,6 +32,7 @@ Something not working? See [troubleshooting](quickstart.md#troubleshooting).
 
 ## Memory studies
 
+- [Heuristic Learning](../benchmark/heuristics/README.md) compares cold and experienced researchers on 56 targets. [Pilot results](../benchmark/heuristics/results/README.md)
 - [Ranking tradeoffs](../benchmark/tradeoffs/README.md) tests memory on 24 pairs of real search, video, retail, news and delivery objectives. [Results by task](../benchmark/tradeoffs/results/README.md)
 - [Ranked memory](ranked-memory.md) follows one paper mechanism from the opening plans to a sixth experiment, with a runnable example and results for 35 tasks.
 - [Four policies on the same tasks](../results/complementary/README.md)

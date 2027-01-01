@@ -10,7 +10,8 @@ from pathlib import Path
 HAS_ML = all(find_spec(package) for package in ("torch", "numpy", "sklearn", "scipy"))
 if HAS_ML:
     import torch
-    from benchmark.autoresearch import engine, study, judge, report, participant
+
+    from benchmark.autoresearch import engine, judge, participant, report, study
 
 
 @unittest.skipUnless(HAS_ML, "Requires the optional PyTorch environment")
@@ -136,14 +137,16 @@ class AutoResearch(unittest.TestCase):
 
     def test_catalog_and_saved_results(self):
         files = report.render()
-        self.assertEqual(len(files), 246)
+        pages = {name for name in files if name.endswith(".md")}
+        self.assertEqual(len(pages), 246)
+        self.assertEqual(set(files) - pages, {"interactions/replication.csv"})
         self.assertEqual(
             {
                 p.relative_to(report.ROOT).as_posix()
                 for name in engine.SUITES
                 for p in (report.ROOT / name).rglob("*.md")
             },
-            set(files),
+            pages,
         )
         for filename, text in files.items():
             path = report.ROOT / filename
