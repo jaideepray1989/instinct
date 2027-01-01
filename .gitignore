@@ -10,3 +10,8 @@ build/
 
 # Generated offline manual entry point
 /START.html
+
+# Outputs from the benchmark guide
+/instinct.html
+/sample.html
+/tasks.json

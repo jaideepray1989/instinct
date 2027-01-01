@@ -303,13 +303,17 @@ def summary(card):
     }
 
 
+def quantity(n, unit):
+    return f"{n} {unit}" if n == 1 else f"{n} {unit}s"
+
+
 def render(card):
     report = summary(card)
     agents = card["plan"]["agents"]
     n = len(card["results"])
     scope = "full" if n == len(catalog.read()["tasks"]) else "subset"
     lines = [
-        f"Instinct · {n} tasks ({scope}) · {card['plan']['revision']}",
+        f"Instinct · {quantity(n, 'task')} ({scope}) · {card['plan']['revision']}",
         "Success counts by suite and family. Scored excludes unresolved forecasts.",
         f"{'Suite':<16}{'Scored':>9}" + "".join(f"{a:>12}" for a in agents),
     ]
@@ -328,8 +332,8 @@ def render(card):
     for name, counts in all_tasks["agents"].items():
         extra = counts["discovery_points"]
         lines.append(
-            f"{name}  {counts['confirmed']} confirmed gains, {counts['supported']} supported, "
-            f"{counts['invalid']} invalid edits"
+            f"{name}  {quantity(counts['confirmed'], 'confirmed gain')}, {counts['supported']} supported, "
+            f"{quantity(counts['invalid'], 'invalid edit')}"
             + (f", {extra:.2f} mean Discovery points" if extra is not None else "")
         )
     for name, pair in all_tasks["comparisons"].items():

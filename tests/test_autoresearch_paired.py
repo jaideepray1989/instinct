@@ -88,6 +88,11 @@ class Benchmark(unittest.TestCase):
         self.assertEqual(one.returncode, 0, one.stderr)
         self.assertEqual(json.loads(one.stdout)["edits"], 6)
         self.assertIn("Periodic actuator", json.loads(one.stdout)["title"])
+        brief = command("show", TRANSFER)
+        self.assertIn(
+            "1 supplied trial + 7 edits · 1 workload × 3 refits", brief.stdout
+        )
+        self.assertIn("1 architecture task ·", command("list", "--task", SEARCH).stdout)
         self.assertNotEqual(command("show", "../README.md").returncode, 0)
 
     def test_replay_and_selection_with_no_dependencies(self):
@@ -261,6 +266,7 @@ class Audit(unittest.TestCase):
             card = rounds.execute([TRANSFER], out, 1, agent=path, reviewed=True)
             self.assertEqual(card, cards.read(out / "result.json", verify=True))
             self.assertEqual(card["plan"]["agents"], ["Ada", "Candidate"])
+            self.assertIn("1 task (subset)", cards.render(card))
             self.assertEqual(
                 card["plan"]["candidate_sha256"],
                 hashlib.sha256(path.read_bytes()).hexdigest(),

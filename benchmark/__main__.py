@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .autoresearch import catalog, results_card
+from .autoresearch.results_card import quantity
 from .autoresearch.spec import SUITES
 
 
@@ -90,8 +91,8 @@ def main():
             print(brief["title"])
             print(key, "·", spec["track"], "·", spec["metric"])
             print(
-                f"{spec['prefix']} supplied trials + {spec['edits']} edits · "
-                f"{spec['workloads']} workloads × {spec['refits']} refits"
+                f"{quantity(spec['prefix'], 'supplied trial')} + {spec['edits']} edits · "
+                f"{quantity(spec['workloads'], 'workload')} × {spec['refits']} refits"
             )
             print()
             print(brief["problem"])
@@ -129,7 +130,7 @@ def main():
                     print(json.dumps(tasks, indent=2))
                     return
                 print(
-                    f"{len(keys)} architecture tasks · {sum(x['edits'] for x in tasks.values())} edits per researcher"
+                    f"{quantity(len(keys), 'architecture task')} · {sum(x['edits'] for x in tasks.values())} edits per researcher"
                 )
                 print(
                     f"{'Task':<48} {'Track':<9} {'Metric':<10} Edits   Workloads × refits"

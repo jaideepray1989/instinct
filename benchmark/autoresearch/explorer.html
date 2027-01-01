@@ -252,7 +252,7 @@ function update(){
  if(selected)$("tasks").scrollTop=selected.offsetTop-$("tasks").firstChild.offsetTop;
 }
 $("revision").textContent="Revision "+data.plan.revision.slice(0,9);
-$("scope").textContent=keys.length+" tasks · "+names.length+" researchers · One paired evaluation";
+$("scope").textContent=keys.length+(keys.length===1?" task · ":" tasks · ")+names.length+" researchers · One paired evaluation";
 $("order").textContent=names.join(" / ")+" in column order";
 $("receipt").textContent="Result SHA-256  "+data.sha256;
 for(const [field,n] of [["suite",0],["family",1]]){
