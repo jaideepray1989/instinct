@@ -10,6 +10,8 @@ It also includes [12 harness optimization tasks](../benchmark/harnesses/README.m
 
 ## Get the kit
 
+Use the kit from a passing run on `main` for sharing and evaluation. The kit contains only the reviewed files for that commit, plus `REVISION` and `SHA256SUMS`. Older Git history includes [retired data and evaluator records](release.md#history-and-distribution-scope) outside the current distribution. Third-party content retains its [own terms](../THIRD_PARTY.md).
+
 Build it from a checkout with Python 3.12 or newer and Git.
 
 ```bash

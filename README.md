@@ -14,10 +14,10 @@ The six core suites contain **240 CPU-trainable tasks across seven architecture 
 
 ## Try it without training
 
-Use Python 3.12 or newer. Listing tasks and replaying recorded results need only the standard library.
+Use Python 3.12 or newer. Listing tasks and replaying recorded results need only the standard library. For redistribution, use the [verified benchmark kit](docs/kit.md#get-the-kit). It includes a commit ID and file checksums. The commands below fetch just the current source snapshot.
 
 ```bash
-git clone https://github.com/jaideepray1989/instinct.git
+git clone --branch main --depth 1 --no-tags https://github.com/jaideepray1989/instinct.git
 cd instinct
 python3.12 -m benchmark list --sample
 python3.12 -m benchmark show discovery.tabular.phase-lock

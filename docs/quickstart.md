@@ -15,7 +15,7 @@ The commands use Bash. If you have a ZIP instead of a clone, read [From a downlo
 Clone the repository, install the [pinned packages](../benchmark/autoresearch/requirements.txt) and run the demo. The packages include a CPU build of PyTorch.
 
 ```bash
-git clone https://github.com/jaideepray1989/instinct.git
+git clone --branch main --depth 1 --no-tags https://github.com/jaideepray1989/instinct.git
 cd instinct
 python3.12 -m venv .venv
 source .venv/bin/activate

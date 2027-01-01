@@ -67,6 +67,12 @@ python -m scripts.bundle
 
 The job confirms both workflows and compares every file with your build. It attaches the kit, the PDF and their checksums, then downloads them again to check them. The release stays a draft for your final review. The job never replaces existing files or changes who can see the repository.
 
+## History and distribution scope
+
+The current distribution check and the historical review have different scopes. Run `python -m scripts.check_public` on the shipping commit and verify the extracted kit. The kit contains no Git objects.
+
+A separate audit of history reachable from `09f7e28` found 576 distinct paths excluded by the current distribution policy. They include retired proposal material, previous evaluation records and legacy assets. The same paths were already reachable from the earlier `v0.5.0` tag. A path match flags material for review. A filename alone cannot establish licensing rights or credential exposure. Use a verified kit for redistribution. A shallow clone limits what a reader downloads. It cannot remove files from earlier commits.
+
 ## Before changing visibility
 
 Making a repository public also publishes its past. Review **all** branches, tags, releases, Actions logs, saved artifacts, commit email addresses, issues and pull request attachments. Editing a file on `main` leaves older copies reachable, and GitHub offers a full source download for every tag. The kit's file list has no effect on Git history.
