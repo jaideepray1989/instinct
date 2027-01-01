@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from .data import digest, load_tasks
+from .data import digest, load_tasks, published_research
 
 MODEL = "gpt-6-luna"
 EFFORT = "medium"
@@ -14,6 +14,8 @@ PROMPTS = (
     "Look for an inductive bias that matches the data. Should this change generalize to unseen examples?",
 )
 CACHE = Path(__file__).with_name("rankings.json")
+# Identify the published study by content, including when the cache is copied.
+PUBLISHED_MENUS = "0886dd0a2b73d19587e7efc8b923af86e01c9c0f8f6ae34302aafb145ca6bbf9"
 LETTERS = "ABCDEFGH"
 INSTRUCTION = (
     "You are the architecture researcher. For each independent task rank all the proposed architectures by expected improvement "
@@ -67,11 +69,13 @@ def packets(tasks, problems):
             )
 
 
-def export(folder):
+def export(folder, *, current=False):
     from benchmark.autoresearch.engine import TASKS
 
-    tasks = load_tasks()
+    tasks = load_tasks(current=current)
     problems = {key: TASKS[key].problem for key in tasks}
+    if not current:
+        problems.update({k: row["problem"] for k, row in published_research().items()})
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
     for name, text in packets(tasks, problems):
@@ -94,8 +98,8 @@ def metadata(tasks):
     }
 
 
-def collect(folder, path):
-    tasks = load_tasks()
+def collect(folder, path, *, current=False):
+    tasks = load_tasks(current=current)
     keys = list(tasks)
     orders = {key: [] for key in tasks}
     for p in range(len(PROMPTS)):
@@ -131,10 +135,20 @@ def validate(tasks, orders):
             raise ValueError(f"Invalid action ranking for {key}")
 
 
-def rankings(tasks, path=CACHE):
-    record = json.loads(Path(path).read_text(encoding="utf-8"))
+def _checked(tasks, record):
     orders = record.pop("orders")
     if record != metadata(tasks):
         raise ValueError("Ranking cache and task menus disagree")
     validate(tasks, orders)
     return orders
+
+
+def rankings(tasks, path=CACHE):
+    return _checked(tasks, json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def load(path=CACHE):
+    """Bind ranks to the menu revision they describe, then check the full cache."""
+    record = json.loads(Path(path).read_text(encoding="utf-8"))
+    tasks = load_tasks(current=record["menus"] != PUBLISHED_MENUS)
+    return tasks, _checked(tasks, record)

@@ -17,6 +17,7 @@ from examples.researchers.policies import ada_invent
 
 RESULTS = Path(__file__).resolve().parents[1] / "autoresearch" / "results"
 DISCOVERY = Path(__file__).with_name("discovery.csv")
+ARCHIVE = Path(__file__).with_name("results") / "research-menus.jsonl"
 COLUMNS = ("task_id", "trial", "source_sha256", "elements", "score_209", "score_331")
 COUNTS = {
     "search": 20,
@@ -79,6 +80,11 @@ def _index(rows):
     return result
 
 
+def _configured(config, size, scores):
+    text = ", ".join(f"{k}={config[k]}" for k in sorted(config))
+    return Option({"config": config}, text, size, tuple(scores))
+
+
 def _option(row):
     """Retain architecture and seed scores only, dropping labels and selections."""
     if "error" in row:
@@ -93,12 +99,22 @@ def _option(row):
     ):
         raise ValueError("Inconsistent validation record")
     candidate = row["candidate"]
-    if "config" in candidate:
-        config = candidate["config"]
-        text = ", ".join(f"{k}={config[k]}" for k in sorted(config))
-    else:
-        text = row["hypothesis"]
-    return Option(candidate, text, v["parameters"] + v["buffers"], scores)
+    size = v["parameters"] + v["buffers"]
+    if set(candidate) == {"config"}:
+        return _configured(candidate["config"], size, scores)
+    return Option(candidate, row["hypothesis"], size, scores)
+
+
+def published_research():
+    """Original Diagnosis and Interactions inputs from 0669fbf, before recalibration."""
+    with ARCHIVE.open(encoding="utf-8") as stream:
+        rows = list(map(json.loads, stream))
+    if (
+        digest(rows)
+        != "2a192bb46dd5c80204af7a52dea57c49192e8da53c90f28b335dc934fc42aaef"
+    ):
+        raise ValueError("Changed published harness inputs")
+    return _index(rows)
 
 
 def _discovery():
@@ -151,7 +167,7 @@ def _discovery():
         raise ValueError("Unexpected Discovery tasks")
 
 
-def _menus():
+def _menus(archived):
     prefixes = _index(_read("plateaus"))
     for session in _read("search"):
         key = session["task"]
@@ -170,6 +186,17 @@ def _menus():
             if len(prior) != 4 or len(edits) != 4:
                 raise ValueError(f"Incomplete Plateau history for {key}")
         yield key, _option(base), list(map(_option, edits))
+
+    yield from _discovery()
+
+    if archived:
+        for key, row in archived.items():
+            yield (
+                key,
+                _configured(**row["base"]),
+                [_configured(**option) for option in row["options"]],
+            )
+        return
 
     for record in _read("diagnosis-ablations"):
         options = {
@@ -193,16 +220,16 @@ def _menus():
                 raise ValueError(f"Incomplete factorial design for {run['task']}")
             yield run["task"], _option(trials[0]), list(map(_option, trials[1:]))
 
-    yield from _discovery()
 
-
-def load_tasks() -> dict[str, Task]:
-    """Return the 240 menus in task order, with no encoded trial order."""
+def load_tasks(*, current=False) -> dict[str, Task]:
+    """Use the published menus by default. Fresh refits require the current registry."""
+    archived = {} if current else published_research()
     metadata = _index(
         row for name in ("refits", "research-refits") for row in _read(name)
     )
+    metadata.update(archived)
     tasks = {}
-    for key, base, options in _menus():
+    for key, base, options in _menus(archived):
         row = metadata[key]
         if row["track"] not in {"perf", "quality"} or row["metric"] not in {
             "ndcg@10",

@@ -8,6 +8,7 @@ from importlib.util import find_spec
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from benchmark.harness import data, evolution, policy, prepare, ranking, refit
 
@@ -38,15 +39,53 @@ class Harness(unittest.TestCase):
 
     @unittest.skipUnless(HAS_ML, "Requires task descriptions from the CPU registry")
     def test_rankings_match_the_published_model_inputs(self):
-        from benchmark.autoresearch.engine import TASKS
-
-        problems = {key: TASKS[key].problem for key in self.tasks}
-        inputs = dict(ranking.packets(self.tasks, problems))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "packets"
+            ranking.export(root)
+            inputs = {
+                path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
+                for path in root.glob("p*/*.txt")
+            }
+            live = Path(tmp) / "current"
+            ranking.export(live, current=True)
+            self.assertNotEqual(
+                inputs["p0/01.txt"], (live / "p0/01.txt").read_text(encoding="utf-8")
+            )
         # A change to a question, including its task description, needs new ranks.
         self.assertEqual(
             data.digest(inputs),
             "0c7fd2cb5ef9dce9e65efdf353c6707a1914d345ee42e7f642175c8101d56eee",
         )
+
+    def test_published_inputs_are_sealed_and_separate_from_fresh_refits(self):
+        current = data.load_tasks(current=True)
+        self.assertEqual(current.keys(), self.tasks.keys())
+        with self.assertRaisesRegex(ValueError, "menus disagree"):
+            ranking.rankings(current)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "menus.jsonl"
+            rows = list(data.published_research().values())
+            key = rows[0]["task"]
+            rows[0]["base"]["scores"][0] += 1
+            path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+            with (
+                patch.object(data, "ARCHIVE", path),
+                self.assertRaisesRegex(ValueError, "Changed published"),
+            ):
+                data.load_tasks()
+            out = Path(tmp) / "refits"
+            with self.assertRaisesRegex(ValueError, "--current"):
+                refit.refit({key: {"base": 0}}, out, tasks=self.tasks)
+            self.assertFalse(out.exists())
+
+    @unittest.skipUnless(HAS_ML, "Requires the CPU benchmark dependencies")
+    def test_current_interaction_uses_three_paired_harness_fits(self):
+        key = "interactions.dnn.playbook-scale"
+        tasks = data.load_tasks(current=True)
+        with TemporaryDirectory() as tmp:
+            packs = refit.refit({key: {"a": 1}}, Path(tmp) / "test", tasks=tasks)[key]
+            self.assertEqual(len(packs), 1)
+            self.assertEqual({k: len(v) for k, v in packs[0].items()}, {"0": 3, "1": 3})
 
     def test_luna_response_round_trip_and_missing_row(self):
         with TemporaryDirectory() as tmp:

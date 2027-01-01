@@ -117,12 +117,12 @@ python -m benchmark.harnesses run --task compression-gate --out "$work/one" --wo
 python -m benchmark.harnesses replay --folder "$work/one"
 ```
 
-Omit `--task` for all six architecture harnesses. Use `--track oss` for the separate [tool-use track](oss/README.md), which needs no CPU refits. To separate optimization and evaluation, use these commands.
+The published study uses the [original architecture menus](../harness/README.md#try-the-benchmark). Compression uses unchanged menus, so the example above can reuse its rankings. For all six harnesses, including the recalibrated Diagnosis and Interactions tasks, [collect current rankings](../harness/README.md#collect-new-luna-responses) in `$work/rankings.json` first. Pass that same cache through optimization, evaluation and replay.
 
 ```bash
-python -m benchmark.harnesses optimize --out "$work/all" --workers 4
-python -m benchmark.harnesses refit --folder "$work/all" --workers 4
-python -m benchmark.harnesses replay --folder "$work/all"
+python -m benchmark.harnesses optimize --cache "$work/rankings.json" --out "$work/all" --workers 4
+python -m benchmark.harnesses refit --cache "$work/rankings.json" --folder "$work/all" --workers 4
+python -m benchmark.harnesses replay --cache "$work/rankings.json" --folder "$work/all"
 ```
 
 Keep `private-panels/` on the evaluator machine. Only `plan.json` and `panels.json` are required for replay. Fresh evaluation samples new private data and can change the scores.

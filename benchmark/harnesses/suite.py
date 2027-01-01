@@ -129,9 +129,8 @@ class Suite:
     def execute(self, task, key, candidate):
         return evaluation.execute(task, self.episodes[key], self.orders[key], candidate)
 
-    def __init__(self):
-        self.episodes = data.load_tasks()
-        self.orders = ranking.rankings(self.episodes)
+    def __init__(self, cache=ranking.CACHE):
+        self.episodes, self.orders = ranking.load(cache)
         self.folds = split.partition(self.episodes)
 
     def examples(self, task):

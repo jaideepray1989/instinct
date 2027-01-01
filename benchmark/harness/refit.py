@@ -69,6 +69,10 @@ def _score(key, models, *, root, packs):
 
     results = []
     for test, seeds, _ in draws:
+        if task.suite == "interactions":
+            # private_data verified the complete factorial pack. The harness
+            # protocol uses a fixed three paired fits for every menu.
+            seeds = seeds[:3]
         if len(seeds) != 3 or len(set(seeds)) != 3:
             raise ValueError(f"Expected three paired seeds for {key}")
         scores = {}
@@ -82,7 +86,9 @@ def _score(key, models, *, root, packs):
     return results
 
 
-def refit(picks: dict[str, dict[str, int]], out: Path, workers: int = 1) -> dict:
+def refit(
+    picks: dict[str, dict[str, int]], out: Path, workers: int = 1, *, tasks=None
+) -> dict:
     """Return task -> packs -> string menu index -> three matched measurements.
 
     A pick of zero keeps the incumbent. Use a new private directory for every
@@ -93,7 +99,15 @@ def refit(picks: dict[str, dict[str, int]], out: Path, workers: int = 1) -> dict
     out = Path(out).expanduser().resolve()
     if out.is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError("Use a private output directory outside the checkout")
-    models = _models(picks, data.load_tasks())
+    current = data.load_tasks(current=True)
+    models = _models(picks, current)
+    if tasks is None:
+        tasks = data.load_tasks()
+    if any(tasks[key] != current[key] for key in models):
+        raise ValueError(
+            "Published menus differ from the current evaluator. Use benchmark.harness "
+            "export and collect with --current, then optimize with the new --cache."
+        )
 
     from benchmark.autoresearch import engine, judge
 

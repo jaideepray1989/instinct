@@ -182,12 +182,15 @@ def test_keys(traces):
     return sorted({key for rows in traces.values() for key in rows["starter"]})
 
 
-def measure(folder, workers):
+def measure(folder, workers, *, suite=None):
     """All arms are measured, so new submitted artifacts can use the same panels."""
-    suite = Suite()
+    if suite is None:
+        suite = Suite()
     _, traces = frozen(suite, folder)
     panels = split.panels(suite.episodes, test_keys(traces))
-    m = refit.refit(panels, Path(folder) / "private-panels", workers)
+    m = refit.refit(
+        panels, Path(folder) / "private-panels", workers, tasks=suite.episodes
+    )
     _write(
         Path(folder) / "panels.json",
         {"panels": data.digest(panels), "measurements": m, "digest": data.digest(m)},
@@ -226,8 +229,9 @@ def score(suite, task, traces, panels):
     }
 
 
-def replay(folder=RESULTS):
-    suite = Suite()
+def replay(folder=RESULTS, *, suite=None):
+    if suite is None:
+        suite = Suite()
     plan, traces = frozen(suite, folder)
     if (
         Path(folder).resolve() == RESULTS.resolve()

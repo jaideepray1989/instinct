@@ -83,12 +83,12 @@ def load(folder=RESULTS, cache=ranking.CACHE):
     folder = Path(folder)
     plan = json.loads((folder / "plan.json").read_text())
     refits = json.loads((folder / "refits.json").read_text())
-    tasks = data.load_tasks()
+    tasks, orders = ranking.load(cache)
     if folder.resolve() == RESULTS.resolve() and set(plan["families"]) != {
         t.family for t in tasks.values()
     }:
         raise ValueError("Incomplete published benchmark")
-    picks = experiment.decisions(plan, tasks, ranking.rankings(tasks, cache))
+    picks = experiment.decisions(plan, tasks, orders)
     if data.digest(picks) != plan["lock"] or refits["lock"] != plan["lock"]:
         raise ValueError("Different selection locks")
     if data.digest(refits["measurements"]) != refits["digest"]:

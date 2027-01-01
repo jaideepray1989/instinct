@@ -3,16 +3,15 @@
 import argparse
 from pathlib import Path
 
-from . import data, experiment, policy, ranking, report
+from . import experiment, policy, ranking, report
 
 
 def inspect(plan, rows, key, seed, cache):
     """Print the actual two calls from each harness, including the discarded probes."""
     if key not in rows:
         raise ValueError(f"Task is outside this run: {key}")
-    tasks = data.load_tasks()
+    tasks, orders = ranking.load(cache)
     task = tasks[key]
-    orders = ranking.rankings(tasks, cache)
     fold = next(
         f for f in plan["folds"] if f["family"] == task.family and f["seed"] == seed
     )
@@ -71,6 +70,12 @@ def main():
             p.add_argument(
                 "--family", help="test a single held-out family, e.g. tabular"
             )
+        if action in ("export", "collect"):
+            p.add_argument(
+                "--current",
+                action="store_true",
+                help="use the recalibrated architecture tasks for fresh refits",
+            )
         if action == "collect":
             p.add_argument("--responses", type=Path, required=True)
         if action in ("run", "optimize", "refit"):
@@ -96,10 +101,10 @@ def main():
         if getattr(args, "workers", 1) < 1:
             parser.error("workers must be positive")
         if args.action == "export":
-            ranking.export(args.out)
+            ranking.export(args.out, current=args.current)
             return
         if args.action == "collect":
-            ranking.collect(args.responses, args.out)
+            ranking.collect(args.responses, args.out, current=args.current)
             return
         if args.action in ("optimize", "run"):
             experiment.fit(args.out, args.workers, args.family, args.cache)

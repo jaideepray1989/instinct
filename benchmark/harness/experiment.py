@@ -35,8 +35,7 @@ def fit_fold(job):
     from . import google
 
     family, seed, cache, root = job
-    tasks = data.load_tasks()
-    orders = ranking.rankings(tasks, cache)
+    tasks, orders = ranking.load(cache)
     train, dev, test = split(tasks, family, seed)
 
     def run(key, candidate):
@@ -172,8 +171,7 @@ def fit(root, workers=1, family=None, cache=ranking.CACHE):
         raise ValueError(
             "Use a positive worker count and a new folder outside the checkout"
         )
-    tasks = data.load_tasks()
-    orders = ranking.rankings(tasks, cache)
+    tasks, orders = ranking.load(cache)
     families = sorted({t.family for t in tasks.values()})
     if family:
         if family not in families:
@@ -205,12 +203,12 @@ def score(root, workers=1, cache=ranking.CACHE):
     from .refit import refit
 
     root = Path(root)
-    tasks = data.load_tasks()
+    tasks, orders = ranking.load(cache)
     plan = json.loads((root / "plan.json").read_text())
-    picks = decisions(plan, tasks, ranking.rankings(tasks, cache))
+    picks = decisions(plan, tasks, orders)
     if plan["lock"] != data.digest(picks):
         raise ValueError("Changed model selections")
-    measurements = refit(picks, root / "evaluator", workers)
+    measurements = refit(picks, root / "evaluator", workers, tasks=tasks)
     save(
         root / "refits.json",
         {

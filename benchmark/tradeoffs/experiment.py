@@ -174,12 +174,13 @@ def search(packets, output, workers):
 
 
 def score(packets, output, workers, expected):
-    import numpy as np
-
     rows = read(output / "locks.jsonl")
     if digest(rows) != expected:
         raise ValueError("Expected a matching validation commitment")
     check(rows)
+
+    import numpy as np
+
     tasks = {t.name: t for t in TASKS}
     jobs = [(packets, tasks[r["task"]], r) for r in rows]
     records = []

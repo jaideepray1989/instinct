@@ -233,7 +233,10 @@ class Protocol(unittest.TestCase):
         bad[0]["locks"]["ranked"][0]["mix"] = -1
         with self.assertRaisesRegex(ValueError, "validation lock"):
             experiment.check(bad)
-        with self.assertRaisesRegex(ValueError, "commitment"):
+        with (
+            patch.dict("sys.modules", {"numpy": None}),
+            self.assertRaisesRegex(ValueError, "commitment"),
+        ):
             experiment.score(Path("."), RESULTS, 1, "incorrect")
         outcomes[0]["test"]["ranked"][0][0] = -1
         with (

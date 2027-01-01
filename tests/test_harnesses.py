@@ -8,7 +8,7 @@ from importlib.util import find_spec
 from itertools import product
 from pathlib import Path
 
-from benchmark.harness import data
+from benchmark.harness import data, ranking
 from benchmark.harnesses import evaluation as ev
 from benchmark.harnesses import experiment as exp
 from benchmark.harnesses import report, split
@@ -19,6 +19,25 @@ class HarnessTasks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.s = Suite()
+
+    def test_current_cache_uses_current_menus_in_both_studies(self):
+        current = data.load_tasks(current=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Synthetic permutations check the binding without any new model calls.
+            lines = [
+                f"{i:03d} {ranking.LETTERS[: len(task.options)]}"
+                for i, task in enumerate(current.values(), 1)
+            ]
+            for p in range(len(ranking.PROMPTS)):
+                (root / f"p{p}.txt").write_text("\n".join(lines))
+            cache = root / "cache.json"
+            ranking.collect(root, cache, current=True)
+            suite = Suite(cache)
+            self.assertEqual(suite.episodes, current)
+            self.assertEqual(suite.orders, ranking.rankings(current, cache))
+            with self.assertRaisesRegex(ValueError, "inputs changed"):
+                exp.replay(suite=suite)
 
     def test_one_job_per_task(self):
         self.assertEqual(len(CATALOG), 6)

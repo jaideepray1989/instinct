@@ -159,7 +159,11 @@ def run(args):
         track = "oss" if runs.keys() <= oss.CATALOG.keys() else "architecture"
     cache = getattr(args, "cache", None)
     initial_cache = getattr(args, "initial_cache", None)
-    if initial_cache and (panel is not resilience or not cache):
+    if initial_cache and (
+        (track != "oss" and args.action != "headroom")
+        or panel is not resilience
+        or not cache
+    ):
         raise ValueError("--initial-cache requires a matching resilience --cache")
     options = {}
     if cache:
@@ -177,10 +181,8 @@ def run(args):
         for name, n, start, best, count in oss.headroom(suite):
             print(f"{name:<22} {start:>9}/{n:<2} {best:>6}/{n:<2} {count:>31}")
         return
-    if cache and track != "oss":
-        raise ValueError(
-            "Use --track oss or an OSS task for a custom tool response cache"
-        )
+    if cache and not track and args.action == "replay":
+        raise ValueError("Choose a track when replaying with a custom cache")
     if args.action == "replay" and not track:
         print("Architecture research")
         print(render(exp.replay()))
@@ -230,7 +232,7 @@ def run(args):
             return
         args.folder = args.out
     if args.action in ("refit", "run") and not is_oss:
-        exp.measure(args.folder, args.workers)
+        exp.measure(args.folder, args.workers, suite=make_suite())
     if args.action in ("export", "score", "inspect"):
         task = catalog[args.task]
         suite = make_suite()
@@ -267,7 +269,7 @@ def run(args):
         print(f"OSS tool use · {difficulty or DEFAULT_OSS}")
         print(render(panel.replay(args.folder, suite), model=suite.model))
     else:
-        print(render(exp.replay(args.folder)))
+        print(render(exp.replay(args.folder, suite=make_suite())))
 
 
 def main():
@@ -303,8 +305,11 @@ def main():
                 choices=TRACKS,
                 help="Defaults to both for list/replay and architecture for run/optimize",
             )
+        if name not in ("list", "show"):
+            p.add_argument(
+                "--cache", type=Path, help="Architecture rankings or OSS response cache"
+            )
         if name not in ("list", "refit", "show"):
-            p.add_argument("--cache", type=Path, help="Alternate OSS response cache")
             p.add_argument(
                 "--initial-cache",
                 type=Path,

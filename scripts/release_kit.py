@@ -54,7 +54,7 @@ INCLUDE = {
         README.md __init__.py __main__.py data.py discovery.csv evolution.py experiment.py
         google.py policy.py prepare.py ranking.py rankings.json refit.py report.py requirements.txt
     """,
-    "benchmark/harness/results/": "paired.csv plan.json refits.json",
+    "benchmark/harness/results/": "paired.csv plan.json refits.json research-menus.jsonl",
     "benchmark/harnesses/": """
         README.md __init__.py __main__.py evaluation.py experiment.py fit.py
         report.py review.py split.py splits.json suite.py workflows.py

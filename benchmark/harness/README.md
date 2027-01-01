@@ -17,6 +17,8 @@ python -m benchmark.harness inspect --task search.dnn.bundle --seed 17
 
 Each method in `inspect` shows the prompt, tool rule and two measured probes. Index 0 keeps the incumbent. The `inv1` and `dom1` blocks show Harness²'s intermediate proposals. The evaluator scores only the final choices and the prespecified controls.
 
+**Which task revision is this?** Both architecture harness studies use the menus that Luna saw before Diagnosis and Interactions were recalibrated. The [90 archived inputs](results/research-menus.jsonl) come from [commit 0669fbf](https://github.com/jaideepray1989/instinct/tree/0669fbf0fc9d83e8b56590858b132bfc348c2b16). Each row preserves the problem, objective, configurations, element counts and validation scores at seeds 209 and 331. The other 150 menus still use the shared records. Replay verifies the menu and decision hashes. The published scores describe that original study.
+
 ## Results with GPT-6 Luna
 
 **Harness² confirmed 57.22% of tasks, compared with 50.69% for GEPA.** Harness² spent four times as many probes on each test task. A fixed portfolio using the same eight test probes reached 60.42%, the best result in this comparison.
@@ -51,7 +53,7 @@ On [search.dnn.bundle](../autoresearch/search/quality/dnn/bundle.md) in order 17
 
 ## Run a fresh comparison
 
-Use Python 3.12 on Linux x86-64. The default run reads the saved language model rankings and uses both upstream optimizers. It needs no model API key. For a quicker first run, add `--family tabular` to hold out just the 26 tabular tasks.
+Use Python 3.12 on Linux x86-64. To repeat both optimizer searches on the published inputs, run the commands below. This needs no model API key. For a quicker first run, add `--family tabular` to hold out just the 26 tabular tasks.
 
 ```bash
 python3.12 -m venv .venv
@@ -59,11 +61,12 @@ source .venv/bin/activate
 python -m pip install -r benchmark/harness/requirements.txt
 python -m pip install -r benchmark/autoresearch/requirements.txt
 work=$(mktemp -d)
-python -m benchmark.harness run --out "$work/study" --workers 4
-python -m benchmark.harness replay --folder "$work/study"
+python -m benchmark.harness optimize --out "$work/study" --workers 4
 ```
 
-To separate optimization from judging, run `python -m benchmark.harness optimize --out "$work/new" --workers 4` with only the harness dependencies, then `python -m benchmark.harness refit --folder "$work/new" --workers 4` with the CPU dependencies. A full run uses 21 independent optimization streams and retrains each unique locked model. Keep run directories outside the checkout. They contain evaluator-only workloads and seeds. Share only `plan.json` and `refits.json`.
+For fresh held-out fits on recalibrated tasks, [collect new Luna responses](#collect-new-luna-responses) first. A menu index can refer to a different architecture after recalibration, so the evaluator rejects mismatched menus before training. To reproduce the entire original protocol with new private draws, run `python -m benchmark.harness run` from the original revision linked above.
+
+A full run uses 21 independent optimization streams and retrains each unique locked model. Keep run directories outside the checkout. They contain evaluator-only workloads and seeds. Share only the ranking cache, `plan.json` and `refits.json`.
 
 ## What changes
 
@@ -108,25 +111,27 @@ This success rate is specific to the architecture selection study. The three ord
 
 ## Collect new Luna responses
 
-The default run reuses published preferences. To collect your own, first export just the blind text packets with the CPU dependencies installed.
+Use `--current` for both export and collection to evaluate today's architecture tasks. Omit it from both commands to regenerate the published prompts and rankings. The blind text export requires the CPU dependencies.
 
 ```bash
-python -m benchmark.harness export --out "$work/inputs"
+python -m benchmark.harness export --current --out "$work/inputs"
 mkdir "$work/answers"
 ```
 
 Use four separate GPT-6 Luna sessions at medium reasoning effort. For session `p0`, present `inputs/p0/01.txt` through `20.txt` one at a time in order. Give the researcher access only to the text in those packets. Concatenate its lines in `answers/p0.txt`. Repeat with `p1`, `p2` and `p3`. Each task number must appear exactly once per file, followed by a permutation of its option letters. If the model repeats or omits a letter, ask it to correct that ranking using the same packet, without score feedback.
 
 ```bash
-python -m benchmark.harness collect --responses "$work/answers" --out "$work/rankings.json"
+python -m benchmark.harness collect --current --responses "$work/answers" --out "$work/rankings.json"
 python -m benchmark.harness run --cache "$work/rankings.json" --out "$work/new-study" --workers 4
 python -m benchmark.harness replay --cache "$work/rankings.json" --folder "$work/new-study"
 ```
+
+To separate optimization from judging, pass the same `--cache` to `optimize` and `refit`. The harness uses three paired fits per model, taking the first three seeds in the verified Interactions pack. The separate factorial benchmark uses all 24.
 
 Separately, `python -m benchmark.harness.prepare --out "$work/discovery.csv"` retrains the 300 Discovery variants on the two public validation seeds for auditing. CPU differences may affect the last digits.
 
 To test a different prompt, change the text in `ranking.PROMPTS` and rebuild the ranking cache for a new run. To change a tool strategy, update `policy.TOOLS` and its implementation in `follow_up` together. Keep each action inside the same two-probe budget. The scorer accepts only indices into reviewed model menus. Keep untrusted submissions out of the evaluator process. See the [security guide](../../SECURITY.md).
 
-The [paired CSV](results/paired.csv) lists every choice and outcome by task and order. Prompt and tool indices refer to the table above. Export a new run with `python -m benchmark.harness replay --folder "$work/study" --csv "$work/paired.csv"`.
+The [paired CSV](results/paired.csv) lists every choice and outcome by task and order. Prompt and tool indices refer to the table above. Export a new run with `python -m benchmark.harness replay --cache "$work/rankings.json" --folder "$work/new-study" --csv "$work/paired.csv"`.
 
 The [optimization record](results/plan.json) contains the selected policies, development curves and lock. The [raw paired measurements](results/refits.json) contain scores only. Replay reconstructs the tool decisions and checks development scores, budgets and locks. Run `optimize` to repeat the actual optimizer searches.
