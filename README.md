@@ -117,6 +117,8 @@ Follow the [evaluator guide](docs/evaluation.md). Two rules keep the results tru
 
 The [scoring rules](benchmark/autoresearch/SCORING.md) define every threshold.
 
+**Does the improvement transfer to Kaggle competitions?** [Run MLE-bench Lite](docs/mlebench-lite.md) to compare two agents on 22 competitions or grade saved predictions with OpenAI's local grader. Report the medal rate separately from Instinct's architecture score.
+
 ## Does memory improve the next experiment?
 
 [Ranked memory](docs/ranked-memory.md) uses both opening plans to find paper mechanisms, then saves the resulting architectures for the sixth experiment. Follow the diagrams, run the [offline FiLM example](examples/researchers/ranked_demo.py) or [check all 108 candidate outcomes](docs/ranked-memory.md#what-the-35-task-study-measured). The [agent guide](examples/researchers/AGENT.md) covers alternative policies, including intervention after a plateau.

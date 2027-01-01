@@ -178,6 +178,8 @@ The [leaderboard](../LEADERBOARD.md) provides context. In the published round, H
 
 Keep the 56 Heuristic Learning targets, 24 Ranking Tradeoffs, 12 Harness Optimization tasks and 178 Research Proposals separate from the 240-task architecture score. Use those extensions only for capabilities your agent actually supports.
 
+For an external check, [compare the original and improved agents on MLE-bench Lite](mlebench-lite.md). Freeze both versions before running the competitions. Report the change in medal rate separately and disclose any overlap with development tasks.
+
 ## Worked example from the trusted adapter
 
 The evaluator ran the unchanged [example researcher](../examples/researcher.py) as Candidate against Ada. Both are Python scripts. This 12-task round took about 2 min 17 s with four CPU workers.

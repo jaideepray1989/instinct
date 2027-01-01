@@ -146,7 +146,7 @@ INCLUDE = {
     """,
     "docs/": """
         agent-evaluation.md architecture-example.md assistant.md benchmark.md evaluation.md github-settings.md index.md
-        instinct-report.pdf kit.md quickstart.md ranked-memory.md release.md requirements.txt results.md
+        instinct-report.pdf kit.md mlebench-lite.md quickstart.md ranked-memory.md release.md requirements.txt results.md
         technical-report.md
     """,
     "docs/figures/": """
@@ -357,7 +357,7 @@ INCLUDE = {
     """,
     "scripts/": """
         build_manual.py bundle.py check_distribution.py check_docs.py check_public.py
-        configure_github.py leaderboard.py release_kit.py render_docs.py scorecard.py
+        configure_github.py leaderboard.py mlebench_lite.py release_kit.py render_docs.py scorecard.py
         unified_scorecard.py utility_scorecard.py validate_oss.py verify_architectures.py
     """,
     "tests/": """
@@ -389,7 +389,7 @@ INCLUDE = {
         test_harnesses_resilience_policy.py test_harnesses_review.py test_knowledge.py test_heuristics.py
         test_heuristic_memory.py
         test_leaderboard.py test_matched_library_results.py test_matched_researcher.py
-        test_mechanisms.py test_memory.py test_memory_diagnostic.py test_operator_transfer.py
+        test_mechanisms.py test_memory.py test_memory_diagnostic.py test_mlebench_lite.py test_operator_transfer.py
         test_paired_design.py test_proposals.py test_proposals_pages.py test_rank_calibration.py
         test_rank_layers.py test_rank_layers_dnn.py test_rank_layers_gr.py
         test_rank_layers_results.py test_ranked_memory_results.py test_ranked_replication.py
