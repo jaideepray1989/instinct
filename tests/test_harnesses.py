@@ -4,7 +4,6 @@ import json
 import tempfile
 import unittest
 from dataclasses import replace
-from importlib.util import find_spec
 from itertools import product
 from pathlib import Path
 
@@ -47,20 +46,15 @@ class HarnessTasks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ev.feedback(self.s, t)(next(iter(test)), t.starter)
 
-    @unittest.skipUnless(
-        find_spec("torch") and find_spec("sklearn"), "CPU benchmark dependencies"
-    )
     def test_split_rebuild_and_protocol_grouping(self):
-        from benchmark.autoresearch import interactions
 
         self.assertEqual(split.generate(self.s.episodes), self.s.folds)
         fold = {k: part for part, keys in self.s.folds.items() for k in keys}
         shared = 0
-        for task in interactions.TASKS:
-            origin = interactions._DATASETS[interactions._BY_SLUG[task.slug].dataset][0]
-            if origin.id in fold:
+        for key, origin in data.load_sources().items():
+            if origin in fold:
                 shared += 1
-                self.assertEqual(fold[task.id], fold[origin.id])
+                self.assertEqual(fold[key], fold[origin])
         self.assertEqual(shared, 38)
 
     def test_all_programs_obey_budgets_and_cannot_see_targets(self):

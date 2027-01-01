@@ -9,14 +9,20 @@ import hashlib
 import json
 import math
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from statistics import mean
 
-from examples.researchers.policies import ada_invent
-
 RESULTS = Path(__file__).resolve().parents[1] / "autoresearch" / "results"
 DISCOVERY = Path(__file__).with_name("discovery.csv")
+PUBLISHED = Path(__file__).with_name("published")
+PUBLISHED_REVISION = "0669fbf0fc9d83e8b56590858b132bfc348c2b16"
+# This is the original plan's menu commitment, not a digest of revised data.
+PUBLISHED_MENU_DIGEST = "d0c994d4c1118312bd0e35ea9bcf4fe0a2e14f092ed046c861533f0c5c2a9fe2"
+PUBLISHED_PROBLEMS_DIGEST = "090ae5e362a942d266fd09b7edefd13dacc807b6d72aa785da97b4bfc2ac926f"
+PUBLISHED_SOURCES_DIGEST = "5931d52fc2810719451b45fb58234e0588e2ce8b25b6082234c573242fa7f1cb"
+PUBLISHED_PROTOCOLS_DIGEST = "185ec1687891f8434056baf771434b03a8fa2eb76c7a79549faefd11a05aac63"
+FAMILIES = ("dnn", "gr", "sets", "slm", "tabular", "temporal", "vision")
 COLUMNS = ("task_id", "trial", "source_sha256", "elements", "score_209", "score_331")
 COUNTS = {
     "search": 20,
@@ -102,6 +108,8 @@ def _option(row):
 
 
 def _discovery():
+    from examples.researchers.policies import ada_invent
+
     # The six variants exist before Ada orders them using validation feedback.
     # Regenerate the templates directly, excluding the score-dependent goal.
     with DISCOVERY.open(encoding="utf-8", newline="") as stream:
@@ -196,8 +204,8 @@ def _menus():
     yield from _discovery()
 
 
-def load_tasks() -> dict[str, Task]:
-    """Return the 240 menus in task order, with no encoded trial order."""
+def load_current_tasks() -> dict[str, Task]:
+    """Build menus from the current AutoResearch validation results."""
     metadata = _index(
         row for name in ("refits", "research-refits") for row in _read(name)
     )
@@ -222,3 +230,72 @@ def load_tasks() -> dict[str, Task]:
     ):
         raise ValueError("Incomplete architecture suite")
     return dict(sorted(tasks.items()))
+
+
+def load_tasks() -> dict[str, Task]:
+    """Load exactly the menu/validation inputs used by both published studies.
+
+    AutoResearch is a moving upstream benchmark. Its recalibrations must not
+    silently change the meaning of frozen Luna responses or selection locks.
+    """
+    tasks = {}
+
+    def option(row):
+        return Option(**{**row, "scores": tuple(row["scores"])})
+
+    for family in FAMILIES:
+        with (PUBLISHED / f"{family}.jsonl").open(encoding="utf-8") as stream:
+            for row in map(json.loads, stream):
+                task = Task(
+                    **{
+                        **row,
+                        "base": option(row["base"]),
+                        "options": tuple(map(option, row["options"])),
+                    }
+                )
+                if task.id in tasks or task.family != family:
+                    raise ValueError(f"Duplicate or misplaced published task {task.id}")
+                tasks[task.id] = task
+    if digest({key: asdict(task) for key, task in tasks.items()}) != PUBLISHED_MENU_DIGEST:
+        raise ValueError("Published architecture menus or validation scores changed")
+    return dict(sorted(tasks.items()))
+
+
+def load_problems():
+    """The exact blind problem descriptions used for the recorded Luna rankings."""
+    problems = json.loads((PUBLISHED / "problems.json").read_text(encoding="utf-8"))
+    if digest(problems) != PUBLISHED_PROBLEMS_DIGEST:
+        raise ValueError("Published blind problem descriptions changed")
+    return problems
+
+
+def load_sources():
+    """Map archived interaction tasks to their original shared workloads."""
+    sources = json.loads((PUBLISHED / "sources.json").read_text(encoding="utf-8"))
+    if digest(sources) != PUBLISHED_SOURCES_DIGEST:
+        raise ValueError("Published interaction workload groups changed")
+    return sources
+
+
+def require_current(picks, tasks):
+    """Never refit old menu indices against changed upstream model protocols."""
+    current = load_current_tasks()
+    changed = sorted(key for key in picks if current.get(key) != tasks[key])
+    if not changed:
+        # A menu can be identical even after evaluator source changes. Bind
+        # fresh refits to the original protocol, not just matching indices.
+        from benchmark.autoresearch.engine import TASKS
+        from benchmark.autoresearch.study import fingerprint
+
+        protocols = json.loads((PUBLISHED / "protocols.json").read_text(encoding="utf-8"))
+        if digest(protocols) != PUBLISHED_PROTOCOLS_DIGEST:
+            raise ValueError("Published evaluator protocol commitments changed")
+        changed = sorted(
+            key for key in picks if fingerprint(TASKS[key]) != protocols[key]
+        )
+    if changed:
+        raise ValueError(
+            "Cannot refit published menus on changed AutoResearch inputs or protocols "
+            f"({len(changed)} tasks, first: {changed[0]}). "
+            f"Use source revision {PUBLISHED_REVISION} for fresh refits of this study."
+        )

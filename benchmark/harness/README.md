@@ -15,6 +15,8 @@ python -m benchmark.harness replay
 python -m benchmark.harness inspect --task search.dnn.bundle --seed 17
 ```
 
+The [published input snapshot](published/) freezes all 240 menus, their two-seed validation measurements, blind problem descriptions, and evaluator protocol commitments at source revision `0669fbf0fc9d83e8b56590858b132bfc348c2b16`. Both architecture-harness studies use it, independent of later AutoResearch recalibrations. The existing rankings, optimization locks, paired outcomes and report are unchanged. The snapshot is verified against the original plan menu hash and model-input packet hash.
+
 Each method in `inspect` shows the prompt, tool rule and two measured probes. Index 0 keeps the incumbent. The `inv1` and `dom1` blocks show Harness²'s intermediate proposals. The evaluator scores only the final choices and the prespecified controls.
 
 ## Results with GPT-6 Luna
@@ -108,7 +110,7 @@ This success rate is specific to the architecture selection study. The three ord
 
 ## Collect new Luna responses
 
-The default run reuses published preferences. To collect your own, first export just the blind text packets with the CPU dependencies installed.
+The default optimizer reuses published preferences. To collect your own for the historical study, first export just the blind text packets from the frozen snapshot; no ML dependencies are needed.
 
 ```bash
 python -m benchmark.harness export --out "$work/inputs"
@@ -119,9 +121,12 @@ Use four separate GPT-6 Luna sessions at medium reasoning effort. For session `p
 
 ```bash
 python -m benchmark.harness collect --responses "$work/answers" --out "$work/rankings.json"
-python -m benchmark.harness run --cache "$work/rankings.json" --out "$work/new-study" --workers 4
-python -m benchmark.harness replay --cache "$work/rankings.json" --folder "$work/new-study"
+python -m benchmark.harness optimize --cache "$work/rankings.json" --out "$work/new-study" --workers 4
 ```
+
+Fresh refits of this historical study need the original evaluator, including its data generators and three-seed protocol. Check out `{rev}` in a separate worktree, install the pinned requirements there and run `python -m benchmark.harness refit --cache "$work/rankings.json" --folder "$work/new-study" --workers 4` from that worktree. Replay the resulting files on the current checkout. The refitter rejects changed upstream input or protocol hashes instead of interpreting old indices as revised models.
+
+A benchmark on the recalibrated AutoResearch tasks is a new study: rebuild the menus with `data.load_current_tasks()`, collect fresh model responses against the full new inputs, and use a new selection lock and refit panel. Do not replace the old ranking fingerprint or relabel old outcomes.
 
 Separately, `python -m benchmark.harness.prepare --out "$work/discovery.csv"` retrains the 300 Discovery variants on the two public validation seeds for auditing. CPU differences may affect the last digits.
 

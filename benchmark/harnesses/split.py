@@ -5,7 +5,7 @@ from collections import defaultdict
 from math import ceil
 from pathlib import Path
 
-from benchmark.harness.data import digest
+from benchmark.harness.data import digest, load_sources
 
 SPLITS = Path(__file__).with_name("splits.json")
 
@@ -23,15 +23,13 @@ def partition(episodes):
 
 
 def generate(episodes):
-    """CPU-only regeneration. Keep the source data protocol in one partition."""
-    from benchmark.autoresearch import interactions
-
+    """Regenerate the published partition using its frozen shared workloads."""
+    origins = load_sources()
     groups = defaultdict(set)
     source = {}
     for key, item in episodes.items():
         if item.suite == "interactions":
-            dataset = interactions._BY_SLUG[key.split(".")[-1]].dataset
-            owner = interactions._DATASETS[dataset][0].id
+            owner = origins[key]
             if owner in episodes:
                 source[key] = owner
                 continue

@@ -108,6 +108,8 @@ For a blind evaluation, run the researcher outside the evaluator and expose only
 
 ### Refit GEPA and Harness²
 
+The architecture track uses the same [frozen menus and validation inputs](../harness/published/) as the architecture selection study. Offline optimization and replay use those exact inputs on the current checkout. For fresh CPU refits of the historical benchmark, check out source revision `0669fbf0fc9d83e8b56590858b132bfc348c2b16` in a separate worktree and run the commands below there; the latest AutoResearch protocol is not interchangeable with the published one.
+
 Use Python 3.12 on Linux x86-64. Install the pinned [optimizers](../harness/requirements.txt) and [CPU packages](../autoresearch/requirements.txt). The latter are needed for fresh test measurements. Use a new directory outside the repository for each study.
 
 ```bash

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from .data import digest, load_tasks
+from .data import digest, load_problems, load_tasks
 
 MODEL = "gpt-6-luna"
 EFFORT = "medium"
@@ -68,10 +68,8 @@ def packets(tasks, problems):
 
 
 def export(folder):
-    from benchmark.autoresearch.engine import TASKS
-
     tasks = load_tasks()
-    problems = {key: TASKS[key].problem for key in tasks}
+    problems = load_problems()
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
     for name, text in packets(tasks, problems):
